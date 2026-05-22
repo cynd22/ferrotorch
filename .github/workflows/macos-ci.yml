@@ -23,6 +23,16 @@ concurrency:
 env:
   CARGO_TERM_COLOR: always
   RUSTFLAGS: -D warnings
+  # core-math-sys's build.rs reads `TARGET_CPU` and passes it as
+  # `-march=$TARGET_CPU` to clang, defaulting to `native`. clang on the
+  # `macos-latest` runner rejects `-march=native` whenever `--target=
+  # arm64-apple-macosx` is also on the command line (cc-rs always passes
+  # an explicit `--target=` on macOS), failing the build with
+  # `ToolExecError ... -march=native`. Pin to `apple-m1` because
+  # `macos-latest` resolves to an Apple Silicon M1 runner image; the
+  # microarchitectural baseline is shared by every M-series CPU, so the
+  # generated binary still runs on later M-series chips.
+  TARGET_CPU: apple-m1
 
 jobs:
   test-mps:
