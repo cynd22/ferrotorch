@@ -1,0 +1,10 @@
+{
+  "uuid": "ea2b727f-6355-4784-a03b-7cf641594420",
+  "issue_uuid": "b46771ae-88db-4af6-b3c3-3e9da15b32f8",
+  "author": "y4rr",
+  "content": "Plan: (A) add trait method strided_cat(...elem_size: usize) with default Err impl; (B) implement on CudaBackendImpl by dispatching on elem_size to existing strided_cat_f32 / strided_cat_f64, plus a new u16 (bf16) byte-copy PTX kernel (strided_cat_u16_kernel) that's the existing PTX with .b16/.u16 loads and shl.b64 %off,%off,1; keep strided_cat_f32 and strided_cat_f64 methods (CudaBackendImpl) as delegating wrappers; (C+D) replace both call sites in shape.rs (cat + SplitBackward::backward) to call backend.strided_cat(elem_size = size_of::<T>()); gate on elem_size in {2,4,8}; (E) new ferrotorch-gpu/tests/conformance_gpu_cat.rs with f32/f64/bf16 + multi-input + 2D/3D/4D + axis 0/1/-1 round-trip cases; (F) add bf16 end-to-end smoke in core; (G) green build + clippy + tests; (H) commit + close --no-changelog.",
+  "created_at": "2026-05-22T22:42:59.206094318Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAh8fVH+/ZwrK/Gq+oxfd2OdySFAj9cR6KUZ+eeJcvhHOEV+0svNd914cr/sW4U72vHyi9Vw776OfLqhxnINcHBw=="
+}
