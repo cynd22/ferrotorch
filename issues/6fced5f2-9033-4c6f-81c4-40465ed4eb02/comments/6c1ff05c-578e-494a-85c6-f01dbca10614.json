@@ -1,0 +1,10 @@
+{
+  "uuid": "6c1ff05c-578e-494a-85c6-f01dbca10614",
+  "issue_uuid": "6fced5f2-9033-4c6f-81c4-40465ed4eb02",
+  "author": "y4rr",
+  "content": "Phase 1 done (commit 78d1023f4): user's reported gpu_to_cpu failure fixed. bf16 tensors now round-trip cleanly between CPU and GPU. 2 regression sentinels in ferrotorch-core, 3 conformance tests, 1302 core tests with 0 regressions. Phases 2-6 (wire existing bf16 kernels into GpuBackend, add layernorm_bf16 + gelu_bf16, end-to-end ViT test) are net-new feature work — not landed; honest scope split documented for next session.",
+  "created_at": "2026-05-22T19:43:05.259806142Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAX6mIYksZVauc02w+QcvRNUzjvvoPySEioJhShPrK4fGG4WWvd7VNEDCcBtpPqB9U5M+OFFV7JERqRgLEGWy7Bw=="
+}
