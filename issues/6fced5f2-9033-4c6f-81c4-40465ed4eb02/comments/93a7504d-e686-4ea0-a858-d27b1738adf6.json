@@ -1,0 +1,10 @@
+{
+  "uuid": "93a7504d-e686-4ea0-a858-d27b1738adf6",
+  "issue_uuid": "6fced5f2-9033-4c6f-81c4-40465ed4eb02",
+  "author": "y4rr",
+  "content": "Phase 1 landed in commit 78d1023f4. User-reported gpu_to_cpu failure from forecast-bio/ferrotorch#17 is fixed: Tensor<bf16>::to(Cuda).to(Cpu) now round-trips bit-for-bit. CudaBuffer<u16> storage path added at the GpuBackend dispatch surface; legacy CudaSlice<u16> bf16->f32 mixed-precision path preserved via unwrap_bf16_slice. All 5 new tests pass on RTX 3090; zero regressions across 21 bf16 lib tests, 23 bf16->f32 integration tests, 111 conformance backend tests, 1302 ferrotorch-core lib tests. Workspace builds and clippy clean with -D warnings. Phases 2-6 (bf16->bf16 GpuBackend trait surface, layernorm_bf16 + gelu_bf16 kernels, end-to-end ViT block) remain net-new scope, deferred.",
+  "created_at": "2026-05-22T19:41:52.529549045Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA3bFhbwO6/dihfXCpGWtEa+sfUrmD/L3eIrG1a1bsBw32sGb6jsR+Py7qnn3WhabCOvRWYsSVq6HjhxlSFTITBg=="
+}
