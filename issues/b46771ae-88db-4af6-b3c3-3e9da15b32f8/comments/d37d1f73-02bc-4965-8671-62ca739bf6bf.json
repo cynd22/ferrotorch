@@ -1,0 +1,10 @@
+{
+  "uuid": "d37d1f73-02bc-4965-8671-62ca739bf6bf",
+  "issue_uuid": "b46771ae-88db-4af6-b3c3-3e9da15b32f8",
+  "author": "y4rr",
+  "content": "Resolved: cat_bf16 path lights up on real RTX 3090. conformance_gpu_cat suite: 12/12 PASS (f32 + f64 + bf16, axes 0/1/-1, 2D/3D/4D, multi-input). Round-trip bit-exact equality verified.",
+  "created_at": "2026-05-22T22:47:50.023012840Z",
+  "kind": "resolution",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABABFUFgo+Muxr2OiX4eZMcKaS+Kiz4ye1/g6PxfpTOdoQheqm93trIbU8E+jNzkEk2CXWE+xd7W4AZ0Lg5eqV7Ag=="
+}
