@@ -34,6 +34,15 @@ env:
   # every M-series CPU. (`apple-m1` is a `-mcpu=` value, not `-march=`,
   # so `flag_if_supported` silently drops it.)
   TARGET_CPU: armv8.4-a
+  # core-math-sys 1.0.0's vendored `compoundf.c` calls `exit(1)` without
+  # including `<stdlib.h>` (line 813). Apple Clang 17 (Xcode 16.4+,
+  # shipped on the `macos-latest` runner) treats implicit function
+  # declarations as a hard error per ISO C99, killing the build with
+  # `-Wimplicit-function-declaration`. Downgrade to a warning — this
+  # mirrors the existing workaround in `forecast-bio/decode`'s
+  # `.cargo/config.toml` for the same upstream bug, and matches what
+  # ferray-ufunc itself does internally for non-macOS targets.
+  CFLAGS: -Wno-implicit-function-declaration
 
 jobs:
   test-mps:
