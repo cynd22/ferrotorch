@@ -1,0 +1,10 @@
+{
+  "uuid": "d188f45a-2d35-4060-ad98-db63641b206d",
+  "issue_uuid": "6fced5f2-9033-4c6f-81c4-40465ed4eb02",
+  "author": "y4rr",
+  "content": "[action] Phase 1 of #17 bf16 GPU support complete: CudaBuffer<u16> storage + transfer/alloc surface for bf16. User-reported gpu_to_cpu failure fixed; bf16 CPU→CUDA→CPU round-trip is bit-exact. Legacy CudaSlice<u16> bf16->f32 mixed-precision path preserved via unwrap_bf16_slice helper. 1302 ferrotorch-core lib tests pass, 21 bf16 lib tests pass, 13+10 #963/#518 integration tests pass, new #17 probe (2 tests) + new conformance tests (3 tests) all pass. Phases 2-6 (bf16->bf16 GpuBackend trait dispatch, layernorm_bf16, gelu_bf16, end-to-end ViT block) are net-new feature scope not yet started.",
+  "created_at": "2026-05-22T19:40:48.161930994Z",
+  "kind": "note",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAxOsqL7mK95BLNEzyyis4fOYQTVloSuBNajslWJmPBN2aV72jc9RNJGWuBE3AbaT/fsd/nApRhJd9+HaYorEiAg=="
+}
