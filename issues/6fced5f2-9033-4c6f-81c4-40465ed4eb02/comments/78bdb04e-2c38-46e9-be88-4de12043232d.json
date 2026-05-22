@@ -1,0 +1,10 @@
+{
+  "uuid": "78bdb04e-2c38-46e9-be88-4de12043232d",
+  "issue_uuid": "6fced5f2-9033-4c6f-81c4-40465ed4eb02",
+  "author": "y4rr",
+  "content": "Phase 1 — bf16 transfer/alloc surface — landing: adds CudaBuffer<u16> storage path so Tensor<bf16>::to(Cuda).to(Cpu) round-trips. cpu_to_gpu (elem_size=2), gpu_to_cpu, clone_buffer, alloc_zeros (elem_size=2), cpu_to_gpu_pinned (elem_size=2), buffer_elem_size, raw_device_ptr/_mut all gain bf16 arms. Legacy CudaSlice<u16> path for bf16->f32 mixed-precision ops kept working via unwrap_bf16_slice helper. New tests: round_trip_bf16, alloc_zeros_bf16_basic (transfer.rs); backend_cpu_to_gpu_bf16_round_trip, backend_alloc_zeros_bf16, backend_clone_buffer_bf16 (conformance_gpu_backend.rs); issue17_bf16_cpu_cuda_cpu_round_trip, issue17_bf16_large_round_trip (probe). Closes user-reported gpu_to_cpu error from forecast-bio/ferrotorch#17.",
+  "created_at": "2026-05-22T19:41:06.269976490Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABADSdKxQ5wIU1l7ZzURLwJXCSER9dhxizPX+23wSMtBfoH57XJm4mv8PGlq43KahWwyhfRQGWWeo8OObcCGEIsAw=="
+}
