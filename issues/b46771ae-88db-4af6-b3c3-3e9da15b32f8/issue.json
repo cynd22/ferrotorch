@@ -2,11 +2,12 @@
   "uuid": "b46771ae-88db-4af6-b3c3-3e9da15b32f8",
   "display_id": 1181,
   "title": "PyTorch-style generic strided_cat trait method for any dtype (#17 #22)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-22T22:39:34.307335979Z",
-  "updated_at": "2026-05-22T22:39:35.652917370Z",
+  "updated_at": "2026-05-22T22:56:39.849959367Z",
+  "closed_at": "2026-05-22T22:56:39.849959367Z",
   "labels": [
     "gpu,user-report"
   ]
