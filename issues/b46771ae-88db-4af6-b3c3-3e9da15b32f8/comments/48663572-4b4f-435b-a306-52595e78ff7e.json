@@ -1,0 +1,10 @@
+{
+  "uuid": "48663572-4b4f-435b-a306-52595e78ff7e",
+  "issue_uuid": "b46771ae-88db-4af6-b3c3-3e9da15b32f8",
+  "author": "y4rr",
+  "content": "Observation: 12 cusolver::tests failures in -p ferrotorch-gpu --lib are PRE-EXISTING (cudarc 0.19.4 vs system libcusolver.so 13.1 symbol mismatch — 'undefined symbol: cusolverDnGeqrf'). Module is cusolver.rs (cholesky/qr/svd/solve), orthogonal to grad_fns/shape.rs::cat. NOT caused by this refactor.",
+  "created_at": "2026-05-22T22:50:16.176935519Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAkXjeajLuatWaRyh6nkB6Dr0Zz0C4odR/qNFpAWAVx7XHIFQv6IsicD5LdI+sn+MeMzucPpDH+vke3AijA/0ZBA=="
+}
