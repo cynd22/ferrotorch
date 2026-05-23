@@ -1,0 +1,10 @@
+{
+  "uuid": "6516dc08-6ffd-4ba5-8e07-1914201d838b",
+  "issue_uuid": "a00c75c0-1741-4c11-b1a1-55327f69a063",
+  "author": "y4rr",
+  "content": "Phase 3a+b (GPU bool tensors) complete: BoolTensor device-aware (TensorStorage<bool>, CudaBuffer<u8> + DType::Bool tag, to/is_cuda/gpu_handle, data() errors on GPU). New bool_kernels.rs: comparison eq/ne/lt/le/gt/ge x {f32,f64,bf16,f16,i32,i64} (36) -> u8 bool out; logical and/or/xor/not; any/all OR/AND-reduce on-device. Int comparison constructors (gt_int etc i32+i64) + bool->float GPU cast landed. RTX 3090: phase3 probe 43/43 all resident + vs CPU ref; no regression all prior phases. count_true on GPU returns Err (no silent buffer round trip; GPU count kernel + along-dim any/all are follow-ups). Remaining: 3c masked_select/masked_fill/where_cond on GPU.",
+  "created_at": "2026-05-23T12:16:19.510667030Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAdnNnal8agHbzBt2r7qNdws/vT+zaxUROu0cWDiO5VFnpzQ8PWim+aAFze5XeBTfRDTN9nJzUPZOYdkaX3+AjCA=="
+}
