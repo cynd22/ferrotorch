@@ -1,0 +1,10 @@
+{
+  "uuid": "aa4c46d9-5cea-4a49-b02e-3cde69bc68c2",
+  "issue_uuid": "6a928a47-a404-40e2-8281-70141555f304",
+  "author": "y4rr",
+  "content": "Epic wrapped + released. #37 resident masked backward landed (d39499bff). Bumped workspace 0.5.8->0.5.9, cargo fmt --all (reformatted accumulated epic code), cargo clippy --workspace --features gpu --all-targets -D warnings clean. Post-fmt GPU smoke green. Releasing as chore(release) 0.5.9.",
+  "created_at": "2026-05-23T16:05:18.435339325Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAZghQ0KV6NYs5i1NSoimC7hSVZo0k3Z2QeOPFPrAaTp5fmTZcHLJ38r0fEicTu1d4aeGhmtK0RSEqzu8R+fHyDg=="
+}
