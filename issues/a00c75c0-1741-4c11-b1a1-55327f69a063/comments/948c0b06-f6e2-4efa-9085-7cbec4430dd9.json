@@ -1,0 +1,10 @@
+{
+  "uuid": "948c0b06-f6e2-4efa-9085-7cbec4430dd9",
+  "issue_uuid": "a00c75c0-1741-4c11-b1a1-55327f69a063",
+  "author": "y4rr",
+  "content": "Phase 0 implemented + reconciled onto main: GpuBufferHandle carries authoritative DType tag (PyTorch StorageImpl+data_type_ model); cpu_to_gpu/cpu_to_gpu_pinned/alloc_zeros take DType not elem_size; unwrap_buffer* assert the tag; CUDA backend dispatches on dtype not byte-width. Behavior-preserving: bf16 sweep 28/0, f64 18/0, phase0 tag probe 9/9, all bf16 regression suites green, build+clippy clean on RTX 3090. Foundation for f16/int/bool phases.",
+  "created_at": "2026-05-23T10:03:43.298220069Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAaA3USgIyPyVF7JcU4g11dInfeXnhQd71fds32T916WymibjTHKS81E2YlXA24hhzny4tOhydA6gRSDGdOCkbCw=="
+}
