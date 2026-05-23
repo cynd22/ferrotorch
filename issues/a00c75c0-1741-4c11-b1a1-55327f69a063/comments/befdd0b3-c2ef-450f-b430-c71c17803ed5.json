@@ -1,0 +1,10 @@
+{
+  "uuid": "befdd0b3-c2ef-450f-b430-c71c17803ed5",
+  "issue_uuid": "a00c75c0-1741-4c11-b1a1-55327f69a063",
+  "author": "y4rr",
+  "content": "Phase 3c (GPU masked ops) complete: masked_fill/where_cond/masked_select on CUDA with GPU-resident BoolTensor mask (were CPU-only, host &[bool], errored on cuda). New masked_kernels.rs: masked_fill_{f32,f64,f16,bf16,i32,i64}, where_{32,64,16} (selp bit-select), count_true + serial compaction for masked_select. RTX 3090: phase3c probe 7/7 incl attention where_cond(causal,scores,-inf) resident, masked_select len+values vs CPU ref. masked_select count scalar crosses to host (data-dependent output shape, PyTorch does same sync) — NOT a data round trip. Filed #37: masked backward (training) still pulls mask to host; forward/inference fully resident. Parallel scan + MaskedSelectBackward = follow-ups. No regression all phases.",
+  "created_at": "2026-05-23T12:33:34.428752434Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA1GZh0hLrO+3WOf0Om7ljP9OIOUcBkGY2qP3exsc0mHW8MZtI8RQbB9DmMV9JLQWcFv9+yYuPvaf48JkdhhAxBw=="
+}
