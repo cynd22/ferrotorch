@@ -6,5 +6,8 @@
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-23T22:07:27.380353585Z",
-  "updated_at": "2026-05-23T22:07:27.380353585Z"
+  "updated_at": "2026-05-23T22:07:29.038462272Z",
+  "labels": [
+    "gpu"
+  ]
 }
