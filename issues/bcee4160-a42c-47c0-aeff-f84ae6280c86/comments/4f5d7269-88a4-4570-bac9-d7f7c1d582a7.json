@@ -1,0 +1,10 @@
+{
+  "uuid": "4f5d7269-88a4-4570-bac9-d7f7c1d582a7",
+  "issue_uuid": "bcee4160-a42c-47c0-aeff-f84ae6280c86",
+  "author": "y4rr",
+  "content": "Fixed via ferrotorch-gpu/build.rs cuSOLVER 12.x compat shim. Root cause: 12080 pin (required by WSL libcuda driver shim lacking CUDA-13 symbols) -> cudarc dlopens legacy untyped cusolverDn* symbols present only in CUDA 12.x libcusolver.so.11, but /usr/local/cuda->13.1 whose libcusolver.so.12 removed them. Fix: build.rs locates the installed CUDA 12.x libcusolver.so.11 (CUDA_PATH + /usr/local/cuda-12* search), symlinks it as libcusolver.so in OUT_DIR, emits rpath so cudarc's dlopen resolves the 12.x lib first. Self-contained (no env vars/sudo/system changes/committed symlinks), no-op when 12.x absent (CI/macOS safe). Verified RTX 3090: ferrotorch-gpu lib 319 passed / 0 failed (was 307/12), cusolver:: 16/0, RUNPATH points at OUT_DIR/cuda-compat; no regression on dtype probes; clippy clean.",
+  "created_at": "2026-05-23T15:42:40.307556498Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABANi8JAthsZqlSQJdVOUUIgyHP/ZjvwNLBGK86q5oFfuuWQbl7M4T5M1Szv5VEgx9ZyNut5PPUZxl0+befqb78Dg=="
+}
