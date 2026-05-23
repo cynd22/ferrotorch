@@ -1,0 +1,10 @@
+{
+  "uuid": "d8752fd3-76b4-439c-a960-3324629ff136",
+  "issue_uuid": "a00c75c0-1741-4c11-b1a1-55327f69a063",
+  "author": "y4rr",
+  "content": "Phase 2b (integer GPU compute) complete: new ferrotorch-gpu/src/int_kernels.rs (26 PTX kernels, native CudaSlice<i32/i64>) for add/sub/mul/neg/floor_div/remainder/bitand/or/xor/not/shl/shr + sum/prod/min/max. 16 GpuBackend methods dispatch on handle dtype tag (PyTorch ScalarType-switch style). IntTensor gains the 16 methods (GPU + CPU-reference paths). PyTorch-exact semantics: floor_divide floors toward -inf, remainder takes divisor sign, shr arithmetic — verified with negative operands. RTX 3090: phase2b probe 32/32 all gpu-resident + cpu==ref==gpu incl floor_div(-7,2)=-4 remainder(7,-2)=-1 -8>>1=-4; no regression bf16/f16/f64/phase2a; build+clippy clean. Reductions single-thread serial (correct, parallel-tree is perf follow-up). Deferred to later epic phases: comparison->bool (P3), argmax/gather/cast (P2c).",
+  "created_at": "2026-05-23T11:09:30.436431582Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA1cFfrtm0qDwTbh+gnNTWM/wZqG1fo2DVkbSuz8y3xPv+ebk6UhHmLgLaF2NA2qipXxXegcNIKAtW8B5sIZo+CA=="
+}
