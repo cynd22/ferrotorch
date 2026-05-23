@@ -1,0 +1,10 @@
+{
+  "uuid": "35b0cf9b-38d8-4678-a469-754b5d01f146",
+  "issue_uuid": "a00c75c0-1741-4c11-b1a1-55327f69a063",
+  "author": "y4rr",
+  "content": "Phase 2c (argmax/gather/cast) complete: new reduce_arg.rs (argmax/argmin f32/f64/f16/bf16/i32/i64 -> i64 indices, first-tie, global+dim), cast_kernels.rs (f->i trunc-toward-zero, i->f round-nearest, i<->i, full matrix), gather_int.rs (index_select/gather driven by GPU-resident IntTensor index, ld.global.s32/s64 no f32 detour). 7 GpuBackend methods dispatch on dtype tag. High-level Tensor::{argmax,argmin,index_select,gather,to_int} + IntTensor::{argmax,argmin,index_select,gather,to_float,cast GPU path}. RTX 3090: phase2c probe 13/13 incl END-TO-END token path (embed table+token-id IntTensor on GPU -> index_select -> relu -> argmax -> i64 indices, EVERY intermediate is_cuda, no CPU round trip). No regression all prior phases. Caught+filed #36: pre-existing clone_buffer does GPU->CPU->GPU; avoided it in cast via on-device copy kernels; D2D fix in final hardening.",
+  "created_at": "2026-05-23T11:47:17.584886838Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA/edpCnXE7XHghOWYLOjgsxbJYDk3pqgsZ52tSNxUZOS2sutZ8SIT0jOFCUIQQSW+IRm+UBsT5HJuEVcYBDszCw=="
+}
