@@ -1,0 +1,10 @@
+{
+  "uuid": "3d8ed16f-cae8-4950-a2ce-564d158386b0",
+  "issue_uuid": "a00c75c0-1741-4c11-b1a1-55327f69a063",
+  "author": "y4rr",
+  "content": "EPIC COMPLETE — full GPU dtype parity for f16 + integer + bool, PyTorch-faithful (raw-byte storage + DType tag + runtime dispatch), empirically verified on RTX 3090 with no CPU round trips in forward/inference ops. 8 commits cd85ca509..b7a7b4eda. Phase probes: bf16 28/0, f16 19/0, f64 18/0, dtype-tag 9/9, int-device 14/0, int-ops 32/0, argmax/gather/cast 13/0 (incl end-to-end GPU token path), bool 43/0, masked 7/0 (incl attention), clone-D2D 7/0. ferrotorch-gpu lib 307 passed; the only 12 failures are pre-existing cusolver cusolverDnGeqrf (CUDA 13.1), unrelated. Tracked non-blocking follow-ups: #37 resident-bool masked backward (training; inference already resident), GPU count_true kernel, along-dim any/all, parallel-scan masked_select compaction, MaskedSelectBackward. Leaving issue open for those.",
+  "created_at": "2026-05-23T12:45:50.784778718Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAfL365MI0LV64wMHZTZg4ookOadjUogkNMmMg1HtLpxMeV0c5FlzZ2pqB7ZS8kCFuYwLs2fV4Uw406Wz6Sxl2DA=="
+}
