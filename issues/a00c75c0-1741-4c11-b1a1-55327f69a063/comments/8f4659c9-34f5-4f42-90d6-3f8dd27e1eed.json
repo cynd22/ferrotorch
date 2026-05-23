@@ -1,0 +1,10 @@
+{
+  "uuid": "8f4659c9-34f5-4f42-90d6-3f8dd27e1eed",
+  "issue_uuid": "a00c75c0-1741-4c11-b1a1-55327f69a063",
+  "author": "y4rr",
+  "content": "Phase 2a (device-aware IntTensor) complete: IntTensor<I> storage Arc<Vec<I>>->TensorStorage<I> (Element-generic, Phase-0 transport); to()/is_cuda()/gpu_handle()/device() added; data() now Result, errors GpuTensorNotAccessible on GPU. CUDA backend gains I32/I64 arms in cpu_to_gpu/pinned/alloc_zeros/gpu_to_cpu/raw_device_ptr + wrap/unwrap_i32/i64 (native cudarc DeviceRepr, no u16 trick). GPU IntTensor::cast returns Err (no silent round trip; GPU cast kernel deferred to 2c). RTX 3090: phase2a probe 14/0 (i32+i64 round-trip bit-exact incl MIN/MAX, GPU data access errors), no regression bf16 28/0 f16 19/0 f64 18/0, int CPU tests 13/13 + conformance_bool_int 38/38, build+clippy clean.",
+  "created_at": "2026-05-23T10:51:53.464332721Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAetZ7/gxqKFr29er0LLvUmaV97oKPbQ/TsSop3FtRm/3as8J5Lu7MMCBVWXGSSUb3HGGyaxzmYWXnXnLPV86WBA=="
+}
