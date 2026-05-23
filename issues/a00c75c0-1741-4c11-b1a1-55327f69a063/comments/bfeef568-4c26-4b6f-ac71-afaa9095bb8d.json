@@ -1,0 +1,10 @@
+{
+  "uuid": "bfeef568-4c26-4b6f-ac71-afaa9095bb8d",
+  "issue_uuid": "a00c75c0-1741-4c11-b1a1-55327f69a063",
+  "author": "y4rr",
+  "content": "Phase 1 (f16) complete: half::f16 joins Float; ferray f16 feature enabled; new ferrotorch-gpu/src/f16.rs with full PTX kernel set (native cvt.f32.f16, f32 accumulators) mirroring bf16; matmul_f16_f16 via cublasGemmEx CUDA_R_16F; dispatch_floating_dtype! gains exhaustive 4th f16 arm across 20 call sites; f16/bf16 (both 2-byte CudaSlice<u16>) disambiguated by Phase 0 DType tag. Empirical RTX 3090: f16 sweep 19/19 all GPU-resident Cuda(0) + f32 value-parity, no CPU round trips; disambiguation test proves cross-unwrap returns Err; bf16 28/0 + f64 18/0 + phase0 9/9 no regression; build+clippy clean.",
+  "created_at": "2026-05-23T10:32:26.898677819Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAKOGptz4UON4d1GJIqz/zjQrHAfKrMpdkfPOcG1K2JbFPJIgOI09/OncICAJZZOU0M4BGhdGdTZhoICs6PtNTBg=="
+}
