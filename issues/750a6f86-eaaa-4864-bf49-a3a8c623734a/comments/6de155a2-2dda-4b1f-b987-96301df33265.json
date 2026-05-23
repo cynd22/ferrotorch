@@ -1,0 +1,10 @@
+{
+  "uuid": "6de155a2-2dda-4b1f-b987-96301df33265",
+  "issue_uuid": "750a6f86-eaaa-4864-bf49-a3a8c623734a",
+  "author": "y4rr",
+  "content": "Broader-dtype investigation (user ask: f16/i32/i64/bool sweep). FINDING: the hypothesized blind spot does NOT generalize. Verified: (1) Float is impl'd ONLY for f32/f64/bf16 — half::f16 is NOT a tensor dtype (Tensor<f16> won't compile). (2) i32/i64 use separate IntTensor<I>, CPU-only by construction (no Device field, no .to(Cuda)). (3) bool uses separate BoolTensor, CPU-only. (4) f64 on CUDA verified 18/18 ops PASS — Explore agent's 'f64 partially stubbed=MODERATE risk' was WRONG; the 95 trait stubs are non-CUDA-backend defaults, CUDA backend overrides 112 f64 methods. So f16/int/bool aren't dispatch gaps — they're PyTorch-parity feature gaps (GPU f16 dtype / GPU integer tensors / GPU bool tensors), each a real subsystem, not a macro fix. Decision point raised to user.",
+  "created_at": "2026-05-23T08:49:44.152543346Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABANaclfephsiOkg6OKvwkXtvidGPQuwOZsCUA81lr0CbArTWbmAyNgaffs3BBV1HHqMD+OHNEt/fNVhZ8wo2X0Bg=="
+}
