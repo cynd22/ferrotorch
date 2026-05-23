@@ -1,0 +1,10 @@
+{
+  "uuid": "e9c06f11-6aeb-49ee-a465-cc1d675272fb",
+  "issue_uuid": "a00c75c0-1741-4c11-b1a1-55327f69a063",
+  "author": "y4rr",
+  "content": "Studied real PyTorch source at /home/doll/pytorch. VERDICT: PyTorch = ONE runtime-dtyped tensor. TensorImpl is NOT templated; dtype is runtime field caffe2::TypeMeta data_type_ (TensorImpl.h:2987). StorageImpl holds ONLY raw bytes (DataPtr + size_bytes_, StorageImpl.h:378) — NO dtype on storage. ScalarType enum tag is authoritative. Dispatch = runtime switch(_st) binding scalar_t per case (Dispatch.h), ONE templated kernel body per op covers int+float+half+bool. Autograd gated at RUNTIME via isDifferentiableType(dtype) (variable.h:49), NOT type-level. Half & BFloat16 BOTH 2 bytes (Half.h:68, BFloat16.h:27) disambiguated ONLY by ScalarType — exactly ferrotorch's collision. FAITHFUL PORT: raw-byte storage + DType tag on buffer handle (stop inferring type from byte-width) + runtime match-dispatch feeding generic kernel. Phase 0 (foundation): add DType to GpuBufferHandle, thread dtype through cpu_to_gpu/alloc_zeros, dtype-checked unwrap_buffer. This is the StorageImpl+data_type_ model and gates f16/int/bool.",
+  "created_at": "2026-05-23T09:09:02.535707747Z",
+  "kind": "decision",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAn6jwrudbWfgoI6qCDBicdX5sE38uSDxK0AiKyCkHt2z07Ft9LoYskOgt3I/A1yul3itfqGGQ0oYboNuEnORBCw=="
+}
