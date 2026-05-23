@@ -1,0 +1,10 @@
+{
+  "uuid": "0ebc4f00-fc36-4ef0-894e-2be4a66be104",
+  "issue_uuid": "bcee4160-a42c-47c0-aeff-f84ae6280c86",
+  "author": "y4rr",
+  "content": "ROOT CAUSE: build pinned to CUDARC_CUDA_VERSION=12080 (CUDA 12.x bindings — forced low because the WSL libcuda driver shim lacks CUDA-13 symbols like cuCoredumpDeregisterCompleteCallback). cudarc 12.x calls legacy untyped cusolver symbols (cusolverDnGeqrf/Gesvd/Getrf/Potrf/Syevd). CUDA 12.x cusolver = soname libcusolver.so.11 (HAS them); CUDA 13.1 cusolver = libcusolver.so.12 (REMOVED them). /usr/local/cuda->13.1, so the build loaded the .so.12 and panicked. FIX (single consistent version = CUDA 12.x toolkit, matching the pin + driver shim): make ferrotorch-gpu load the CUDA-12.x libcusolver.so.11 instead of 13.1's .so.12. PROVEN: forcing 12.8's cusolver (bare-name symlink + LD_LIBRARY_PATH) -> all 16 cusolver tests pass. Implement in build.rs: locate the CUDA 12.x libcusolver.so.11, symlink it as libcusolver.so in OUT_DIR, emit rpath so cudarc's dlopen resolves it first. Robust/no-op when absent.",
+  "created_at": "2026-05-23T15:38:24.082736134Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA5jq8KNcpxiyXTAoYNgsl92WxK1ou9NhfMIIXC6yV5QyWyepg0SzB/DPgl0sRK+sHqZFHmbdpSqcWEY3PLyjCAg=="
+}
