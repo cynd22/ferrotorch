@@ -1,0 +1,10 @@
+{
+  "uuid": "42795227-9f29-4bce-853e-e270b665529a",
+  "issue_uuid": "6a928a47-a404-40e2-8281-70141555f304",
+  "author": "y4rr",
+  "content": "Resident-bool masked backward: MaskedFillBackward/WhereCondBackward store BoolTensor (was Vec<bool>); GPU backward routes through Phase-3c resident ops (masked_fill_dt value 0 + bool_not) — no cond.to(Cpu) round trip. New MaskedSelectBackward + masked_scatter_<dtype> PTX kernel (inverse of compaction) makes masked_select differentiable. RTX 3090: phase3d probe 8/8 all grads is_cuda + vs CPU ref; gpu lib 321/0; no regression; clippy clean. WhereCondBackward uses masked_fill_dt+bool_not (not where_cond+zeros) to avoid pool-rounded alloc_zeros length mismatch — mathematically identical, exact-length, resident.",
+  "created_at": "2026-05-23T16:01:18.031323648Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAm44u3s+OQcTfZMyqsZXZ6Oqf/9LcjhZd/EAnYKhmwZRgQW9iGFsHLqabpCdaZF3ebhDtYOjw6FkTzhL6xOfSCw=="
+}
