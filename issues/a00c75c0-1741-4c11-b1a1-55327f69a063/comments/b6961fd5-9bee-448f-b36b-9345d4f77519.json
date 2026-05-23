@@ -1,0 +1,10 @@
+{
+  "uuid": "b6961fd5-9bee-448f-b36b-9345d4f77519",
+  "issue_uuid": "a00c75c0-1741-4c11-b1a1-55327f69a063",
+  "author": "y4rr",
+  "content": "Architecture mapped. HEADLINE: int/bool cannot reuse Tensor<T> by relaxing Float->Element — the STRUCT is bounded Tensor<T:Float> and autograd (GradFn<T:Float>, grad Mutex, hooks) is pervasively Float-coupled. BUT TensorStorage<T:Element> + GpuBufferHandle + byte-oriented cpu_to_gpu are ALREADY Element-generic and reusable as transport. THE CENTRAL BLOCKER: GpuBufferHandle carries NO DType tag, and cpu_to_gpu dispatches concrete wrapped type by elem_size ONLY (4B->CudaBuffer<f32>, 8B->f64, 2B->u16/bf16). So i32 collides with f32, i64 with f64, f16 with bf16. Fix gates all 3 dtypes: add DType tag to GpuBufferHandle + thread dtype through cpu_to_gpu/alloc_zeros/unwrap_buffer. PLAN: Phase 0 DType-tag transport (prereq) -> Phase 1 f16 (smallest, clones bf16 path) -> Phase 2 integer (largest, needs CPU refs built, unblocks Llama GPU argmax+embed-gather) -> Phase 3 bool (good CPU refs in BoolTensor). Representation for int/bool: make IntTensor/BoolTensor device-aware by swapping Arc<Vec<I>> for TensorStorage<I> (recommended, low-risk) vs new unified Element tensor. Llama generation loop is the empirical driver: token ids + argmax + embedding-gather currently round-trip to CPU via raw cudarc slices.",
+  "created_at": "2026-05-23T09:01:44.826255932Z",
+  "kind": "decision",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAgjqSeVPdWDd5Am1CHHuUHhlCotxilbK+XlMyerkBs+VXFmv9/kao+62AwWiP3tk9JuTcaC/UZY4KmA5Sh/9HAQ=="
+}
