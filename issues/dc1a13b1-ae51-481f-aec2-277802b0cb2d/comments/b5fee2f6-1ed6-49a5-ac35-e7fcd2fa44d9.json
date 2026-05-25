@@ -1,0 +1,10 @@
+{
+  "uuid": "b5fee2f6-1ed6-49a5-ac35-e7fcd2fa44d9",
+  "issue_uuid": "dc1a13b1-ae51-481f-aec2-277802b0cb2d",
+  "author": "y4rr",
+  "content": "Plan: wire 3 dispatch arms (masked_select, masked_fill, where) in tools/parity-sweep/runner/src/main.rs. Add WireTensor::to_bool_vec helper to decode dtype='bool' WireTensors as a Vec<bool> for masked_fill (host &[bool] mask API), and use BoolTensor::from_vec for masked_select and where (BoolTensor mask API). The 'where' arm uses op_db's (self, condition, other) arg order per inspection of op.op lambda — calls into ops::indexing::where_cond_bt(&cond, &self, &other). Update REQ-9/10/14 of .design/ferrotorch-core/grad_fns/indexing.md from NOT-STARTED to SHIPPED with impl + non-test production consumer cites. Files: tools/parity-sweep/runner/src/main.rs + .design/ferrotorch-core/grad_fns/indexing.md (2 of 2 manifest).",
+  "created_at": "2026-05-25T18:57:38.901994218Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAEyO3CmwqrmHqxx0bvSYk0fmy5imXzrzJahIwpuT71l/VH108ngYlZ8RywRNrbIqQVUcNRi/NwDH/zyMemWQtBw=="
+}
