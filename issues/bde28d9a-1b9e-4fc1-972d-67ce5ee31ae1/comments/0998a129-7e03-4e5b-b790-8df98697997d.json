@@ -1,0 +1,10 @@
+{
+  "uuid": "0998a129-7e03-4e5b-b790-8df98697997d",
+  "issue_uuid": "bde28d9a-1b9e-4fc1-972d-67ce5ee31ae1",
+  "author": "y4rr",
+  "content": "Re-corrector for op add. 3 root causes: (1) noncontig_stride — fast_add uses .data()? which errors on non-contig views. Fix at root: materialize via .contiguous() in fast_add/fast_mul (CPU path) and add_scaled itself before scale_tensor. (2) inplace — add_/sub_/mul_/div_ lack alpha and broadcasting. Fix: add add_scaled_ method with alpha kwarg + broadcasting via existing add_inner path. (3) out_kwarg — ferrotorch has NO out= API anywhere in workspace (checked). Per ferrotorch-design.md the framework targets PyTorch SEMANTICS, not its API surface. Decision: defer out= as a systemic cross-cutting gap; file follow-up issue; mark 5 probes as deferred. The 7 non-out probes will all pass.",
+  "created_at": "2026-05-25T08:43:57.473502079Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA4RR5cEdwIw+siJeQQ75kH0NApeVA73Y2ybtnOcKmqia5jqYxCX5J/4gLCx7jnhtNNtsvxoBXUw0A+w4bgdQ1Dg=="
+}
