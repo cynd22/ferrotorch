@@ -1,0 +1,10 @@
+{
+  "uuid": "e7293955-5f2b-41fc-a992-a749210626f0",
+  "issue_uuid": "ba12ed44-c930-4281-866d-e12e781a050f",
+  "author": "y4rr",
+  "content": "Plan:\n1. Add dim_arg() helper to dispatch_f32 in tools/parity-sweep/runner/src/main.rs (positional args[1] -> i64).\n2. Add 5 dispatch arms: cumsum, cumprod, logcumsumexp call ferrotorch_core::grad_fns::cumulative::*; cummax/cummin return result.values to match Option A (tuple-output skip indices).\n3. Extend dispatch_ops() with 5 names.\n4. Modify sweep loop's expected_v extraction: when oracle returns a JSON array (tuple-output ops), pick output[0] = values. Else use single envelope as before.\n5. Update .design/ferrotorch-core/grad_fns/cumulative.md: per R-DEFER-1 the runner dispatch is a TEST-SIDE consumer, so REQ-1/2/5 stay NOT-STARTED until #1232 (production consumer) closes — update evidence to reflect parity-sweep now passing dispatch.\n6. parity_audit.json: add 5 entries.\nOption A chosen for cummax/cummin (oracle returns [values, indices]; ferrotorch returns CumExtremeResult; comparing only values is the simpler convergence path; #1231 covers indices differentiability+tie-break separately).",
+  "created_at": "2026-05-25T15:47:48.816787549Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABACXCSgodT53B1GOiAIt60KjTrYzHCguFfMkdcC9oFb66m/TKBbREUVG34PzDmli/aod6aI2jNyAGrbOuNrE5XAA=="
+}
