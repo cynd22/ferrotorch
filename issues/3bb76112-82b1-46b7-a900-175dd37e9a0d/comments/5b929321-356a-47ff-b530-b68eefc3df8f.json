@@ -1,0 +1,10 @@
+{
+  "uuid": "5b929321-356a-47ff-b530-b68eefc3df8f",
+  "issue_uuid": "3bb76112-82b1-46b7-a900-175dd37e9a0d",
+  "author": "y4rr",
+  "content": "Failing test at ferrotorch-core/tests/divergence_sub_req2_vocab_only.rs::divergence_sub_req2_sub_scaled_has_no_production_consumer. Test parses the REQ-2 row from .design/ferrotorch-core/grad_fns/arithmetic.md, extracts symbol names from the parenthetical (sub, sub_scaled), walks ferrotorch-*/src/ for non-test, non-definition call sites of each symbol. sub has many production callers (sub_t, dual_sub, etc.). sub_scaled has ZERO production callers. Commit 1527b3bd1's REQ-2 row cites methods.rs:18, forward_ad.rs:97, inplace.rs:265 as 'consumers of sub_scaled' but those lines call arithmetic::sub or Tensor::add_scaled_, NOT arithmetic::sub_scaled. Per R-DEFER-1 the parity-sweep runner is test-side and does NOT count. sub_scaled must either gain a real production consumer or be removed; REQ-2 status must be re-classified accordingly.",
+  "created_at": "2026-05-25T11:24:46.074264434Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA5DfUgzwLmaYYHHftymbQ1q+8iI10OYbKau1s/YG9QqmthbwE1RYXC22wAQlYdygy3E9j8uP53d7BrNGcYS6IDg=="
+}
