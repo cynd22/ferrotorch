@@ -1,0 +1,10 @@
+{
+  "uuid": "1722af63-f9e0-4139-b3bc-fbd0498ba193",
+  "issue_uuid": "28c2717b-38ea-400f-97f0-adec46e83cc4",
+  "author": "y4rr",
+  "content": "Failing test at ferrotorch-core/tests/divergence_pow_req8_stale_consumer_cite.rs::divergence_pow_req8_graph_consumer_cite_is_in_test_block demonstrates the divergence.\n\nPer goal.md R-HONEST-2: every SHIPPED REQ citation in a design doc requires a NON-TEST production consumer. Two of the three pow consumers cited in .design/ferrotorch-core/grad_fns/arithmetic.md:470 (REQ-8 SHIPPED row) are valid:\n\n  1. ferrotorch-core/src/methods.rs:35 (Tensor::pow_t) -- VALID\n  2. ferrotorch-core/src/autograd/grad_penalty.rs:111,118 -- VALID (WGAN-GP penalty)\n  3. ferrotorch-core/src/autograd/graph.rs:876 -- STALE\n\nThe graph.rs:876 line sits inside #[cfg(test)] mod tests { ... } whose opening brace is at graph.rs:653. The line is part of test_backward_one_element_through_pow_and_add. Citation-theater per R-HONEST-2.\n\nREQ-8 SHIPPED still survives on (1)+(2) -- this is a documentation-honesty divergence, not a runtime divergence. Fix path: remove the graph.rs:876 cite from the REQ-8 row, or replace it with a real non-test caller of arithmetic::pow.\n\nAudit context: commit 2debdcf9e (closes #1193) -- pow dispatch wiring in parity-sweep runner. The runner change itself is correct; the documentation-side citation is the divergence found.\n\nThe other audited concerns (numerical edges of pow(NaN,0), pow(0,neg), pow(neg,frac), pow(x,1), empty-shape decode, 48-skip tally, dispatch_ops listing) all PASSED (no divergence found) -- builder's claims verified end-to-end against torch baselines via oracle.",
+  "created_at": "2026-05-25T10:25:18.372890748Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAq8Tw2lRBSbCjw6jow1BdS4cnw/U4Yi4RjaAhbR/KMMUCnqlX1oc+jKKcv0oAd1bntpHwnshaCqYivyinbKaKAw=="
+}
