@@ -1,0 +1,10 @@
+{
+  "uuid": "b3db31fb-1ec3-49b2-b062-239b49499379",
+  "issue_uuid": "3a4fc078-44de-4eaf-972f-66380b62992f",
+  "author": "y4rr",
+  "content": "Failing test at ferrotorch-core/tests/divergence_fake_quantize_1238_f32_vs_f64.rs:fake_quantize_matches_torch_at_f32_half_boundary_x025_scale005 (+2 sibling tests) demonstrates the divergence. All 3 tests FAIL against current ferrotorch (commit 77781d844); torch 2.11.0+cu130 yields the expected upstream values. Root cause: ferrotorch-core/src/grad_fns/quantize_grad.rs:252 does (x_f64 * inv_scale).round_ties_even() at f64 precision, while upstream stub at aten/src/ATen/native/quantized/FakeQuantAffine.h:13-20 takes float sc and QuantizedOpKernels.cpp:2665/2683/2703 evaluates the entire chain at f32. Existing test fake_quantize_uses_banker_rounding_on_half_boundaries uses scale=1.0 which incidentally agrees at both precisions and therefore did not catch this. The parity-sweep oracle's 8 hand-crafted samples likewise miss this regime.",
+  "created_at": "2026-05-25T19:51:03.195898863Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAaaE5c5bZvyAqFHztYsKfgN99xkx4hrSyKIxCxoM0yNqtsGWtLW0r1tMapjA8/4NS68NOV4dyyQv0VGHJECqvCw=="
+}
