@@ -1,0 +1,10 @@
+{
+  "uuid": "38b703d8-de3f-4240-b698-aa28b13ab0e4",
+  "display_id": 1248,
+  "title": "Blocker for REQ-7 of indexing.md: index_copy not implemented (0/24 parity passed) — no forward kernel, no IndexCopyBackward; derivatives.yaml:875 VJP is grad.index_fill(dim, index, 0)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-25T18:45:42.209006982Z",
+  "updated_at": "2026-05-25T18:45:42.209006982Z"
+}
