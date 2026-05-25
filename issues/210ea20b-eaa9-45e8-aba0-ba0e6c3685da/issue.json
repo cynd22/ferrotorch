@@ -1,0 +1,10 @@
+{
+  "uuid": "210ea20b-eaa9-45e8-aba0-ba0e6c3685da",
+  "display_id": 1245,
+  "title": "Blocker for REQ-4 of indexing.md: scatter_reduce not implemented in ferrotorch (0/168 parity passed, all skipped) — no forward kernel, no backward struct, no consumer; 4 reduce modes (sum/prod/amax/amin) required per derivatives.yaml:3074",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-25T18:45:00.099624072Z",
+  "updated_at": "2026-05-25T18:45:00.099624072Z"
+}
