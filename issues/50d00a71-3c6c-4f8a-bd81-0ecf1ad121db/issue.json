@@ -1,0 +1,10 @@
+{
+  "uuid": "50d00a71-3c6c-4f8a-bd81-0ecf1ad121db",
+  "display_id": 1193,
+  "title": "Blocker for REQ-7 of arithmetic: needs parity-sweep runner pow dispatch (exponent scalar kwarg)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-25T09:55:53.129980635Z",
+  "updated_at": "2026-05-25T09:55:53.129980635Z"
+}
