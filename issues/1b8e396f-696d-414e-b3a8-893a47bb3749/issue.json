@@ -1,0 +1,10 @@
+{
+  "uuid": "1b8e396f-696d-414e-b3a8-893a47bb3749",
+  "display_id": 1267,
+  "title": "Audit: commit 91ad29360 left stale prose cites in arithmetic.md and cumulative.md after R-CITE-2 refresh",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-25T21:35:56.532857600Z",
+  "updated_at": "2026-05-25T21:35:56.532857600Z"
+}
