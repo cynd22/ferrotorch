@@ -1,0 +1,10 @@
+{
+  "uuid": "e12d27f6-7842-4357-aebe-8399743c9114",
+  "display_id": 1201,
+  "title": "Blocker for REQ-16 of arithmetic: needs addcdiv impl (PointwiseOps.cpp:66, out=input+value*tensor1/tensor2)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-25T09:57:09.719267051Z",
+  "updated_at": "2026-05-25T09:57:09.719267051Z"
+}
