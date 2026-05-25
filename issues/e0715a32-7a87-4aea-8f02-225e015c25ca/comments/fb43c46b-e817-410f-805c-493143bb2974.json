@@ -1,0 +1,10 @@
+{
+  "uuid": "fb43c46b-e817-410f-805c-493143bb2974",
+  "issue_uuid": "e0715a32-7a87-4aea-8f02-225e015c25ca",
+  "author": "y4rr",
+  "content": "Plan: ship index_fill as the first instance of REQ-8.\n1. New IndexFillBackward<T> struct in grad_fns/indexing.rs saving input_shape + dim + index Vec<i64>. backward: grad_output with fill-positions zeroed (per derivatives.yaml:884-887 grad.index_fill(dim, index, 0)).\n2. New pub fn index_fill<T: Float>(input, dim: i64, index: &IntTensor<i64>, value: f64) -> Tensor<T>: clone input, walk along normalized dim, overwrite slices at index positions with value cast to T. Attach IndexFillBackward when input.requires_grad.\n3. Tensor::index_fill_t method in methods.rs (the non-test production consumer per R-DEFER-1).\n4. Runner arm in tools/parity-sweep/runner/src/main.rs decoding [input_f32, dim_i64, index_int64, value (scalar or 0-d tensor)] + add 'index_fill' to dispatch_ops().\n5. Flip REQ-8 NOT-STARTED -> SHIPPED in .design/.../indexing.md with impl + consumer cites.\n\nTests (R-CHAR-3): forward 2D matching torch oracle; backward grad through non-filled positions; negative dim wrapping. Constants traced to torch _tensor_docs.py:2503-2508 example.",
+  "created_at": "2026-05-25T23:35:18.342036785Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABABqcNEdIce3bliiKN/KdUA6xGWvOyoGj4xk7ULU1AOAamvYxBwS2RUmUeMmY3GCl2PhUgdGNN3rpyLF/Yyj9dAA=="
+}
