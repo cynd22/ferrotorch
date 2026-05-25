@@ -1,0 +1,10 @@
+{
+  "uuid": "31d57eb9-7a93-43c3-8113-54b484ca82bb",
+  "display_id": 1271,
+  "title": "Generic cite test still has 3 sharpness gaps: *Backward hint check skipped, +1/+2 line shift undetected, typo'd paths silently passed",
+  "status": "open",
+  "priority": "medium",
+  "created_by": "y4rr",
+  "created_at": "2026-05-25T23:24:59.776103906Z",
+  "updated_at": "2026-05-25T23:24:59.776103906Z"
+}
