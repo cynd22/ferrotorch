@@ -3,11 +3,12 @@
   "display_id": 1233,
   "title": "0-D scalar input divergence in cumulative ops: ferrotorch rejects, upstream accepts",
   "description": "Discovered during #1230 dispatch wiring. After runner dispatch arms landed for cumsum/cumprod/cummax/cummin/logcumsumexp, sweep --seeds 8 shows uniform failures on 0-D scalar tensors: cumsum 24/32 (8 failed), cumprod 72/80 (8 failed), cummax 16/24 (8 failed), cummin 16/24 (8 failed), logcumsumexp 32/48 (16 failed). Failure mode: ferrotorch validate_dim at ferrotorch-core/src/ops/cumulative.rs:49-56 errors on ndim==0. Upstream PyTorch accepts 0-D inputs (verified 2026-05-25 live torch 2.11.0): torch.cumsum(torch.tensor(5.0), 0) returns tensor(5.), cummax returns (tensor(5.), tensor(0)). Upstream impl aten/src/ATen/native/ReduceOps.cpp:503-504 has 0-D scalar branch. Fix scope: modify validate_dim to accept ndim==0 with dim==0/-1, short-circuit to copy-and-return. Existing test test_cumsum_scalar_error flips to test_cumsum_scalar_returns_self. Refs #1230, #1226.",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-25T16:02:10.510680501Z",
-  "updated_at": "2026-05-25T16:02:12.033679472Z",
+  "updated_at": "2026-05-25T16:25:53.959224903Z",
+  "closed_at": "2026-05-25T16:25:53.959224903Z",
   "labels": [
     "blocker"
   ]
