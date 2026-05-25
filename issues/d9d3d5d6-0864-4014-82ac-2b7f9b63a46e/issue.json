@@ -1,0 +1,10 @@
+{
+  "uuid": "d9d3d5d6-0864-4014-82ac-2b7f9b63a46e",
+  "display_id": 1262,
+  "title": "Divergence: fake_quantize_per_channel_affine accepts f64 scale (upstream rejects with 'Scale must be Float or BFloat16')",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-25T19:51:14.225183809Z",
+  "updated_at": "2026-05-25T19:51:14.225183809Z"
+}
