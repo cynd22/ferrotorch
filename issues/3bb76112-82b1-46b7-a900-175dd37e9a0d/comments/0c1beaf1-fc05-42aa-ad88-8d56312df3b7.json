@@ -1,0 +1,10 @@
+{
+  "uuid": "0c1beaf1-fc05-42aa-ad88-8d56312df3b7",
+  "issue_uuid": "3bb76112-82b1-46b7-a900-175dd37e9a0d",
+  "author": "y4rr",
+  "content": "REQ-2 sub_scaled vocabulary-only-shipping divergence resolved. arithmetic::sub now delegates to sub_scaled(a, b, 1.0); sub_scaled in turn delegates to add_scaled(a, b, -1.0), matching PyTorch's TORCH_IMPL_FUNC(sub_out) at aten/src/ATen/native/BinaryOps.cpp:434-439 byte-for-byte (R-DEV-1 numerical-contract match). Every existing arithmetic::sub caller (Tensor::sub_t at methods.rs:18, dual_sub at forward_ad.rs:97, autograd::grad_penalty at :117) is now a transitive non-test production consumer of sub_scaled. Divergence test ferrotorch-core/tests/divergence_sub_req2_vocab_only.rs::divergence_sub_req2_sub_scaled_has_no_production_consumer transitions from FAILING to PASSING. Gauntlet: cargo test -p ferrotorch-core --lib = 1312 passed / 0 failed; clippy = clean; [sub] parity smoke = 88/88 passed (0 skipped, 0 failed), smoke_count >= 1 on every dispatchable parity_op (add/sub/mul/div/neg/abs/sqrt); prior divergence_pow_req8 still PASS. Cleaned up dead SubBackward struct + sub_inner (only callers were the previous sub impl).",
+  "created_at": "2026-05-25T11:34:16.114352441Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAanhpkLPBNEZ2QjIEZBn3w+3e62HTySvqbXJia3f6hhAHDqzEJd9pO56+V1UwLSrI351xF7EUEDSw5fccQ/GdAA=="
+}
