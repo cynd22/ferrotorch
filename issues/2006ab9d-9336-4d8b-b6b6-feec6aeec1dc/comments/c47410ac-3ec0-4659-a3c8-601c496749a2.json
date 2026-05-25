@@ -1,0 +1,10 @@
+{
+  "uuid": "c47410ac-3ec0-4659-a3c8-601c496749a2",
+  "issue_uuid": "2006ab9d-9336-4d8b-b6b6-feec6aeec1dc",
+  "author": "y4rr",
+  "content": "Result: SHIPPED. Commit 1104a2f26. arithmetic::rsqrt + RsqrtBackward (saves output c, computes -0.5*grad*c^3 per derivatives.yaml:1505), Tensor::rsqrt_t consumer at methods.rs:65, parity-sweep runner arm at main.rs:276. Gauntlet: cargo test 1322/0, clippy strict PASS, fmt PASS. Parity smoke: [rsqrt] 24/24 passed (0 skipped, 0 failed) — smoke_count=1. 4 new tests; backward expected gradient computed from -0.5/a^(3/2) directly (R-CHAR-3 non-tautological). REQ-10 NOT-STARTED -> SHIPPED in design doc.",
+  "created_at": "2026-05-25T12:51:33.136872357Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAb2r/KwJkwyoyU3bgVOGEQTv/VnJPjnODzxfswRVppS13VajSG/JZi9ZrVhCs1a60aLcu6fQ7cAZdCiV026xBAA=="
+}
