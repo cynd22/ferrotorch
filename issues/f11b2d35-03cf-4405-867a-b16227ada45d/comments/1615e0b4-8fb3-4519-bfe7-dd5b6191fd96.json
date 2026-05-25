@@ -1,0 +1,10 @@
+{
+  "uuid": "1615e0b4-8fb3-4519-bfe7-dd5b6191fd96",
+  "issue_uuid": "f11b2d35-03cf-4405-867a-b16227ada45d",
+  "author": "y4rr",
+  "content": "Systemic gap surfaced by the parity-sweep discriminator for op add (5 of 12 findings: out_basic, out_with_alpha, out_broadcast, out_wrong_shape, out_nan — see /home/doll/ferrotorch/tools/parity-sweep/runs/add/discriminator_findings.json). PyTorch's binary ops accept out=preallocated_tensor; ferrotorch has no such convention anywhere in the workspace (grep -rn 'out: &mut Tensor\\|fn.*_out(' returns nothing in ferrotorch-core/src/). This is cross-cutting — every binary/unary op needs the same API shape. Per ferrotorch-design.md ferrotorch targets PyTorch SEMANTICS, not the full API surface (the doc lists ops to support but doesn't mention the out= kwarg convention). Decision needed: (a) introduce an *_out family across the workspace (mirrors torch.add(*, out=t)), (b) introduce an into() trait pattern (Rust-idiomatic alternative), or (c) declare out= permanently out-of-scope. Issue #1189 will mark these 5 probes as 'deferred — tracked in #1190' until this lands.",
+  "created_at": "2026-05-25T08:47:18.450679744Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAqZ1z1MGAsuNnDZUXCMZszWewBVy1ESW1MGoYDPCODaPf1hK13dFQXmnhbJs5cVXR/GXpeBRDWIC/OmKyIHltAw=="
+}
