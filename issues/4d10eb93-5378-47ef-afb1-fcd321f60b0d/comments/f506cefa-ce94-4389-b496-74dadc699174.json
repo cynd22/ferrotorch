@@ -1,0 +1,10 @@
+{
+  "uuid": "f506cefa-ce94-4389-b496-74dadc699174",
+  "issue_uuid": "4d10eb93-5378-47ef-afb1-fcd321f60b0d",
+  "author": "y4rr",
+  "content": "Result: SHIPPED in cd8a6af58. arithmetic::floor_divide<T: Float> at arithmetic.rs:2616 mirroring c10::div_floor_floating byte-for-byte (Python __floordiv__ form: fmod-then-(a-mod)/b + sign-correction + 0.5-round-up + copysign(0,a/b) for div==0); FloorDivideBackward at :2459 errors on .backward() to mirror upstream's <NotImplemented> grad_fn (floor_divide has NO entry in derivatives.yaml). Non-test consumer Tensor::floor_divide_t at methods.rs:176. Parity-sweep [floor_divide] 72/72 passed (0 skipped, 0 failed) at seeds=8 — smoke grep count = 1. 12 new R-CHAR-3-compliant tests including 4 sign cases (+/+,-/+,+/-,-/-), div-by-zero (+,-,0/0), NaN propagation, three-way sign contrast (floor_divide(-7,3)=-3 vs remainder(-7,3)=2 vs fmod(-7,3)=-1) with identity check, backward-errors (asserts FerrotorchError::InvalidArgument with 'floor_divide' in message), broadcast. Design doc REQ-12 moved NOT-STARTED -> SHIPPED in the same commit. All 1351 lib tests pass, clippy clean, prior 7 divergence tests all PASS.",
+  "created_at": "2026-05-25T14:13:12.410331003Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAZs0ii8uA1DZwPaRFr2QoinAZ6Cg9UwC8sWKnRrGCl/IxPM6LpUZUAjR23Q4pe7Ilhn4qVd7ibeAR1UtxuqxwDA=="
+}
