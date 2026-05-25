@@ -1,0 +1,10 @@
+{
+  "uuid": "f8b8166f-64b7-4263-b1d1-2fa527e94077",
+  "issue_uuid": "d9d3d5d6-0864-4014-82ac-2b7f9b63a46e",
+  "author": "y4rr",
+  "content": "acto-fixer: apply minimal entry-of-fake_quantize_per_channel_affine TypeId::<T>() check rejecting f64 / f16 to mirror upstream FakeQuantPerChannelAffine.cpp:51-52 TORCH_CHECK. Error message matches torch's live 'Scale must be Float or BFloat16, found Double' (verified 2026-05-25). Single-file scope (quantize_grad.rs); test divergence_per_channel_f64_scale_silently_accepted moves from #[ignore] to #[test].",
+  "created_at": "2026-05-25T20:38:03.076350880Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAgdSiR56eAF/yBiGtcyacmwolkeZFkE33po30Pu3py2bLk6wOEqJ78Bp0qnDKwVOIpAK4wkpDY7R+pTP5i+hDDQ=="
+}
