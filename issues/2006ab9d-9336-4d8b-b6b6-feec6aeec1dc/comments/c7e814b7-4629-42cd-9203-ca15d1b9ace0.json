@@ -1,0 +1,10 @@
+{
+  "uuid": "c7e814b7-4629-42cd-9203-ca15d1b9ace0",
+  "issue_uuid": "2006ab9d-9336-4d8b-b6b6-feec6aeec1dc",
+  "author": "y4rr",
+  "content": "Plan: ship arithmetic::rsqrt with dedicated RsqrtBackward { c: saved_output } mirroring upstream derivatives.yaml:1505 (-0.5 * grad * result.pow(3)). Forward: CPU unary_map(a, |x| 1/x.sqrt()) and CUDA composition via sqrt(a) then div(ones, sqrt_a). Wiring: Tensor::rsqrt_t in methods.rs + parity-sweep runner arm + design doc REQ-10 NOT-STARTED -> SHIPPED.",
+  "created_at": "2026-05-25T12:35:23.660532466Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA9aJYojppKxxyHuwzF5v8NKO0MN4mOqERTeGbdK/kSpunbJJ9W3smqJmrYOsIDmezfN1VuLWPZS+TaULglmIfAA=="
+}
