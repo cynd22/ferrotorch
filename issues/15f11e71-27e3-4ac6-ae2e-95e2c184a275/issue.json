@@ -1,0 +1,10 @@
+{
+  "uuid": "15f11e71-27e3-4ac6-ae2e-95e2c184a275",
+  "display_id": 1211,
+  "title": "Blocker for REQ-7 of inplace: Tensor::sub_ is missing the alpha kwarg AND has no non-test production consumer. The PyTorch contract at aten/src/ATen/native/BinaryOps.cpp:1157 and torch/_tensor_docs.py:5113 is 'sub_(other, *, alpha=1) -> Tensor'. ferrotorch-core/src/inplace.rs:248 pub fn sub_(&self, other) has no alpha kwarg. This is the in-place analog of the open #1192 add_scaled/sub_scaled gap: sub_scaled_ does not yet exist in inplace.rs. #1192's plan comment explicitly adds sub_scaled_ to inplace.rs as a delegate to add_scaled_(other, -alpha). REQ-7 closes when #1192 lands AND a non-test production consumer (optimizer / parameter update) invokes sub_ / sub_scaled_",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-25T10:54:25.931487957Z",
+  "updated_at": "2026-05-25T10:54:25.931487957Z"
+}
