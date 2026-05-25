@@ -1,0 +1,10 @@
+{
+  "uuid": "a6288b12-2484-41b5-aff4-24d49a43b38c",
+  "issue_uuid": "a24cf7ad-5415-44c4-bbb0-9aa233912484",
+  "author": "y4rr",
+  "content": "Result: SHIPPED in commit e55c4b06e. scatter_add runner arm landed at tools/parity-sweep/runner/src/main.rs decoding [input_f32, dim_i64, index_int64, src_f32] and routing to ferrotorch_core::ops::indexing::scatter_add. Parity gate: [scatter_add] 48/56 passed (8 skipped, 0 failed) at --seeds 8 — 0 failures, 86% pass; the 8 skips are 0-d input only (#1256). Design doc REQ-3 NOT-STARTED -> SHIPPED with impl cite ops/indexing.rs:259 and production-consumer cite ferrotorch-core/src/grad_fns/cumulative.rs:503 (ops::indexing::scatter_add invocation inside cummaxmin_backward_impl).",
+  "created_at": "2026-05-25T19:43:13.198138149Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABASImoEqYhgyGFGoMepdIN0KWDskYW/jqQpxVcD+uh5An4zFMP/iQWr3kXEkE113xp5JFhABuK975lFQ7qBT/uBA=="
+}
