@@ -1,0 +1,10 @@
+{
+  "uuid": "6200a8dd-6ebe-4aa6-93f9-70d7c629d1e7",
+  "issue_uuid": "8e2ddcc1-efb0-46c1-b697-6a7ffb2d2d30",
+  "author": "y4rr",
+  "content": "Failing tests at /home/doll/ferrotorch/ferrotorch-core/tests/divergence_cite_drift_generic_audit_gaps.rs: divergence_1269_gap_a_generic_test_misses_backward_struct_cite_mismatch (cite ':1565'->':1500' for RsqrtBackward where :1500 is pub fn sqrt — generic test PASSES the corruption), divergence_1269_gap_b_generic_test_misses_plus_one_line_shift_in_rs (+1 line prepend to arithmetic.rs — generic test PASSES), divergence_1269_gap_c_generic_test_silently_skips_typo_filepaths (typo'd basename / dir / extension — generic test PASSES). Root cause: symbol-hint validation gated to test_* only, +/-3 line window absorbs small shifts, resolve_cite_path None -> validate_cite None -> treated as success.",
+  "created_at": "2026-05-25T23:03:23.545466575Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABABXnQWnfNrRYFTkeRP5WGE+KxHC59YTEfdGKZJdXbuADIAfkCUiVhkSgFC47KbJReP6PvDgQbRA79C8ZFY3a2BQ=="
+}
