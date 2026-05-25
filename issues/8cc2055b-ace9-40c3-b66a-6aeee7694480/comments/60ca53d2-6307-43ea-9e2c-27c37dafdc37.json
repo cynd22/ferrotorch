@@ -1,0 +1,10 @@
+{
+  "uuid": "60ca53d2-6307-43ea-9e2c-27c37dafdc37",
+  "issue_uuid": "8cc2055b-ace9-40c3-b66a-6aeee7694480",
+  "author": "y4rr",
+  "content": "Result: SHIPPED addcmul fused op (input + value*tensor1*tensor2) + 3-arg dispatch convention. Commit 9036936a0 (4 files, +672/-18 LOC). Parity: [addcmul] 96/96 passed (0 skipped, 0 failed) at seeds=8. All 14 sibling parity ops still pass (pow remains 24/72 passed with 48 skipped as documented per AC-8). Files: ferrotorch-core/src/grad_fns/arithmetic.rs (+pub fn addcmul at :2963 + AddcmulBackward at :2820 + 6 unit tests), ferrotorch-core/src/methods.rs (+addcmul_t at :207, production consumer per R-DEFER-1), tools/parity-sweep/runner/src/main.rs (+ternary() + value_kwarg() reusable helpers + addcmul arm at :390), .design/ferrotorch-core/grad_fns/arithmetic.md (REQ-15 NOT-STARTED -> SHIPPED with impl + non-test consumer cites; new architecture section for REQ-15). The new ternary() and value_kwarg() helpers are reusable for addcdiv (#1201). Gauntlet: 1357 lib tests pass, clippy clean both crates, fmt clean on manifest files, 8 prior divergence tests still pass.",
+  "created_at": "2026-05-25T14:33:41.681441688Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAjDaQ5vV5CaKCKZA1ejlZtJ//bn2y7bw78bBPiO6DC5FLatnwroh8njaKgQ9FjQAijiwJat1VGgUwcK0qq3eYBg=="
+}
