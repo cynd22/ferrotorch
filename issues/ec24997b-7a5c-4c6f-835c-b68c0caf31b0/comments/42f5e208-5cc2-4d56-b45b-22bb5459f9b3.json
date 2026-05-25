@@ -1,0 +1,10 @@
+{
+  "uuid": "42f5e208-5cc2-4d56-b45b-22bb5459f9b3",
+  "issue_uuid": "ec24997b-7a5c-4c6f-835c-b68c0caf31b0",
+  "author": "y4rr",
+  "content": "Failing test at ferrotorch-core/tests/divergence_rsub_req9_stale_cites.rs::divergence_rsub_req9_cites_resolve_to_their_symbols demonstrates divergence. Verified FAIL at commit b69621d16:\n\n  cargo test -p ferrotorch-core --test divergence_rsub_req9_stale_cites\n  -> 5 passed, 1 failed (divergence_rsub_req9_cites_resolve_to_their_symbols)\n\nProbe-side audit of the actual rsub forward delegation (NaN propagation, Inf, alpha edges, self-diff, alpha=-1e30 overflow, alpha-int-coercion) — 8/8 probes PASS against torch oracle (no numerical divergence). The operand-swap chain rsub(a,b,alpha) -> sub_scaled(b,a,alpha) -> add_scaled(b,a,-alpha) preserves torch parity byte-for-byte for every tested input. The divergence is purely the stale doc-row cites.",
+  "created_at": "2026-05-25T12:26:05.792161100Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAdPcRd7V5bV4t8FMU7J8sOQZDXQCBBqyvgfnKuanu73wcRxJAZSchBrNM+MEIfjXQph4qfApFecQAmOumeJEFAA=="
+}
