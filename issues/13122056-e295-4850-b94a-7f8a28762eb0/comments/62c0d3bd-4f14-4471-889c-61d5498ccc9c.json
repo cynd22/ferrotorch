@@ -1,0 +1,10 @@
+{
+  "uuid": "62c0d3bd-4f14-4471-889c-61d5498ccc9c",
+  "issue_uuid": "13122056-e295-4850-b94a-7f8a28762eb0",
+  "author": "y4rr",
+  "content": "Route patched in commit 6a22c0160. Appended /home/doll/pytorch/aten/src/ATen/native/Pow.cpp and PointwiseOps.cpp to the arithmetic.rs route's upstream list (6 entries total). Subsequent acto-* dispatches on REQ-8 (pow), REQ-15 (addcmul), REQ-16 (addcdiv) will now read these files as part of the mandatory Step 2 upstream-read sweep.",
+  "created_at": "2026-05-25T10:07:16.405777282Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAILL7k0kUDW1Otp6p67rpEUGIlDoYcsTh0IbXhkF6G6ZGtL9qK7k7DrCvmg0FyBMGTnTizolDbKjjCGH9tD18Bw=="
+}
