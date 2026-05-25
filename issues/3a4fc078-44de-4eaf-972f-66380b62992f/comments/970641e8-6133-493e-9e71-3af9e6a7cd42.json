@@ -1,0 +1,10 @@
+{
+  "uuid": "970641e8-6133-493e-9e71-3af9e6a7cd42",
+  "issue_uuid": "3a4fc078-44de-4eaf-972f-66380b62992f",
+  "author": "y4rr",
+  "content": "Fixed in commit 0258ffb0c. Switched per-tensor rounding stage from f64 to f32 to match upstream QuantizedOpKernels.cpp:2665/:2683/:2703 byte-for-byte. All 3 pinned tests in tests/divergence_fake_quantize_1238_f32_vs_f64.rs transition FAIL->PASS; the #[ignore] annotations are removed (now permanent regression coverage). Parity smoke: fake_quantize_per_tensor_affine 72/72 passed (smoke grep count = 1). Lib tests: 1406 passed.",
+  "created_at": "2026-05-25T20:03:30.855892856Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAQOK7Eg4fcP4uQepOpmQ81sWQGyraw8B/oLf/aUuQdD+JaVD6+bbE/Kx3q3MlloR8aCVypsa1stzLFg82CVYRDQ=="
+}
