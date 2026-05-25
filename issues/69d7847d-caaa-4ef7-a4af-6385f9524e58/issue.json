@@ -2,11 +2,12 @@
   "uuid": "69d7847d-caaa-4ef7-a4af-6385f9524e58",
   "display_id": 1228,
   "title": "Divergence: arithmetic.md REQ status table cites are stale across ≥7 REQ rows",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-25T15:10:42.514423401Z",
-  "updated_at": "2026-05-25T21:08:46.454967073Z",
+  "updated_at": "2026-05-25T21:23:28.556829119Z",
+  "closed_at": "2026-05-25T21:23:28.556829119Z",
   "labels": [
     "blocker"
   ]
