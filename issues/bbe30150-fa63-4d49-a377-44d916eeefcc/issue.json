@@ -1,0 +1,11 @@
+{
+  "uuid": "bbe30150-fa63-4d49-a377-44d916eeefcc",
+  "display_id": 1256,
+  "title": "Narrow-contract gap: 0-d tensor input rejected by ops::indexing::{gather, scatter, scatter_add, index_select_dim}",
+  "description": "Per upstream contract, torch.gather, torch.scatter, torch.scatter_add, and torch.index_select all accept 0-d (scalar) tensor inputs and return 0-d outputs. ferrotorch's existing impls reject ndim==0 at ops/indexing.rs:119-122 (gather), :191-194 (scatter), :267-270 (scatter_add), and grad_fns/indexing.rs:1236-1240 (index_select_dim). These rejections cause parity-sweep samples with 0-d input shapes to skip in the runner arms added today (#1242/#1243/#1244/#1246). Repro: ./target/release/parity-sweep sweep --op gather --seeds 8 → [gather] 32/56 passed (24 skipped). The seed=0 i=5/i=6 skips have input shape []. Filed under #1242/#1243/#1244/#1246 umbrellas as a narrow-contract follow-up. Counted toward the >50% pass-rate path per dispatch prompt.",
+  "status": "open",
+  "priority": "medium",
+  "created_by": "y4rr",
+  "created_at": "2026-05-25T19:38:30.620584332Z",
+  "updated_at": "2026-05-25T19:38:30.620584332Z"
+}
