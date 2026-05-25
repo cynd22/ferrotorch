@@ -1,0 +1,10 @@
+{
+  "uuid": "14e22d5b-9400-43f1-88f5-f89aabb14557",
+  "issue_uuid": "6ccf1739-5f6a-4011-8984-6d3a0ada3f77",
+  "author": "y4rr",
+  "content": "Result: Oracle extension landed. Commit 5105c6362. tools/parity-sweep/oracle.py now exposes fake_quantize_per_tensor_affine + fake_quantize_per_channel_affine via the _CUSTOM_OPS registry with 9 hand-crafted samples each. Sweep behavior: from 'oracle: unknown op' (8 failures) -> '0/72 passed (72 skipped, 0 failed)' (72 = 9 samples * 8 seeds; skipped because runner-side dispatch is missing per #1238/#1239). No-regression: add/sub/cumsum/cummax all still N/N passed with smoke grep count = 1 each. Design doc .design/ferrotorch-core/grad_fns/quantize_grad.md updated to reflect #1240 oracle dependency closed; AC-1/AC-2 still pending #1238/#1239 dispatch wiring.",
+  "created_at": "2026-05-25T17:45:45.676896756Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAYTb2HaBmR3Rw3ktgilMOlt30fgl7R3rQfB5e/jQ/iAuEqG6PcLUtwse5BxcACbQqg6abfX7HAEl6d8ebHdBUBQ=="
+}
