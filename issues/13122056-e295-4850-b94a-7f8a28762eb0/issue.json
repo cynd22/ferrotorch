@@ -2,11 +2,12 @@
   "uuid": "13122056-e295-4850-b94a-7f8a28762eb0",
   "display_id": 1202,
   "title": "Route patch: add Pow.cpp + PointwiseOps.cpp to arithmetic.rs upstream list",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-25T10:05:57.174980019Z",
-  "updated_at": "2026-05-25T10:05:58.628474041Z",
+  "updated_at": "2026-05-25T10:07:17.887245366Z",
+  "closed_at": "2026-05-25T10:07:17.887245366Z",
   "labels": [
     "feature"
   ]
