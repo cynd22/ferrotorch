@@ -1,0 +1,10 @@
+{
+  "uuid": "9360df42-dc65-45ac-9419-e83d6cc8b7f0",
+  "issue_uuid": "314517fc-bf42-48b3-9779-50b241930742",
+  "author": "y4rr",
+  "content": "Authored .design/ferrotorch-core/grad_fns/quantize_grad.md at commit 2b902038163217e2871f60f2eacfeade8b8ab358 (406 LOC, 3 REQs / 6 ACs). REQ breakdown: 0 SHIPPED / 3 NOT-STARTED. REQ-1 (per-tensor): current fake_quantize_differentiable diverges from upstream torch.fake_quantize_per_tensor_affine on name + arg widths + missing tensor-qparams overload + zero non-test production consumers (only pub use at lib.rs:163); blocker #1238. REQ-2 (per-channel): function entirely missing; blocker #1239. REQ-3 (STE backward): FakeQuantizeBackward grad-fn at quantize_grad.rs:113-151 has correct STE math but only attached by REQ-1 unconsumed forward; tracked under #1238. Parity-sweep: both ops return oracle: unknown op — blocker #1240. No route changes. No .rs changes (R-DOC-1).",
+  "created_at": "2026-05-25T17:35:38.795944006Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA00yEwNJROFEm9NpbXLCdNM57da1RKVNxGE+/xBug3Ut7V88m77tC4LKXLloUflFk3Acgm4I9deiU1kXZ7K6uDg=="
+}
