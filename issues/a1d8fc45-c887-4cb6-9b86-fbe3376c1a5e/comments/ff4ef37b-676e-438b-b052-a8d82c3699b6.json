@@ -1,0 +1,10 @@
+{
+  "uuid": "ff4ef37b-676e-438b-b052-a8d82c3699b6",
+  "issue_uuid": "a1d8fc45-c887-4cb6-9b86-fbe3376c1a5e",
+  "author": "y4rr",
+  "content": "Design doc authored at .design/ferrotorch-core/grad_fns/arithmetic.md (466 lines, 16 REQs: 6 SHIPPED, 10 NOT-STARTED). Commit 038cfd148. Open prereq blockers filed: #1192 (sub alpha), #1193 (pow runner dispatch), #1194 (rsub), #1195 (rsqrt), #1196 (reciprocal), #1197 (floor_divide float), #1198 (remainder float), #1199 (fmod), #1200 (addcmul), #1201 (addcdiv).",
+  "created_at": "2026-05-25T10:02:25.390062644Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAKc/3WDXKRDxCqn5cdYiccxTVwpqjc9IJ9P91zcBjwbY9r5zT0N+T2aBqRQ+UQlcWCDlTDaWzOtmf7RaPtL8VDg=="
+}
