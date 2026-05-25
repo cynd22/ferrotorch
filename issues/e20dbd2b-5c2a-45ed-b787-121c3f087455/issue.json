@@ -2,11 +2,12 @@
   "uuid": "e20dbd2b-5c2a-45ed-b787-121c3f087455",
   "display_id": 1270,
   "title": "Divergence: cumulative.md REQ-6/REQ-7 table rows at :446 / :447 still cite stale ranges (cumulative.rs:420-428 test_cumsum_negative_dim / :830-835 test_cumsum_dim_out_of_bounds / :449-484 test_cumsum_backward / :742-779 test_logcumsumexp_backward) — refresh missed by f44e70391",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-25T23:01:29.864531938Z",
-  "updated_at": "2026-05-25T23:01:31.188176535Z",
+  "updated_at": "2026-05-25T23:24:52.801669200Z",
+  "closed_at": "2026-05-25T23:24:52.801669200Z",
   "labels": [
     "blocker"
   ]
