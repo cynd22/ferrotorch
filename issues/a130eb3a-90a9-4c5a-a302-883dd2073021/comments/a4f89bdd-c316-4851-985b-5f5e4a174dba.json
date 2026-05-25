@@ -1,0 +1,10 @@
+{
+  "uuid": "a4f89bdd-c316-4851-985b-5f5e4a174dba",
+  "issue_uuid": "a130eb3a-90a9-4c5a-a302-883dd2073021",
+  "author": "y4rr",
+  "content": "Fixed in commit 0258ffb0c. Same root cause as #1259: switched per_channel_dequantize_f64 helper's rounding stage from f64 to f32 to match upstream QuantizedOpKernels.cpp:2838/:2843 byte-for-byte. The pinned test divergence_per_channel_f32_vs_f64_banker_rounding transitions FAIL->PASS; #[ignore] removed. Parity smoke: fake_quantize_per_channel_affine 72/72 passed (smoke grep count = 1). The remaining 3 failing tests in that file (#1261, #1262) are SEPARATE divergences out of scope for this fix per dispatcher instructions.",
+  "created_at": "2026-05-25T20:03:33.430154170Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAHAcEUgq240AttlxNSCoLih4d/2t69OhfM2cxXEZssWD9/5KqqAO8zGukKyIwpNSi8sEIA7v7PbINtcE/uhAVCA=="
+}
