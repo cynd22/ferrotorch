@@ -1,0 +1,10 @@
+{
+  "uuid": "0aaa6e57-9221-4f2f-87f6-afb83b4433e5",
+  "issue_uuid": "b441306f-8531-4f65-9f0e-74f9a1a83939",
+  "author": "y4rr",
+  "content": "Closing prose drift for arithmetic.md REQ-2 stale SubBackward/sub_inner references; the arithmetic.rs doc-comment portion (lines 783/784/808) is out of scope for this dispatch (doc-doc only) and remains for a follow-up subagent. Touching design docs only this commit.",
+  "created_at": "2026-05-25T15:33:56.645986500Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA2uB0nTUwjjbGZXzuJD7WFR4tcu7a1T/+iFlWLsxLsW7S6HdIFEjGNWO/8XI+E6eoUAzZREvo5vyy1nZwgCtSDA=="
+}
