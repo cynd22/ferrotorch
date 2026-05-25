@@ -1,0 +1,10 @@
+{
+  "uuid": "90b5e750-329c-4c8d-91ac-eefd357d1f5e",
+  "issue_uuid": "084588aa-69f3-4e57-9e81-1f98bddf21a2",
+  "author": "y4rr",
+  "content": "Plan: Add Tensor::cumsum_t / cumprod_t / logcumsumexp_t methods to methods.rs delegating to crate::grad_fns::cumulative::{cumsum,cumprod,logcumsumexp}. This closes the R-DEFER-1 consumer requirement for the three free functions. Order: (1) add three pub fn methods in arithmetic block of methods.rs after addcdiv_t with doc cites to torch/_tensor_docs.py:1455-1516 + torch/_torch_docs.py:3295,3387,3427 + aten/src/ATen/native/ReduceOps.cpp:475,511,519. (2) add three unit tests in methods.rs cfg(test) mod tests verifying dispatch + numerical correctness with constants constructed from named arithmetic on the input (cumsum [1,2,3]=[1,3,6]; cumprod [1,2,3]=[1,2,6]; logcumsumexp single-elt = identity). (3) update .design/ferrotorch-core/grad_fns/cumulative.md REQ-1/REQ-2/REQ-5 from NOT-STARTED to SHIPPED with new consumer cites. (4) update .design/ferrotorch-core/methods.md to add REQ-13 (cumulative methods) covering the 3 new methods. Gauntlet: cargo build --release / cargo test --lib / cargo clippy --lib -D warnings / parity-sweep on all 5 cumulative ops + 4 prior-fix divergence tests.",
+  "created_at": "2026-05-25T16:40:14.321520834Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA1JUulhGkXG8tu7qxE1vJdL4Cu0fyEBhSama7Wsf3rRzQcqprfs+x41W5qavo62AlCbOWVLsQmAAkcHB118vJAg=="
+}
