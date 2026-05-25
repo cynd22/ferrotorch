@@ -1,0 +1,10 @@
+{
+  "uuid": "246e7277-42ca-4a62-81f5-5d52f752e7a3",
+  "issue_uuid": "ec500b17-594c-4ec1-b850-87096f128e5c",
+  "author": "y4rr",
+  "content": "Failing test at ferrotorch-core/tests/divergence_index_fill_1249_stale_cites.rs::req8_indexing_md_cites_resolve_to_named_symbols. REQ-8 row cites struct IndexFillBackward at indexing.rs:1383 (actual 1392) and pub fn index_fill_t at methods.rs:614 (actual 686, line 614 is inside fake_quantize_per_channel_affine_t docstring). The generic cite-drift test covers only arithmetic.md and cumulative.md, so indexing.md drift went uncaught.",
+  "created_at": "2026-05-25T23:55:52.234616755Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAeHNTfTQIfBBxSTM5BYElMY1H5Hlnrdl+xzZIINimWl/aZfwCqnzFPq4KoLyaAUrfkS1sXA4NScOH961YH8M9DQ=="
+}
