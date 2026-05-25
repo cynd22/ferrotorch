@@ -1,0 +1,10 @@
+{
+  "uuid": "6c9c960b-6c87-48cf-a9ff-c053196f3b30",
+  "issue_uuid": "cb7d7d7a-52ff-4001-898b-26df0240e2ff",
+  "author": "y4rr",
+  "content": "Result: SHIPPED in commit aa9ffc56c. arithmetic::reciprocal at ferrotorch-core/src/grad_fns/arithmetic.rs:1779 + ReciprocalBackward at :1702 (saves output c per derivatives.yaml:1447-1449, computes da = -grad * c^2). Non-test production consumer Tensor::reciprocal_t at ferrotorch-core/src/methods.rs:78. Runner arm at tools/parity-sweep/runner/src/main.rs:284. Design doc REQ-11 NOT-STARTED -> SHIPPED + AC-11 checked + parity contract row updated. Parity smoke [reciprocal] 24/24 passed (0 skipped, 0 failed) at seeds=8 (smoke_count=1). 4 new in-file unit tests: forward, edges (±0/±Inf/NaN), scalar backward against explicit -1/a^2 (R-CHAR-3 non-tautological), vector backward [2.0,4.0] -> [-0.25,-0.0625]. Gauntlet: cargo test 1326 passed, clippy/fmt PASS, all 5 prior divergence tests still pass.",
+  "created_at": "2026-05-25T13:07:13.274783614Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAAVUafsoWO4iduNqanVWhsUTn/F2EFaPZqv85IaERBBGQWKzupYUpUn3u7CD01zfAHz990FHnh870lUWXOxVOCQ=="
+}
