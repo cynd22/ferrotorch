@@ -3,11 +3,12 @@
   "display_id": 1259,
   "title": "Divergence: fake_quantize_per_tensor_affine — f64 arithmetic diverges from upstream f32 stub at half-boundary ULPs",
   "description": "ferrotorch-core::grad_fns::quantize_grad::fake_quantize_per_tensor_affine promotes input to f64 and computes inv_scale/round at f64 precision. Upstream stub fake_quant_tensor_cachemask_stub at aten/src/ATen/native/quantized/FakeQuantAffine.h:13-20 takes float sc and the kernel at QuantizedOpKernels.cpp:2665 computes inv_scale = 1.0f / sc at float precision. For input x=0.025_f32 with scale=0.05, zero_point=64, qmin=-128, qmax=127: torch returns 0.0 (f32 product = exactly 0.5, banker rounds to 0); ferrotorch returns 0.05 (f64 product = 0.5000000074... rounds up to 1). Repro: see ferrotorch-core/tests/divergence_fake_quantize_1238_f32_vs_f64.rs.",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-25T19:49:38.200141113Z",
-  "updated_at": "2026-05-25T19:49:39.637062126Z",
+  "updated_at": "2026-05-25T20:03:38.207383199Z",
+  "closed_at": "2026-05-25T20:03:38.207383199Z",
   "labels": [
     "blocker"
   ]
