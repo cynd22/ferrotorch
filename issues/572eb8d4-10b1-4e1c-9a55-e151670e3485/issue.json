@@ -1,0 +1,10 @@
+{
+  "uuid": "572eb8d4-10b1-4e1c-9a55-e151670e3485",
+  "display_id": 1253,
+  "title": "Blocker for REQ-12 of indexing.md: take not implemented (0/80 parity passed) — no forward kernel, no TakeBackward; derivatives.yaml:1766 VJP take_backward(grad, self, index) = put-with-accumulate",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-25T18:46:26.860250723Z",
+  "updated_at": "2026-05-25T18:46:26.860250723Z"
+}
