@@ -1,0 +1,10 @@
+{
+  "uuid": "3501b27d-a3be-40fb-8eb8-d3a12b441797",
+  "display_id": 1210,
+  "title": "Blocker for REQ-6 of inplace: non-test production consumer for Tensor::add_scaled_ — torch's tensor.add_(other, *, alpha) IS this op. Already the in-tree non-test caller is the parity-sweep runner at tools/parity-sweep/runner/src/main.rs:495, which per acto-doc-author rules and goal.md R-DEFER-1 is a TEST-side consumer (the parity-sweep runner's dispatch table is explicitly disqualified). Need an optimizer/grad-accum production caller — natural target is the SGD momentum update path, exactly the consumer #1209 will land. May be closed by the same patch that closes #1209",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-25T10:54:09.490155475Z",
+  "updated_at": "2026-05-25T10:54:09.490155475Z"
+}
