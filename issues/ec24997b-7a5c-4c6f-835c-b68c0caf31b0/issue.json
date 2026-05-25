@@ -1,0 +1,11 @@
+{
+  "uuid": "ec24997b-7a5c-4c6f-835c-b68c0caf31b0",
+  "display_id": 1225,
+  "title": "Divergence: REQ-9 (rsub) SHIPPED row carries stale file:line cites — methods.rs:22 and runner main.rs:233 point ~10 lines and ~6 lines above their cited symbols",
+  "description": "Audit of acto-builder commit b69621d16 (closed #1194 — rsub impl) found two stale file:line cites in the REQ-9 SHIPPED row of .design/ferrotorch-core/grad_fns/arithmetic.md:\n\n  - cite `ferrotorch-core/src/methods.rs:22` points at the doc-comment block ABOVE `pub fn rsub_t`; the actual declaration is at line 32 (drift +10).\n  - cite `tools/parity-sweep/runner/src/main.rs:233` points at the doc-comment block ABOVE the `\"rsub\" =>` arm; the actual arm is at line 239 (drift +6).\n\nThe impl cite `ferrotorch-core/src/grad_fns/arithmetic.rs:867` is correct.\n\nThis is the same citation-theater shape that #1203 documented for REQ-8 (pow) — a SHIPPED row that points downstream tooling and human auditors to a wrong line. Per goal.md R-CITE-2 (cite with file:line, not just file) and R-HONEST-2 (SHIPPED requires implementation AND a cited non-test production consumer), wrong line numbers undermine the SHIPPED claim.\n\nFailing test pinning the divergence:\n  ferrotorch-core/tests/divergence_rsub_req9_stale_cites.rs::divergence_rsub_req9_cites_resolve_to_their_symbols\n\nThe test parses every file:line cite out of the REQ-9 row, opens each file, and asserts the anchor symbol (e.g. `pub fn rsub_t(` for a cite into methods.rs) appears within a 4-line window starting at the cited line. The window tolerance forgives a doc-comment immediately above the declaration but catches the 10-line / 6-line drift seen here.\n\nFix: update the REQ-9 row cites to land on the actual declaration lines:\n  - methods.rs:22 -> methods.rs:32\n  - tools/parity-sweep/runner/src/main.rs:233 -> tools/parity-sweep/runner/src/main.rs:239",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-25T12:25:48.317863673Z",
+  "updated_at": "2026-05-25T12:25:48.317863673Z"
+}
