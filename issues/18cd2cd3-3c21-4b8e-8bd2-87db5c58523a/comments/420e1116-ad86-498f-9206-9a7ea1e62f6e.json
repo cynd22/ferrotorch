@@ -1,0 +1,10 @@
+{
+  "uuid": "420e1116-ad86-498f-9206-9a7ea1e62f6e",
+  "issue_uuid": "18cd2cd3-3c21-4b8e-8bd2-87db5c58523a",
+  "author": "y4rr",
+  "content": "Design doc landed at .design/ferrotorch-core/inplace.md in commit 8c068f3b6. 386 lines, 10 REQs all NOT-STARTED. Every REQ blocked on a freshly filed consumer-wiring prereq (#1205-#1214); REQ-7 additionally cross-references open #1192. The only out-of-#[cfg(test)] caller of any in-place op is tools/parity-sweep/runner/src/main.rs:495, which is test-side per R-DEFER-1.",
+  "created_at": "2026-05-25T10:59:11.811829323Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA+LSrcQIZOGFZwY8sRYBhb44fn7yW1vg2tYfW0Zq5K5K+a6w6iaDzMlOk5/PwBU5HjO9uWuzPoEk+aMZFr7BnBg=="
+}
