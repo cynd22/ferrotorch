@@ -1,0 +1,10 @@
+{
+  "uuid": "49963e18-de76-4429-9489-b1e032741c92",
+  "issue_uuid": "e12d27f6-7842-4357-aebe-8399743c9114",
+  "author": "y4rr",
+  "content": "Result: closed #1201 with commit 19fb7b9ff. ferrotorch-core/src/grad_fns/arithmetic.rs ships pub fn addcdiv + AddcdivBackward (saves input/tensor1/tensor2/value:f64). Forward = fused 3-way-broadcast input_i + value * tensor1_i / tensor2_i mirroring PointwiseOps.cpp:66-73 TORCH_IMPL_FUNC(addcdiv_out) byte-for-byte (R-DEV-1); IEEE-754 div-by-zero at tensor2=0 produces +/-Inf or NaN matching torch. Backward d_input=grad, d_t1=grad*value/t2, d_t2=-grad*value*t1/(t2*t2) per derivatives.yaml. Non-test consumer Tensor::addcdiv_t at methods.rs:246 (R-DEFER-1). Runner arm reuses existing ternary()+value_kwarg() helpers from addcmul (#1200) — second instance per R-DEFER-8 confirms the 3-arg-pointwise pattern reuses cleanly. Parity-sweep [addcdiv] 96/96 passed (0 skipped, 0 failed) at seeds=8 (smoke_count=1). 6 new unit tests (forward default/value=2/div-by-zero/NaN-prop/3-way-broadcast/scalar-backward) all pass; cargo test -p ferrotorch-core --lib = 1363 passed; 0 failed. 10 prior fix/audit divergence tests all PASS. Cite stability: only pow runner cite shifted (:407 -> :427), updated in REQ-8; no other op affected.",
+  "created_at": "2026-05-25T15:06:07.468140209Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAwfw1PMV322acxTcJAOd8exn1HdE+QWkgUMgZ7mpdvzemKzImmQ7Emx70Nh9d6NdyJQjtvG57qpr4YftQa16cDw=="
+}
