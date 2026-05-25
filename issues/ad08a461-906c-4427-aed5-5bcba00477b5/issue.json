@@ -2,11 +2,12 @@
   "uuid": "ad08a461-906c-4427-aed5-5bcba00477b5",
   "display_id": 1268,
   "title": "Generalized cite-drift audit: replace narrow-scoped tests with one parser that resolves every backtick-quoted <file>.rs:N(-M)? cite in arithmetic.md+cumulative.md",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-25T22:11:06.964452028Z",
-  "updated_at": "2026-05-25T22:11:08.390303040Z",
+  "updated_at": "2026-05-25T22:53:38.764928377Z",
+  "closed_at": "2026-05-25T22:53:38.764928377Z",
   "labels": [
     "blocker"
   ]
