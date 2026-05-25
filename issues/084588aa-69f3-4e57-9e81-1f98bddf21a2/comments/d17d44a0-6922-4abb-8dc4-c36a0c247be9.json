@@ -1,0 +1,10 @@
+{
+  "uuid": "d17d44a0-6922-4abb-8dc4-c36a0c247be9",
+  "issue_uuid": "084588aa-69f3-4e57-9e81-1f98bddf21a2",
+  "author": "y4rr",
+  "content": "Result: SHIPPED. Commit a2b05a219dd0523df5a982c9dc853a99a2450389. Added Tensor::cumsum_t (methods.rs:282), Tensor::cumprod_t (methods.rs:311), Tensor::logcumsumexp_t (methods.rs:342) delegating to grad_fns::cumulative::{cumsum,cumprod,logcumsumexp}. R-DEFER-1 consumer requirement closed for REQ-1/REQ-2/REQ-5 of cumulative.md (NOT-STARTED -> SHIPPED). methods.md gained REQ-13 (cumulative methods, SHIPPED). 3 new unit tests pass (R-CHAR-3 compliant: expected values built from named upstream recurrences). Gauntlet: cargo build --release PASS / cargo test --lib 1371/1371 / cargo clippy --lib -D warnings PASS / cargo fmt -p ferrotorch-core on methods.rs clean. Parity smoke per-op count = 1 for all 5 ops (cumsum 32/32, cumprod 80/80, cummax 24/24, cummin 24/24, logcumsumexp 48/48). Prior-fix divergence tests still PASS (divergence_cumulative_1233_scalar_error_phrasing 5/5, divergence_sub_req2_vocab_only 7/7, divergence_arithmetic_req_status_table_stale_cites 2/2, divergence_addcmul_req15_runner_cite_shift 1/1). cummax_t/cummin_t intentionally NOT added — existing einops.rs:796/:802 consumers cover those ops via the tuple form, and the ops themselves remain NOT-STARTED behind #1231 (differentiability + tie-break + NaN).",
+  "created_at": "2026-05-25T16:50:17.364353531Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAbyg5et57Jk6eNZjsKGzka8YkfdiXnjLJ1HqKexxjIT03XeywT+22+5mXIrJd23Ol5v1FWv0qPkYGiKbMYLF7Cg=="
+}
