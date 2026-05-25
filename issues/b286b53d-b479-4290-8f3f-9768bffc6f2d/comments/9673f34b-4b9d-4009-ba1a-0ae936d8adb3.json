@@ -1,0 +1,10 @@
+{
+  "uuid": "9673f34b-4b9d-4009-ba1a-0ae936d8adb3",
+  "issue_uuid": "b286b53d-b479-4290-8f3f-9768bffc6f2d",
+  "author": "y4rr",
+  "content": "Failing tests pinned at /home/doll/ferrotorch/ferrotorch-core/tests/divergence_quantize_grad_per_tensor_scale_check.rs:\n- divergence_per_tensor_scale_zero_silently_proceeds — torch returns tensor([0.]), ferrotorch returns Err('scale must be > 0, got 0')\n- divergence_per_tensor_scale_negative_silently_proceeds — torch returns tensor([1., 2., 3., 4.]) for scale=-0.1, ferrotorch returns Err\n- divergence_per_tensor_scale_nan_silently_propagates — torch returns tensor([nan, nan]), ferrotorch returns Err\n\nUpstream pin: aten/src/ATen/native/quantized/FakeQuantPerTensorAffine.cpp:69-89 performs only quant_min<=quant_max and zero_point range checks; NO scale>0 check.\nFerrotorch pin: ferrotorch-core/src/grad_fns/quantize_grad.rs:225-231 has the offending check (with comment 'ferrotorch superset of upstream').\n\nSame divergence pattern that #1261 just resolved for per-channel; the fixer of #1261 explicitly claimed 'Per-tensor has no analogous scale > 0 check' but that claim was about UPSTREAM, not about ferrotorch. Ferrotorch's per-tensor function DOES have an analogous check that needs the same removal.",
+  "created_at": "2026-05-25T20:50:18.436822648Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAC/+In6KrTmqz/PIzak4u5baK3q7eYMyjUPD/GCo5Z/jQlGdYJPDZqx3uj4v9LTfM09i/75oCpHJsUAMF5Y6HDQ=="
+}
