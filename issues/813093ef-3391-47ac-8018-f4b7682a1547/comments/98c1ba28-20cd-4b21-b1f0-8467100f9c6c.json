@@ -1,0 +1,10 @@
+{
+  "uuid": "98c1ba28-20cd-4b21-b1f0-8467100f9c6c",
+  "issue_uuid": "813093ef-3391-47ac-8018-f4b7682a1547",
+  "author": "y4rr",
+  "content": "Fixed in eaffcec3d. arithmetic.md REQ-3 mul prose updated methods.rs:22-24 cite to methods.rs:36-38 (current pub fn mul_t location).",
+  "created_at": "2026-05-25T15:34:25.419624285Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAsUu0ml4OwdsBQeOWOo1Xy5xAtmMu52NV9kBNTfQN8RlAc8jwyWuga/aPBjK7WPembRh8lcRCtX8E3VRQStb/Cw=="
+}
