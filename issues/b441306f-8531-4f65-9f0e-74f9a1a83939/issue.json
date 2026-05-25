@@ -2,11 +2,12 @@
   "uuid": "b441306f-8531-4f65-9f0e-74f9a1a83939",
   "display_id": 1218,
   "title": "Doc prose drift: stale SubBackward/sub_inner refs in arithmetic.md (lines 56,270,273,330) + arithmetic.rs doc-comments (783,784,808) after #1215 delegation",
-  "status": "open",
+  "status": "closed",
   "priority": "low",
   "created_by": "y4rr",
   "created_at": "2026-05-25T11:49:20.487880344Z",
-  "updated_at": "2026-05-25T11:49:21.898258734Z",
+  "updated_at": "2026-05-25T15:34:13.687397660Z",
+  "closed_at": "2026-05-25T15:34:13.687397660Z",
   "labels": [
     "blocker"
   ]
