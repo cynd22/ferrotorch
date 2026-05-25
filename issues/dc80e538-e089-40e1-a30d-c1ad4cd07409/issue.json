@@ -1,0 +1,10 @@
+{
+  "uuid": "dc80e538-e089-40e1-a30d-c1ad4cd07409",
+  "display_id": 1220,
+  "title": "Blocker for REQ-7 of methods.md: needs non-test production consumer for Tensor::lu_factor (no caller in ferrotorch-*/src/** today)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-25T12:07:00.499900374Z",
+  "updated_at": "2026-05-25T12:07:00.499900374Z"
+}
