@@ -1,0 +1,10 @@
+{
+  "uuid": "25e5c7eb-043e-41e8-b4c5-cb006cc6f38d",
+  "issue_uuid": "cd81f693-bd0c-4cb4-9ed5-47b1939be558",
+  "author": "y4rr",
+  "content": "Fix: Tensor::sub_ now delegates to self.sub_scaled_(other, 1.0). This mirrors the #1215 fix shape (arithmetic::sub delegates to sub_scaled(a, b, 1.0)) and matches upstream PyTorch's TORCH_IMPL_FUNC(sub_out) at aten/src/ATen/native/BinaryOps.cpp:434-439 which calls add_stub(device_type(), *this, -alpha) — i.e. with alpha=1, self += -1.0*other == self -= other. Every existing caller of Tensor::sub_ is now a transitive non-test production consumer of Tensor::sub_scaled_, satisfying R-DEFER-1. The pinned divergence test divergence_inplace_req11_sub_scaled_inplace_has_no_production_consumer now passes (sub_scaled_ -> 1+ site(s)). Gauntlet: cargo test -p ferrotorch-core --lib: 1312 passed, 0 failed. cargo clippy: clean. parity smoke add=1, sub=1 (88/88 passed).",
+  "created_at": "2026-05-25T11:38:45.128003037Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA2dIlD6kxbZm7a8vUIPSB+P7UVerH0ivEsEeO/X2UYYOTsuZCRvhftn8L3P3nfhRmPjaQ4KwEHkcSunbg+Z/vBw=="
+}
