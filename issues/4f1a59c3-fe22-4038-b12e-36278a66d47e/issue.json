@@ -2,11 +2,12 @@
   "uuid": "4f1a59c3-fe22-4038-b12e-36278a66d47e",
   "display_id": 1198,
   "title": "Blocker for REQ-13 of arithmetic: needs remainder float impl (BinaryOps.cpp:1184, divisor-sign semantics)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-25T09:56:39.530694059Z",
-  "updated_at": "2026-05-25T09:56:40.820108771Z",
+  "updated_at": "2026-05-25T13:28:33.828403798Z",
+  "closed_at": "2026-05-25T13:28:33.828403798Z",
   "labels": [
     "blocker"
   ]
