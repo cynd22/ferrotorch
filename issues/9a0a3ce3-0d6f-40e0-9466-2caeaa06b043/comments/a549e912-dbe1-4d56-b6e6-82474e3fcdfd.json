@@ -1,0 +1,10 @@
+{
+  "uuid": "a549e912-dbe1-4d56-b6e6-82474e3fcdfd",
+  "issue_uuid": "9a0a3ce3-0d6f-40e0-9466-2caeaa06b043",
+  "author": "y4rr",
+  "content": "Authored .design/ferrotorch-core/methods.md at commit b3f5925d4 — 466 LOC, 12 REQs (8 SHIPPED / 4 NOT-STARTED with blockers #1220 #1221 #1222 #1223). methods.rs is now editable for #1194-#1201 dispatches.",
+  "created_at": "2026-05-25T12:08:41.572415816Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAAEUTuC2eGPaKGfHM/pUurKeXcy2KAtZz9cfBPLVfC6fgo1MLUP0+PkZndL1+RKJJn3Gw1pBvTxcsS2eTGErkAg=="
+}
