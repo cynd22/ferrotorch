@@ -1,0 +1,10 @@
+{
+  "uuid": "a19249a7-7482-4cd2-99a4-b73bdcc7f512",
+  "display_id": 1208,
+  "title": "Blocker for REQ-4 of inplace: non-test production consumer for Tensor::zero_ — torch.zero_ is canonically used to reset optimizer state buffers (grad zeroing, momentum reset) and as the body of zero_grad(). ferrotorch-optim or autograd::zero_grad needs to call Tensor::zero_ on the relevant buffers before REQ-4 can flip SHIPPED",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-25T10:53:40.255995445Z",
+  "updated_at": "2026-05-25T10:53:40.255995445Z"
+}
