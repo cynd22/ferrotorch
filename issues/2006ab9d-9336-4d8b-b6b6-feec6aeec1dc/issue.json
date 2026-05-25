@@ -2,11 +2,12 @@
   "uuid": "2006ab9d-9336-4d8b-b6b6-feec6aeec1dc",
   "display_id": 1195,
   "title": "Blocker for REQ-10 of arithmetic: needs rsqrt impl (1/sqrt(a)) per UnaryOps.cpp:346",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-25T09:56:10.322827491Z",
-  "updated_at": "2026-05-25T09:56:11.576694903Z",
+  "updated_at": "2026-05-25T12:51:34.912595175Z",
+  "closed_at": "2026-05-25T12:51:34.912595175Z",
   "labels": [
     "blocker"
   ]
