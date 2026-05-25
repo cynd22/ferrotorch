@@ -1,0 +1,10 @@
+{
+  "uuid": "1618ffb3-ec22-4fc4-ba69-2697f1d96df1",
+  "issue_uuid": "7845fddb-249d-4fc3-b668-6472537a48c8",
+  "author": "y4rr",
+  "content": "where_cond shape mismatch on scalar+nonscalar inputs (probe seed=7 i=5 fails: x=[] vs y=[1,1]). Needs broadcast fix per torch.where semantics.",
+  "created_at": "2026-05-25T19:02:09.892240109Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAGhmqQwcjudm+q48zklGVa2yf60F0BEDgHTDoduGOWfFR84j/MOKt/ke8/WSG5w5f2Jm8q2oWDNuW9nRuUDywDg=="
+}
