@@ -2,11 +2,12 @@
   "uuid": "1707cb7d-a85d-4763-982b-4d2ecd304305",
   "display_id": 1235,
   "title": "Pre-req for #1231: author .design/ferrotorch-core/ops/cumulative.md to unblock kernel-layer edits",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-25T16:53:39.741569817Z",
-  "updated_at": "2026-05-25T16:53:41.231406045Z",
+  "updated_at": "2026-05-25T16:59:45.366219258Z",
+  "closed_at": "2026-05-25T16:59:45.366219258Z",
   "labels": [
     "blocker"
   ]
