@@ -3,11 +3,12 @@
   "display_id": 1231,
   "title": "Blocker for REQ-3/4 of cumulative.md: cummax/cummin must be differentiable via cummaxmin_backward (scatter_add through saved indices)",
   "description": "Upstream is differentiable per tools/autograd/derivatives.yaml:533-539 — `cummax(self,dim)/cummin(self,dim)` declare `self: cummaxmin_backward(grad, self, indices, dim)`. The body at aten/src/ATen/native/ReduceOps.cpp:906-918 routes grad through the saved argmax/argmin indices via `result.scatter_add_(dim, indices, grad)`. ferrotorch's grad_fns/cumulative.rs:228 declares cummax/cummin as **not differentiable** (\"This operation is not differentiable — the returned values tensor does not carry a gradient function\") in direct contradiction of upstream. Fix: add CummaxBackward / CumminBackward grad-fn structs saving `indices: Vec<usize>`, implement scatter_add VJP, attach grad_fn when input.requires_grad().",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-25T15:40:15.108149937Z",
-  "updated_at": "2026-05-25T15:40:16.487120409Z",
+  "updated_at": "2026-05-25T17:20:12.019182570Z",
+  "closed_at": "2026-05-25T17:20:12.019182570Z",
   "labels": [
     "blocker"
   ]
