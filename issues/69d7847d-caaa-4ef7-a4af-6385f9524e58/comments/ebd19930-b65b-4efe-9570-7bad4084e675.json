@@ -1,0 +1,10 @@
+{
+  "uuid": "ebd19930-b65b-4efe-9570-7bad4084e675",
+  "issue_uuid": "69d7847d-caaa-4ef7-a4af-6385f9524e58",
+  "author": "y4rr",
+  "content": "Failing audit test committed at `ferrotorch-core/tests/divergence_arithmetic_req_status_table_stale_cites.rs` (commit 42bb30a17). Two tests fail:\n\n1. `divergence_arithmetic_req_status_table_arithmetic_rs_cites_resolve` — 7 stale impl-line cites: REQ-2 sub :805→:786, REQ-3 mul :991→:941, REQ-4 div :1151→:1101, REQ-5 neg :1293→:1243, REQ-6 abs :1646→:3482 (off by 1836!), REQ-7 sqrt :1525→:1475, REQ-8 pow :1423→:1373.\n\n2. `divergence_arithmetic_req_status_table_consumer_cites_resolve` — 9 stale consumer cites in methods.rs/inplace.rs: REQ-1 add_t :15→:14, add_scaled_ :213→:167; REQ-2 sub_scaled_ :265→:266; REQ-3 mul_t :23→:36; REQ-4 div_t :27→:40; REQ-5 neg_t :31→:44; REQ-6 abs_t :43→:82; REQ-7 sqrt_t :39→:52; REQ-8 pow_t :35→:48.\n\nRoot cause: the REQ-9 (rsub) cite-refresh wave at d7ff0d0ed only fixed cites from REQ-9 onwards; REQ-1 through REQ-8 never got refreshed and each subsequent op insertion (REQ-10..REQ-16) shifted them further out of date. Builder for 19fb7b9ff flagged only REQ-6 abs and REQ-8 pow as spillover; the actual scope is wider (9 REQ rows).\n\nFix shape: refresh all REQ-1..REQ-8 status-table cites in one patch. After fix, both new tests should PASS and the entire 16-REQ arithmetic.md is end-to-end verified.",
+  "created_at": "2026-05-25T15:14:11.389116491Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABArnpnw3REhEQrDEGW+uTH6rBwIvxoa4jiaOIuDMrIU8Nc9T/lPnD56OfjET1LlPKqTd2VUG3e0zUFBVgPySDNDg=="
+}
