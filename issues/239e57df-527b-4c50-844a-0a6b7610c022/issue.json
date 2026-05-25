@@ -2,11 +2,12 @@
   "uuid": "239e57df-527b-4c50-844a-0a6b7610c022",
   "display_id": 1261,
   "title": "Divergence: fake_quantize_per_channel_affine rejects scale=0 / scale<0 (upstream silently proceeds, returns finite value)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-25T19:51:00.456477536Z",
-  "updated_at": "2026-05-25T19:51:01.860963471Z",
+  "updated_at": "2026-05-25T20:43:08.626458576Z",
+  "closed_at": "2026-05-25T20:43:08.626458576Z",
   "labels": [
     "blocker"
   ]
