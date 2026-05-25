@@ -1,0 +1,10 @@
+{
+  "uuid": "571fbdcc-7834-4fb3-8002-a10ac3341d37",
+  "issue_uuid": "7845fddb-249d-4fc3-b668-6472537a48c8",
+  "author": "y4rr",
+  "content": "Result: SHIPPED in commit acba4539bf1eb84856b3a407426b011cf35e17ed. masked_select 56/56 passed (smoke=1), masked_fill 64/64 (smoke=1), where 48/48 (smoke=1) at seeds 0..8 — baseline was 0/N skipped for all three. New broadcast wrappers at grad_fns/indexing.rs:1503 (masked_fill_bcast), :1526 (masked_select_bcast), :1547 (where_cond_bcast); production consumers at tools/parity-sweep/runner/src/main.rs:670/691/741. REQ-9/10/14 of .design/ferrotorch-core/grad_fns/indexing.md flipped NOT-STARTED → SHIPPED with both impl and consumer cites. 11 new unit tests in first_class_wrappers_tests (including masked_select_bcast_backward_reduces_to_input_shape which verifies autograd correctness across the broadcast). Gauntlet: cargo test 1406/1406, clippy/fmt clean. No regression on add/sub/cumsum/cummax/fake_quantize_per_tensor_affine (all smoke=1).",
+  "created_at": "2026-05-25T19:22:11.839509951Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAwZOoZc5RSxhty5Hm5IAkjDr4bWZ058LloUnpj4cuENHdgGVeIGU0DWv51vZrAjlUBFeE0+DVSH9lOCokFEHHAw=="
+}
