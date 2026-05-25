@@ -1,0 +1,10 @@
+{
+  "uuid": "ec500b17-594c-4ec1-b850-87096f128e5c",
+  "display_id": 1274,
+  "title": "Divergence #1249: REQ-8 design-doc cites methods.rs:614 + indexing.rs:1383 are stale",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-25T23:55:28.931738452Z",
+  "updated_at": "2026-05-25T23:55:28.931738452Z"
+}
