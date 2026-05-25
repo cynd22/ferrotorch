@@ -1,0 +1,10 @@
+{
+  "uuid": "9637cca5-9576-43cf-a051-9e4f5ee3888f",
+  "issue_uuid": "e20dbd2b-5c2a-45ed-b787-121c3f087455",
+  "author": "y4rr",
+  "content": "Failing test at /home/doll/ferrotorch/ferrotorch-core/tests/divergence_cite_drift_generic_audit_gaps.rs::divergence_1270_cumulative_md_req_table_rows_446_447_stale_test_cites. 4 cites in cumulative.md REQ-6 (line :446) and REQ-7 (line :447) status table rows survived f44e70391 unrefreshed: cumulative.rs:420-428 test_cumsum_negative_dim (actual at :818), :830-835 test_cumsum_dim_out_of_bounds (actual at :1331), cumulative.rs:449-484 test_cumsum_backward (actual at :848), :742-779 test_logcumsumexp_backward (actual at :1146). The new generic audit does not catch these because the symbol hint is positioned AFTER the cite (test name follows the line range in token-split order), so hint extraction sees no preceding fn name.",
+  "created_at": "2026-05-25T23:03:25.110740793Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABATF57kPcmsIu4NcUn+BtcRxHrD8cKAzpAHO3ESUo4yuQeqG0YtF9w3neJ1viS5OH11dMv9h0djRNkMBv82NtQBA=="
+}
