@@ -1,0 +1,10 @@
+{
+  "uuid": "954acbcc-4835-4afc-8b95-e421cab1fd31",
+  "issue_uuid": "cb7d7d7a-52ff-4001-898b-26df0240e2ff",
+  "author": "y4rr",
+  "content": "Plan: ship arithmetic::reciprocal mirroring upstream UnaryOps.cpp:345 CREATE_UNARY_TORCH_IMPL_FUNC(reciprocal_out, reciprocal_stub) + derivatives.yaml:1447-1449 self: -grad * (result * result).conj(). Files (4): (1) ferrotorch-core/src/grad_fns/arithmetic.rs — add ReciprocalBackward { a, c } saving the OUTPUT (arithmetic rewrite -1/a^2 = -c^2) + pub fn reciprocal (CPU: unary_map |x| 1/x matching cpu/UnaryOpsKernel.cpp:279; CUDA: compose div(ones, a) since no dedicated reciprocal GPU kernel) + 4 unit tests (forward, edges ±0/±Inf/NaN, scalar backward against explicit -1/a^2, vector backward [2,4] -> [-0.25,-0.0625] matching dispatch spec); (2) ferrotorch-core/src/methods.rs — pub fn reciprocal_t (non-test production consumer per R-DEFER-1); (3) tools/parity-sweep/runner/src/main.rs — reciprocal arm + extend dispatch_ops; (4) .design/ferrotorch-core/grad_fns/arithmetic.md — flip REQ-11 NOT-STARTED -> SHIPPED with impl + consumer cites; flip AC-11 to checked. Template: rsqrt build (commit 1104a2f26).",
+  "created_at": "2026-05-25T13:06:18.658590557Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA67IaUrM1u1qS01qQSKHZ2/xI++hUE2rlUh2A+bjWpdPxgJpvXD6G97qGL+tAhEl8/lU1Gpgx6RB5Wi75nk64Dw=="
+}
