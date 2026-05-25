@@ -1,0 +1,10 @@
+{
+  "uuid": "91f8ce18-8c5e-40df-86ec-2af49fb81b9b",
+  "issue_uuid": "b441306f-8531-4f65-9f0e-74f9a1a83939",
+  "author": "y4rr",
+  "content": "Fixed in eaffcec3d. arithmetic.md REQ-2 prose rewritten — removed all literal SubBackward/sub_inner mentions; documented post-#1215 delegation (sub → sub_scaled → add_scaled with negated alpha; backward identity is AddScaledBackward). Verifies via cargo test -p ferrotorch-core --test divergence_arithmetic_req2_prose_stale (3 passed). Per dispatch scope, arithmetic.rs doc-comments (lines 783/784/808) NOT touched in this commit — those need a separate doc-author dispatch since this acto-fixer dispatch is design-doc only.",
+  "created_at": "2026-05-25T15:34:12.085087896Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA4bwpt/slvfwMfrWEBorHrQ/iOF85dYS0cQjBIgKB9fy6yNJWAsbct5CgBKi1zBX2JXLdBhWDWZOediSDhywpCA=="
+}
