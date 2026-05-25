@@ -1,0 +1,10 @@
+{
+  "uuid": "467f8483-0c51-44db-a6d6-07b6b800ab58",
+  "display_id": 1247,
+  "title": "Blocker for REQ-6 of indexing.md: index_add not implemented in ferrotorch (0/72 parity passed) — no forward kernel, no IndexAddBackward struct; derivatives.yaml:862 specifies grad/grad.index_select VJP with alpha kwarg",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-25T18:45:17.672287929Z",
+  "updated_at": "2026-05-25T18:45:17.672287929Z"
+}
