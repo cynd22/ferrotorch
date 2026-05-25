@@ -1,0 +1,10 @@
+{
+  "uuid": "8e2ddcc1-efb0-46c1-b697-6a7ffb2d2d30",
+  "display_id": 1269,
+  "title": "Divergence: generic cite-drift audit (#1268 commit f44e70391) misses 3 structural cases —  cite-symbol mismatch, +1/+2 single-line shifts, typo'd file paths silently skipped",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-25T23:01:12.705448043Z",
+  "updated_at": "2026-05-25T23:01:12.705448043Z"
+}
