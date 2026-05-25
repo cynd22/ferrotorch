@@ -1,0 +1,10 @@
+{
+  "uuid": "398825c9-a6e6-4f94-92c6-cde85ab6beee",
+  "issue_uuid": "911796f4-2260-4244-a9c4-45bae5b19cfd",
+  "author": "y4rr",
+  "content": "Failing test at ferrotorch-core/tests/divergence_index_fill_1249_negative_index_rejected.rs::index_fill_negative_index_must_wrap_per_upstream_semantics + index_fill_backward_negative_index_matches_upstream_grad (in divergence_index_fill_1249_backward_negative_idx.rs). Live torch wraps idx=-1 to dim_size-1; only OOB negatives raise IndexError. ferrotorch rejects every negative at indexing.rs:1517-1520, blocking both forward and backward.",
+  "created_at": "2026-05-25T23:55:50.865261601Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAKf3t7u5/whp7Vlq4nkWXtBRHAEtkKRUAxLK8EWrDChFK/CFdvxtwvGvp2t/i1IkrW9h8A0cCQlr/szWbIOcBDQ=="
+}
