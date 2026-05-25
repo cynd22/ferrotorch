@@ -1,0 +1,10 @@
+{
+  "uuid": "eb8b1914-f04a-42e3-9030-66ac273be4aa",
+  "display_id": 1242,
+  "title": "Blocker for REQ-1 of indexing.md: parity-sweep runner has no gather dispatch arm (0/56 passed, all skipped) — needs runner ",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-25T18:44:21.461000720Z",
+  "updated_at": "2026-05-25T18:44:21.461000720Z"
+}
