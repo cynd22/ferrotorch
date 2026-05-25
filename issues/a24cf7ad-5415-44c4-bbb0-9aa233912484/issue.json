@@ -2,11 +2,12 @@
   "uuid": "a24cf7ad-5415-44c4-bbb0-9aa233912484",
   "display_id": 1244,
   "title": "Blocker for REQ-3 of indexing.md: scatter_add parity-sweep dispatch missing (0/56 passed) — needs runner arm; consumer exists at grad_fns/cumulative.rs:503 via ops::indexing::scatter_add but no parity-runner dispatch",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-25T18:44:51.201166707Z",
-  "updated_at": "2026-05-25T18:44:52.499640961Z",
+  "updated_at": "2026-05-25T19:43:15.840732659Z",
+  "closed_at": "2026-05-25T19:43:15.840732659Z",
   "labels": [
     "blocker"
   ]
