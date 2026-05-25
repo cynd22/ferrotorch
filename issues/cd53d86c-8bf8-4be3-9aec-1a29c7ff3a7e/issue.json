@@ -2,11 +2,12 @@
   "uuid": "cd53d86c-8bf8-4be3-9aec-1a29c7ff3a7e",
   "display_id": 1243,
   "title": "Blocker for REQ-2 of indexing.md: scatter parity-sweep dispatch missing (0/216 passed) — needs runner arm + ScatterBackward production wiring (currently only attached via ops/indexing.rs forward path; no method-style consumer)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-25T18:44:42.265313191Z",
-  "updated_at": "2026-05-25T18:44:43.699541893Z",
+  "updated_at": "2026-05-25T19:43:06.435851528Z",
+  "closed_at": "2026-05-25T19:43:06.435851528Z",
   "labels": [
     "blocker"
   ]
