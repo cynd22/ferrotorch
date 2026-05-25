@@ -1,0 +1,10 @@
+{
+  "uuid": "1eba5dc8-f21a-4c64-b535-5eb8ca81bc46",
+  "issue_uuid": "239e57df-527b-4c50-844a-0a6b7610c022",
+  "author": "y4rr",
+  "content": "Failing tests at ferrotorch-core/tests/divergence_quantize_grad_1239_per_channel.rs::divergence_per_channel_scale_zero_silently_proceeds and ::divergence_per_channel_scale_negative_silently_proceeds (commit 15243396d). Upstream FakeQuantPerChannelAffine.cpp:32-77 has NO scale>0 check; live torch returns tensor([[-0.,-0.],[3.,4.]]) for scale=[0.,1.] and tensor([[1.,2.],[3.,4.]]) for scale=[-0.1,1.0]. Ferrotorch's quantize_grad.rs:511-523 rejects both with 'scale must be > 0 per channel'.",
+  "created_at": "2026-05-25T19:56:45.565613201Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAdB3zwVqyUQsTUYZ5sa04aAQAe+Ijgi/axlhQVIHE0eC9R3MBGM8dO8f3ZIGWmzHpjzb/BDCK5Ul5vLiAoU58BQ=="
+}
