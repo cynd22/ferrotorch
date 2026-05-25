@@ -1,0 +1,10 @@
+{
+  "uuid": "958dc99a-aa58-458e-9caa-99a2bcba4422",
+  "issue_uuid": "8cc2055b-ace9-40c3-b66a-6aeee7694480",
+  "author": "y4rr",
+  "content": "Plan: ship arithmetic::addcmul (fused input + value*tensor1*tensor2) per upstream PointwiseOps.cpp:57. Manifest (4 files): (1) ferrotorch-core/src/grad_fns/arithmetic.rs — add AddcmulBackward struct (saves tensor1, tensor2, value: f64), pub fn addcmul + addcmul_inner with 3-tensor broadcast over input/tensor1/tensor2; backward per derivatives.yaml: da_input=grad, da_tensor1=grad*value*tensor2, da_tensor2=grad*value*tensor1; 6 unit tests. (2) ferrotorch-core/src/methods.rs — pub fn addcmul_t(&self, tensor1, tensor2, value) as non-test production consumer. (3) tools/parity-sweep/runner/src/main.rs — add ternary() helper, value_kwarg helper, 'addcmul' dispatch arm, append to dispatch_ops(). (4) .design/ferrotorch-core/grad_fns/arithmetic.md — flip REQ-15 NOT-STARTED -> SHIPPED with file:line cites including impl + methods.rs consumer + runner arm.",
+  "created_at": "2026-05-25T14:22:12.694917229Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAAKq3OUrRvMdRBMK3W4T0icDJfLllncDr3Nx1ghdqL0ldePC7avSZmC7vpMzBW+dILQCH1hKh/v4jzOEXm+gqCw=="
+}
