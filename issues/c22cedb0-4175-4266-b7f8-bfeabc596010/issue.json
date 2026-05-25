@@ -1,0 +1,10 @@
+{
+  "uuid": "c22cedb0-4175-4266-b7f8-bfeabc596010",
+  "display_id": 1251,
+  "title": "Blocker for REQ-10 of indexing.md: masked_fill parity-sweep dispatch missing (0/64 passed) — runner arm needed; impl exists (grad_fns/indexing.rs:367 + masked_fill_bt at :997 + MaskedFillBackward at :296) with consumer at tensor.rs:1131 (Tensor::masked_fill method) but no parity-runner dispatch",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-25T18:46:08.985101043Z",
+  "updated_at": "2026-05-25T18:46:08.985101043Z"
+}
