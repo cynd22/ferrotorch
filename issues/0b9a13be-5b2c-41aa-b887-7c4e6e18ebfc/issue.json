@@ -2,11 +2,12 @@
   "uuid": "0b9a13be-5b2c-41aa-b887-7c4e6e18ebfc",
   "display_id": 1234,
   "title": "Cumulative ops use wrong error-string family for 0-D dim-out-of-range (cumsum/cumprod/logcumsumexp use cummax style, should use WrapDimMinimal; cummax/cummin have lowercase 'e' on Expected)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-25T16:32:02.132007635Z",
-  "updated_at": "2026-05-25T16:32:03.558536283Z",
+  "updated_at": "2026-05-25T16:37:26.151549545Z",
+  "closed_at": "2026-05-25T16:37:26.151549545Z",
   "labels": [
     "blocker"
   ]
