@@ -1,0 +1,10 @@
+{
+  "uuid": "6c348e1f-df1b-4d86-9efc-a60a21dd51f6",
+  "issue_uuid": "5365639e-0b30-419a-91f9-2a8b7975a8a5",
+  "author": "y4rr",
+  "content": "Result: shipped in df832cba9.\n\ncummax/cummin are now differentiable via CummaxBackward / CumminBackward (ferrotorch-core/src/grad_fns/cumulative.rs:351, :385) sharing cummaxmin_backward_impl at :417 which mirrors upstream's at::zeros_symint(...).scatter_add_(dim, indices, grad) at ReduceOps.cpp:910-917.\n\nCPU kernels at ops/cumulative.rs:251-282 (cummax) and :315-345 (cummin) now use the upstream cummax_cummin_helper update predicate isnan(curr) || (!isnan(cur) && op(curr, cur)) (mirrors :819) with op = >= / <= (mirrors std::greater_equal / std::less_equal at :832, :871). Seed is cur = in_data[base] mirroring T1 out = c10::load(self_data) at :815.\n\nGauntlet:\n- cargo test -p ferrotorch-core --lib: 1375 passed\n- cargo clippy -p ferrotorch-core --lib --all-features -- -D warnings: PASS\n- parity smoke (grep -c \"passed (0 skipped, 0 failed)\") = 1 for each of cumsum/cumprod/cummax/cummin/logcumsumexp\n- Prior fixes (1233/sub_req2/arithmetic/addcmul) still pass\n\nTests added: test_cummax_backward_monotonic, test_cummax_backward_tie, test_cummin_backward_tie, test_cummax_forward_nan_propagates. Expected values are named consts traced to live torch 2.11.0 output (R-CHAR-3).\n\nREQ flips: grad_fns/cumulative.md REQ-3, REQ-4 and ops/cumulative.md REQ-3, REQ-4 all moved NOT-STARTED -> SHIPPED with impl + non-test consumer cites.",
+  "created_at": "2026-05-25T17:20:06.410649707Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAoevAF2o0huuw8kECxWF08eDZC7F62ennkYdzaLoyxVSWeTI1kmQYW+sfD2ndVoEdKi4UhsDPUQzlxSAjYOFpCA=="
+}
