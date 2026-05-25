@@ -1,0 +1,10 @@
+{
+  "uuid": "bab64840-f453-4fb7-b131-19ac2e536bba",
+  "display_id": 1206,
+  "title": "Blocker for REQ-2 of inplace: non-test production consumer for Tensor::mul_scalar_ — same shape as #1205. PyTorch parity is via Tensor.mul_(scalar) in torch/_tensor_docs.py:3441; no in-tree production caller of mul_scalar_ exists today",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-25T10:53:09.897644521Z",
+  "updated_at": "2026-05-25T10:53:09.897644521Z"
+}
