@@ -2,11 +2,12 @@
   "uuid": "cd81f693-bd0c-4cb4-9ed5-47b1939be558",
   "display_id": 1216,
   "title": "Divergence: REQ-11 (sub_scaled_) in inplace.md is R-DEFER-1 vocabulary-only-shipping — zero non-test production consumers",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-25T11:24:47.418947247Z",
-  "updated_at": "2026-05-25T11:24:48.692059295Z",
+  "updated_at": "2026-05-25T11:39:26.654523932Z",
+  "closed_at": "2026-05-25T11:39:26.654523932Z",
   "labels": [
     "blocker"
   ]
