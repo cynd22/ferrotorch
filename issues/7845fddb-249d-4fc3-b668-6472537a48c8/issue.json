@@ -2,11 +2,12 @@
   "uuid": "7845fddb-249d-4fc3-b668-6472537a48c8",
   "display_id": 1255,
   "title": "Blocker for REQ-14 of indexing.md: where parity-sweep dispatch missing (0/48 passed) — runner arm needed; impl exists (ops/indexing.rs:334 where_cond + :397 where_cond_bt + WhereCondBackward at grad_fns/indexing.rs:801) but PyTorch's torch.where API name is 'where' not 'where_cond' (R-DEV-2 API divergence); also no Tensor.where method, no production consumer",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-25T18:46:44.815001250Z",
-  "updated_at": "2026-05-25T18:46:46.047328892Z",
+  "updated_at": "2026-05-25T19:22:30.341854266Z",
+  "closed_at": "2026-05-25T19:22:30.341854266Z",
   "labels": [
     "blocker"
   ]
