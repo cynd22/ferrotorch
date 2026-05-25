@@ -1,0 +1,10 @@
+{
+  "uuid": "7eb39b5e-d607-429a-b127-4b543066e48a",
+  "issue_uuid": "eb8b1914-f04a-42e3-9030-66ac273be4aa",
+  "author": "y4rr",
+  "content": "Plan: add 4 dispatch arms in tools/parity-sweep/runner/src/main.rs for gather (#1242), scatter (#1243), scatter_add (#1244), index_select (#1246), plus a helper to decode int64 wire tensors to (Vec<usize>, Vec<usize>) shape pairs and a Vec<usize> path for the existing index_select_dim entry point. Each arm decodes positional [input_f32, dim_i64, index_int64, src_f32?] and routes through the existing ferrotorch impls: ops::indexing::gather, ::scatter, ::scatter_add, and grad_fns::indexing::index_select_dim. Skip (Ok(None)) for 0-d input shapes and ndim-mismatch samples that the shape-strict impls reject. No broadcasting wrapper needed — these impls already handle the shapes op_db emits for the common case (2-D input with matching-ndim 2-D index, plus 1-D input with 1-D index). The 0-d edge cases legitimately skip. Files: tools/parity-sweep/runner/src/main.rs + .design/ferrotorch-core/grad_fns/indexing.md (REQ-1/2/3/5 SHIPPED moves).",
+  "created_at": "2026-05-25T19:28:54.108425289Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA8/buXrW6qpGgG3OxDZXbrlkZ5Na4LKA4WElOPxFLp6dNATuEGb3pl5oY24aFVMBEpsKu89j7TD1pzIEcuLDUBg=="
+}
