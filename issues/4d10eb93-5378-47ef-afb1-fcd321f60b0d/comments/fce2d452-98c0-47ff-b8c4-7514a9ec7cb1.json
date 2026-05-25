@@ -1,0 +1,10 @@
+{
+  "uuid": "fce2d452-98c0-47ff-b8c4-7514a9ec7cb1",
+  "issue_uuid": "4d10eb93-5378-47ef-afb1-fcd321f60b0d",
+  "author": "y4rr",
+  "content": "Plan: ship arithmetic::floor_divide<T: Float> (TRUE floor — torch 1.13+ behavior, verified live floor_divide(-7,3)=-3) mirroring c10::div_floor_floating byte-for-byte; FloorDivideBackward errors on .backward() to mirror upstream's <NotImplemented> grad_fn (no entry in derivatives.yaml); wire methods.rs::floor_divide_t as the R-DEFER-1 non-test consumer; wire parity-sweep runner arm + dispatch_ops; flip REQ-12 NOT-STARTED -> SHIPPED with both impl and consumer file:line cites + verified parity-sweep 72/72 at seeds=8. Manifest: 4 files.",
+  "created_at": "2026-05-25T14:12:12.784297510Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAzy4o95a+u03id0Za8jfBEoCqdPXjWIVPpahWZmBb+Py4JjNqMbIcRQK9AtpDtOcTVSCFj2L7pEbZOu/p+PfeCQ=="
+}
