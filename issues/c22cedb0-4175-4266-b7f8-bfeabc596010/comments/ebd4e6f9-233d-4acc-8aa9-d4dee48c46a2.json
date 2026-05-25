@@ -1,0 +1,10 @@
+{
+  "uuid": "ebd4e6f9-233d-4acc-8aa9-d4dee48c46a2",
+  "issue_uuid": "c22cedb0-4175-4266-b7f8-bfeabc596010",
+  "author": "y4rr",
+  "content": "Same shape: masked_fill has broadcasting bug (probe seed=7 i=7 fails: mask length 25 vs input 5). Needs broadcast fix in grad_fns/indexing.rs::masked_fill.",
+  "created_at": "2026-05-25T19:02:08.188740805Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAbG7ui+9UbsTHSJFrvRYtaGh/Ns/Wntc0znW5PDZPAheUI7HaS0vGZAOSBxG0j4xTRSvaL/Ez0NwKrfNmDzQDAA=="
+}
