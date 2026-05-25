@@ -1,6 +1,6 @@
 {
   "agent_id": "y4rr",
-  "last_heartbeat": "2026-05-25T16:30:27.703581215Z",
-  "active_issue_id": null,
+  "last_heartbeat": "2026-05-25T16:32:39.480799024Z",
+  "active_issue_id": 1234,
   "machine_id": "dollspace"
 }
