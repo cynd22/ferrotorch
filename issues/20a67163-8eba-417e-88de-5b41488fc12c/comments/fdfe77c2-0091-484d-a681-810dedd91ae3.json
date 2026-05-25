@@ -1,0 +1,10 @@
+{
+  "uuid": "fdfe77c2-0091-484d-a681-810dedd91ae3",
+  "issue_uuid": "20a67163-8eba-417e-88de-5b41488fc12c",
+  "author": "y4rr",
+  "content": "Result: SHIPPED in commit e55c4b06e. index_select runner arm landed at tools/parity-sweep/runner/src/main.rs decoding [input_f32, dim_i64, index_int64] with negative-dim normalization (dim < 0 -> dim + ndim), routing to ferrotorch_core::grad_fns::indexing::index_select_dim. Parity gate: [index_select] 16/24 passed (8 skipped, 0 failed) at --seeds 8 — 0 failures, 67% pass; the 8 skips are 0-d input only (#1256). Design doc REQ-5 NOT-STARTED -> SHIPPED with impl cite grad_fns/indexing.rs:1229 and production-consumer cite ferrotorch-data/src/transforms.rs:389 (no_grad(|| index_select_dim(&input, last_dim_axis, &indices)) inside HorizontalFlip::apply).",
+  "created_at": "2026-05-25T19:43:22.952325900Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAlV0Tncs/66ZoaQpWVnboPLpEvwVQ8VNQlJdJRleH0xKwT4SOADzDUjfbEkiUGfmiiP/WE5OIRovPa0aMP30mCQ=="
+}
