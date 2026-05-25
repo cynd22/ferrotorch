@@ -1,0 +1,10 @@
+{
+  "uuid": "a6c9b383-61be-4816-ad42-267dfd106460",
+  "issue_uuid": "239e57df-527b-4c50-844a-0a6b7610c022",
+  "author": "y4rr",
+  "content": "Fix landed: removed scale<=0 / scale==NaN rejection in fake_quantize_per_channel_affine to match upstream FakeQuantPerChannelAffine.cpp:32-77 (no TORCH_CHECK on scale). Both pinned divergence tests now PASS as permanent regression coverage: divergence_per_channel_scale_zero_silently_proceeds + divergence_per_channel_scale_negative_silently_proceeds. Live torch confirmed 2026-05-25: scale=0 -> tensor([[-0.,-0.],[3.,4.]]); scale=-0.1 -> tensor([[1.,2.],[3.,4.]]); scale=NaN -> tensor([[nan]]). Gauntlet: cargo test -p ferrotorch-core --lib = 1405 passed, 0 failed; clippy lib clean; parity smoke fake_quantize_per_tensor_affine 88/88 (grep count 1), fake_quantize_per_channel_affine 80/80 (grep count 1).",
+  "created_at": "2026-05-25T20:42:13.795333270Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAQSZ0qJKvrIVF9Qi0bI6FSul3X39kK71TvG+fo44H1HLjb69k3hsqt72Ff+u/lB5yxZC7U3lgEVHr8dTFgS6gCw=="
+}
