@@ -1,0 +1,10 @@
+{
+  "uuid": "a12269c7-058b-485e-ae7a-3b5ed77d816f",
+  "issue_uuid": "28c2717b-38ea-400f-97f0-adec46e83cc4",
+  "author": "y4rr",
+  "content": "Citation-theater fixed in .design/ferrotorch-core/grad_fns/arithmetic.md.\n\nTwo edits in the same file:\n- REQ-8 SHIPPED row (line 470): replaced `ferrotorch-core/src/autograd/graph.rs:876` with `ferrotorch-nn/src/functional.rs:979,983` (functional::normalize raises |x|^p then ^(1/p))\n- Prose section at line 329-330 (### REQ-8 pow): same substitution; dropped autograd::graph.rs:876-877.\n\nBoth substitutions point to a verified non-test production caller of arithmetic::pow at ferrotorch-nn/src/functional.rs:979 (abs_p = arithmetic::pow(&abs_x, p)?) and :983 (norm = arithmetic::pow(&summed, 1.0 / p)?). Neither line is inside a #[cfg(test)] block.\n\nPinned divergence test result:\n  test divergence_pow_req8_consumer_cites_are_production_only ... ok\n  test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out\n\nParity smoke per op (no regression vs dispatch baseline):\n  add: smoke_count=1     sub: smoke_count=0 (pre-existing #1192)\n  mul: smoke_count=1     div: smoke_count=1\n  neg: smoke_count=1     abs: smoke_count=1\n  sqrt: smoke_count=1    pow: smoke_count=0 (24/72 partial; pre-existing tensor-exp skip)\n\nSingle-file scope held: only .design/ferrotorch-core/grad_fns/arithmetic.md was touched. No production code modified.",
+  "created_at": "2026-05-25T10:40:40.173613709Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAe3KR/iqcXAQ9aJO7FIm0iS4gzZCngh9kgLLh8d81m50nTqj14bvTU64fGWIpOzn0eRctNuzxZJ+YlX2F/GSUDA=="
+}
