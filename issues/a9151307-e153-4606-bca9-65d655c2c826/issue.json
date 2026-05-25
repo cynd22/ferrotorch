@@ -2,11 +2,12 @@
   "uuid": "a9151307-e153-4606-bca9-65d655c2c826",
   "display_id": 1227,
   "title": "Stale runner-arm cites REQ-8..REQ-14 in arithmetic.md after ternary/value_kwarg insertion shifted lines by ~44",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-25T14:44:26.999328136Z",
-  "updated_at": "2026-05-25T14:44:28.318017079Z",
+  "updated_at": "2026-05-25T14:49:12.894934186Z",
+  "closed_at": "2026-05-25T14:49:12.894934186Z",
   "labels": [
     "blocker"
   ]
