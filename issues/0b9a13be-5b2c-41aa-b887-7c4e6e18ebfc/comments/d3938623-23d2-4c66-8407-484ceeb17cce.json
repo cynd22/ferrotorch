@@ -1,0 +1,10 @@
+{
+  "uuid": "d3938623-23d2-4c66-8407-484ceeb17cce",
+  "issue_uuid": "0b9a13be-5b2c-41aa-b887-7c4e6e18ebfc",
+  "author": "y4rr",
+  "content": "Fix landed in 1d5b087dc.\n\nDIVERGENCE 1 (cumsum/cumprod/logcumsumexp 0-D bad-dim message):\n  Before: \"<op>: expected reduction dim -1 or 0 for scalar but got <N>\"\n  After:  \"Dimension out of range (expected to be in range of [-1, 0], but got <N>)\"\n  Per c10/core/WrapDimMinimal.cpp:23-31. cumsum/cumprod/logcumsumexp do\n  not route through `zero_numel_check_dims`; they hit\n  `impl_func_cum_ops`'s `result.fill_(self)` branch then `maybe_wrap_dim`\n  in the non-0-D path, so the upstream error is the wrap_dim_slow\n  template.\n\nDIVERGENCE 2 (cummax/cummin 0-D bad-dim message capitalisation):\n  Before: \"cummax(): expected reduction dim -1 or 0 for scalar but got <N>\"\n  After:  \"cummax(): Expected reduction dim -1 or 0 for scalar but got <N>\"\n  Per ReduceOpsUtils.h:280 (`fn_name`, \": Expected reduction dim -1 or 0\n  for scalar but got \", dim), with `fn_name=\"cummax()\"`/`\"cummin()\"` per\n  ReduceOps.cpp:840,879.\n\n5 PINNED TESTS NOW PASS:\n  - divergence_cumsum_scalar_bad_dim_uses_wrap_dim_phrasing\n  - divergence_cumprod_scalar_bad_dim_uses_wrap_dim_phrasing\n  - divergence_logcumsumexp_scalar_bad_dim_uses_wrap_dim_phrasing\n  - divergence_cummax_scalar_bad_dim_capital_e_phrasing\n  - divergence_cummin_scalar_bad_dim_capital_e_phrasing\n\nPARITY SMOKE (per op, grep \"passed (0 skipped, 0 failed)\" count):\n  cumsum=1 cumprod=1 cummax=1 cummin=1 logcumsumexp=1 add=1 sub=1 mul=1\n\nClosing.",
+  "created_at": "2026-05-25T16:37:21.787838382Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAwv0FEb9my2KEnCcA+8QKV46LoK12QaU3TpdH+/YkZmdSJHdnwBiVgxKdmTqjhsK8+iyY+okuMQfmkZRlPfzbCg=="
+}
