@@ -1,0 +1,10 @@
+{
+  "uuid": "cd012831-3f14-43e1-8f01-0dd5454dc43d",
+  "issue_uuid": "dc1a13b1-ae51-481f-aec2-277802b0cb2d",
+  "author": "y4rr",
+  "content": "Plan: ship 3 broadcasting wrappers in grad_fns/indexing.rs (masked_fill_bcast, masked_select_bcast, where_cond_bcast) that infer the common broadcast shape via shape::broadcast_shapes, expand Tensor<T> operands via autograd-aware grad_fns::shape::expand, broadcast BoolTensor via local broadcast_bool_tensor helper, then delegate to the existing shape-strict entry points. Add WireTensor::to_bool_tensor decoder + 3 dispatch arms in tools/parity-sweep/runner/src/main.rs as the non-test production consumers. Update REQ-9/10/14 to SHIPPED with both impl and consumer cites. Manifest: grad_fns/indexing.rs (+401 LOC: 3 pub fns + helpers + 11 tests), tools/parity-sweep/runner/src/main.rs (+133 LOC), .design/ferrotorch-core/grad_fns/indexing.md (status table moves + parity reproducer counts).",
+  "created_at": "2026-05-25T19:20:59.832279461Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAVJrtGoMlyKOSQyIok92aFq1oM7fr8WEGXi6txgiA38hhrvFaN7bX+z1vyYPJcmqQxUA6gK4KwB+cr3XRzP34BQ=="
+}
