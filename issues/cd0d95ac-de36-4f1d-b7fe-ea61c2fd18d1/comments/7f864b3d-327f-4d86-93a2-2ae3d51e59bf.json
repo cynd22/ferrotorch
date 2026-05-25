@@ -1,0 +1,10 @@
+{
+  "uuid": "7f864b3d-327f-4d86-93a2-2ae3d51e59bf",
+  "issue_uuid": "cd0d95ac-de36-4f1d-b7fe-ea61c2fd18d1",
+  "author": "y4rr",
+  "content": "Result: doc-comment synopsis tables added to `grad_fns/arithmetic.rs` (16 REQs SHIPPED) + `grad_fns/cumulative.rs` (7 REQs SHIPPED) in commit `a00574f36`. 2 files touched, 41 lines added, 0 production code touched, 0 tests added. Gauntlet: cargo build PASS, cargo test 1375 passed/0 failed/0 ignored, cargo clippy PASS, cargo fmt PASS on package (pre-existing drift in `tests/inplace_design_present.rs` is unrelated). Parity smoke on all 21 ops: 20 grep=1, [pow] grep=0 (expected per AC-8: 24/72 passed + 48 skipped + 0 failed — tensor-exponent overload skipped, scalar-exp path 24/24). No new vocab, no spillover applied — pre-existing fmt drift filed in commit body as a follow-up the orchestrator can dispatch separately.",
+  "created_at": "2026-05-25T17:27:52.023291086Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA7pTtrQ3knoQwtM27DwQ02zly8C/b50K/2F7ylg7HYtUoaQ+oBCMEyIDCr/kfS8g0Zxs+ZXipg645NPjy5swMCg=="
+}
