@@ -1,0 +1,10 @@
+{
+  "uuid": "306ef0de-289d-4ab0-9242-ec53bb26f982",
+  "issue_uuid": "94e0d25d-7355-49da-8356-584576ec007f",
+  "author": "y4rr",
+  "content": "Observation only — not a current divergence. At commit 038cfd148 (docs(arithmetic): design doc for grad_fns/arithmetic.rs (closes #1191)), .design/ferrotorch-core/grad_fns/arithmetic.md REQ-1 (add, add_scaled, add_out, add_scaled_out) was already marked SHIPPED with citations to add_scaled at :716, add_out at :619, add_scaled_out at :650. But at that commit, those functions did not exist in arithmetic.rs — only pub fn add at :351 existed. The file was 1764 lines and contained no pub fn add_scaled, add_out, or add_scaled_out (verified via git show 038cfd148:ferrotorch-core/src/grad_fns/arithmetic.rs). add_scaled and its siblings only landed in commit 1527b3bd1. R-DEFER-5: every broken thing on main is something we broke. This is documented for the historical record; the current REQ-1 row at HEAD is no longer falsified because the functions now exist. No active fix required, but the design-doc-author dispatch (R-DOC-3 'Every SHIPPED claim requires a citation for BOTH impl AND a non-test production consumer') flow needs scrutiny — the SHIPPED claim was made without the impl existing.",
+  "created_at": "2026-05-25T11:25:24.240452261Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAqc6H3hunKSTMjdmJFs2ni++WDoerQY83vE6Mq59jr3340uujOOPHfvOUewBYsVoU0uV9KCqmXQcJ7jCMuOQDCA=="
+}
