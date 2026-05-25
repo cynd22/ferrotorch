@@ -1,0 +1,10 @@
+{
+  "uuid": "596f4636-c322-42f1-baa1-7cede2cf094b",
+  "display_id": 1264,
+  "title": "Oracle samples for fake_quantize_per_tensor_affine exclude NaN inputs; rationale stale post-#1259 NaN-safe clamp. Add NaN samples.",
+  "status": "open",
+  "priority": "medium",
+  "created_by": "y4rr",
+  "created_at": "2026-05-25T20:13:11.223186210Z",
+  "updated_at": "2026-05-25T20:13:11.223186210Z"
+}
