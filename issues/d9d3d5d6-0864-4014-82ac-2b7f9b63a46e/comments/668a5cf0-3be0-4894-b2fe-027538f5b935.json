@@ -1,0 +1,10 @@
+{
+  "uuid": "668a5cf0-3be0-4894-b2fe-027538f5b935",
+  "issue_uuid": "d9d3d5d6-0864-4014-82ac-2b7f9b63a46e",
+  "author": "y4rr",
+  "content": "Audit probes written for commit 68f29f183. All 6 probes pass — exact upstream error phrasing matches for both f64 ('found Double') and f16 ('found Half'); f32 accepted (no false positive); bf16 passes the TypeId gate (downstream NumCast issue is separate); #1261/#1262 coexist on f32 scale=0; TypeId check fires before shape check (matches upstream line 51-52 before 55 ordering). Audit artifact at ferrotorch-core/tests/divergence_quantize_grad_1262_audit_typeid_gate.rs.",
+  "created_at": "2026-05-25T20:48:44.607623410Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA2AQE+wVZA/YsrUeobX1DuUfAAuuilJzfM7zhAyN/RxXM6MT1pUeQl7hWVuv5HdZINcaeRq14pVPCSR2hcqv7Bg=="
+}
