@@ -2,11 +2,12 @@
   "uuid": "18cd2cd3-3c21-4b8e-8bd2-87db5c58523a",
   "display_id": 1204,
   "title": "Pre-req for #1192: author .design/ferrotorch-core/inplace.md so inplace.rs edits unblock",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-25T10:48:57.169344720Z",
-  "updated_at": "2026-05-25T10:48:58.527664873Z",
+  "updated_at": "2026-05-25T10:58:54.061597648Z",
+  "closed_at": "2026-05-25T10:58:54.061597648Z",
   "labels": [
     "blocker"
   ]
