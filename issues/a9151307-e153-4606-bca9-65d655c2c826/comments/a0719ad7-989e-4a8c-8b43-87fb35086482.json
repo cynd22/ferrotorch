@@ -1,0 +1,10 @@
+{
+  "uuid": "a0719ad7-989e-4a8c-8b43-87fb35086482",
+  "issue_uuid": "a9151307-e153-4606-bca9-65d655c2c826",
+  "author": "y4rr",
+  "content": "Stale runner-arm cites in `.design/ferrotorch-core/grad_fns/arithmetic.md` updated for 7 ops shifted by the addcmul commit (`9036936a0`)'s insertion of `ternary()` (lines 230-247) + `value_kwarg()` (lines 263-270) helpers above the dispatch_f32 op-arm match block.\n\nVerified actual lines at HEAD via `grep -nE '\"<op>\" =>' tools/parity-sweep/runner/src/main.rs`:\n\n| REQ | Op | Old cite | New cite |\n|---|---|---|---|\n| REQ-8 | pow | :232 | :407 |\n| REQ-9 | rsub | :253 | :297 |\n| REQ-10 | rsqrt | :276 | :320 |\n| REQ-11 | reciprocal | :284 | :328 |\n| REQ-12 | floor_divide | :330 | :374 |\n| REQ-13 | remainder | :297 | :341 |\n| REQ-14 | fmod | :311 | :355 |\n| REQ-15 | addcmul | :390 | :390 (unchanged, fresh) |\n\nTotal: 29 substitutions across one file.\n\nGauntlet:\n- `divergence_addcmul_req15_runner_cite_shift::divergence_addcmul_req15_runner_arm_cites_resolve_post_helper_insert` — PASS\n- `divergence_rsub_req9_stale_cites::divergence_rsub_req9_cites_resolve_to_their_symbols` — PASS\n- 8 prior divergence tests still PASS\n- Parity smoke grep counts unchanged: add=sub=mul=div=neg=abs=sqrt=rsub=rsqrt=reciprocal=remainder=fmod=floor_divide=addcmul=1; pow=0 (expected per AC-8: 48 skips).",
+  "created_at": "2026-05-25T14:49:08.464086349Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAClgIuFYWCFru1nV5drVkU6bQJTtG8TkqEYdKdT3mi8ADsyDeQG2dTB28HeRilcy4UUf/rDmsssvyp/rYUFjoDg=="
+}
