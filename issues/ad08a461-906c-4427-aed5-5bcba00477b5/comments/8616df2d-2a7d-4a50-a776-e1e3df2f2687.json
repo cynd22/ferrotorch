@@ -1,0 +1,10 @@
+{
+  "uuid": "8616df2d-2a7d-4a50-a776-e1e3df2f2687",
+  "issue_uuid": "ad08a461-906c-4427-aed5-5bcba00477b5",
+  "author": "y4rr",
+  "content": "Result: Shipped generic cite-drift audit `ferrotorch-core/tests/divergence_cite_drift_generic.rs` (878 LOC, 4 tests covering arithmetic.md, cumulative.md, arithmetic.rs //!, cumulative.rs //!) + refreshed every stale cite the new test flagged. Commit f44e70391. Subsumes and deletes `divergence_cite_drift_uncaught_test_fn_and_section_headers.rs` (6 categories) and `divergence_arithmetic_md_prose_bare_colon_cites_stale.rs` (14 bare-colon cites). Surviving narrow tests (arithmetic_req_status_table_stale_cites, addcmul_req15_runner_cite_shift, cumulative_md_prose_cites_stale, doc_comment_req_status_table_stale_cites) still pass — they cover different domains (REQ-table parser logic, runner path, REQ-6 tuple parser, REQ-7 consumer parser). Idempotent (ran 3x). Parity smoke: add/cumsum/cummax all grep=1.",
+  "created_at": "2026-05-25T22:53:37.378848760Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABASV1OGUaUzMqlhAOsK111Qo0jIOu7hMGtllHZMJHM77DWaYYw/vqRn245LFyMgQJFBAdWz9yP9J57vegoCvFICw=="
+}
