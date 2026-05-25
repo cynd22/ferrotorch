@@ -1,0 +1,10 @@
+{
+  "uuid": "04aa6708-ec66-44f5-9d5d-4decd6fd3637",
+  "issue_uuid": "792b8a70-8470-46c2-8b9a-3f0ee099d625",
+  "author": "y4rr",
+  "content": "Authored .design/ferrotorch-core/grad_fns/cumulative.md (417 LOC, 7 REQs: 2 SHIPPED [REQ-6 dim normalize, REQ-7 reverse_cumsum] / 5 NOT-STARTED [REQ-1..REQ-5]). Commit 6c6a00858. Three prereq blockers filed: #1230 (parity-sweep runner dispatch for all 5 ops — #1193 precedent), #1231 (cummax/cummin differentiability + tie-break + NaN per derivatives.yaml:533-539), #1232 (Tensor::{cumsum,cumprod,logcumsumexp}_t method consumers). Parity-sweep currently returns 0/N (all skipped) for every op — runner has no dispatch arm. Only cummax/cummin have non-test production consumers (einops.rs:796 / :802 in pub fn reduce<T: Float>). Surprises: (a) ferrotorch cummax/cummin declared non-differentiable while upstream IS differentiable, (b) tie-break uses strict > vs upstream std::greater_equal, (c) cumprod zeros-path backward is O(n^3) brute force not upstream's composite-compliance masked-fill, (d) NaN handling differs in cummax/cummin.",
+  "created_at": "2026-05-25T15:44:29.312028409Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAKrp8QRsGZHmcdOALC9W+cS2Myyfr7fnoJrAhKKKQH4585nd7TGF/oZhpew9cnUh7lErcbqmVLYs44g+TQOUtCw=="
+}
