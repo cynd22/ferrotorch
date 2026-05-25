@@ -1,0 +1,10 @@
+{
+  "uuid": "66a564ed-25f3-4e8b-9dc5-751dc7bb6377",
+  "issue_uuid": "1b8e396f-696d-414e-b3a8-893a47bb3749",
+  "author": "y4rr",
+  "content": "Fix landed: refreshed 14 arithmetic.md bare-colon Backward cites (lines 115/128/152/178/204/229/253 REQ-N body + 319/327/335/343/351/359/369 AC-N) from pre-shift values (1540/1702/2459/1865/2168/2820/3116) to HEAD (1565/1727/2484/1890/2193/2845/3141), refreshed 12 cumulative.md prose cites (lines 72/154/158/177/189-190/226/287/295/298/317/327/332/442) covering pub fn cumsum/cumprod/logcumsumexp ranges, CumprodBackward/LogcumsumexpBackward struct ranges, REQ-6 normalize_axis tuple :73/:203/:231/:241/:323 -> :108/:358/:528/:560/:721, and REQ-7 reverse_cumsum consumer cites :50/:291 -> :76/:676. All 5 pinned tests (1 in arithmetic + 4 in cumulative) transition FAIL -> PASS; prior 3 doc-cite tests (arithmetic_req_status_table_stale_cites, addcmul_req15_runner_cite_shift, doc_comment_req_status_table_stale_cites) stay green; ferrotorch-core lib 1403/1403 unchanged. Touched files: 2 .md + 2 divergence_*.rs (test fixtures refreshed to HEAD so the tests become permanent regression coverage).",
+  "created_at": "2026-05-25T22:00:52.522078103Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAUtUwBmwd3lbeqMp9Jdz5v5J0/CFxRiUGP7icSEyKbNnpIinU9dvBR10FnR+mOoWWkRdb74/vt3pTV4eiyvPsAQ=="
+}
