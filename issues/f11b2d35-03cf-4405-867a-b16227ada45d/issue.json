@@ -2,11 +2,12 @@
   "uuid": "f11b2d35-03cf-4405-867a-b16227ada45d",
   "display_id": 1190,
   "title": "Add PyTorch out= kwarg / preallocated-output API across tensor ops",
-  "status": "open",
+  "status": "closed",
   "priority": "medium",
   "created_by": "y4rr",
   "created_at": "2026-05-25T08:47:05.450946986Z",
-  "updated_at": "2026-05-25T08:47:06.885852547Z",
+  "updated_at": "2026-05-25T09:10:23.662065693Z",
+  "closed_at": "2026-05-25T09:10:23.662065693Z",
   "labels": [
     "feature"
   ]
