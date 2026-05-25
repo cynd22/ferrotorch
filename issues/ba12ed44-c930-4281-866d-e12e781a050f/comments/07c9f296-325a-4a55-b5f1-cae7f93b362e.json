@@ -1,0 +1,10 @@
+{
+  "uuid": "07c9f296-325a-4a55-b5f1-cae7f93b362e",
+  "issue_uuid": "ba12ed44-c930-4281-866d-e12e781a050f",
+  "author": "y4rr",
+  "content": "Result: Closes #1230 by wiring 5 dispatch arms (cumsum/cumprod/cummax/cummin/logcumsumexp) into tools/parity-sweep/runner/src/main.rs:471-533 + dispatch_ops() registration. Sweep loop modified to handle JSON-array outputs from tuple-returning ops (cummax/cummin) by selecting output[0] = values (Option A). All five ops now produce >0 passes at --seeds 8: cumsum 24/32, cumprod 72/80, cummax 16/24, cummin 16/24, logcumsumexp 32/48. 8 failures per op (16 for logcumsumexp) are uniform 0-D scalar tensor divergence in ferrotorch-core/src/ops/cumulative.rs validate_dim (upstream accepts 0-D, ferrotorch rejects); filed as new spillover blocker #1233. Existing arithmetic-arm line cites in arithmetic.md preserved (dim extraction inlined per-arm rather than added as a helper closure — divergence_addcmul_req15_runner_cite_shift still passes). Per R-DEFER-1, runner dispatch is a TEST-SIDE consumer, so REQ-1/REQ-2/REQ-5 remain NOT-STARTED in cumulative.md (production consumer wiring tracked under #1232). AC-1..AC-5 moved from FAIL to PARTIAL with concrete pass counts cited.",
+  "created_at": "2026-05-25T16:07:00.223963491Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAkNqEoPgnT9y3wILbAuBenGxZG4E+yUA6mbQ3z7eB4ZVZmwj/RuqtiULjkjK0pkOIk/k0p/LeD8A/GaWrRfyGAw=="
+}
