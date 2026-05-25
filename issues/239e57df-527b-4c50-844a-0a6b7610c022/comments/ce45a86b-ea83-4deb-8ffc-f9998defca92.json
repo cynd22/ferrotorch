@@ -1,0 +1,10 @@
+{
+  "uuid": "ce45a86b-ea83-4deb-8ffc-f9998defca92",
+  "issue_uuid": "239e57df-527b-4c50-844a-0a6b7610c022",
+  "author": "y4rr",
+  "content": "acto-fixer dispatch: remove scale>0 rejection at quantize_grad.rs:550-562 (and unit test at :1326) to match upstream FakeQuantPerChannelAffine.cpp:32-77 numerical contract; de-ignore the 2 #1261 divergence tests as permanent regression coverage. Single-file scope ferrotorch-core/src/grad_fns/quantize_grad.rs + ferrotorch-core/tests/divergence_quantize_grad_1239_per_channel.rs.",
+  "created_at": "2026-05-25T20:42:29.928392080Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA8pjPYHN+tFOa+JYeTSvC9+jJ7Iw2ADmp9rJevtgxC1oSJjV26Yj9QLVu6cbSY5YKHVKFB1IsWic3UzzhOIb4Dw=="
+}
