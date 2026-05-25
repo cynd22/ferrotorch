@@ -1,0 +1,10 @@
+{
+  "uuid": "df8c4b56-17d0-4245-9d54-53d293a4bd11",
+  "issue_uuid": "cd53d86c-8bf8-4be3-9aec-1a29c7ff3a7e",
+  "author": "y4rr",
+  "content": "Result: SHIPPED in commit e55c4b06e. scatter runner arm landed at tools/parity-sweep/runner/src/main.rs decoding [input_f32, dim_i64, index_int64, src_f32] with reduce kwarg routing (reduce='add' -> scatter_add semantics; 'multiply'/'amin'/'amax'/'mean'/'sum'/'prod' -> skip per REQ-4 #1245; scalar src -> skip per #1258; absent -> plain scatter), routing to ferrotorch_core::ops::indexing::scatter. Parity gate: [scatter] 112/216 passed (104 skipped, 0 failed) at --seeds 8 — 0 failures, 52% pass; skips break down as scatter_reduce (#1245), scatter.value scalar overload (#1258), 0-d input (#1256), and ndim-mismatch index. Design doc REQ-2 NOT-STARTED -> SHIPPED with impl cite ops/indexing.rs:183 and production-consumer cite ops/indexing.rs:235-241 (ScatterBackward Arc-attach).",
+  "created_at": "2026-05-25T19:43:05.104942491Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAJsFBmbevFJjm11qyim+SUA1bxp7oY/Ji95HsMpqoeTKjXmZB3Rk4narQ3EXcmjrDOF6PKn0a9krH2Zh8WukPCw=="
+}
