@@ -1,0 +1,10 @@
+{
+  "uuid": "d90cba11-45a3-4996-810a-4ae33193ceab",
+  "issue_uuid": "1cd73e8c-3180-4b50-b77e-561e89952397",
+  "author": "y4rr",
+  "content": "Failing test at ferrotorch-core/tests/divergence_index_fill_1249_zero_d_input_rejected.rs::index_fill_zero_d_input_must_succeed_per_upstream_unsqueeze_handler. Live torch: torch.index_fill(torch.tensor(5.0), 0, torch.tensor([0]), -1.0) == tensor(-1.). ferrotorch errors at indexing.rs:1484-1486. Upstream handler at TensorAdvancedIndexing.cpp:1917 unsqueezes 0-d to 1-d before fill — NOT a #1256 cross-cutting issue, this is per-op responsibility.",
+  "created_at": "2026-05-25T23:55:49.486107627Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABABCrkhW/C9aJdfeZpDehrBHMC92hK79VsP6WnNS9vUXbsX8QlElcw26/K1FDW5q9tm7Ul+/3Qq9z46jdqwvkCAw=="
+}
