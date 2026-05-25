@@ -1,0 +1,10 @@
+{
+  "uuid": "94e0d25d-7355-49da-8356-584576ec007f",
+  "display_id": 1217,
+  "title": "Stale REQ status: arithmetic.md REQ-1 was SHIPPED-falsely at commit 038cfd148 — cited add_scaled/add_out/add_scaled_out functions that did not exist until commit 1527b3bd1 (10 days later)",
+  "status": "open",
+  "priority": "medium",
+  "created_by": "y4rr",
+  "created_at": "2026-05-25T11:25:05.616445482Z",
+  "updated_at": "2026-05-25T11:25:05.616445482Z"
+}
