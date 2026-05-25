@@ -1,0 +1,10 @@
+{
+  "uuid": "82794535-e6be-4f8b-a546-63ef452a014c",
+  "issue_uuid": "2df3aa6f-051b-4ba7-8338-28f60d3939a1",
+  "author": "y4rr",
+  "content": "Rewriting the broken 3rd test to parse cited values from the //! doc-comment at test time, matching the pattern of tests 1 and 2. The hard-coded [73, 203, 231, 241, 323] made the test tautologically unfixable.",
+  "created_at": "2026-05-25T21:01:52.602288019Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAzfqTV1/abLLUFUuTemrUTQUd4ytMgNE5udBE9NBWtrPo00FcUeeSqabx+6/18U7OV/iIsbxG5XQvuNIQTk2FDQ=="
+}
