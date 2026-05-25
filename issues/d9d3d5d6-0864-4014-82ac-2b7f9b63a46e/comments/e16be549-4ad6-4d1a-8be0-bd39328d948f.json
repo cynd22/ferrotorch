@@ -1,0 +1,10 @@
+{
+  "uuid": "e16be549-4ad6-4d1a-8be0-bd39328d948f",
+  "issue_uuid": "d9d3d5d6-0864-4014-82ac-2b7f9b63a46e",
+  "author": "y4rr",
+  "content": "Fixed in 68f29f183. Added entry-point TypeId::of::<T>() check in fake_quantize_per_channel_affine that rejects scale dtypes outside {f32, bf16} with error string 'Scale must be Float or BFloat16, found <type>' matching upstream FakeQuantPerChannelAffine.cpp:51-52 TORCH_CHECK live phrasing. Test divergence_per_channel_f64_scale_silently_accepted moved from #[ignore] to regular #[test]; now passes as permanent regression coverage. Lib tests 1406 passed, parity-sweep fake_quantize_per_channel_affine 80/80, fake_quantize_per_tensor_affine 88/88 (both grep count = 1).",
+  "created_at": "2026-05-25T20:38:37.098138720Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAd7BKf9GlYn6GoWmBUZj2tLS8lCSid0MmfgNusOKboofFiutqEWOJsr9Hpox1n5btxTOj5kBj4TXnZw/iG1ZkAg=="
+}
