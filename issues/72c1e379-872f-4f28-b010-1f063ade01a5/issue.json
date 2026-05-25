@@ -2,11 +2,12 @@
   "uuid": "72c1e379-872f-4f28-b010-1f063ade01a5",
   "display_id": 1263,
   "title": "f64 backward mask diverges from f32 forward in fake_quantize per-tensor + per-channel (post-#1259 fix). Mask should be saved from forward not recomputed at f64.",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-25T20:13:02.416125115Z",
-  "updated_at": "2026-05-25T20:13:03.960996519Z",
+  "updated_at": "2026-05-25T20:18:07.791705693Z",
+  "closed_at": "2026-05-25T20:18:07.791705693Z",
   "labels": [
     "blocker"
   ]
