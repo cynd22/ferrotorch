@@ -1,0 +1,10 @@
+{
+  "uuid": "a7c62ada-c8fe-44a6-beae-e73620af0c0e",
+  "issue_uuid": "1707cb7d-a85d-4763-982b-4d2ecd304305",
+  "author": "y4rr",
+  "content": "Authored .design/ferrotorch-core/ops/cumulative.md (408 lines).\n\nREQ breakdown (8 REQs total):\n- 6 SHIPPED — REQ-1 (cumsum_forward), REQ-2 (cumprod_forward), REQ-5 (logcumsumexp_forward), REQ-6 (reverse_cumsum helper), REQ-7 (validate_dim), REQ-8 (CumExtremeResult struct)\n- 2 NOT-STARTED — REQ-3 (cummax_forward) and REQ-4 (cummin_forward), both blocked on #1231 (tie-break: strict > vs upstream std::greater_equal; NaN propagation; differentiability)\n\nEach SHIPPED REQ cites impl line range + upstream PyTorch file:line + non-test production consumer in ferrotorch-core/src/grad_fns/cumulative.rs.\n\nIndirect parity-sweep evidence flows through the autograd-layer sibling:\n- [cumsum] 32/32 passed\n- [cumprod] 80/80 passed\n- [cummax] 24/24 passed (Option A values-only)\n- [cummin] 24/24 passed (Option A)\n- [logcumsumexp] 48/48 passed\n\nRoute already exists in tooling/translate-routes.toml (lines 797-806; parity_ops = []).\n\n#1231 is the standing blocker for REQ-3/4 — no new prereq blockers filed. Closes #1235 (the pre-req #1231 needs in order to edit the kernel forward).",
+  "created_at": "2026-05-25T16:59:41.264552696Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABACgSAdrG1YLemKf0jqk53nn9o82u1afR1hgkUeShEbeZBbauZvs1C5GNJtCBYrpFkDoIG03Yg2DdT6Po6uju7Cg=="
+}
