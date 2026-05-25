@@ -3,11 +3,12 @@
   "display_id": 1230,
   "title": "Blocker for REQ-1/2/5 of cumulative.md: wire cumsum/cumprod/cummax/cummin/logcumsumexp into parity-sweep runner dispatch_f32",
   "description": "Per the #1193 pow precedent. `./target/release/parity-sweep sweep --op {cumsum,cumprod,cummax,cummin,logcumsumexp} --seeds 8` currently returns (N skipped, 0 failed) for all five — no dispatch arm in tools/parity-sweep/runner/src/main.rs. The ferrotorch impls in grad_fns/cumulative.rs exist (cumsum at :72, cumprod at :202, cummax at :230, cummin at :240, logcumsumexp at :322) but cannot be exercised against torch until the runner is taught how to call them. Adds 5 dispatch arms + 5 entries to tools/parity-sweep/parity_audit.json.",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-25T15:40:06.365185752Z",
-  "updated_at": "2026-05-25T15:40:07.870978617Z",
+  "updated_at": "2026-05-25T16:07:46.460843604Z",
+  "closed_at": "2026-05-25T16:07:46.460843604Z",
   "labels": [
     "blocker"
   ]
