@@ -3,11 +3,12 @@
   "display_id": 1224,
   "title": "Update methods.md REQ-1 family per-method evidence to include rsub_t",
   "description": "Follow-up to #1194 (rsub shipped). The arithmetic.md REQ-9 row is the primary evidence carrier and cites both impl (arithmetic.rs:867) and consumer (methods.rs:22). methods.md REQ-1 (arithmetic methods family) is already SHIPPED — the per-method evidence enumeration in the prose section can mention rsub_t alongside add_t / sub_t / etc. as a small touch-up. Not blocking; aesthetic completeness only. Per #1194 dispatch's no-5th-file rule, this was deferred from the rsub builder dispatch.",
-  "status": "open",
+  "status": "closed",
   "priority": "low",
   "created_by": "y4rr",
   "created_at": "2026-05-25T12:19:28.263295152Z",
-  "updated_at": "2026-05-25T12:19:29.764238081Z",
+  "updated_at": "2026-05-25T15:34:48.642537635Z",
+  "closed_at": "2026-05-25T15:34:48.642537635Z",
   "labels": [
     "followup"
   ]
