@@ -2,11 +2,12 @@
   "uuid": "e7ebe88f-8eee-4fb3-bb90-900689ea49d3",
   "display_id": 1238,
   "title": "Blocker for REQ-1 of quantize_grad: torch.fake_quantize_per_tensor_affine parity (rename + signature + non-test consumer)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-25T17:30:41.304673040Z",
-  "updated_at": "2026-05-25T17:30:42.655110710Z",
+  "updated_at": "2026-05-25T18:14:13.604898407Z",
+  "closed_at": "2026-05-25T18:14:13.604898407Z",
   "labels": [
     "blocker"
   ]
