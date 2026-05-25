@@ -1,0 +1,10 @@
+{
+  "uuid": "9b47a857-deeb-43f8-9a44-385c75983829",
+  "display_id": 1194,
+  "title": "Blocker for REQ-9 of arithmetic: needs rsub impl (a, b, *, alpha=1) = b - alpha*a",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-25T09:56:01.435179336Z",
+  "updated_at": "2026-05-25T09:56:01.435179336Z"
+}
