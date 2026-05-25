@@ -1,0 +1,10 @@
+{
+  "uuid": "9e05dd9e-9014-4a78-b0e7-77753f58be87",
+  "issue_uuid": "bde28d9a-1b9e-4fc1-972d-67ce5ee31ae1",
+  "author": "y4rr",
+  "content": "discriminator: 76 probes, 12 divergences across {noncontig_stride, inplace, out_kwarg}. Categories that PASSED parity (>=5 probes each, 0 divergences): nan_propagation (7), inf_overflow (8), denormals (6), empty_tensors (6), scalar_zerodim (6), stride0_broadcast (6), dtype_promotion (6 skipped — dispatch_f32 only), alpha_edges (9 — int 2 vs float 2.0 bit-exact, alpha=0/-0/NaN/Inf/tiny/huge all match), autograd_identity (6). Top findings for re-corrector: (1) arithmetic::add_scaled rejects non-contiguous tensors — 5/6 transpose probes fail with 'tensor is not contiguous'; torch silently handles via stride-walking or materialization. (2) Tensor::add_ has no alpha kwarg (torch's signature is add_(other, *, alpha=1)) and requires same-shape operands instead of broadcasting. (3) No out= kwarg API anywhere — torch.add(*, out=preallocated) has no ferrotorch equivalent (5/5 out_kwarg probes fail). Probes: tools/parity-sweep/runs/add/discriminator_probes.jsonl. Findings: tools/parity-sweep/runs/add/discriminator_findings.json. Harness extension: added 'probe' subcommand to parity-sweep-runner and 'probe' cmd to oracle.py for reusable ad-hoc adversarial input runs on any op.",
+  "created_at": "2026-05-25T08:40:11.003273284Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA3ES0j/LwHVBopJlwuNeJb5NYuGQGQ7cZyBqOqTQGkcpd3xxWBuTXvwbpiKFAC2dOQgF/pH0SsGLyRH0M8UEZCw=="
+}
