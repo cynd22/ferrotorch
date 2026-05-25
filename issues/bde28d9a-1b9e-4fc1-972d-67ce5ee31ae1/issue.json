@@ -6,5 +6,8 @@
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-25T07:35:36.765959638Z",
-  "updated_at": "2026-05-25T07:35:36.765959638Z"
+  "updated_at": "2026-05-25T07:35:38.212185610Z",
+  "labels": [
+    "infra"
+  ]
 }
