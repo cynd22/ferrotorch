@@ -1,0 +1,10 @@
+{
+  "uuid": "0d74918d-82aa-4bf5-9f36-bace65b5362c",
+  "issue_uuid": "e0715a32-7a87-4aea-8f02-225e015c25ca",
+  "author": "y4rr",
+  "content": "Result: index_fill SHIPPED in commit c3c1fd57c.\n\nFiles (4): grad_fns/indexing.rs (+423 LOC: IndexFillBackward struct, index_fill fn, 10 tests), methods.rs (+54 LOC: Tensor::index_fill_t consumer), runner/src/main.rs (+81 LOC: 'index_fill' dispatch arm + dispatch_ops entry), .design/.../indexing.md (REQ-8 row, AC-8, summary, NOT-STARTED list, parity contract table — all updated to SHIPPED with impl + consumer cites).\n\nParity: [index_fill] 32/48 passed (16 skipped, 0 failed) at seeds 0..8 — 67% pass with 0 failures. Skips are 0-d input (#1256), multi-d index (upstream TORCH_CHECK at TensorAdvancedIndexing.cpp:1920), negative index values (IntTensor convention shared with the rest of the family).\n\nTests: 1413 passed (+10 new). Regression check on 8 ops: all unchanged (add 88/88, sub 88/88, cumsum 32/32, masked_select 56/56, where 48/48, gather 32/56, scatter 112/216, index_select 16/24, fake_quantize_per_tensor_affine 88/88).\n\nR-DEFER-1 wiring: Tensor::index_fill_t at methods.rs is the non-test production consumer; IndexFillBackward Arc-attached inside the forward.\n\nR-DEFER-8 side-effect: REQ-7 (index_copy) was coupled to REQ-8 via VJP needs grad.index_fill; that prereq dependency is now resolved (REQ-7 still NOT-STARTED on its own forward kernel).",
+  "created_at": "2026-05-25T23:49:32.784007250Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABABpVwrnMzBN/6WlXJba0p3bl7Icpen3KU/wCjfzNosRLNgZkmh2Mgscn+4zKP0LxEbJ1Ak9WmJpuzHRxtMK+GAQ=="
+}
