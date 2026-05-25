@@ -1,0 +1,10 @@
+{
+  "uuid": "d09cd222-d20d-4492-9b59-a379ab7f1654",
+  "issue_uuid": "ec24997b-7a5c-4c6f-835c-b68c0caf31b0",
+  "author": "y4rr",
+  "content": "Fixed in commit d7ff0d0ed. Doc-only single-file edit to .design/ferrotorch-core/grad_fns/arithmetic.md:\n\nSubstitutions (rsub-context only):\n- methods.rs:22 -> methods.rs:32 (3 occurrences: lines 105, 405, 519)\n- runner/src/main.rs:233 -> runner/src/main.rs:239 (5 occurrences: lines 106, 190, 408, 440, 519)\n\nVerified in source:\n- methods.rs:32 contains 'pub fn rsub_t(&self, other: &Tensor<T>, alpha: f64) -> ...'\n- main.rs:239 contains '\"rsub\" => Ok(Some({'\n\nGauntlet:\n- divergence_rsub_req9_stale_cites: 6 passed, 0 failed -- previously-failing test 'divergence_rsub_req9_cites_resolve_to_their_symbols ... ok'.\n- Prior fixes still hold: divergence_sub_req2_vocab_only 7/0, divergence_sub_req11_inplace_vocab_only 1/0, divergence_pow_req8_stale_consumer_cite 5/0.\n- Parity smoke per op (grep -c 'passed (0 skipped, 0 failed)' at seeds=8):\n  add=1, sub=1, mul=1, div=1, neg=1, abs=1, sqrt=1, pow=0 (24/72, 48 skip, 0 fail = AC-8 pass), rsub=1.\n\nSpillover finding NOT fixed (filed separately per R-FIX-1): line 320 of the same doc cites 'methods.rs:22-24' for Tensor::mul_t, but mul_t lives at methods.rs:36-38 in current HEAD. Separate divergence, requires its own dispatch.",
+  "created_at": "2026-05-25T12:30:59.916192440Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAZY8zv2LrL8DQwo9bKppkOXtqGrTb/DJHKZT/n40py9Od1W2p+5N9wRZp+BlnRju9FlOFSbIR3E3dozGQs2L6DQ=="
+}
