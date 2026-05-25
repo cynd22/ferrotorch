@@ -1,0 +1,10 @@
+{
+  "uuid": "1e679b8f-0616-4207-a2eb-b2f82bf9cc6a",
+  "issue_uuid": "69d7847d-caaa-4ef7-a4af-6385f9524e58",
+  "author": "y4rr",
+  "content": "Closed by commit 91ad29360. Both pinned tests now PASS at HEAD:\n\n- divergence_arithmetic_req_status_table_stale_cites::divergence_arithmetic_req_status_table_arithmetic_rs_cites_resolve (16 REQ-table impl cites refreshed; uniform +25 drift recovered)\n- divergence_addcmul_req15_runner_cite_shift::divergence_addcmul_req15_runner_arm_cites_resolve_post_helper_insert (8 runner-arm cites refreshed; uniform +137 drift recovered)\n\nAlso refreshed cumulative.md REQ-1..REQ-5 impl + backward struct cites. Parity smoke green for all 21 ops (arithmetic + cumulative). Doc-only change; two files; +134/-134.",
+  "created_at": "2026-05-25T21:23:24.151286966Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAs0KV2PcNii9nUWdVRIRYkyQhp9cCRhD6xVzEafI6+IqHg5OlTvWyF665DB1DK3dZ4BTjnwF5DskVFuQzLi7JDg=="
+}
