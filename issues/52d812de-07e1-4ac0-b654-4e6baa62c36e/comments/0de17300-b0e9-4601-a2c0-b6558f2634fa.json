@@ -1,0 +1,10 @@
+{
+  "uuid": "0de17300-b0e9-4601-a2c0-b6558f2634fa",
+  "issue_uuid": "52d812de-07e1-4ac0-b654-4e6baa62c36e",
+  "author": "y4rr",
+  "content": "Fixed in eaffcec3d. methods.md REQ-1 family updated: rsub_t added to (a) the requirement bullet list with torch.Tensor.rsub mirror cite and torch/_tensor_docs.py:4625 + BinaryOps.cpp:1169 operand-swap upstream cite, (b) the Arithmetic-block architecture section, and (c) the REQ status table row. Tensor::rsub_t at methods.rs:32-34 documented as the R-DEFER-1 production-consumer for arithmetic::rsub per arithmetic.md REQ-9.",
+  "created_at": "2026-05-25T15:34:47.249411646Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAcNCvmS63CYI/YKKXcUDazgCr7SleeeboopWq8SUNu04IuU6RJ5iEqXV0ZNDg3DHkEkGwch8y0qHt2aTdFsI1DQ=="
+}
