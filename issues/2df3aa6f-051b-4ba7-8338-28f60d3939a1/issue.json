@@ -2,11 +2,12 @@
   "uuid": "2df3aa6f-051b-4ba7-8338-28f60d3939a1",
   "display_id": 1266,
   "title": "acto-critic: fix tautological test in divergence_doc_comment_req_status_table_stale_cites.rs (re a2e62077a)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-25T21:01:35.298691297Z",
-  "updated_at": "2026-05-25T21:01:36.663382542Z",
+  "updated_at": "2026-05-25T21:04:39.058338062Z",
+  "closed_at": "2026-05-25T21:04:39.058338062Z",
   "labels": [
     "blocker"
   ]
