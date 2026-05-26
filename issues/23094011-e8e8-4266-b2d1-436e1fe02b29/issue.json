@@ -1,0 +1,10 @@
+{
+  "uuid": "23094011-e8e8-4266-b2d1-436e1fe02b29",
+  "display_id": 1347,
+  "title": "matmul/linalg.matmul accumulation-order drift vs PyTorch BLAS (~1.5e-5 on f32 k=10); fix broadcast_matmul + bmm CPU fallback to match torch's block-summation OR route through BLAS",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T04:37:59.101186572Z",
+  "updated_at": "2026-05-26T04:37:59.101186572Z"
+}
