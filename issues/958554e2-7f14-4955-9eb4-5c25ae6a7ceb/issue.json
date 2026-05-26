@@ -2,11 +2,12 @@
   "uuid": "958554e2-7f14-4955-9eb4-5c25ae6a7ceb",
   "display_id": 1382,
   "title": "Translate ferrotorch-distributions concrete C (8 files: pareto/poisson/relaxed_bern/relaxed_onehot/student_t/uniform/von_mises/weibull)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T08:06:30.961259740Z",
-  "updated_at": "2026-05-26T08:06:32.961727628Z",
+  "updated_at": "2026-05-26T08:31:22.424039497Z",
+  "closed_at": "2026-05-26T08:31:22.424039497Z",
   "labels": [
     "feature"
   ]
