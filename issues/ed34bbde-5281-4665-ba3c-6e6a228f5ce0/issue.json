@@ -1,0 +1,10 @@
+{
+  "uuid": "ed34bbde-5281-4665-ba3c-6e6a228f5ce0",
+  "display_id": 1488,
+  "title": "Blocker for REQ-5 of state.md: needs JSON string escape sequence support (\\\", \\n, \\\\, \\uXXXX) in StringChars phase",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T09:47:25.171740919Z",
+  "updated_at": "2026-05-26T09:47:25.171740919Z"
+}
