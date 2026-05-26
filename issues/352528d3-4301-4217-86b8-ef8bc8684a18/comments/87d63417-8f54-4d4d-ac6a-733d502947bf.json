@@ -1,0 +1,10 @@
+{
+  "uuid": "87d63417-8f54-4d4d-ac6a-733d502947bf",
+  "issue_uuid": "352528d3-4301-4217-86b8-ef8bc8684a18",
+  "author": "y4rr",
+  "content": "Closed by commit 404e1e226. Learner::with_tensorboard_callback(tb: TensorBoardCallback) -> Self exists at learner.rs:238-244 as the dedicated builder analogous to with_ema_callback. Pinned by audit_1504_dedicated_with_tensorboard_callback_builder_attaches_and_logs in tests/divergence_1497_1504_dispatch_a_wiring_audit.rs. Gauntlet: 12/12 audit + 118/118 lib pass.",
+  "created_at": "2026-05-26T19:11:41.914623604Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABARz7N6wzTOCZZdb0RAMPQR8fy0ZuIr75CaDd1chWElcftXQqxsfXIDHyqH1WodSXDbk35zz7N3i3ARmH6R/HGBw=="
+}
