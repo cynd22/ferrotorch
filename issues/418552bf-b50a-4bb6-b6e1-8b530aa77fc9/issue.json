@@ -1,0 +1,10 @@
+{
+  "uuid": "418552bf-b50a-4bb6-b6e1-8b530aa77fc9",
+  "display_id": 1431,
+  "title": "Blocker for REQ-10 of von_mises: needs mode + variance (I_1/I_0) + expand + support + _log_modified_bessel_fn(order=1)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T08:23:05.451359769Z",
+  "updated_at": "2026-05-26T08:23:05.451359769Z"
+}
