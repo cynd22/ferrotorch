@@ -1,0 +1,10 @@
+{
+  "uuid": "ede41f93-38b0-41a3-9a00-9520b2cd1fe0",
+  "issue_uuid": "1cd73e8c-3180-4b50-b77e-561e89952397",
+  "author": "y4rr",
+  "content": "Result: fix landed in commit 2847407e6. Single file change: ferrotorch-core/src/grad_fns/indexing.rs (+75 -12). 0-d rejection replaced with upstream unsqueeze pattern. Divergence test now passes. Lib: 1413 passed, 0 failed. Parity: 32/48 passed (16 skipped, 0 failed) — no regression from baseline.",
+  "created_at": "2026-05-26T00:12:18.653426923Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAcA3U6alAE4PJymPdxpnTfMxLOiCJ+vGJV/exJxOkfzgzNqjfNYNSyb9ro7qepVVUBIYZicgBlfq1uuB/nWRxAw=="
+}
