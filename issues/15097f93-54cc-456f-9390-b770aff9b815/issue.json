@@ -2,11 +2,12 @@
   "uuid": "15097f93-54cc-456f-9390-b770aff9b815",
   "display_id": 1489,
   "title": "Blocker for REQ-6 of state.md: needs JSON number exponent (e/E) emission support in NumberDigits phase",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T09:47:35.775841627Z",
-  "updated_at": "2026-05-26T09:47:37.169530171Z",
+  "updated_at": "2026-05-26T21:56:57.049489412Z",
+  "closed_at": "2026-05-26T21:56:57.049489412Z",
   "labels": [
     "blocker"
   ]
