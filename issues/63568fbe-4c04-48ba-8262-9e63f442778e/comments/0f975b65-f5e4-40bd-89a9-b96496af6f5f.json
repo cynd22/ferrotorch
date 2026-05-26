@@ -1,0 +1,10 @@
+{
+  "uuid": "0f975b65-f5e4-40bd-89a9-b96496af6f5f",
+  "issue_uuid": "63568fbe-4c04-48ba-8262-9e63f442778e",
+  "author": "y4rr",
+  "content": "Result: SHA 09830165d. bf16.md REQ-7 cite fixed to symbol anchor 'fn forward_core in ferrotorch-llama/src/gpu.rs' (the actual non-test consumer for the 6 working primitives); REQ-7b row added (NOT-STARTED, blocked on #1361) carving out gpu_embedding_gather_bf16_to_f32 as the vocab-only variant. Divergence test gated with #[ignore = \"vocab-only divergence; tracking #1361\"]; --ignored run confirms it still FAILS. Closing — pin remains active until consumer-wiring lands.",
+  "created_at": "2026-05-26T07:00:04.214251267Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAGKGcTToDoCoYJ6iX3sQwkWQ62rTRI2z01tLoSdi3GtT9qxmKXVUiLFcqs0NBSatulkdKAF75T0M6rAUFpOHvCQ=="
+}
