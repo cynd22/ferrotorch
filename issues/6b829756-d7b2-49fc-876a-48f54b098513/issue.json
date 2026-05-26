@@ -1,0 +1,10 @@
+{
+  "uuid": "6b829756-d7b2-49fc-876a-48f54b098513",
+  "display_id": 1524,
+  "title": "Translate ferrotorch-vision SEG+ROOT (12 files: 5 segmentation + bn_buffer_loader + feature_extractor + unet + yolo + ops + models/mod + mod-seg)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T10:52:59.651976915Z",
+  "updated_at": "2026-05-26T10:52:59.651976915Z"
+}
