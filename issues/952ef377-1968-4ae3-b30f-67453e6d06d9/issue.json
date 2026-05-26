@@ -1,0 +1,10 @@
+{
+  "uuid": "952ef377-1968-4ae3-b30f-67453e6d06d9",
+  "display_id": 1388,
+  "title": "Blocker for REQ-9 of mixture_same_family: needs mean/variance overrides via law-of-total-variance",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T08:13:17.115747797Z",
+  "updated_at": "2026-05-26T08:13:17.115747797Z"
+}
