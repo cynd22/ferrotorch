@@ -1,0 +1,10 @@
+{
+  "uuid": "8d404a51-94e7-4547-87b9-4ad7db80ad10",
+  "issue_uuid": "3aaf0597-347e-497e-a179-0bf9e2fc0011",
+  "author": "y4rr",
+  "content": "Result: verified design docs at `.design/ferrotorch-distributed/{ddp,fsdp,pipeline,rpc,checkpoint,sync_batch_norm}.md` + matching `## REQ status` tables in all 6 `//!` blocks. Wave-system completion in commit 82901948c (ferrotorch-distributed: backfill REQ status synopsis tables in 6 high-level modules). Closing as completed.",
+  "created_at": "2026-05-26T17:03:21.355400691Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAm1w65KUHMtHKB3PvXKDD9ATOdp0gTr+AFDKV3J6ERoYhXxX9BDge8Hb+nlOBNh+oU12WhQkVNf0MM97/ifz9Aw=="
+}
