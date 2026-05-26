@@ -2,11 +2,12 @@
   "uuid": "70a2fc97-8d31-4b57-88ae-5fb7892f6752",
   "display_id": 1337,
   "title": "Author .design/ferrotorch-core/grad_fns/activation.md (22 ops, Activation.cpp, 3539 LOC)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T02:38:34.543607641Z",
-  "updated_at": "2026-05-26T02:38:35.828394612Z",
+  "updated_at": "2026-05-26T02:49:23.707020836Z",
+  "closed_at": "2026-05-26T02:49:23.707020836Z",
   "labels": [
     "feature"
   ]
