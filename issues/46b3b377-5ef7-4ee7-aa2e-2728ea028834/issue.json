@@ -1,0 +1,10 @@
+{
+  "uuid": "46b3b377-5ef7-4ee7-aa2e-2728ea028834",
+  "display_id": 1378,
+  "title": "Blocker for transforms.md: TransformedDistribution::entropy errors on SigmoidTransform/TanhTransform/SoftplusTransform/mixed-Exp chains; PyTorch uses change-of-variables + Monte-Carlo fallback. Wire Monte-Carlo entropy fallback for unsupported transform chains.",
+  "status": "open",
+  "priority": "medium",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T07:42:55.840500737Z",
+  "updated_at": "2026-05-26T07:42:55.840500737Z"
+}
