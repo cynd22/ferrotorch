@@ -1,0 +1,10 @@
+{
+  "uuid": "a4121ebf-beee-40c6-ab04-104927d3e472",
+  "issue_uuid": "8ef386d7-f110-40b4-8af4-014cc3df019e",
+  "author": "y4rr",
+  "content": "Refresh 2026-05-26 under #1542: still open. parity-sweep oracle still lacks complex64/complex128 dtype support; 18 FFT runner arms gated on this. Cat D: requires harness extension to round-trip complex tensors through torch + 18 individual runner-arm landings. Sister issue #1296 closed today (the 6 non-re-exported wrappers are now in lib.rs); REQ-1..REQ-10 in grad_fns/fft.md now blocked only on the oracle gap. Leaving open.",
+  "created_at": "2026-05-26T22:06:51.612237920Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAqos/AFPAGDo6mywTBew3UHi5j2PXVStGh8o4UQGySGCM/KI4olBjNUtKgZYLSg0uz3TXiAs5wNUznHjBYE2KDA=="
+}
