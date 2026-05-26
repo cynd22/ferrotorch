@@ -1,0 +1,10 @@
+{
+  "uuid": "59ca0355-0ad1-42f7-aeac-17e4996990f1",
+  "issue_uuid": "5378be45-3d5e-4019-94b5-6f061d0ca774",
+  "author": "y4rr",
+  "content": "[observation] Audit dispatch A+B (#1486-#1493 grammar; #1453,#1464-#1468 misc): 21 grammar probes (16 PASS, 5 FAIL) + 13 optim probes (12 PASS, 1 FAIL) at commit c587ef002. Greenlight to commit: #1487 #1488 #1489 #1491 #1492 (grammar); #1453 #1464 #1465 #1466 (misc). NEEDS FIX before commit: #1486 (oneOf/anyOf/allOf still rejected at schema.rs:180-188 — claim 'composition keywords wired' is false), #1490 (whitespace-permissive does not pop number frame on whitespace after digit — '1 }' fails), #1493 (gpu_dispatch.rs:27 self-documents REQ-8 as NOT-STARTED — claim 'cross-boundary BPE allow' is false), #1468 (RpropConfig.cpu_fallback parsed but never consulted in step body — rprop.rs:214-216 still unconditional NotImplementedOnCuda — VOCAB-ONLY).",
+  "created_at": "2026-05-26T21:55:18.298520840Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAwVUVZQuEoPwGE0dNxykLHQqYxxCrEe7/UQnvUwdR59UvNmE3B3pi0uKlvdde4qXpJL9O8o5M0iakILpXOKbwAQ=="
+}
