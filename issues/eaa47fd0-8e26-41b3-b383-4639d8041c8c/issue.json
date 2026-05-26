@@ -1,0 +1,10 @@
+{
+  "uuid": "eaa47fd0-8e26-41b3-b383-4639d8041c8c",
+  "display_id": 1275,
+  "title": "Update vibe-fork skill with 5+3 throughput speedups (batch-by-file, parallel dispatch, symbol-anchor cites, selective critic, loose R-DEFER-1, model-tier selection)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T00:01:13.096877477Z",
+  "updated_at": "2026-05-26T00:01:13.096877477Z"
+}
