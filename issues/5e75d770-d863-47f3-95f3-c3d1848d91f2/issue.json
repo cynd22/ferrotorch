@@ -1,0 +1,10 @@
+{
+  "uuid": "5e75d770-d863-47f3-95f3-c3d1848d91f2",
+  "display_id": 1448,
+  "title": "Blocker for REQ-FeatureAlphaDropout of dropout.md: FeatureAlphaDropout layer not implemented (upstream torch.nn.FeatureAlphaDropout)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T08:36:35.151237709Z",
+  "updated_at": "2026-05-26T08:36:35.151237709Z"
+}
