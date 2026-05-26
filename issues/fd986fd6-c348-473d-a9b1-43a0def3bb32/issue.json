@@ -2,11 +2,12 @@
   "uuid": "fd986fd6-c348-473d-a9b1-43a0def3bb32",
   "display_id": 1366,
   "title": "Translate ferrotorch-distributed core abstraction (9 files: lib/backend/error/hybrid/dtensor/device_mesh/p2p/async_collective/collective)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T07:12:54.143607646Z",
-  "updated_at": "2026-05-26T07:12:55.657361310Z",
+  "updated_at": "2026-05-26T07:37:53.699378379Z",
+  "closed_at": "2026-05-26T07:37:53.699378379Z",
   "labels": [
     "feature"
   ]
