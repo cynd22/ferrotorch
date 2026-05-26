@@ -1,0 +1,10 @@
+{
+  "uuid": "5fd16694-39bc-4c9b-aa57-263320f7d60b",
+  "issue_uuid": "c696a2db-4e06-4477-9c25-aa312753d9d6",
+  "author": "y4rr",
+  "content": "Refresh 2026-05-26 under #1542: still open. scatter.value (scalar src) overload from upstream aten/src/ATen/native/TensorAdvancedIndexing.cpp:2278 not implemented. Cat C/D: needs a new pub fn scatter_value entry point + runner arm. Tractable but out of scope for closeout sweep — leaving open.",
+  "created_at": "2026-05-26T22:06:31.528810998Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAUHinj+gPzRNTqlQu4d31pq23jEi745l7lC/vhZV04xVId5E33x0HFpUaTL49BXBj5NlVhn7epiMLaKwkawWNBQ=="
+}
