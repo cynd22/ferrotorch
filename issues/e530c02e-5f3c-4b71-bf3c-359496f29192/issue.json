@@ -1,0 +1,10 @@
+{
+  "uuid": "e530c02e-5f3c-4b71-bf3c-359496f29192",
+  "display_id": 1440,
+  "title": "Translate ferrotorch-nn ATTN+ARCH (11 files: attention/flash/flex/paged/transformer/rnn/rnn_utils/pooling/upsample/qat/se)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T08:33:24.031934388Z",
+  "updated_at": "2026-05-26T08:33:24.031934388Z"
+}
