@@ -1,0 +1,10 @@
+{
+  "uuid": "46dee3a2-9e85-4367-8716-6c8574914af5",
+  "display_id": 1379,
+  "title": "Blocker for special_fns.md: missing scipy.special / torch.special parity beyond lgamma+digamma — polygamma, erf/erfc/erfinv, beta/log_beta, zeta, gammainc, gammaln_sign. ferrotorch_core::special covers tensor variants but special_fns.rs only has 2 scalars.",
+  "status": "open",
+  "priority": "low",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T07:43:05.911637467Z",
+  "updated_at": "2026-05-26T07:43:05.911637467Z"
+}
