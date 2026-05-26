@@ -1,0 +1,10 @@
+{
+  "uuid": "7f6c8d1a-3f12-4bf5-b8f5-25b41595221a",
+  "issue_uuid": "a02ebc72-0971-465a-bba5-c3657cc87c1b",
+  "author": "y4rr",
+  "content": "Plan: add CyclicLR::with_scale_fn(Box<dyn Fn(f64) -> f64 + Send + Sync>) builder. When set, replaces the Triangular/Triangular2/ExpRange amplitude-scaling formula with the user closure (mirrors upstream lr_scheduler.py:1830-1834 _scale_fn_custom path). compute_lr() dispatches to scale_fn when present.",
+  "created_at": "2026-05-26T17:22:50.823633441Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABADC8kislQvEC39M6Ud5b/49smLzqk8wgx2GgCMGtIV/gIXucTOw0XrabHeNHnNGPpqEWOOQguf69kUmKd7jPhBg=="
+}
