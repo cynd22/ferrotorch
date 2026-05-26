@@ -1,0 +1,10 @@
+{
+  "uuid": "65bf0861-10aa-49b8-a7e7-8a20de59f14a",
+  "display_id": 1331,
+  "title": "Blocker for transcendental.md: needs forward+backward+kernel impl for sign (no fast_sign / sign{Backward} exists; UnaryOps.cpp  or BinaryOps.cpp sign_stub un-translated)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T02:22:05.677394917Z",
+  "updated_at": "2026-05-26T02:22:05.677394917Z"
+}
