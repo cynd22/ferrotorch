@@ -1,0 +1,10 @@
+{
+  "uuid": "7758b38c-4441-497f-a916-e461bf488202",
+  "display_id": 1316,
+  "title": "Blocker for transcendental.md: needs forward+backward+kernel impl for acos (no fast_acos / acos{Backward} exists; UnaryOps.cpp  or BinaryOps.cpp acos_stub un-translated)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T02:19:23.410218032Z",
+  "updated_at": "2026-05-26T02:19:23.410218032Z"
+}
