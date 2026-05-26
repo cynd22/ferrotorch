@@ -1,0 +1,10 @@
+{
+  "uuid": "b97e9af9-f0bc-4b83-b091-6d2090fd8f9f",
+  "issue_uuid": "38b703d8-de3f-4240-b698-aa28b13ab0e4",
+  "author": "y4rr",
+  "content": "index_copy SHIPPED in commit 8e98ee0d2. Forward+backward; self VJP reuses REQ-8 IndexFillBackward pattern. Parity: 24/24 passed (0 skipped, 0 failed) — 100% pass. Consumer: Tensor::index_copy_t.",
+  "created_at": "2026-05-26T01:29:02.523893214Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABASYwqa9lRzLBx4DNatN1Ta4wFdGA3war4rcP1eWlimoo4DyD+fedN1uSiCWDgzUXKGvG31VS10hZaGLQxrULbAA=="
+}
