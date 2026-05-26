@@ -1,0 +1,10 @@
+{
+  "uuid": "958193d8-7ab7-4d30-a6dc-0b84c6096f4e",
+  "display_id": 1376,
+  "title": "Blocker for lib.md (Distribution trait): missing PyTorch surface — arg_constraints property, support property, expand(batch_shape), enumerate_support, perplexity, validate_args=True path, _validate_sample, has_rsample/has_enumerate_support flags, event_shape vs batch_shape distinction. Currently only batch_shape exists; event_shape is implicit.",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T07:42:35.897671665Z",
+  "updated_at": "2026-05-26T07:42:35.897671665Z"
+}
