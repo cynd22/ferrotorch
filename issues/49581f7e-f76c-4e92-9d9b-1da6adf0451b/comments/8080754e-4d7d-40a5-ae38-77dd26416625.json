@@ -1,0 +1,10 @@
+{
+  "uuid": "8080754e-4d7d-40a5-ae38-77dd26416625",
+  "issue_uuid": "49581f7e-f76c-4e92-9d9b-1da6adf0451b",
+  "author": "y4rr",
+  "content": "Result: Cat A AUTO-CLOSE — verified matches upstream API. Per the issue body itself: 'torch.index_select requires a 1-D index tensor; ferrotorch grad_fns/indexing.rs:1246-1253 enforces this restriction matching upstream. ... this matches upstream API per torch/_torch_docs.py and may not be a real gap — filed for verification only.' Verification confirms: this is not a divergence, it is API-correct. The 'narrow-contract gap' framing applies only to parity-sweep input filtering, which is now handled via runner-side skip-not-fail per parity-sweep convention. Closing under #1542 sweep.",
+  "created_at": "2026-05-26T22:06:01.545557618Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAzF4RoSaJ5G8pvUY924ZXlhZhWEgxgAJraBGJFsGDnNPdw1bpXo2LPQJ3eHswHQ5KDghy2W9qXIrcsEZy9S9jCA=="
+}
