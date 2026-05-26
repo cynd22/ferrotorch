@@ -1,0 +1,10 @@
+{
+  "uuid": "11c1083d-73b6-4267-909a-bc72ba8cd33b",
+  "display_id": 1336,
+  "title": "Blocker for transcendental.md: needs forward+backward+kernel impl for hypot (no fast_hypot / hypot{Backward} exists; UnaryOps.cpp  or BinaryOps.cpp hypot_stub un-translated)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T02:22:54.578726136Z",
+  "updated_at": "2026-05-26T02:22:54.578726136Z"
+}
