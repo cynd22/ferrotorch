@@ -1,0 +1,10 @@
+{
+  "uuid": "16738dd6-0602-42a7-98f6-8646850e8c88",
+  "issue_uuid": "1e8476cc-7907-48e4-9aa6-17a05cf57931",
+  "author": "y4rr",
+  "content": "Plan: Learner::with_ema_callback registers EmaCallback in callback chain; Learner::fit invokes init_from_params/update_from_params per batch with live params (verified via critic audit fb2abf77e: decay=0 probe shows shadow tracks param exactly; num_updates = batches-1). Same commit lands 5 wired blockers: #1497 EmaCallback, #1500/#1501 AmpContext fit-loop, #1502 checkpoint_sequential helper, #1503 grad_clip_norm. Partial: #1498 (helper reachable but fit doesn't call it), #1504 (works via with_callback but no dedicated builder), #1499 (BROKEN — off-by-one round-trip — tracked at #1544).",
+  "created_at": "2026-05-26T18:59:09.168132875Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAP7XWtg35daV6xHPiMFnhb4miu6MMJwJ1v9xbVDh3A90w00UBK3r+OdPm5ljO2mgfT0R1Ks8sonlZnX6GK+66Dw=="
+}
