@@ -1,0 +1,10 @@
+{
+  "uuid": "500a4622-7a45-4094-bc1d-65372706be6e",
+  "issue_uuid": "dde479ad-3c49-415a-a7af-df7f761824c4",
+  "author": "y4rr",
+  "content": "Result: landed; critic probe a373a100 PASSED.",
+  "created_at": "2026-05-26T23:57:15.895836971Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAMlUxeyaLNtaTTPcgRaTmvawVwDP7qNR3wYiMrQLdTRfpO/bx/TBv45h9a36UZBzxccOKQSNLvRK81jd14c6xBQ=="
+}
