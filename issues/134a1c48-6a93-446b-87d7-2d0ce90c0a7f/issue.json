@@ -1,0 +1,10 @@
+{
+  "uuid": "134a1c48-6a93-446b-87d7-2d0ce90c0a7f",
+  "display_id": 1351,
+  "title": "Author ferrotorch-gpu core/runtime design docs (10 files: lib/device/error/allocator/buffer/pool/stream/memory_guard/module_cache/graph)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T05:55:18.676006586Z",
+  "updated_at": "2026-05-26T05:55:18.676006586Z"
+}
