@@ -1,0 +1,10 @@
+{
+  "uuid": "48d66354-46d5-4d3f-870e-dbe160cab4c2",
+  "display_id": 1508,
+  "title": "Translate ferrotorch-diffusion CPU + core (10 files: lib/config/pipeline/scheduler/time/blocks/attention/resnet_block_time/clip_text/unet_config)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T10:08:01.652735948Z",
+  "updated_at": "2026-05-26T10:08:01.652735948Z"
+}
