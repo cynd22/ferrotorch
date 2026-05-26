@@ -2,11 +2,12 @@
   "uuid": "0bb9aacf-7cfe-441c-9423-b22e76137655",
   "display_id": 1296,
   "title": "Blocker for FFT design doc: 6 N-D/Hermitian differentiable wrappers lack non-test consumer (not re-exported from ferrotorch-core/src/lib.rs)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T02:16:18.902508781Z",
-  "updated_at": "2026-05-26T02:16:24.369069922Z",
+  "updated_at": "2026-05-26T22:03:38.199014248Z",
+  "closed_at": "2026-05-26T22:03:38.199014248Z",
   "labels": [
     "blocker"
   ]
