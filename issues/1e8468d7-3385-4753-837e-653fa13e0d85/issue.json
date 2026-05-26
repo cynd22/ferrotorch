@@ -2,11 +2,12 @@
   "uuid": "1e8468d7-3385-4753-837e-653fa13e0d85",
   "display_id": 1470,
   "title": "Blocker for REQ of swa.md: ferrotorch AveragedModel handles only Parameter<T> slices; upstream torch.optim.swa_utils.AveragedModel wraps a full torch.nn.Module (deepcopy, AveragedModel.forward, BN running stats updated via update_bn()). The ferrotorch wrapper is operator-on-parameters, not a Module-clone — missing update_bn() entirely",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T09:08:35.516853915Z",
-  "updated_at": "2026-05-26T09:08:36.961686527Z",
+  "updated_at": "2026-05-26T19:27:45.915622263Z",
+  "closed_at": "2026-05-26T19:27:45.915622263Z",
   "labels": [
     "blocker"
   ]
