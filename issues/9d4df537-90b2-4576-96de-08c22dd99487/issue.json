@@ -1,0 +1,10 @@
+{
+  "uuid": "9d4df537-90b2-4576-96de-08c22dd99487",
+  "display_id": 1424,
+  "title": "Blocker for REQ-8 of relaxed_one_hot_categorical: needs ExpRelaxedCategorical as standalone distribution",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T08:21:28.631930582Z",
+  "updated_at": "2026-05-26T08:21:28.631930582Z"
+}
