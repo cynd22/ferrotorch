@@ -2,11 +2,12 @@
   "uuid": "705358ab-1cbb-4b62-a27f-5ba311b0531a",
   "display_id": 1472,
   "title": "Blocker for REQ-5 of cyclic_lr: cycle_momentum requires Optimizer<T> trait extension exposing set_momentum/momentum",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T09:13:43.403853225Z",
-  "updated_at": "2026-05-26T09:13:45.134920232Z",
+  "updated_at": "2026-05-26T19:00:08.726577990Z",
+  "closed_at": "2026-05-26T19:00:08.726577990Z",
   "labels": [
     "blocker"
   ]
