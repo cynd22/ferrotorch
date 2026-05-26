@@ -1,0 +1,10 @@
+{
+  "uuid": "fbaf7b14-c02f-4ba6-8ace-540cdeeb0b88",
+  "display_id": 1322,
+  "title": "Blocker for transcendental.md: needs forward+backward+kernel impl for asinh (no fast_asinh / asinh{Backward} exists; UnaryOps.cpp  or BinaryOps.cpp asinh_stub un-translated)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T02:20:24.187628749Z",
+  "updated_at": "2026-05-26T02:20:24.187628749Z"
+}
