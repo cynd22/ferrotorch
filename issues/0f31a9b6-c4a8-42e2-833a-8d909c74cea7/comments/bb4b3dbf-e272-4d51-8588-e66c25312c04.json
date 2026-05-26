@@ -1,0 +1,10 @@
+{
+  "uuid": "bb4b3dbf-e272-4d51-8588-e66c25312c04",
+  "issue_uuid": "0f31a9b6-c4a8-42e2-833a-8d909c74cea7",
+  "author": "y4rr",
+  "content": "Result: landed in this commit. MT19937 byte-identical to upstream; torch.manual_seed(42) parity confirmed. Critic audit fb2abf77e all 10 probes PASS.",
+  "created_at": "2026-05-26T18:58:28.588968604Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAycOhiedErRwShDuuj+6isOylNDFmFidCg84+1gR3xe0Pi5KKWCLxq6itN1SVeeE3yy0swj9SQxP6z7mCrhQgAg=="
+}
