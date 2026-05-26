@@ -1,0 +1,10 @@
+{
+  "uuid": "edfbc074-db7d-4a75-98bb-0d25593079a4",
+  "display_id": 1419,
+  "title": "Blocker for REQ-12 of gumbel: needs expand + arg_constraints + support + validate_args + TransformedDistribution base hooks",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T08:20:26.515854578Z",
+  "updated_at": "2026-05-26T08:20:26.515854578Z"
+}
