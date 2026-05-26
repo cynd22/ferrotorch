@@ -1,0 +1,10 @@
+{
+  "uuid": "d19fdce5-33dc-440e-8262-1c725ea723c5",
+  "display_id": 1329,
+  "title": "Blocker for transcendental.md: needs forward+backward+kernel impl for trunc (no fast_trunc / trunc{Backward} exists; UnaryOps.cpp  or BinaryOps.cpp trunc_stub un-translated)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T02:21:44.138382848Z",
+  "updated_at": "2026-05-26T02:21:44.138382848Z"
+}
