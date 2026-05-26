@@ -2,11 +2,12 @@
   "uuid": "389939bf-38d2-4317-80f0-b6c8a7b9cda2",
   "display_id": 1188,
   "title": "Audit Maxine commit e5c12c810: bf16->f32 elementwise dispatchers — collision check with #1184/#1185 dtype-parity epic",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-23T22:07:27.380353585Z",
-  "updated_at": "2026-05-23T22:07:29.038462272Z",
+  "updated_at": "2026-05-26T22:05:41.597492018Z",
+  "closed_at": "2026-05-26T22:05:41.597492018Z",
   "labels": [
     "gpu"
   ]
