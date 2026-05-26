@@ -1,0 +1,10 @@
+{
+  "uuid": "4b0bad7d-e6b5-48e4-8285-7292336c896b",
+  "issue_uuid": "a1f37df1-0f40-40fd-968b-4f17791e5384",
+  "author": "y4rr",
+  "content": "Mirror of GH issue forecast-bio/ferrotorch#25 (maxine-at-forecast).\n\n## Measurement (vit7b16 std-MLP down-proj, (1,200,4096) @ (4096,768))\n\n| matmul | max |Δ| vs f32 reference |\n|---|---|\n| ferrotorch CPU bf16 | 4.77e-4 |\n| ferrotorch GPU bf16 | 2.37e-2 (49.66x) |\n| torch CPU bf16 | 3.00e-3 |\n| torch GPU bf16 | 1.50e-3 |\n\nEnd-to-end consequence: parity_bf16_vit7b16_gpu CLS Δ 6.6e-1 on GPU vs 5.9e-2 on CPU (11x gap). f32+GPU unaffected.\n\n## Current state of impl (ferrotorch-gpu/src/blas.rs:2527-2649)\n\npub fn gpu_matmul_bf16_bf16 LOOKS correct:\n- A, B: CUDA_R_16BF\n- C: CUDA_R_16BF  \n- Compute: CUBLAS_COMPUTE_32F\n- Algo: CUBLAS_GEMM_DEFAULT (equivalent to TensorOp on Ampere+)\n\nThis is the standard correct path. So either:\n1. The 3D batched path (gpu_matmul_bf16_bf16_strided_batched) does something different\n2. Wider issue in the 3D × 2D linear-broadcast dispatcher (matmul_bf16_bf16 in backend_impl.rs:3101 + strided variant at 3132)\n3. Pre-truncation somewhere up the call chain\n\n## Repro\ncd crates/forecast-decode-embed && cargo test --features gpu --lib matmul_bf16_accumulator_diagnostic_gpu --release -- --nocapture\n\nTest source: forecast-bio/decode crates/forecast-decode-embed/src/ops.rs\n\n## Investigation plan\n1. Read gpu_matmul_bf16_bf16_strided_batched (the 3D-batched variant)\n2. Read backend_impl.rs::matmul_bf16_bf16 + _strided_batched for any pre-cast\n3. Run the upstream repro locally if possible\n4. Compare against torch's cuBLAS call shape\n\nRefs: GH forecast-bio/ferrotorch#25, forecast-bio/decode#23 #18 #19 #22 #23",
+  "created_at": "2026-05-26T17:18:49.885182472Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABADiqKUczZPi1Jf72kdmmyv6L2ECG7MmM5eYhWr56Rq7GAvACHrIT3PegJjhn4eL7rp1pHCb6b/oIxibWxeoToAA=="
+}
