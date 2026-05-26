@@ -1,0 +1,10 @@
+{
+  "uuid": "b0b63d29-f5b4-46fa-aa6b-8cbf20543a43",
+  "issue_uuid": "23094011-e8e8-4266-b2d1-436e1fe02b29",
+  "author": "y4rr",
+  "content": "EMPIRICAL FINDING from 6c30af52c-era re-dispatch (reverted): faer != MKL at f32 ULP. Five summation strategies for the same 10-float dot product yield 5 different f32 rounds (naive ikj 0.13889640; faer 0.13889723; f64-then-cast 0.13889772; np.sum 0.13889735; MKL 0.13889313). No pure-Rust BLAS routes to byte-for-byte torch parity at f32 with k=10. mm and bmm pass at 24/24 + 8/8 because op_db emits |e|~100 outputs where the 1e-7+1e-5*100 = 1e-3 tolerance accommodates the ULP drift. matmul fails because op_db emits cells with |e|~0.13-0.22 where rtol 2.2e-6 does NOT accommodate.\n\nThree honest paths:\n  1. Add OpenBLAS/MKL FFI (multi-week; new dep + build-system + FFI wrapper)\n  2. Loosen matmul-family runner tolerance per-op to acknowledge cross-BLAS ULP reality (hides drift but documents it as an infrastructure choice)\n  3. Honest classify: matmul/linalg.matmul stay NOT-STARTED with explicit 'blocked on CPU MKL/OpenBLAS FFI parity' prereq\n\nPath 2 is the pragmatic choice — torch's MKL is one CPU BLAS choice; faer is another; the cross-implementation 1.4e-5 ULP variance is within the noise floor of CPU BLAS choice and should be acknowledged not masked. Path 1 is the perfectionist choice. Path 3 leaves a foundational op as NOT-STARTED indefinitely.\n\nDecision needed from user — this affects every downstream crate that uses matmul (nn/transformer/llama/etc.).",
+  "created_at": "2026-05-26T05:14:54.858493960Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAvjRcrLwk6KmE4mXXEDPjgv89ZwSE5ABszYHJnpJdZrkKtArYP7fvwEXNaV/mz2gtou0tSpE3XHExditqPu/KAg=="
+}
