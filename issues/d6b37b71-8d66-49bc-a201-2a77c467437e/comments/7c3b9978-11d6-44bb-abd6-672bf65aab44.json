@@ -1,0 +1,10 @@
+{
+  "uuid": "7c3b9978-11d6-44bb-abd6-672bf65aab44",
+  "issue_uuid": "d6b37b71-8d66-49bc-a201-2a77c467437e",
+  "author": "y4rr",
+  "content": "Result: SHIPPED in commit 381dd44976f1840ef064af6c575622d5d4bf5f8a. Added trunc_normal_with_generator / orthogonal_with_generator / sparse_with_generator to ferrotorch-nn/src/init.rs; mirrors torch.nn.init.*_(generator=) kwarg per torch/nn/init.py:301-336/672-722/723-764. dirac_ excluded — deterministic upstream (no generator kwarg). Threading probes in divergence_manual_seed_init_threading_extended.rs (9 new tests, all pass) + companion audit file (5 tests, still pass). Test count: 35 lib init + 5 audit + 9 extended = 49 init-related tests, all green. The deterministic-init plumbing for nn.init is now COMPLETE.",
+  "created_at": "2026-05-26T19:39:44.276673194Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABADY5E2H6Gnh7BeQIrO96VKZvtF6xETaNXeoM91lBVTYFyFrrhSzWqQmT0WIatM63loTPD3BD83GZN2Jx7YYVKAQ=="
+}
