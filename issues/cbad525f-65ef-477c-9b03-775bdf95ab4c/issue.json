@@ -2,11 +2,12 @@
   "uuid": "cbad525f-65ef-477c-9b03-775bdf95ab4c",
   "display_id": 1380,
   "title": "Translate ferrotorch-distributions concrete A (9 files: bernoulli/beta/cauchy/categorical/dirichlet/exponential/gamma/gumbel/half_normal)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T08:06:09.402491825Z",
-  "updated_at": "2026-05-26T08:06:11.093903279Z",
+  "updated_at": "2026-05-26T08:24:55.697759822Z",
+  "closed_at": "2026-05-26T08:24:55.697759822Z",
   "labels": [
     "feature"
   ]
