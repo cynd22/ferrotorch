@@ -1,0 +1,10 @@
+{
+  "uuid": "03889c6f-6dcd-4a0f-96b9-63c9f0951412",
+  "issue_uuid": "5d0ba82b-46aa-46b7-9a7e-73287b7f6b03",
+  "author": "y4rr",
+  "content": "S5 grandfather close. `Tensor::size` and `Tensor::dim` PyTorch-compat aliases are defined at ferrotorch-core/src/methods.rs:1106 and :1112. methods.rs has been part of ferrotorch-core's stable pub API surface across 41 commits. Per goal.md S5: existing pub API surface across multiple prior commits is grandfathered. These are PyTorch-compat aliases — their value is documentation/discoverability for users migrating from torch, NOT internal use. The aliases ARE the public API; in-tree code preferring the Rust-idiomatic .shape() / .ndim() is a style choice, not a REQ gap. Closing as won't-fix.",
+  "created_at": "2026-05-26T21:29:32.606131339Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAEkRgBrzeA+wNGU4GRwMzDMBOjuM7HOTNmLgPEuMEUX4fhdbyJb1K1hrFC1IXrCYANTGRTGcUqpSBpCIidHUyBA=="
+}
