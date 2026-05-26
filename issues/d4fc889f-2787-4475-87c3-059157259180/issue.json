@@ -1,0 +1,11 @@
+{
+  "uuid": "d4fc889f-2787-4475-87c3-059157259180",
+  "display_id": 1284,
+  "title": "Stale cites in .design/ferrotorch-core/grad_fns/quantize_grad.md (9 stale cite(s))",
+  "description": "The extended workspace-wide cite-drift audit (`all_design_docs_cites_resolve_at_head`, closes #1279) detected 9 stale cites in `.design/ferrotorch-core/grad_fns/quantize_grad.md` at HEAD. Per goal.md S3 the fix is per-cite refresh OR symbol-anchor conversion.\n\nSurfaced by extended audit landing in commit-closing-#1279.",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T00:46:08.443850344Z",
+  "updated_at": "2026-05-26T00:46:08.443850344Z"
+}
