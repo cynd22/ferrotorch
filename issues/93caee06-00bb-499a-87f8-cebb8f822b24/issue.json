@@ -1,0 +1,10 @@
+{
+  "uuid": "93caee06-00bb-499a-87f8-cebb8f822b24",
+  "display_id": 1383,
+  "title": "Blocker for REQ-6 of kumaraswamy: needs rsample implementation via closed-form differentiable inverse CDF",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T08:08:19.140304238Z",
+  "updated_at": "2026-05-26T08:08:19.140304238Z"
+}
