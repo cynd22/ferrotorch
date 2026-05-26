@@ -3,10 +3,6 @@
   "next_comment_id": 1,
   "display_id_map": {},
   "locks": {
-    "1172": {
-      "agent_id": "y4rr",
-      "claimed_at": "2026-05-12T18:44:19.172187948Z"
-    },
     "1185": {
       "agent_id": "y4rr",
       "claimed_at": "2026-05-23T08:54:17.870003451Z"
@@ -226,8 +222,8 @@
   },
   "issues": {},
   "watermark": {
-    "timestamp": "2026-05-26T14:05:56.476194Z",
+    "timestamp": "2026-05-26T14:06:04.120382165Z",
     "agent_id": "y4rr",
-    "agent_seq": 2070
+    "agent_seq": 2071
   }
 }
