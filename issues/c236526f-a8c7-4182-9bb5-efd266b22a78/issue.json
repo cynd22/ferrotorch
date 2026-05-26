@@ -1,0 +1,10 @@
+{
+  "uuid": "c236526f-a8c7-4182-9bb5-efd266b22a78",
+  "display_id": 1445,
+  "title": "Blocker for REQ-embedding-extras of embedding.md: Embedding missing max_norm/norm_type/scale_grad_by_freq kwargs",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T08:36:03.199809818Z",
+  "updated_at": "2026-05-26T08:36:03.199809818Z"
+}
