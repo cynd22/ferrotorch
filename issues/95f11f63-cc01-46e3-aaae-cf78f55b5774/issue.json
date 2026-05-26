@@ -1,0 +1,10 @@
+{
+  "uuid": "95f11f63-cc01-46e3-aaae-cf78f55b5774",
+  "display_id": 1463,
+  "title": "Blocker for REQ-3 of sparse_adam.md: ferrotorch SparseAdam treats grads as dense vectors and skips zero entries; upstream torch.optim.SparseAdam REQUIRES p.grad.is_sparse (raises RuntimeError on dense) — needs sparse-COO gradient API in ferrotorch-core",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T09:07:14.999666759Z",
+  "updated_at": "2026-05-26T09:07:14.999666759Z"
+}
