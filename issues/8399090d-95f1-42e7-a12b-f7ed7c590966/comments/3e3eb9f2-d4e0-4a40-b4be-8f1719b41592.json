@@ -1,0 +1,10 @@
+{
+  "uuid": "3e3eb9f2-d4e0-4a40-b4be-8f1719b41592",
+  "issue_uuid": "8399090d-95f1-42e7-a12b-f7ed7c590966",
+  "author": "y4rr",
+  "content": "Result: Cat B AUTO-CLOSE — 4 divergences in 56e81de88 fix have been resolved. Audit pin tests at ferrotorch-core/tests/divergence_indexing_56e81de88_audit.rs now report 5 passed, 0 failed (1 ignored docu-pin):\n- A: index_add 0-D self + 1-D len-1 source CORRECTLY ERRORS (audit_56e81de88_index_add_0d_self_1d_len1_source_should_error PASS)\n- B: index_copy 0-D source on 1-D self CORRECTLY ACCEPTS+broadcasts (audit_56e81de88_index_copy_0d_source_on_1d_self_should_accept PASS)\n- C: scatter_reduce non-sum modes CORRECTLY ATTACH grad_fn (audit_56e81de88_scatter_reduce_amax_breaks_autograd_chain + scatter_reduce_prod_must_attach_grad_fn_per_upstream PASS)\n- D: runner pre-filter no longer masks the strict_index_add_copy_validate path\nAudit pin tests are now permanent regression coverage. Closing under #1542 sweep.",
+  "created_at": "2026-05-26T22:04:28.958522546Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAH3jgEiMYXYC3TgtGoaJSmo4Qs13YiRxnks7tKRopFqxqhakfGxLBy1bfSLHRYyFcH3vRfzllNavdvFsh9L0nCA=="
+}
