@@ -1,0 +1,10 @@
+{
+  "uuid": "de80e0b0-4b3a-4e3d-b686-dd277aa3ebca",
+  "issue_uuid": "16d52108-2fed-4a57-b630-c9e2ccb6e3fe",
+  "author": "y4rr",
+  "content": "Result: SHIPPED in 5fbc4488b. 22 runner arms wired in tools/parity-sweep/runner/src/main.rs (dispatch_f32 + dispatch_ops + oracle_name alias + sweep_with_cap rename). Per-op parity-sweep at --seeds 4 returns 0 failures for all 22 ops. Live grep_count = 1 for relu/gelu/silu/sigmoid/tanh/softmax/log_softmax/leaky_relu/elu/selu/softplus/hardtanh/hardsigmoid/hardswish/mish/prelu/glu/relu6/threshold/rrelu/celu/softmin/softsign. Closing.",
+  "created_at": "2026-05-26T03:57:31.206032192Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAZXWRlDJfSEXtVIV07CCQ7T8bq1q7+ImTEZEffS7NJaZFAbtNTomwiCTVioMLPUDNs6KDrT9f2iwlg+cbpP4dBg=="
+}
