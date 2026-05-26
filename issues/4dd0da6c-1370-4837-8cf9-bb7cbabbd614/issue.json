@@ -2,11 +2,12 @@
   "uuid": "4dd0da6c-1370-4837-8cf9-bb7cbabbd614",
   "display_id": 1370,
   "title": "Translate ferrotorch-distributions foundational (7 files: lib/fallback/constraints/transforms/kl/special_fns/independent)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T07:40:29.963913362Z",
-  "updated_at": "2026-05-26T07:40:31.553604790Z",
+  "updated_at": "2026-05-26T07:53:32.130061643Z",
+  "closed_at": "2026-05-26T07:53:32.130061643Z",
   "labels": [
     "feature"
   ]
