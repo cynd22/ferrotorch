@@ -2,11 +2,12 @@
   "uuid": "01718d62-141f-4898-98cc-6010e9d235ae",
   "display_id": 1460,
   "title": "Translate ferrotorch-optim schedulers (16 files in scheduler/)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T09:04:04.140957176Z",
-  "updated_at": "2026-05-26T09:04:08.656216492Z",
+  "updated_at": "2026-05-26T17:03:35.025124727Z",
+  "closed_at": "2026-05-26T17:03:35.025124727Z",
   "labels": [
     "feature"
   ]
