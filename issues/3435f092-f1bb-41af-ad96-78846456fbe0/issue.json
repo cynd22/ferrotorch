@@ -1,0 +1,10 @@
+{
+  "uuid": "3435f092-f1bb-41af-ad96-78846456fbe0",
+  "display_id": 1468,
+  "title": "Blocker for REQ-8 of rprop.md and sparse_adam.md: both optimizers fail-fast on CUDA via FerrotorchError::NotImplementedOnCuda; upstream PyTorch supports both on CUDA. Needs ferrotorch-core device-resident sign() + where_bt() (for Rprop) and sparse-COO gradient support (for SparseAdam). Joins Adafactor in the fail-fast group",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T09:08:08.783237642Z",
+  "updated_at": "2026-05-26T09:08:08.783237642Z"
+}
