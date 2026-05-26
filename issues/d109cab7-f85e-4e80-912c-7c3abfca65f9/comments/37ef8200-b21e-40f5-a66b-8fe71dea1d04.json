@@ -1,0 +1,10 @@
+{
+  "uuid": "37ef8200-b21e-40f5-a66b-8fe71dea1d04",
+  "issue_uuid": "d109cab7-f85e-4e80-912c-7c3abfca65f9",
+  "author": "y4rr",
+  "content": "Result: verified design docs at `.design/ferrotorch-vision/models/{resnet,vgg,densenet,mobilenet,efficientnet,inception,vit,swin,convnext,registry}.md` + matching `## REQ status` tables in `//!` blocks of all 10 .rs files. Wave-system completion in commit 15be34bf8 (ferrotorch-vision: design docs + REQ tables for 10 CLS models). Closing as completed.",
+  "created_at": "2026-05-26T17:03:07.344566457Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABABxtu+XULMPrtUo6KGMBCmT+pDdkXwvhkFdLboz7l0wfRGPfctAuaJt/3XMQ63CAsdk58Sa81mAtJtuOKPY/DAg=="
+}
