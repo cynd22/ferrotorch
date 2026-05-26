@@ -1,0 +1,10 @@
+{
+  "uuid": "266e30cf-9afa-49b2-8011-ce69ca9b8438",
+  "display_id": 1432,
+  "title": "Blocker for REQ-11 of von_mises: rejection sampler uses hand-rolled xorshift instead of creation::rand (breaks seed reproducibility)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T08:23:19.483583172Z",
+  "updated_at": "2026-05-26T08:23:19.483583172Z"
+}
