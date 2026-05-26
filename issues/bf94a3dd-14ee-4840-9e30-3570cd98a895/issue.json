@@ -2,11 +2,12 @@
   "uuid": "bf94a3dd-14ee-4840-9e30-3570cd98a895",
   "display_id": 1492,
   "title": "Blocker for REQ-7 of gpu_dispatch.md: needs DFA dispatch for Object/Array structural phases (ObjectFreshOpen, ObjectAfterValue, ArrayFreshOpen, ArrayAfterValue) — currently fall through to CPU",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T09:48:07.774472071Z",
-  "updated_at": "2026-05-26T09:48:09.191449682Z",
+  "updated_at": "2026-05-26T21:57:02.631164576Z",
+  "closed_at": "2026-05-26T21:57:02.631164576Z",
   "labels": [
     "blocker"
   ]
