@@ -1,0 +1,10 @@
+{
+  "uuid": "95f1eb9f-1446-43ea-91c1-694b379727a2",
+  "display_id": 1500,
+  "title": "Blocker for REQ-7 of ferrotorch-train/learner.md: AMP fit-loop needs production caller (CUDA-resident model with GradScaler)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T09:56:06.824293896Z",
+  "updated_at": "2026-05-26T09:56:06.824293896Z"
+}
