@@ -2,11 +2,12 @@
   "uuid": "7f1c3346-08e9-4d1c-bad9-9626d855e30f",
   "display_id": 1511,
   "title": "Translate ferrotorch-vision DETECT (11 files: anchor_utils/fpn/rpn + faster_rcnn/fcos/keypoint/mask_rcnn/retinanet/ssd/roi_heads_postprocess + mod)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T10:29:20.491958422Z",
-  "updated_at": "2026-05-26T10:29:22.109308402Z",
+  "updated_at": "2026-05-26T17:03:30.108503540Z",
+  "closed_at": "2026-05-26T17:03:30.108503540Z",
   "labels": [
     "feature"
   ]
