@@ -1,0 +1,10 @@
+{
+  "uuid": "fe278d5d-4b73-4778-b018-14d80cd6c9c9",
+  "display_id": 1318,
+  "title": "Blocker for transcendental.md: needs forward+backward+kernel impl for atan2 (no fast_atan2 / atan2{Backward} exists; UnaryOps.cpp  or BinaryOps.cpp atan2_stub un-translated)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T02:19:42.049089049Z",
+  "updated_at": "2026-05-26T02:19:42.049089049Z"
+}
