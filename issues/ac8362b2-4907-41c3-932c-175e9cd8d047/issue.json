@@ -1,0 +1,10 @@
+{
+  "uuid": "ac8362b2-4907-41c3-932c-175e9cd8d047",
+  "display_id": 1377,
+  "title": "Blocker for independent.md: validate_args path + expand() + enumerate_support() not implemented; Independent inherits these from base distribution via Distribution trait extension that doesn't exist yet (cross-cutting with Distribution-trait-surface blocker)",
+  "status": "open",
+  "priority": "medium",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T07:42:46.037416748Z",
+  "updated_at": "2026-05-26T07:42:46.037416748Z"
+}
