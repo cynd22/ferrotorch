@@ -2,11 +2,12 @@
   "uuid": "ce1d69bc-00a6-40ac-ae59-e4b695ba5d37",
   "display_id": 1475,
   "title": "Blocker for REQ-6 of plateau: ReduceLROnPlateau needs with_metric_scheduler wiring in Learner; currently no non-test production consumer",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T09:16:48.999740125Z",
-  "updated_at": "2026-05-26T09:16:50.618171731Z",
+  "updated_at": "2026-05-26T19:27:52.202536840Z",
+  "closed_at": "2026-05-26T19:27:52.202536840Z",
   "labels": [
     "blocker"
   ]
