@@ -1,0 +1,10 @@
+{
+  "uuid": "91f8a904-c57f-4087-9f60-bd35119ca4f5",
+  "issue_uuid": "389939bf-38d2-4317-80f0-b6c8a7b9cda2",
+  "author": "y4rr",
+  "content": "Result: Cat B AUTO-CLOSE — already resolved by revert. Per result comment 2026-05-23 22:13: Maxine commit e5c12c810 reverted as 6710f8ebc. Findings: (1) duplicated #23 work already closed via dispatch_floating_dtype! macro, (2) the 9-method backend fallback was dead code under static macro-dispatch and architecturally a forbidden silent cross-dtype dispatch, (3) the conformance test was written against pre-Phase-0 cpu_to_gpu signature and broke clippy --workspace --features gpu. Post-revert: build + clippy clean, 6/6 dtype probes green. Closing under #1542 sweep.",
+  "created_at": "2026-05-26T22:05:39.969038801Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAQTMNOS7r5Pfhd1RN9zd2imE1yyLItnexAh6b2UFKqxnlenCfWi1KOle6x3LfwW+oBbh3C86jlNYZY8Ml6G2mAw=="
+}
