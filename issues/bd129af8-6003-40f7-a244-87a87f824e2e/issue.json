@@ -2,11 +2,12 @@
   "uuid": "bd129af8-6003-40f7-a244-87a87f824e2e",
   "display_id": 1278,
   "title": "Div2 of #1276: methods.rs:680-681 rustdoc + indexing.md:201,653 still claim negative idx rejected / 0-d rejected (Haiku #1274 fixer didn't sweep narrowest-task)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T00:33:45.226130965Z",
-  "updated_at": "2026-05-26T00:33:46.524731745Z",
+  "updated_at": "2026-05-26T00:38:13.984148990Z",
+  "closed_at": "2026-05-26T00:38:13.984148990Z",
   "labels": [
     "blocker"
   ]
