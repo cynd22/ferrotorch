@@ -2,11 +2,12 @@
   "uuid": "54ee77aa-dd7e-448d-8213-8c5273a41b2b",
   "display_id": 1314,
   "title": "Blocker for REQ-5/REQ-6 parity-sweep runner arms: reduction.rs has shipped sum/mean/prod/amin/amax/sum_dim/mean_dim but no runner dispatch arms exist; parity returns 0/N (N skipped) — needs runner main.rs arms before SHIPPED claim is parity-verifiable",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T02:18:56.743816374Z",
-  "updated_at": "2026-05-26T02:19:00.363174670Z",
+  "updated_at": "2026-05-26T03:19:32.125317198Z",
+  "closed_at": "2026-05-26T03:19:32.125317198Z",
   "labels": [
     "blocker"
   ]
