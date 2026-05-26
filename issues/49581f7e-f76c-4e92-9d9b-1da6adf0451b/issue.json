@@ -3,11 +3,12 @@
   "display_id": 1257,
   "title": "Narrow-contract gap: index_select_dim rejects multi-dim index tensor",
   "description": "torch.index_select requires a 1-D index tensor; ferrotorch grad_fns/indexing.rs:1246-1253 enforces this restriction matching upstream. The op_db samples that emit non-1D index tensors skip. This matches upstream API per torch/_torch_docs.py and may not be a real gap — filed for verification only. Filed under #1246.",
-  "status": "open",
+  "status": "closed",
   "priority": "low",
   "created_by": "y4rr",
   "created_at": "2026-05-25T19:38:33.311726267Z",
-  "updated_at": "2026-05-25T19:38:34.615684822Z",
+  "updated_at": "2026-05-26T22:06:03.084144720Z",
+  "closed_at": "2026-05-26T22:06:03.084144720Z",
   "labels": [
     "blocker"
   ]
