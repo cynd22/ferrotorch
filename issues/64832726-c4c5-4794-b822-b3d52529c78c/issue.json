@@ -2,11 +2,12 @@
   "uuid": "64832726-c4c5-4794-b822-b3d52529c78c",
   "display_id": 1352,
   "title": "Author ferrotorch-gpu dtype kernels design docs (bf16/f16/bool_kernels/cast_kernels/int_kernels)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T05:55:31.169222931Z",
-  "updated_at": "2026-05-26T05:55:32.382436641Z",
+  "updated_at": "2026-05-26T06:03:50.465918556Z",
+  "closed_at": "2026-05-26T06:03:50.465918556Z",
   "labels": [
     "feature"
   ]
