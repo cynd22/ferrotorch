@@ -1,0 +1,10 @@
+{
+  "uuid": "8f064847-c0bc-4510-b828-cdd019b18cb9",
+  "issue_uuid": "94cfc129-140a-4584-8672-3f61bf309ca1",
+  "author": "y4rr",
+  "content": "Plan: commit wave-D partial landing — 4 firm closures (#1413/#1417/#1429/#1431 + Wave-D audit probes 12/12 PASS) + 4 minor public-surface re-exports (FanMode + ThresholdMode). Critic verdict commit a373a100. Leaving #1418 OneHotCategoricalStraightThrough OPEN (vocab-only, type not re-exported + rsample gradient path dropped).",
+  "created_at": "2026-05-26T23:57:04.012924295Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABARJN6ULSdKyp+VxwPKc6WRKd3FDkGQp6+xL9fb/gIwTMEP31KDL0vspha1DZg6CqYJGGpCFUDystMpeYg1lb8Cg=="
+}
