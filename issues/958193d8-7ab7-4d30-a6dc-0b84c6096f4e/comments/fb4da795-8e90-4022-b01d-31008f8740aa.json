@@ -1,0 +1,10 @@
+{
+  "uuid": "fb4da795-8e90-4022-b01d-31008f8740aa",
+  "issue_uuid": "958193d8-7ab7-4d30-a6dc-0b84c6096f4e",
+  "author": "y4rr",
+  "content": "Plan: extend ferrotorch_distributions::Distribution<T> trait with the full PyTorch surface (event_shape/has_rsample/has_enumerate_support/support/arg_constraints/expand/enumerate_support/perplexity), introducing object-safe DistConstraint super-trait with blanket impl over the existing Constraint trait. Override on Normal/Bernoulli/Exponential/Gamma/Uniform/Categorical with PyTorch-matched closed forms. Add divergence_distribution_trait_surface.rs (36 tests). Updates 7 design docs to move REQ status to SHIPPED/PARTIAL. Closes #1376 (umbrella), #1406, #1414, #1416, #1430; partially closes #1410.",
+  "created_at": "2026-05-26T19:39:19.038798751Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA3+6md6ENNw1rCXfRZuiAv4zWOo68OHc5yK2n1EAAORNQ8z3Fa6UcQ81D10/lcOyipdcXGKG5qObOADws3qnJBg=="
+}
