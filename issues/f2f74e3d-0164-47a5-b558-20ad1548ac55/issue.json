@@ -2,11 +2,12 @@
   "uuid": "f2f74e3d-0164-47a5-b558-20ad1548ac55",
   "display_id": 1349,
   "title": "Author ferrotorch-cubecl design docs (7 files: lib, runtime, storage, grammar, kernels, ops, quant)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T05:31:54.261546317Z",
-  "updated_at": "2026-05-26T05:31:55.630233354Z",
+  "updated_at": "2026-05-26T05:47:39.082490309Z",
+  "closed_at": "2026-05-26T05:47:39.082490309Z",
   "labels": [
     "feature"
   ]
