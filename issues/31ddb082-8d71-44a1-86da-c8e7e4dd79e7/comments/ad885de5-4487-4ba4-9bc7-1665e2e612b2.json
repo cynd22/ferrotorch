@@ -1,0 +1,10 @@
+{
+  "uuid": "ad885de5-4487-4ba4-9bc7-1665e2e612b2",
+  "issue_uuid": "31ddb082-8d71-44a1-86da-c8e7e4dd79e7",
+  "author": "y4rr",
+  "content": "Result: shipped commit f116a980d. divergence_cite_drift_generic.rs extended with all_design_docs_cites_resolve_at_head walker that recursively scans .design/**/*.md via std::fs::read_dir. divergence_indexing_md_uncovered_by_generic_cite_drift_audit.rs deleted (subsumed). 22 design docs discovered (9 with .rs: cites). Walker surfaces 178 stale cites across 5 docs tracked by #1280 (indexing.md 63), #1281 (methods.md 55), #1282 (inplace.md 27), #1283 (ops/cumulative.md 24), #1284 (quantize_grad.md 9). Lib unchanged at 1413 passed. The durable contract is in place: every new .design/**/*.md is now under audit at commit time.",
+  "created_at": "2026-05-26T00:47:01.054596667Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA4BrluTO+BiR9oGtfgvi43yFmobNJPsz7/7MJrWTCk31gnh7WRB3B/cgOjO+Ruta+hWW/mPoOsVykCvHFO+88DQ=="
+}
