@@ -1,0 +1,10 @@
+{
+  "uuid": "9b89d6dd-c120-4a3f-9ee1-27e603a11dca",
+  "display_id": 1397,
+  "title": "Blocker for REQ-12 of gamma: needs expand + arg_constraints + support + validate_args + cdf (incomplete gamma) + exp-family hooks",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T08:17:58.946977777Z",
+  "updated_at": "2026-05-26T08:17:58.946977777Z"
+}
