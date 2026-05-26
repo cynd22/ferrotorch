@@ -1,0 +1,10 @@
+{
+  "uuid": "00939676-8fa8-44fd-9128-0baa7017064d",
+  "issue_uuid": "561477b3-c27c-4c8f-a584-d5716f9e6915",
+  "author": "y4rr",
+  "content": "All 7 ferrotorch-gpu linalg/blas cluster design docs authored at commit 8b7b4c207. Doc paths + line counts: .design/ferrotorch-gpu/blas.md (241 lines, 10 REQs); conv.md (202, 6); cufft.md (232, 9); cusolver.md (254, 11); cusparselt.md (210, 6); sparse.md (219, 9); flash_attention.md (221, 8). Total 1,579 lines, 59 REQs — all SHIPPED per S5 (every entry point has impl + non-test production consumer in backend_impl.rs reachable from ferrotorch-core/-nn user APIs). parity_ops = [] for all 7 routes — dispatchers reached transitively via op-level parity smoke. No new prereq blockers filed.",
+  "created_at": "2026-05-26T06:06:37.415461668Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA6tSCCnbVJWbMmqDicnC/ksXd2/RdIkn6tiY8rX6IwOjt5d9uLSBKcaOptbsrCwkfa2tIMJhsH48QRzHgYBEIAQ=="
+}
