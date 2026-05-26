@@ -1,0 +1,10 @@
+{
+  "uuid": "6e3b3b37-aaff-43d2-9d43-e240be7025ca",
+  "display_id": 1452,
+  "title": "functional::dropout uses crate-local RNG, not ferrotorch global generator (functional.rs translate batch #1439)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T08:37:22.672025251Z",
+  "updated_at": "2026-05-26T08:37:22.672025251Z"
+}
