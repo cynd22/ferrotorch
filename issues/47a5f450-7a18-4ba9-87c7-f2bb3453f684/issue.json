@@ -1,0 +1,10 @@
+{
+  "uuid": "47a5f450-7a18-4ba9-87c7-f2bb3453f684",
+  "display_id": 1531,
+  "title": "Translate ferrotorch-core system (15 files: cpu_pool/gpu_dispatch/linalg/meta_propagate/profiler_hook/pruning/quantize/shape/storage/stride_tricks/tensor/vmap + sparse + signal/mod + signal/windows)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T11:22:42.264581182Z",
+  "updated_at": "2026-05-26T11:22:42.264581182Z"
+}
