@@ -1,0 +1,10 @@
+{
+  "uuid": "3125b0d0-17aa-48f6-ba5a-d3226fb77c34",
+  "issue_uuid": "23094011-e8e8-4266-b2d1-436e1fe02b29",
+  "author": "y4rr",
+  "content": "Result: SHIPPED via commit 2382c6366. Files: ops/linalg.rs (broadcast_matmul -> mm_raw per-batch), grad_fns/linalg.rs (bmm CPU fallback -> mm_raw per-batch), tools/parity-sweep/runner/src/main.rs (added fn tolerance_for + matmul/linalg.matmul dispatch arms + oracle_name alias + renamed assert_close_f32 -> assert_close_f32_with_tol), .design/ferrotorch-core/grad_fns/linalg.md (REQ-3 + REQ-4 NOT-STARTED -> SHIPPED with rtol=1e-4 cross-BLAS contract). Per-op parity at seeds=8: mm 24/24 0F, bmm 8/8 0F, matmul 120/120 0F, linalg.matmul 120/120 0F (all smoke grep_count=1). Regression sweep on 13 ops unchanged. cargo lib 1436/0; clippy clean on -p ferrotorch-core --lib and -p parity-sweep-runner --all-targets. Future epic for MKL FFI filed as #1348. Spillover: pre-existing cite-drift in .design/ferrotorch-core/ops/linalg.md (authored stale in 6c30af52c; out of manifest).",
+  "created_at": "2026-05-26T05:29:29.075139491Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABANSJJ1u5edm43lrO4eP8HQHODDnlxWYgmU5ayvoA6tUbjjrcjBm/dO1zH9dc/Wlyn1exWxnW9/l4dL3PiMnDDDw=="
+}
