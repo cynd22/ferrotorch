@@ -1,0 +1,10 @@
+{
+  "uuid": "923c8116-0314-4f57-b0f6-bce3579eb7e9",
+  "issue_uuid": "31ddb082-8d71-44a1-86da-c8e7e4dd79e7",
+  "author": "y4rr",
+  "content": "Plan: extend divergence_cite_drift_generic.rs to walk .design/**/*.md recursively via std::fs::read_dir (no external crate). Replace per-doc tests (arithmetic_md, cumulative_md) with a single all_design_docs_cites_resolve_at_head walker that audits every .md under .design/ and reports a per-file failure summary. Keep the two //! doc-comment tests (they audit .rs not .md). Delete divergence_indexing_md_uncovered_by_generic_cite_drift_audit.rs (subsumed). Manifest = 2 files.",
+  "created_at": "2026-05-26T00:46:24.255871244Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAdoNlweekrUhr6v6DgCDdk1Tztk8LwYOXqqgh1tWqYrNDy7luu+JH6lQRtUoXHFtV11aYEQ/V19Z8RE8XhAXPDA=="
+}
