@@ -1,0 +1,10 @@
+{
+  "uuid": "dba34f56-d15b-44bf-aa13-fffa611274a9",
+  "issue_uuid": "ce1d69bc-00a6-40ac-ae59-e4b695ba5d37",
+  "author": "y4rr",
+  "content": "Result: landed; critic observable-audit probe PASSED.",
+  "created_at": "2026-05-26T19:27:50.653187208Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAY1YDoGY5+iYkoOILcTj+JXsIcGXcTcqpBHKr1DRDtulNLJpdQIL2ZpZXum4niPJE9JZquVHlOLNbCR7gLIaeCA=="
+}
