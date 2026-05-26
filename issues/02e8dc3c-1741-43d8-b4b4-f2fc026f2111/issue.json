@@ -2,11 +2,12 @@
   "uuid": "02e8dc3c-1741-43d8-b4b4-f2fc026f2111",
   "display_id": 1436,
   "title": "Blocker for REQ-13 of weibull: needs expand + support (constraints.positive) + concentration_reciprocal cached attribute",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T08:24:45.509841083Z",
-  "updated_at": "2026-05-26T08:24:47.089806274Z",
+  "updated_at": "2026-05-26T21:46:13.107883193Z",
+  "closed_at": "2026-05-26T21:46:13.107883193Z",
   "labels": [
     "blocker"
   ]
