@@ -1,0 +1,10 @@
+{
+  "uuid": "9b819076-5432-4190-b413-83a024f13920",
+  "display_id": 1385,
+  "title": "Blocker for REQ-6 of low_rank_multivariate_normal: needs Woodbury / capacitance-tril fast paths (currently O(d^3) per log_prob)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T08:11:44.241197211Z",
+  "updated_at": "2026-05-26T08:11:44.241197211Z"
+}
