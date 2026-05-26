@@ -2,11 +2,12 @@
   "uuid": "1d978749-6682-4776-a8b7-d10097616ee5",
   "display_id": 1529,
   "title": "Translate ferrotorch-core abstractions (14 files: tensor variants + device + dtype + dispatch + ops_trait + lib + error)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T11:22:22.896593357Z",
-  "updated_at": "2026-05-26T11:22:25.285049093Z",
+  "updated_at": "2026-05-26T11:48:30.654724837Z",
+  "closed_at": "2026-05-26T11:48:30.654724837Z",
   "labels": [
     "feature"
   ]
