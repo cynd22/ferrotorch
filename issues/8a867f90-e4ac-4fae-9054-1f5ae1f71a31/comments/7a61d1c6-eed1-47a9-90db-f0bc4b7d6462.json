@@ -1,0 +1,10 @@
+{
+  "uuid": "7a61d1c6-eed1-47a9-90db-f0bc4b7d6462",
+  "issue_uuid": "8a867f90-e4ac-4fae-9054-1f5ae1f71a31",
+  "author": "y4rr",
+  "content": "Refreshed all 27 stale inplace.md cites per goal.md S3. Conversion split: 23 cites converted to SYMBOL ANCHORS (e.g. `pub fn add_scaled_ in inplace.rs`, `fn test_add_scalar_basic in inplace.rs`); 4 cites rewritten to drop ephemeral line-number references in narrative prose (the cited content lives at the named symbol).\n\nGauntlet: `cargo test -p ferrotorch-core --test divergence_cite_drift_generic` no longer reports any inplace.md failures (test still failing on other docs — indexing.md/quantize_grad.md/methods.md/ops/cumulative.md — out of scope for this blocker). `cargo test -p ferrotorch-core --lib` -> 1413 passed, 0 failed (unchanged).",
+  "created_at": "2026-05-26T00:53:45.337332050Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA0H6tBtK8Lkqg59qp3VTPkzdUAfGW4Gr7XcwckuetQAjzKSdNm+PFF4Ve1R6IZcDecyJpRj0F0hPQY8JBsQuFDw=="
+}
