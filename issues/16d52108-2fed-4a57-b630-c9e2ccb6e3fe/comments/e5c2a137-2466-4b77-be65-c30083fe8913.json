@@ -1,0 +1,10 @@
+{
+  "uuid": "e5c2a137-2466-4b77-be65-c30083fe8913",
+  "issue_uuid": "16d52108-2fed-4a57-b630-c9e2ccb6e3fe",
+  "author": "y4rr",
+  "content": "Plan: S1 builder dispatch covering both umbrella #1338 (runner arms) and #1341 (4 missing impls: threshold/rrelu/celu/softmin). Manifest: ferrotorch-core/src/grad_fns/activation.rs (4 new impls + helpers); ferrotorch-core/src/methods.rs (4 new *_t consumers per R-DEFER-1); tools/parity-sweep/runner/src/main.rs (22 dispatch arms + oracle alias map: bare-name -> nn.functional.X); .design/ferrotorch-core/grad_fns/activation.md (REQ-19/20/21/22 NOT-STARTED -> SHIPPED). Upstream cites: aten/src/ATen/native/Activation.cpp:540 (celu delegates to elu(self, alpha, 1.0, inv_alpha)), :688 (threshold_out), :633 (rrelu_with_noise_cpu), torch/nn/functional.py:2095 (softmin = softmax(-x)). Single commit.",
+  "created_at": "2026-05-26T03:25:30.322369909Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAl9d7RU4808W+bSKyA5atGbqkTYw+a/oXZHcPb3l3vTK2YZ/q9xyMndl+LjMhcXdCui4BpQ68yg9Mxzf6zzZbDQ=="
+}
