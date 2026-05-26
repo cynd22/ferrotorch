@@ -1,0 +1,10 @@
+{
+  "uuid": "a54b9e0b-a546-4497-8812-e00f46ebaa98",
+  "issue_uuid": "911796f4-2260-4244-a9c4-45bae5b19cfd",
+  "author": "y4rr",
+  "content": "Fixed in commit 3d82aec1e. index_fill now matches upstream IndexKernel.cpp:224-229 — wraps negatives via idx + dim_size, raises IndexOutOfBounds only on values outside [-dim_size, dim_size). Applied to both N-d forward and 0-d unsqueezed-to-1-d paths. IndexFillBackward unchanged (iterates post-wrap Vec<usize>). Pinned divergence tests now PASS: index_fill_negative_index_must_wrap_per_upstream_semantics, index_fill_out_of_range_negative_index_must_still_error, index_fill_backward_negative_index_matches_upstream_grad. Lib 1413 passed, clippy strict PASS, fmt PASS. Parity-sweep index_fill: 32/48 passed (0 failed), grep count = 1.",
+  "created_at": "2026-05-26T00:20:05.686839711Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAf7AD3jphLK9cKtpifJOJJ1yKh3bC74bET07Mq5dK4bY8n3870Rj326JWoMvyF7xGrk28KPcJ4FhOEyJDuCl/Bg=="
+}
