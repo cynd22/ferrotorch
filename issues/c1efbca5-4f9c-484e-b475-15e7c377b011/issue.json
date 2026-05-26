@@ -2,11 +2,12 @@
   "uuid": "c1efbca5-4f9c-484e-b475-15e7c377b011",
   "display_id": 1437,
   "title": "Translate ferrotorch-nn CORE (9 files: lib/module/container/parameter/parameter_container/buffer/hooks/identity/utils)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T08:32:49.535134348Z",
-  "updated_at": "2026-05-26T08:32:51.165077975Z",
+  "updated_at": "2026-05-26T08:50:17.188487342Z",
+  "closed_at": "2026-05-26T08:50:17.188487342Z",
   "labels": [
     "feature"
   ]
