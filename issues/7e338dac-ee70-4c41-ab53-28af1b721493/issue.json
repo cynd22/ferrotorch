@@ -1,0 +1,10 @@
+{
+  "uuid": "7e338dac-ee70-4c41-ab53-28af1b721493",
+  "display_id": 1441,
+  "title": "Blocker for ferrotorch-nn LAYERS: parity-sweep runner arms missing for linear/bilinear/conv*/pad*/dropout*/embedding*",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T08:35:33.000034540Z",
+  "updated_at": "2026-05-26T08:35:33.000034540Z"
+}
