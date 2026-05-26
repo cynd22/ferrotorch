@@ -1,0 +1,10 @@
+{
+  "uuid": "6e28109c-bed2-4850-83a2-f6dbc5e7bd7b",
+  "display_id": 1541,
+  "title": "Divergence: ferrotorch mm_raw_mkl_f32 dispatch shape (N,N + operand-swap) lands on different MKL kernel than torch's (T,T + no-swap) for thin (1,K)@(K,1) matmul",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T16:24:56.898010516Z",
+  "updated_at": "2026-05-26T16:24:56.898010516Z"
+}
