@@ -1,0 +1,10 @@
+{
+  "uuid": "dd8357fa-7f35-4c0b-8e70-e0b032242c95",
+  "issue_uuid": "63568fbe-4c04-48ba-8262-9e63f442778e",
+  "author": "y4rr",
+  "content": "Plan: split bf16.md REQ-7. Keep REQ-7 SHIPPED for the 6 working primitives (gpu_embedding_gather_bf16, gpu_rope_half_bf16, gpu_transpose_to/from_heads_bf16, gpu_repeat_kv_bf16, gpu_causal_mask_bf16) — fix cite from backend_impl.rs (wrong) to symbol-anchored 'fn forward_core in ferrotorch-llama/src/gpu.rs' (real consumer per critic audit). Split out gpu_embedding_gather_bf16_to_f32 as new REQ-7b marked NOT-STARTED with #1361 (ZERO consumers). Mirror the split in ferrotorch-gpu/src/bf16.rs //! REQ table. Add #[ignore = \"vocab-only divergence; tracking #1361\"] to the divergence test.",
+  "created_at": "2026-05-26T06:59:18.493052185Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA0somOmLCEykv64MeLY3we+h4s+mIiOfQ5V7mdoVFH/y6Dw/B4r4fnC3GYOl7O3v8YvlhSmK/mOG66I2wzPoxDQ=="
+}
