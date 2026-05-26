@@ -1,0 +1,10 @@
+{
+  "uuid": "c769f652-5f4d-4c75-afe8-940425d279ca",
+  "issue_uuid": "862a53f0-c07e-4697-8879-f88a68b3de09",
+  "author": "y4rr",
+  "content": "Fixed in commit 1d449ec305. Changed self.epoch to self.epoch + 1 in TrainingCheckpoint constructor at ferrotorch-train/src/learner.rs:557 (post-rebase line). Filename derivation unchanged so first epoch ckpt remains checkpoint_epoch_0.ftc. audit_1499_load_checkpoint_restores_epoch_and_step now passes (11/11 in the dispatch-A audit suite). Lib tests: 118/118. Clippy clean. Fmt clean for learner.rs (test-file drift pre-existing, scope is single-file).",
+  "created_at": "2026-05-26T19:04:50.090323780Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAgIuHOMXo6qpqWa06LP/b51NdeVJwQEthsKuGqi8BICbKJajKLefB41cL+G4+L2uGZJl1rc2YwI1a9gelADJwCA=="
+}
