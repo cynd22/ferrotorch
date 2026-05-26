@@ -1,0 +1,10 @@
+{
+  "uuid": "d17e9786-2405-4a91-b28b-5c19354cc54c",
+  "display_id": 1474,
+  "title": "Blocker for REQ-6 of one_cycle_lr: cycle_momentum requires Optimizer<T> trait extension exposing set_momentum/momentum",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T09:16:38.175967744Z",
+  "updated_at": "2026-05-26T09:16:38.175967744Z"
+}
