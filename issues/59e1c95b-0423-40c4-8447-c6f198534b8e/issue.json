@@ -2,11 +2,12 @@
   "uuid": "59e1c95b-0423-40c4-8447-c6f198534b8e",
   "display_id": 1406,
   "title": "Blocker for REQ-9 of bernoulli: needs logits ctor + expand + enumerate_support + arg_constraints + validate_args (Distribution-trait surface gap #1376)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T08:18:28.194928067Z",
-  "updated_at": "2026-05-26T08:18:31.344510983Z",
+  "updated_at": "2026-05-26T19:40:34.125744276Z",
+  "closed_at": "2026-05-26T19:40:34.125744276Z",
   "labels": [
     "blocker"
   ]
