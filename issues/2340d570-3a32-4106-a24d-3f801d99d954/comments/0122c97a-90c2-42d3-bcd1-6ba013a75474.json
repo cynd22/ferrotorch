@@ -1,0 +1,10 @@
+{
+  "uuid": "0122c97a-90c2-42d3-bcd1-6ba013a75474",
+  "issue_uuid": "2340d570-3a32-4106-a24d-3f801d99d954",
+  "author": "y4rr",
+  "content": "Result: verified design docs at `.design/ferrotorch-serialize/{lib,checkpoint,gguf,onnx_export,pytorch_export,pytorch_import,safetensors_io,state_dict}.md` + matching `## REQ status` tables in all 8 `//!` blocks. Wave-system completion in commit a42236680 (docs(serialize,distributions): design docs + //! REQ tables for 15 files). Closing as completed.",
+  "created_at": "2026-05-26T17:03:19.575044135Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAa9U/GTNQ3hexhR+sT4KKBtvF5U1eXysHfpOyASsHPaf80o/dG9FjTz785YMh5jKdEAPh3UqcxACC29IOuSY/Dg=="
+}
