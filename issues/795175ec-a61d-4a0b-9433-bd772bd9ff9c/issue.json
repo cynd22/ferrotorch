@@ -1,0 +1,10 @@
+{
+  "uuid": "795175ec-a61d-4a0b-9433-bd772bd9ff9c",
+  "display_id": 1423,
+  "title": "Blocker for REQ-10 of half_normal: needs expand + arg_constraints + support + validate_args + cdf (erf) + icdf (inverse erf) + TransformedDistribution base hooks",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T08:20:42.176121398Z",
+  "updated_at": "2026-05-26T08:20:42.176121398Z"
+}
