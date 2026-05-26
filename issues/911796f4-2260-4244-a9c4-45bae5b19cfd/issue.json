@@ -2,11 +2,12 @@
   "uuid": "911796f4-2260-4244-a9c4-45bae5b19cfd",
   "display_id": 1273,
   "title": "Divergence #1249: index_fill rejects negative indices; upstream wraps",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-25T23:55:20.005136268Z",
-  "updated_at": "2026-05-25T23:55:21.300525439Z",
+  "updated_at": "2026-05-26T00:20:10.268649222Z",
+  "closed_at": "2026-05-26T00:20:10.268649222Z",
   "labels": [
     "blocker"
   ]
