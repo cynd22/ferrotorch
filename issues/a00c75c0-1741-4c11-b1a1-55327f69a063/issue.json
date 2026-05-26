@@ -2,11 +2,12 @@
   "uuid": "a00c75c0-1741-4c11-b1a1-55327f69a063",
   "display_id": 1185,
   "title": "GPU dtype parity epic: f16 + integer + bool tensors on CUDA (PyTorch parity)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-23T08:54:14.700924533Z",
-  "updated_at": "2026-05-23T08:54:15.972483387Z",
+  "updated_at": "2026-05-26T22:05:12.836626839Z",
+  "closed_at": "2026-05-26T22:05:12.836626839Z",
   "labels": [
     "gpu"
   ]
