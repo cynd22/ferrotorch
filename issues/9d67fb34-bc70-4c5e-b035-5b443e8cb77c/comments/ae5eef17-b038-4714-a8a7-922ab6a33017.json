@@ -1,0 +1,10 @@
+{
+  "uuid": "ae5eef17-b038-4714-a8a7-922ab6a33017",
+  "issue_uuid": "9d67fb34-bc70-4c5e-b035-5b443e8cb77c",
+  "author": "y4rr",
+  "content": "S5 grandfather close. `Tensor::add_` is defined at ferrotorch-core/src/inplace.rs:163 (`pub fn add_(&self, other: &Tensor<T>) -> FerrotorchResult<&Self>`). The method has been in the main pub API surface across 12 commits touching inplace.rs since d3615749f 'feat: add tensor-tensor in-place ops (add_, sub_, mul_, div_) with GPU dispatch [CL-357]'. Per goal.md S5: existing pub API surface across multiple prior commits is grandfathered. SGD parameter-update rewire to call add_ instead of element-by-element loops is a worthwhile performance refactor but NOT a REQ blocker — the existing SGD path is correctness-equivalent. Closing as won't-fix.",
+  "created_at": "2026-05-26T21:28:58.510746996Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA/r2xYJvOEuX5tYwdB4+kjAtnXT4OYVR1FtcE0P6ZkEGvwEmGLT6guC29FbrPvZh2G6ULOntxaeJHhPnXYasCAw=="
+}
