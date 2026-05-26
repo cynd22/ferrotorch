@@ -1,0 +1,10 @@
+{
+  "uuid": "8cb5ea1a-204c-4646-9ea2-00c8461833d3",
+  "display_id": 1350,
+  "title": "Wire ferrotorch-cubecl::quant dequantize_q* + apply_token_mask_to_gpu into ferrotorch-llama GGUF GPU path",
+  "status": "open",
+  "priority": "medium",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T05:42:49.849429289Z",
+  "updated_at": "2026-05-26T05:42:49.849429289Z"
+}
