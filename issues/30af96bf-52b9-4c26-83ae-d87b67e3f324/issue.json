@@ -2,11 +2,12 @@
   "uuid": "30af96bf-52b9-4c26-83ae-d87b67e3f324",
   "display_id": 1477,
   "title": "Translate ferrotorch-graph + jit-script (5 files combined)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T09:24:09.279801996Z",
-  "updated_at": "2026-05-26T09:24:11.048528036Z",
+  "updated_at": "2026-05-26T17:03:33.368374114Z",
+  "closed_at": "2026-05-26T17:03:33.368374114Z",
   "labels": [
     "feature"
   ]
