@@ -3,11 +3,12 @@
   "display_id": 1282,
   "title": "Stale cites in .design/ferrotorch-core/inplace.md (27 stale cite(s))",
   "description": "The extended workspace-wide cite-drift audit (`all_design_docs_cites_resolve_at_head`, closes #1279) detected 27 stale cites in `.design/ferrotorch-core/inplace.md` at HEAD. Per goal.md S3 the fix is per-cite refresh OR symbol-anchor conversion.\n\nSurfaced by extended audit landing in commit-closing-#1279.",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T00:45:48.381669626Z",
-  "updated_at": "2026-05-26T00:45:49.988712585Z",
+  "updated_at": "2026-05-26T00:54:15.034617441Z",
+  "closed_at": "2026-05-26T00:54:15.034617441Z",
   "labels": [
     "blocker"
   ]
