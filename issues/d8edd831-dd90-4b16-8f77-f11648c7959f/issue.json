@@ -1,0 +1,10 @@
+{
+  "uuid": "d8edd831-dd90-4b16-8f77-f11648c7959f",
+  "display_id": 1298,
+  "title": "Blocker for transcendental.md REQ-1..5: add parity-sweep runner dispatch arms for exp/log/sin/cos/clamp (currently 0/N passed, N skipped — missing arm in tools/parity-sweep/runner/src/main.rs)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T02:16:28.234547955Z",
+  "updated_at": "2026-05-26T02:16:28.234547955Z"
+}
