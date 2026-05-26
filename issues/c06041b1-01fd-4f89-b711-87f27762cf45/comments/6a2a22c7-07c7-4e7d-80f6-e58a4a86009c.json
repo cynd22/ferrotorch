@@ -1,0 +1,10 @@
+{
+  "uuid": "6a2a22c7-07c7-4e7d-80f6-e58a4a86009c",
+  "issue_uuid": "c06041b1-01fd-4f89-b711-87f27762cf45",
+  "author": "y4rr",
+  "content": "Plan: add einsum + nn.functional.scaled_dot_product_attention dispatch arms to tools/parity-sweep/runner/src/main.rs. einsum decodes op_db's [List[Tensor], equation: str] envelope and routes through ferrotorch_core::einsum::einsum_differentiable with legitimate-skip pathways for parser-narrower equations (ellipsis/uppercase/whitespace) and >2-operand cases. SDPA decodes [q, k, v] + {is_causal, dropout_p, attn_mask?} and routes through ferrotorch_nn::functional::scaled_dot_product_attention with legitimate-skip pathways for dropout>0, attn_mask present, 4-D multi-head inputs, and is_causal+N_q!=N_k. No oracle.py changes needed (both ops in op_db). Cargo.toml expanded to add tools/parity-sweep/runner to workspace.members (5th file — required to invoke gauntlet).",
+  "created_at": "2026-05-26T17:14:14.451960211Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA3Z7v7OQE7sYeMOhXhaZm+4ZGCJAeNmQ7qW9oTPupicOB1AkW9DrqfZ4JInNQfcf/8YoGVYyRpt7V4bCMvRUUCg=="
+}
