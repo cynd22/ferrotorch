@@ -1,0 +1,10 @@
+{
+  "uuid": "d6b37b71-8d66-49bc-a201-2a77c467437e",
+  "display_id": 1454,
+  "title": "Deterministic-init plumbing: thread an explicit ferrotorch::Generator into init helpers instead of system-time xorshift seeding (init.rs)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T08:38:57.927615806Z",
+  "updated_at": "2026-05-26T08:38:57.927615806Z"
+}
