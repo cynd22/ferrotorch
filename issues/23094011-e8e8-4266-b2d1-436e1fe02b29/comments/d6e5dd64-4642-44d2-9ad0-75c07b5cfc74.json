@@ -1,0 +1,10 @@
+{
+  "uuid": "d6e5dd64-4642-44d2-9ad0-75c07b5cfc74",
+  "issue_uuid": "23094011-e8e8-4266-b2d1-436e1fe02b29",
+  "author": "y4rr",
+  "content": "Plan: Option A — route both broadcast_matmul (ops/linalg.rs ~141-156) and bmm CPU fallback (grad_fns/linalg.rs ~1752-1771) through the existing mm_raw workhorse in ops/linalg.rs (which already uses faer GEMM for max_dim > 128 and a direct cache-friendly ikj loop with bf16-f32-accumulator otherwise). faer is already a direct ferrotorch-core dep (Cargo.toml line 51); gemm-f32 is a transitive dep through faer. No new dep needed. Per-batch we'll call mm_raw(a_slice, b_slice, m, k, n) and copy_from_slice into the pre-allocated result. After fix: wire matmul + linalg.matmul runner arms in tools/parity-sweep/runner/src/main.rs and re-promote REQ-3/REQ-4 to SHIPPED in .design/ferrotorch-core/grad_fns/linalg.md.",
+  "created_at": "2026-05-26T04:40:45.907833159Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAna9RdW44zFHL0wAszbuhghURwZPE87zbhm/V/dZx4Q3lzGZ+mSVfmtkUw4llv03gklzZa8nDWvI+yrj5BSSDDA=="
+}
