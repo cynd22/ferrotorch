@@ -2,11 +2,12 @@
   "uuid": "da792b14-9c64-43f2-ac17-de82ef53f1db",
   "display_id": 1513,
   "title": "Blocker for REQ-5 of random_crop: needs padding/pad_if_needed/fill/padding_mode",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T10:37:02.263959855Z",
-  "updated_at": "2026-05-26T10:37:03.906909338Z",
+  "updated_at": "2026-05-26T21:25:43.568344779Z",
+  "closed_at": "2026-05-26T21:25:43.568344779Z",
   "labels": [
     "blocker"
   ]
