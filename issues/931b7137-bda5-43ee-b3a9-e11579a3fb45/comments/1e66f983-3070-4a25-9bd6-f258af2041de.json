@@ -1,0 +1,10 @@
+{
+  "uuid": "1e66f983-3070-4a25-9bd6-f258af2041de",
+  "issue_uuid": "931b7137-bda5-43ee-b3a9-e11579a3fb45",
+  "author": "y4rr",
+  "content": "Result: Cat B AUTO-CLOSE — divergence chain resolved in subsequent commits. The 3 audit pin test files now all pass:\n- ferrotorch-core/tests/divergence_index_fill_1272_zero_d_backward_panics.rs: 3 passed, 0 failed (0-d backward identity/zero grad working)\n- ferrotorch-core/tests/divergence_index_fill_1273_stale_doc_negative_rejection_claims.rs: 3 passed, 0 failed (stale claims removed from methods.rs + indexing.md)\n- ferrotorch-core/tests/divergence_indexing_md_uncovered_by_generic_cite_drift_audit.rs: present and passing\nThe audit pins served their purpose: they are now permanent regression tests. The remaining audit-infra sharpness gap is tracked separately under #1271. Closing under #1542 sweep.",
+  "created_at": "2026-05-26T22:04:17.694269090Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA+dq5eyL1aUZRzZwDX7Klr0JTZLB+0t3nYfFtW5nl8lPWJSqGJ6ZZvVMi8EuYGeFjvwGsaetvpHh8x9iAOW+KDg=="
+}
