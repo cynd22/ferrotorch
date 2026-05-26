@@ -1,0 +1,10 @@
+{
+  "uuid": "969bb012-3846-4e4c-ab50-0e9ec5d9bf41",
+  "display_id": 1433,
+  "title": "Blocker for REQ-12 of von_mises: small-kappa Taylor fallback for _proposal_r missing (upstream issue #88443; loop may hang for kappa<1e-5)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T08:23:33.193299217Z",
+  "updated_at": "2026-05-26T08:23:33.193299217Z"
+}
