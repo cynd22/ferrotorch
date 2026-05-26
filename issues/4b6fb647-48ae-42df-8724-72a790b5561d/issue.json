@@ -2,11 +2,12 @@
   "uuid": "4b6fb647-48ae-42df-8724-72a790b5561d",
   "display_id": 1292,
   "title": "Author .design/ferrotorch-core/grad_fns/reduction.md (23 ops, ReduceOps.cpp, 1717 LOC)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T02:11:22.475184422Z",
-  "updated_at": "2026-05-26T02:11:23.847482322Z",
+  "updated_at": "2026-05-26T02:25:26.871375221Z",
+  "closed_at": "2026-05-26T02:25:26.871375221Z",
   "labels": [
     "feature"
   ]
