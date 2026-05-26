@@ -3,11 +3,12 @@
   "display_id": 1280,
   "title": "Stale cites in .design/ferrotorch-core/grad_fns/indexing.md (63 stale cite(s))",
   "description": "The extended workspace-wide cite-drift audit (test `all_design_docs_cites_resolve_at_head` in `ferrotorch-core/tests/divergence_cite_drift_generic.rs`, closes #1279) detected 63 stale cites in `.design/ferrotorch-core/grad_fns/indexing.md` at HEAD.\n\nThese are line-number cites in the design doc that no longer point at the symbol they claim. Per goal.md S3, design-doc cites must use symbol anchors, not line numbers. The fix is per-cite refresh OR conversion to symbol-anchor form.\n\nThis blocker subsumes the prior #1274 cycle (manual cite refresh after each line shift): with the generic audit now scanning indexing.md the durable contract is in place, but the EXISTING stale cites still need to be cleared.\n\nSurfaced by extended audit landing in commit-closing-#1279.",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T00:45:29.948555548Z",
-  "updated_at": "2026-05-26T00:45:31.243866932Z",
+  "updated_at": "2026-05-26T01:03:54.859847915Z",
+  "closed_at": "2026-05-26T01:03:54.859847915Z",
   "labels": [
     "blocker"
   ]
