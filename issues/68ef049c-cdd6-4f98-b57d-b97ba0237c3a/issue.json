@@ -1,0 +1,10 @@
+{
+  "uuid": "68ef049c-cdd6-4f98-b57d-b97ba0237c3a",
+  "display_id": 1469,
+  "title": "Blocker for REQ of lbfgs.md: ferrotorch L-BFGS only supports a single ParamGroup-level lr; PyTorch L-BFGS has per-group lr and step_t supporting partial-iteration semantics. Also: 'Strong Wolfe' line_search variant exists but the step() method REJECTS line_search via FerrotorchError::InvalidArgument requiring step_with_closure — upstream uses .step(closure) uniformly",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T09:08:25.079845357Z",
+  "updated_at": "2026-05-26T09:08:25.079845357Z"
+}
