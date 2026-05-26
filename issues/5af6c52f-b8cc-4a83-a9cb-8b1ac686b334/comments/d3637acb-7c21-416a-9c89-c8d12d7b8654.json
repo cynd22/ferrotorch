@@ -1,0 +1,10 @@
+{
+  "uuid": "d3637acb-7c21-416a-9c89-c8d12d7b8654",
+  "issue_uuid": "5af6c52f-b8cc-4a83-a9cb-8b1ac686b334",
+  "author": "y4rr",
+  "content": "Refresh 2026-05-26 under #1542: still open. Tensor::clamp_ at inplace.rs:411 still requires both min and max (no Option support, no NaN-bound handling). Real divergence vs torch's clamp_(min=None, max=None) tri-state dispatch. Cat D: needs Option<T> signature + dispatch logic + NaN special case + non-test consumer (gradient clipping). Out of scope for closeout sweep — leaving open.",
+  "created_at": "2026-05-26T22:06:26.984473142Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAvnasYhHREqQovDVr6OfvY4mUIKqWXca8dpyhSnz4qU1Y6Pj2BmfyQB6m3bu6nEthUcEpcwocCh5oSgs3SyRyDw=="
+}
