@@ -1,0 +1,10 @@
+{
+  "uuid": "5a847deb-4036-4600-8449-adf24a2ef5e9",
+  "issue_uuid": "94e0d25d-7355-49da-8356-584576ec007f",
+  "author": "y4rr",
+  "content": "Result: Cat A AUTO-CLOSE — historical-record observation already resolved at issue creation. Per .design/ferrotorch-core/grad_fns/arithmetic.md:902, REQ-1 (add, add_scaled, add_out, add_scaled_out) is SHIPPED with current evidence: impl add at arithmetic.rs:376, add_scaled at :733, add_out at :640, add_scaled_out at :667; non-test consumer methods.rs:14 Tensor::add_t + inplace.rs:167 Tensor::add_scaled_. The original observation (REQ-1 was prematurely marked SHIPPED 10 days before the functions landed) was explicitly noted at file as 'No active fix required' — historical only. Doc-author scrutiny on premature SHIPPED claims continues under R-DOC-3 / R-DEFER-1 enforcement workspace-wide. Closing under #1542 sweep.",
+  "created_at": "2026-05-26T22:04:07.194376470Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA3kgFtnJBoRVTeuWFaibt1LjGpZTDUX5M7AayPGTSOFq4/jUBqd+42dPYlU3SNfcT/FQ3hlAEXV96j+ge7S+ABw=="
+}
