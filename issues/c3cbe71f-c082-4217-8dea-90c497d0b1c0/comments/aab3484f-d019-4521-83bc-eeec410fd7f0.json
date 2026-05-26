@@ -1,0 +1,10 @@
+{
+  "uuid": "aab3484f-d019-4521-83bc-eeec410fd7f0",
+  "issue_uuid": "c3cbe71f-c082-4217-8dea-90c497d0b1c0",
+  "author": "y4rr",
+  "content": "Reopening forensic: the prior close (#1540 GNU OpenMP fix) did NOT eliminate the 5-11 ULP drift. Root cause forensically pinned in #1541: ferrotorch's mm_raw_mkl_f32 issues sgemm_('N','N', ...) with B-then-A operand swap (row-major-as-col-major idiom), while torch's addmm_impl_cpu_ issues sgemm_('T','T', ...) with no swap (preserves row-major operand order, transposes via Fortran flags). MKL selects DIFFERENT internal kernels for the two argument shapes — the (T,T) form lands on the K-threaded dot kernel, the (N,N) form lands on the serial small-matrix kernel. The two compute the same dot product in different summation orders. Failing tests at ferrotorch-core/tests/divergence_mkl_torch_dispatch_audit.rs.",
+  "created_at": "2026-05-26T16:25:39.194000335Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAnZZ/55e5t+Fga+r9MioN+wtF+E20sECmZnHlCS9RapyRiXaE5hVCUHhey0n6P8YFiT72iMr7Qfn+rP864GXiAA=="
+}
