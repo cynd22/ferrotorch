@@ -1,0 +1,10 @@
+{
+  "uuid": "9ee4835a-4127-45f8-bd86-2f41deb18b15",
+  "issue_uuid": "bd129af8-6003-40f7-a244-87a87f824e2e",
+  "author": "y4rr",
+  "content": "Closed by bb4e5013a. Swept all 3 stale claims:\n\n1. ferrotorch-core/src/methods.rs Tensor::index_fill_t rustdoc: 'Negative index values are rejected (R-DEV-1 narrower contract...)' -> describes wrap+0-d-accept with upstream IndexKernel.cpp:224-229 + TensorAdvancedIndexing.cpp:1917 cites.\n\n2. .design/ferrotorch-core/grad_fns/indexing.md REQ-8 prose: 'Negative index values rejected (ferrotorch narrower contract...)' -> describes wrap+0-d-accept with symbol-anchor citations to grad_fns/indexing.rs::index_fill.\n\n3. .design/ferrotorch-core/grad_fns/indexing.md parity-contract row: 'ferrotorch rejects (narrower contract...)' + '0-d ... ferrotorch rejects (#1256 narrower-contract gap)' -> wrap + 0-d accept; #1256 reference dropped (no longer a gap).\n\nPinned tests divergence_index_fill_1273_stale_doc_negative_rejection_claims (all 3): FAIL->PASS.\nPrior 4 pinned divergence_index_fill_1249_* tests + divergence_cite_drift_generic: still PASS.\ncargo test -p ferrotorch-core --lib: 1413 passed.\ncargo clippy -p ferrotorch-core --lib --all-features -- -D warnings: PASS.\nParity smoke index_fill (seeds=8): 32/48 passed (16 skipped, 0 failed) -- grep count = 1.\n\nSpillover (separate blocker needed, NOT fixed here per single-file scope): divergence_index_fill_1272_zero_d_backward_panics.rs:55 has a compile error (Arc<dyn GradFn<f32>> doesn't satisfy GradFn bound for the GradFn::name() call). Introduced in 5b2f6c58f.",
+  "created_at": "2026-05-26T00:38:41.132538936Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAf5fSsd9WpLJNS/uN9tvZ2lzLGJ3CRz3+lFybkg4buN0PW/HtXQwEm9dZiXy9pM5ZpINOZji90oVLo9mB9OWSBw=="
+}
