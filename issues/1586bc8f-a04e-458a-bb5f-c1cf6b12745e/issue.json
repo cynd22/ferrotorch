@@ -1,0 +1,11 @@
+{
+  "uuid": "1586bc8f-a04e-458a-bb5f-c1cf6b12745e",
+  "display_id": 1283,
+  "title": "Stale cites in .design/ferrotorch-core/ops/cumulative.md (24 stale cite(s))",
+  "description": "The extended workspace-wide cite-drift audit (`all_design_docs_cites_resolve_at_head`, closes #1279) detected 24 stale cites in `.design/ferrotorch-core/ops/cumulative.md` at HEAD.\n\nIncludes out-of-range cites (`ops/cumulative.rs:815` against 461-line file), unresolvable paths (`runner/src/main.rs:...` — should be `tools/parity-sweep/runner/src/main.rs`), and symbol-hint mismatches.\n\nSurfaced by extended audit landing in commit-closing-#1279.",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T00:45:57.979863379Z",
+  "updated_at": "2026-05-26T00:45:57.979863379Z"
+}
