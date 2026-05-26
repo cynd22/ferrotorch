@@ -2,11 +2,12 @@
   "uuid": "63568fbe-4c04-48ba-8262-9e63f442778e",
   "display_id": 1361,
   "title": "Divergence: bf16.md REQ-7 SHIPPED claim — gpu_embedding_gather_bf16_to_f32 has ZERO production consumers",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T06:38:02.105534786Z",
-  "updated_at": "2026-05-26T06:38:03.499761247Z",
+  "updated_at": "2026-05-26T07:00:16.286759305Z",
+  "closed_at": "2026-05-26T07:00:16.286759305Z",
   "labels": [
     "blocker"
   ]
