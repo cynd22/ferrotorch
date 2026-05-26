@@ -1,0 +1,10 @@
+{
+  "uuid": "7cea35fe-40e1-48d8-9876-0b2d66959c31",
+  "issue_uuid": "0e22f8df-4511-4723-8523-1abf4ff5ce68",
+  "author": "y4rr",
+  "content": "Result: commit 2bf142f6d backfills //! REQ status tables across all 33 ferrotorch-gpu source files (refs #1346, mirror of 2fa9c68b1 shape for cubecl).\n\n33 files modified (//! doc-comment only, zero Rust code changes):\n261 REQ rows total / 558 LOC inserted / 0 deletions.\n\nREQ STATUS MOVES: none. This commit mirrors the design-doc REQ tables into source-file synopses; NOT-STARTED rows preserve the prereq blocker references (#1355 for graph.rs REQ-3..7,9; #1356/#1357 for group_norm.rs REQ-1,5). All other rows are SHIPPED with non-test production consumer cites preserved from the design docs.\n\nCITE FORMAT: symbol anchors per goal.md S3 — every target-side cite is `pub fn name in file.rs` or similar symbol-anchor form, never `file.rs:<N>`. Upstream PyTorch cites remain file:line per R-CITE-2.\n\nGAUNTLET:\n- cargo check -p ferrotorch-gpu: PASS (1.32s)\n- cargo clippy -p ferrotorch-gpu --all-targets -- -D warnings: PASS\n- cargo test -p ferrotorch-gpu --lib: 321 passed, 0 failed\n- cargo fmt -p ferrotorch-gpu --check: passes for the 33 src files; one pre-existing fmt drift in tests/divergence_bf16_req7_embedding_gather_to_f32.rs is in an unmodified file, grandfathered per R-VERIFY-2 / S8\n- cite-drift ferrotorch-gpu: //! tables live in .rs files; cite-drift scanner walks .design/**/*.md only, so my edits cannot regress the count\n\nferrotorch-gpu portion of #1346 is now DONE per goal.md's grep-l \"## REQ status\" check — all 33 routed source files carry the synopsis table. parity_ops=[] for every gpu route, so S5 grandfather rule applies.",
+  "created_at": "2026-05-26T06:52:43.215752107Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA/5Pc4WfwMou1kZIhtu6FOtrH6koKi8KL5yJeJdhrn4YgBxmljPFvcc/SPViSN+X4ROLWwupMTFgz5EqWJsj1Bw=="
+}
