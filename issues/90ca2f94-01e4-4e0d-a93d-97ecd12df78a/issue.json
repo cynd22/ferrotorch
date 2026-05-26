@@ -2,11 +2,12 @@
   "uuid": "90ca2f94-01e4-4e0d-a93d-97ecd12df78a",
   "display_id": 1340,
   "title": "Umbrella: wire parity-sweep runner arms for grad_fns/shape.rs ops (36 ops; only 2 arms exist: transpose+expand; rest produce 0/N passed N skipped)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T02:39:20.384309617Z",
-  "updated_at": "2026-05-26T02:39:21.783117089Z",
+  "updated_at": "2026-05-26T04:21:18.420270034Z",
+  "closed_at": "2026-05-26T04:21:18.420270034Z",
   "labels": [
     "blocker"
   ]
