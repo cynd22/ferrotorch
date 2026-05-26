@@ -2,11 +2,12 @@
   "uuid": "24cdb514-df4e-4317-a66d-edad50954d92",
   "display_id": 1341,
   "title": "Blocker for REQ-19/20/21/22 of activation.md: threshold/rrelu/celu/softmin lack impl in ferrotorch-core/src/grad_fns/activation.rs (threshold + celu + rrelu live in ferrotorch-nn/src/activation.rs as Module wrappers without GradFn; softmin lives in ferrotorch-nn/src/functional.rs as a softmax composition). Need fused-GradFn ports into grad_fns/activation.rs per Activation.cpp:540 (celu), Activation.cpp:688 (threshold), Activation.cpp:633 (rrelu_with_noise_cpu), torch/nn/functional.py:2095 (softmin).",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T02:39:39.378222241Z",
-  "updated_at": "2026-05-26T02:39:40.725326357Z",
+  "updated_at": "2026-05-26T03:57:48.448628433Z",
+  "closed_at": "2026-05-26T03:57:48.448628433Z",
   "labels": [
     "blocker"
   ]
