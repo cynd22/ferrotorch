@@ -1,0 +1,10 @@
+{
+  "uuid": "d978b6fb-6d7e-479c-936b-74c1e5d632bd",
+  "issue_uuid": "c3cbe71f-c082-4217-8dea-90c497d0b1c0",
+  "author": "y4rr",
+  "content": "Result: COMBINED FIX LANDED in commit 220fb228f. Two-part fix in ferrotorch-core/src/ops/linalg.rs: (1) dispatch-shape conditional for m=1||n=1 mirroring torch's sgemm_(T,T,m,n,k,A,lda=k,B,ldb=n,C,ldc=m); (2) .init_array thread-count alignment to physical cores via /proc/cpuinfo. All 6 critic probes, 3 forensic audit tests, 5 original audit tests, and 1436 lib tests pass byte-exact with --features mkl. Clippy + fmt clean.",
+  "created_at": "2026-05-26T16:54:08.303038345Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAm5kGMQdahE5sOcaLm+xx4L7FfFEZ15qbMOK/KDkyT1md7hAM7l4ZGLN4LsHuKHdlj+Gh1IWQlbhkQT9nEYjcCw=="
+}
