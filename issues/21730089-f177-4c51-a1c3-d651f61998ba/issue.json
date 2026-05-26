@@ -1,0 +1,10 @@
+{
+  "uuid": "21730089-f177-4c51-a1c3-d651f61998ba",
+  "display_id": 1412,
+  "title": "Blocker for REQ-12 of dirichlet: needs N-D batched concentration + expand + arg_constraints + support + mode + validate_args",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T08:19:17.522135053Z",
+  "updated_at": "2026-05-26T08:19:17.522135053Z"
+}
