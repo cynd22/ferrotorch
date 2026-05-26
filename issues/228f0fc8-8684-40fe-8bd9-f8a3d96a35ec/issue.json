@@ -1,0 +1,10 @@
+{
+  "uuid": "228f0fc8-8684-40fe-8bd9-f8a3d96a35ec",
+  "display_id": 1400,
+  "title": "Blocker for REQ-11 of cauchy: needs expand + arg_constraints + support + validate_args + scalar-broadcast ctor",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T08:17:58.946604769Z",
+  "updated_at": "2026-05-26T08:17:58.946604769Z"
+}
