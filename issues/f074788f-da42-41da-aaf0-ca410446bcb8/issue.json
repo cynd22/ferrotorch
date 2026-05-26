@@ -1,0 +1,10 @@
+{
+  "uuid": "f074788f-da42-41da-aaf0-ca410446bcb8",
+  "display_id": 1288,
+  "title": "Builder dispatch #1287: fix 3 indexing divergences (A index_add over-permissive 0-d, B index_copy regression from over-strict helper, C scatter_reduce non-sum autograd chain broken)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T02:10:43.612479490Z",
+  "updated_at": "2026-05-26T02:10:43.612479490Z"
+}
