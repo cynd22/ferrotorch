@@ -2,11 +2,12 @@
   "uuid": "80f2a368-fa96-4ed7-b2d1-c34be9e93160",
   "display_id": 1499,
   "title": "Blocker for REQ-6 of ferrotorch-train/learner.md: load_checkpoint needs out-of-tree production caller (resume training)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T09:55:56.327143382Z",
-  "updated_at": "2026-05-26T09:55:57.786860381Z",
+  "updated_at": "2026-05-26T19:05:09.205871830Z",
+  "closed_at": "2026-05-26T19:05:09.205871830Z",
   "labels": [
     "blocker"
   ]
