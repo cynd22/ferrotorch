@@ -1,0 +1,10 @@
+{
+  "uuid": "dc292a29-bd53-4e78-9251-d7dbeb41dfae",
+  "issue_uuid": "c3cbe71f-c082-4217-8dea-90c497d0b1c0",
+  "author": "y4rr",
+  "content": "Plan: replace intel-mkl-src (vendored static MKL 2020.1) + cblas-sys with system MKL 2024.2 dynamic link (Path X) + raw Fortran sgemm_/dgemm_ extern. Mirror torch's row-major→col-major dispatch shape exactly: mm_raw → sgemm_('N','N',n,m,k,B,n,A,k,...,C,n); mm_raw_bt → sgemm_('T','N',n,m,k,B,k,A,k,...,C,n); mm_raw_at → sgemm_('N','T',n,m,k,B,n,A,m,...,C,n). With identical MKL version + identical dispatch shape vs torch, CBWR forcing is no longer needed — torch on Linux NEVER calls cblas_sgemm, so cblas_sgemm wrapper's micro-kernel selection difference vs Fortran sgemm_ was the source of bmm/matmul 1-5 ULP drift in the prior dispatch. Tighten parity-sweep tolerance for matmul-family under MKL_ENABLED to (1e-7, 1e-7); unpin the 3 ignored audit probes; invert CBWR probe to confirm CBWR removed. Manifest: 7 files. Closes #1538.",
+  "created_at": "2026-05-26T15:07:38.024381299Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAXCbRX0ehheYHWbJe8fCkLOMsTzPO/GQC/2mqGQBuvwFK5ke2L/Cx7jtkrqfyXDfzTTi0z8NFHRXKyaHYtKueBA=="
+}
