@@ -1,0 +1,10 @@
+{
+  "uuid": "59d7396a-0010-4a07-ad9e-8ff03cb086c2",
+  "issue_uuid": "80f2a368-fa96-4ed7-b2d1-c34be9e93160",
+  "author": "y4rr",
+  "content": "Re-closed by commit 1d449ec305. The audit probe audit_1499_load_checkpoint_restores_epoch_and_step now passes — load_checkpoint restores epoch=1 after fit-1-epoch (was 0). The earlier closure of #1499 missed the off-by-one in the save side; this commit fixes it.",
+  "created_at": "2026-05-26T19:04:51.890493231Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAJdlFcfdaANXoNue/3B2O8MHctBjltwtI5SB8K0FSwEq7k1DLN/GsdOuwf4NNlP11TPHsppBEHYJZTPSnKYkZAg=="
+}
