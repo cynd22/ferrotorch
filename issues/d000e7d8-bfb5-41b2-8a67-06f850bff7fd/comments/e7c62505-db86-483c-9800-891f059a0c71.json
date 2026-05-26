@@ -1,0 +1,10 @@
+{
+  "uuid": "e7c62505-db86-483c-9800-891f059a0c71",
+  "issue_uuid": "d000e7d8-bfb5-41b2-8a67-06f850bff7fd",
+  "author": "y4rr",
+  "content": "Plan: demote blas REQ-8 (gpu_matmul_f32_into / gpu_bmm_f32_into) SHIPPED → NOT-STARTED in both .design/ferrotorch-gpu/blas.md and ferrotorch-gpu/src/blas.rs //! REQ table; add #[ignore = \"vocab-only divergence; tracking #1360\"] to both tests in ferrotorch-gpu/tests/divergence_blas_req8_into_consumers.rs. Vocab is grandfathered (existing pub API per S5) — REQ status now honestly reflects ZERO production consumers.",
+  "created_at": "2026-05-26T06:59:06.411387036Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAPxOKIBtLRB3HaczHcWXUXeGo3thnvXMmATQAvKz1U7o14LF+p7MX89kPTk6UCLNI/sDjgD9zfGPFc4Xm0tbiDw=="
+}
