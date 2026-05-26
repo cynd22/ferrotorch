@@ -1,0 +1,10 @@
+{
+  "uuid": "5b82d4ec-8fd0-4249-9de5-e17667742b9c",
+  "issue_uuid": "ec500b17-594c-4ec1-b850-87096f128e5c",
+  "author": "y4rr",
+  "content": "Result: stale cite issue auto-resolved by commit 8a35a3aae 'fix: upgrade stale line-number cites to symbol anchors in indexing.md (closes #1274)'. Verification at HEAD 220fb228f0: pin test ferrotorch-core/tests/divergence_index_fill_1249_stale_cites.rs::req8_indexing_md_cites_resolve_to_named_symbols PASSES — stale substrings 'indexing.rs:1471', 'indexing.rs:1383', 'methods.rs:614' are absent from .design/ferrotorch-core/grad_fns/indexing.md. Symbol anchors now used per goal.md S3.",
+  "created_at": "2026-05-26T17:04:45.347223258Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAJcQ9u+whg2Mj7kDy7ejennwkqlWBEdHASByI08fLeOHcyIYptlPIJLfawFfz2BUKlJVOeesS5TjzH1gRKAPcBg=="
+}
