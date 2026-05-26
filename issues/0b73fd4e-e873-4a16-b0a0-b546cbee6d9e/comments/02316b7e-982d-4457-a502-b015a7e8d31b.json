@@ -1,0 +1,10 @@
+{
+  "uuid": "02316b7e-982d-4457-a502-b015a7e8d31b",
+  "issue_uuid": "0b73fd4e-e873-4a16-b0a0-b546cbee6d9e",
+  "author": "y4rr",
+  "content": "Authored 11 design docs for ferrotorch-gpu misc cluster (2353 lines markdown).\n\nDocs delivered (11/11):\n- kernels.md 398L (20 REQs, 20 SHIPPED) — giant 27.7K LOC source, documented by op category\n- backend_impl.md 294L (8 REQs, 8 SHIPPED) — 7.5K LOC GpuBackend trait impl\n- tensor_bridge.md 260L (7 REQs, 7 SHIPPED) — GpuTensor + ferrotorch-distributed consumer\n- rng.md 219L (7 REQs, 7 SHIPPED) — Philox 4x32-10 + per-device manager\n- graph.md 211L (9 REQs, 3 SHIPPED, 6 NOT-STARTED) — CUDA graph capture, no prod consumer\n- masked_kernels.md 176L (7 REQs, 7 SHIPPED) — masked_fill/where/select/scatter\n- module_cache.md 173L (5 REQs, 5 SHIPPED) — 160+ PTX-load consumer sites\n- gather_int.md 164L (5 REQs, 5 SHIPPED) — index_select/gather with integer indices\n- reduce_arg.md 153L (5 REQs, 5 SHIPPED) — argmax/argmin × 6 dtypes\n- roll.md 153L (5 REQs, 5 SHIPPED) — single-axis roll PTX\n- group_norm.md 152L (5 REQs, 3 SHIPPED, 2 NOT-STARTED) — kernel built but unwired\n\nTotals: 83 REQs across 11 docs — 75 SHIPPED, 8 NOT-STARTED.\n\nBlockers filed (3): #1356 (group_norm trait), #1357 (group_norm consumer in ferrotorch-nn), #1358 (CUDA graph production consumer). All 8 NOT-STARTED REQs reference one of these by #-number.\n\nRoutes: all 11 already existed in tooling/translate-routes.toml with parity_ops = [] (S5).\n\nHonest underclaim: least confident SHIPPED is kernels.md REQ-17 (fused Adam / fused GRU) — documented existence via section-header grep but did not independently verify the ferrotorch-optim → GpuBackend::fused_adam_step end-to-end consumer chain. A critic should re-check.",
+  "created_at": "2026-05-26T06:23:15.140049833Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAMmy80/JAuCHhUqBAd1vu9r5Ro0ewFLxAdIeBg+B17o/+yVe0Pr0NtPPBwSi7MJMcpLTFr222ngJn+2r9YJ7fBg=="
+}
