@@ -1,0 +1,10 @@
+{
+  "uuid": "8970ff58-5f41-4b45-8072-350efb10f9f8",
+  "display_id": 1393,
+  "title": "Blocker for REQ-10 of multivariate_normal: needs covariance_matrix and precision_matrix lazy property accessors",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T08:16:14.747964548Z",
+  "updated_at": "2026-05-26T08:16:14.747964548Z"
+}
