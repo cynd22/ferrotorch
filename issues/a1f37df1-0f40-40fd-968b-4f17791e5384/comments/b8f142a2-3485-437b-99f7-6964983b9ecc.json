@@ -1,0 +1,10 @@
+{
+  "uuid": "b8f142a2-3485-437b-99f7-6964983b9ecc",
+  "issue_uuid": "a1f37df1-0f40-40fd-968b-4f17791e5384",
+  "author": "y4rr",
+  "content": "Plan: Close GH#25 GPU bf16 3D x 2D matmul precision regression by adding broadcast_bmm_bf16/_f16 trait methods to GpuBackend (default returns NotImplemented), implementing broadcast_bmm_bf16 in CudaBackendImpl (wraps gpu_matmul_bf16_bf16_strided_batched with inline stride-runs since blas.rs is out of manifest), extending the matmul_differentiable broadcast guard at linalg.rs:1626 to route bf16 (and try f16 -> falls back via default-error) through the new trait methods, flipping the bf16 broadcast-bmm REQ in .design/ferrotorch-gpu/blas.md to SHIPPED, and noting the divergence test gates already #[cfg(feature = \"gpu\")] (host has no CUDA). f16 ships as trait-surface only (no underlying kernel; documented in design doc) because gpu_matmul_f16_f16_strided_batched does not exist and adding it would expand the manifest (blas.rs is the 6th file).",
+  "created_at": "2026-05-26T19:02:49.401371438Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA/z92/urRVbVqZ6Aoplbt4JRv45ZqnWkMMtwaNwjiunIzppldcQgbVi2qSlQVC3IbqK2lyPvibe3DZzTu90pBDQ=="
+}
