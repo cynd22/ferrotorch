@@ -1,0 +1,10 @@
+{
+  "uuid": "e4a4d6bf-706d-4062-972c-01f7dfc867a4",
+  "display_id": 1392,
+  "title": "Blocker for REQ-10 of multinomial: needs logits parameterisation alongside probs",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T08:14:51.439393061Z",
+  "updated_at": "2026-05-26T08:14:51.439393061Z"
+}
