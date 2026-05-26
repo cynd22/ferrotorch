@@ -1,0 +1,10 @@
+{
+  "uuid": "7054f448-d471-465d-bd91-d024c47f896f",
+  "issue_uuid": "a84155bc-b9d7-4deb-80b3-f2d645001efb",
+  "author": "y4rr",
+  "content": "Plan: S1-batch closure of #1245 #1247 #1248 #1252 #1253 #1254 in one commit. All 6 ops live in TensorAdvancedIndexing.cpp. Add pub fn + Backward struct in grad_fns/indexing.rs, Tensor::*_t consumer in methods.rs, runner dispatch arm. Mirror just-landed index_fill template. scatter_reduce: ReduceMode enum with 4 modes (sum backward only — op_db emits sum-only). masked_scatter: broadcast via shared expand. take/put: flat-index gather/scatter.",
+  "created_at": "2026-05-26T01:27:48.907946537Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAwvZYhAxV4/nuKVN5z6USfAaC23F1n1EZ5aGWHC+jmls6VhD3C1y0G/0EZ5oxElgVepJ2ExApBzvZvYYnMQ4QDQ=="
+}
