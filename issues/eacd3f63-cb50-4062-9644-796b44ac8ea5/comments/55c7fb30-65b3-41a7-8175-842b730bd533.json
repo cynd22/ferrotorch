@@ -1,0 +1,10 @@
+{
+  "uuid": "55c7fb30-65b3-41a7-8175-842b730bd533",
+  "issue_uuid": "eacd3f63-cb50-4062-9644-796b44ac8ea5",
+  "author": "y4rr",
+  "content": "Plan: parity-sweep runner arms for loss/norm/pooling/rnn-cell families + LRN kernel fix. 4 blockers closed (#1444 loss, #1447 norm including LRN window-width off-by-one for even size, #1456 rnn cells, #1458 pooling including avg_pool3d kwargs-decode fix). #1457 rnn_utils + #1441 LAYERS umbrella stay open (no arms for pack/pad ops). Critic-audited via ae7f4d606 (50+ arms verified runtime); fixer a4720fa fixed 2 concrete bugs.",
+  "created_at": "2026-05-26T21:24:01.293412732Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA12QCl0BBdGHW07fJuVCRviWEBX/AkDf1A7Vr3c+EgpJRNPhBcVR7qfZCHOu+SIyY2ZLE+qiw6Au2sQupk1HWCg=="
+}
