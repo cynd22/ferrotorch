@@ -1,0 +1,10 @@
+{
+  "uuid": "36c4771c-0204-4ba3-acca-de8a80487619",
+  "issue_uuid": "a1f37df1-0f40-40fd-968b-4f17791e5384",
+  "author": "y4rr",
+  "content": "Result: landed. Critic audit confirmed end-to-end wiring (bf16 only; f16 trait-surface-only by design). Runtime verification needs CUDA host.",
+  "created_at": "2026-05-26T19:26:46.975242275Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA4vN9a+ZukQEnlWk6u3TlHlp4jrU44yCHoDXzzh4SU5xisJJjP6EV2ofj7qzZeDYnKjsRADysHnbPn5dHYhziAg=="
+}
