@@ -1,0 +1,10 @@
+{
+  "uuid": "ed9ea26d-213f-48ff-9423-ea4ab3adcfae",
+  "display_id": 1386,
+  "title": "Blocker for REQ-7 of low_rank_multivariate_normal: needs variance override (cov_factor.pow(2).sum(-1) + cov_diag)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T08:11:55.474667391Z",
+  "updated_at": "2026-05-26T08:11:55.474667391Z"
+}
