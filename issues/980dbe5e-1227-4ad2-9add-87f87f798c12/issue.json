@@ -1,0 +1,10 @@
+{
+  "uuid": "980dbe5e-1227-4ad2-9add-87f87f798c12",
+  "display_id": 1391,
+  "title": "Blocker for REQ-9 of multinomial: needs exact entropy via Binomial.enumerate_support + Binomial.log_prob (current is Stirling approx)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T08:14:41.269596440Z",
+  "updated_at": "2026-05-26T08:14:41.269596440Z"
+}
