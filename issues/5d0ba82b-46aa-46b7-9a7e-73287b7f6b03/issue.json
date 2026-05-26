@@ -2,11 +2,12 @@
   "uuid": "5d0ba82b-46aa-46b7-9a7e-73287b7f6b03",
   "display_id": 1222,
   "title": "Blocker for REQ-11 of methods.md: needs non-test production consumer for Tensor::size() and Tensor::dim() PyTorch-compat aliases (all in-tree dim() callers are inside #[cfg(test)] mod tests blocks)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-25T12:07:26.714557783Z",
-  "updated_at": "2026-05-25T12:07:28.091921229Z",
+  "updated_at": "2026-05-26T21:29:47.899175356Z",
+  "closed_at": "2026-05-26T21:29:47.899175356Z",
   "labels": [
     "blocker"
   ]
