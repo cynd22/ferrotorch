@@ -1,0 +1,10 @@
+{
+  "uuid": "89e32e5b-68c9-4127-99d4-da6d81e17ecf",
+  "issue_uuid": "30af96bf-52b9-4c26-83ae-d87b67e3f324",
+  "author": "y4rr",
+  "content": "Result: verified design docs at `.design/ferrotorch-graph/{data,gcn,lib,safetensors_loader}.md` + `.design/ferrotorch-jit-script/lib.md` plus matching `## REQ status` tables in all 5 `//!` blocks. Wave-system completion in commit cce2c97d9 (ferrotorch-graph, ferrotorch-jit-script: backfill ## REQ status synopsis tables). Closing as completed.",
+  "created_at": "2026-05-26T17:03:09.872037585Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAQDifE2MaVKi0L75T6u3P8MrepRsZqIS021Tk4mumhDmDlyaWsnyd7038zGg90WTqSEDf5v6Qf0Ppm+g2yIEFCw=="
+}
