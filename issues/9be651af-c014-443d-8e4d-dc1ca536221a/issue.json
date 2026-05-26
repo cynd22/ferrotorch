@@ -1,0 +1,10 @@
+{
+  "uuid": "9be651af-c014-443d-8e4d-dc1ca536221a",
+  "display_id": 1427,
+  "title": "Blocker for REQ-9 of student_t: needs df gradient in StudentTRsampleBackward (Chi2 reparameterization)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T08:22:09.277512751Z",
+  "updated_at": "2026-05-26T08:22:09.277512751Z"
+}
