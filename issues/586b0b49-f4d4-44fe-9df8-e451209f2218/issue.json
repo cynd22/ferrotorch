@@ -2,11 +2,12 @@
   "uuid": "586b0b49-f4d4-44fe-9df8-e451209f2218",
   "display_id": 1447,
   "title": "Wire parity-sweep runner arms for 5 norm ops (norm.rs translate batch #1439)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T08:36:22.639306756Z",
-  "updated_at": "2026-05-26T08:36:26.967408239Z",
+  "updated_at": "2026-05-26T21:24:18.630106862Z",
+  "closed_at": "2026-05-26T21:24:18.630106862Z",
   "labels": [
     "blocker"
   ]
