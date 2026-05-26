@@ -1,0 +1,10 @@
+{
+  "uuid": "b2abfb68-f80a-4f46-8d5e-b73cf69fb7b0",
+  "issue_uuid": "68ef049c-cdd6-4f98-b57d-b97ba0237c3a",
+  "author": "y4rr",
+  "content": "Plan: closes 5 optim blockers as one cohesive commit. #1469 L-BFGS per-group lr via build_per_element_lr_vec materializing flat per-element lr tensor; #1470 swa AveragedModel::from_module(&dyn Module<T>) walking module.parameters(); #1474 OneCycleLR with_cycle_momentum + step calls optimizer.set_momentum (reuses #1472 trait extension); #1475 MetricScheduler trait + Learner::with_metric_scheduler + Learner::fit drives metric_sched.step per epoch with val_loss; #1476 plateau with_cooldown/with_eps/with_threshold_mode/with_per_group_min_lr all consumed in step. 7 critic observable probes PASS.",
+  "created_at": "2026-05-26T19:27:32.695040886Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAjsUk/ieZH4uvw0WCLuiocB/9cBluFYLBrW+9w5ocLCsfhYN8XZ0J+PZ35obx1LTPFgk/JjQ7w44++Fy8mAV/Bg=="
+}
