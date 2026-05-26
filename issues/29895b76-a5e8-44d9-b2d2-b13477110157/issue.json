@@ -1,0 +1,10 @@
+{
+  "uuid": "29895b76-a5e8-44d9-b2d2-b13477110157",
+  "display_id": 1467,
+  "title": "Blocker for REQ-7 of natural_gradient.md: ferrotorch Kfac (K-FAC) has no PyTorch upstream — Martens & Grosse 2015 is the academic source but K-FAC is not in torch.optim. This module is a R-DEV-7-style ecosystem addition; need a parity oracle that is NOT torch.optim (e.g. nngeometry or KFAC-PyTorch) for the parity-sweep contract OR mark the file as a custom add and exempt from upstream-cite rule",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T09:07:57.547964900Z",
+  "updated_at": "2026-05-26T09:07:57.547964900Z"
+}
