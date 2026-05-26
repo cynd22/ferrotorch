@@ -1,0 +1,10 @@
+{
+  "uuid": "c9f3f29c-b24d-4045-92ca-b01deec438ae",
+  "issue_uuid": "24cdb514-df4e-4317-a66d-edad50954d92",
+  "author": "y4rr",
+  "content": "Result: SHIPPED in 5fbc4488b. 4 fused GradFn impls landed in ferrotorch-core/src/grad_fns/activation.rs: pub fn threshold + ThresholdBackward, pub fn rrelu + RReluBackward (inference path), pub fn celu + CeluBackward, pub fn softmin + SoftminBackward. Same-commit non-test consumers: Tensor::{threshold_t, rrelu_t, celu_t, softmin_t} in ferrotorch-core/src/methods.rs (R-DEFER-1). Live parity-sweep passes for all 4 ops at --seeds 4: threshold:16/16, rrelu:8/20 (12 skip training=true stochastic), celu:12/12, softmin:20/28 (8 skip non-last-axis). Closing.",
+  "created_at": "2026-05-26T03:57:47.086177970Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAIMDcuQyUdlCPzUiInwZlX8l1pXf3bLvjBTYtujywLbU96krKL/qrintvX0Xxr0v4oXlwsZxq3bgat8mBFASTDA=="
+}
