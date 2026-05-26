@@ -2,11 +2,12 @@
   "uuid": "1b36e46a-a813-405d-9b3a-d3cc9d8f682e",
   "display_id": 1458,
   "title": "Blocker for ferrotorch-nn pooling: wire parity-sweep runner arms for 10 pool ops (max/avg/adaptive 1d/2d/3d)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T08:41:06.419751893Z",
-  "updated_at": "2026-05-26T08:41:07.938244995Z",
+  "updated_at": "2026-05-26T21:24:27.054254809Z",
+  "closed_at": "2026-05-26T21:24:27.054254809Z",
   "labels": [
     "blocker"
   ]
