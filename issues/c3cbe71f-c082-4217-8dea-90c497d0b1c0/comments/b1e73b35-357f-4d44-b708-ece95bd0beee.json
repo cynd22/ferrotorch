@@ -1,0 +1,10 @@
+{
+  "uuid": "b1e73b35-357f-4d44-b708-ece95bd0beee",
+  "issue_uuid": "c3cbe71f-c082-4217-8dea-90c497d0b1c0",
+  "author": "y4rr",
+  "content": "Result: shipped MKL Fortran sgemm_/dgemm_ dispatcher port (commit c7d81320d). The dispatcher mirrors torch's exact call shape at aten/src/ATen/native/CPUBlas.cpp:215-247 (raw sgemm_ with operand-swap + dim-swap + lda/ldb-swap). For mm_raw_at: prior cblas_sgemm(transa=CblasTrans, lda=m) → 1-ULP drift at C[2,4]; new sgemm_('N','T', n, m, k, B, n, A, m, ..., C, n) → byte-exact. divergence_mkl_mm_raw_at_direct now PASSES byte-exact (was the release-blocking failing test). build.rs links system MKL 2024.x dynamic (libmkl_rt.so.2 via OUT_DIR symlink + rpath). Dropped intel-mkl-src 2020.1 + cblas-sys deps and CBWR forcing (.init_array setenv + MKL_CBWR_Set(3) OnceLock gate). Parity smoke: mm 24/24, bmm 8/8, matmul 120/120, linalg.matmul 120/120 — all smoke_count=1. Lib tests 1436/1436 pass under both mkl + no-mkl. Honesty: on this host torch links OpenBLAS (numpy.libs) not MKL; thin-1x256 probe stays #[ignore]d with host-dependent rationale (the architectural fix is the same on hosts where torch DOES link MKL).",
+  "created_at": "2026-05-26T15:52:23.969013463Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAH2KzuiAyAFmQZbyNuWW0N0UB10wPFbQNb4l6Wss/c9lWCd/TxBYbWHm+JtmAt6z6SKL3n4YjBRKSpq0VGL0ADA=="
+}
