@@ -1,0 +1,10 @@
+{
+  "uuid": "07f0c581-9243-4b0e-9647-b770c3424b6f",
+  "display_id": 1498,
+  "title": "Blocker for REQ-2 of ferrotorch-train/history.md: new_with_defaults needs external production caller (serialization round-trip)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T09:53:00.449542952Z",
+  "updated_at": "2026-05-26T09:53:00.449542952Z"
+}
