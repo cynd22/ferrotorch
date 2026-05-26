@@ -2,11 +2,12 @@
   "uuid": "8bb442ce-26eb-4e64-8931-e2b347e96fca",
   "display_id": 1301,
   "title": "Blocker for REQ-8 of grad_fns/reduction.md: std/var unimplemented in reduction.rs (ReduceOps.cpp:2085-2179 + derivatives.yaml std_mean, var_mean)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T02:17:04.765292261Z",
-  "updated_at": "2026-05-26T02:17:08.797840633Z",
+  "updated_at": "2026-05-26T03:19:39.328577337Z",
+  "closed_at": "2026-05-26T03:19:39.328577337Z",
   "labels": [
     "blocker"
   ]
