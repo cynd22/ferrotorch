@@ -1,0 +1,10 @@
+{
+  "uuid": "ae816280-5973-418f-9ca4-085580f4cde1",
+  "issue_uuid": "0f24d0d6-4da2-405f-aeef-69a71f814974",
+  "author": "y4rr",
+  "content": "Result: landed; critic probe c587ef002 PASSED.",
+  "created_at": "2026-05-26T21:57:09.518198868Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABANlgCtSuliQlgSH/Cas2zvS5Au12N3l9vH1CW3QubvcUcWv9b1BNpqeZ60Gq1yKw6C3m0o+MiLkXz8/VFgKJgDg=="
+}
