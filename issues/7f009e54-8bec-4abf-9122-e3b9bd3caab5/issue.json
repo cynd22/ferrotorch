@@ -1,0 +1,10 @@
+{
+  "uuid": "7f009e54-8bec-4abf-9122-e3b9bd3caab5",
+  "display_id": 1496,
+  "title": "Blocker for REQ-5 of ferrotorch-train/metric.md: RunningAverage needs production consumer (e.g. ProgressLogger smoother)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T09:50:21.948461091Z",
+  "updated_at": "2026-05-26T09:50:21.948461091Z"
+}
