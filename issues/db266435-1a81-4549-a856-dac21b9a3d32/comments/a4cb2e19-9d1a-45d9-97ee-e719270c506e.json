@@ -1,0 +1,10 @@
+{
+  "uuid": "a4cb2e19-9d1a-45d9-97ee-e719270c506e",
+  "issue_uuid": "db266435-1a81-4549-a856-dac21b9a3d32",
+  "author": "y4rr",
+  "content": "Refresh 2026-05-26 under #1542: still open. Tensor::mul_ at ferrotorch-core/src/inplace.rs:318-356 remains shape-strict (line 320-328 rejects mismatched shapes) — diverges from torch's broadcast_shapes-compatible mul_(other). Real bug. Cat D: needs broadcast support + non-test production consumer (natural target: Adam second-moment update). Out of scope for closeout sweep — leaving open for dedicated builder dispatch.",
+  "created_at": "2026-05-26T22:06:18.672545086Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA91KyrVIPwpq0o9KJsSHKCa6wMCHLlUwvBMjdez6aeHyojFl3loX9Fl1JHmrLf00eNhrP2Nil4hzkdhzjYkRoDQ=="
+}
