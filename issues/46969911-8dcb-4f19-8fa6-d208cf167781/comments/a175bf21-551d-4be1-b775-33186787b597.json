@@ -1,0 +1,10 @@
+{
+  "uuid": "a175bf21-551d-4be1-b775-33186787b597",
+  "issue_uuid": "46969911-8dcb-4f19-8fa6-d208cf167781",
+  "author": "y4rr",
+  "content": "Verification (closeout sweep): design docs exist at `.design/ferrotorch-nn/{linear,conv,padding,embedding,dropout,lora,lazy_linear,lazy_conv,lazy_conv_transpose,lazy_norm}.md` (all 10), BUT none of the 10 `.rs` files contain a `## REQ status` table in their `//!` module-doc block. `grep -c 'REQ status'` returns 0 for every one of: `ferrotorch-nn/src/{linear,conv,padding,embedding,dropout,lora,lazy_linear,lazy_conv,lazy_conv_transpose,lazy_norm}.rs`. Wave-system landed sibling #1439 (commit ee9c4debc backfilled activation/loss/norm/functional/init) but did NOT backfill the LAYERS cluster. Umbrella stays OPEN — needs a builder dispatch to add `## REQ status` synopsis tables to all 10 LAYERS `//!` blocks, citing the existing design-doc REQs and live evidence `file:line`s. Surfacing to orchestrator under #1542.",
+  "created_at": "2026-05-26T17:03:54.861797718Z",
+  "kind": "note",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAOgCq/iMY1j95H7gdm35YAeotQlfihJXU3l5DsTMCUcwV+A6nRK7L0ZP3h0s65LtwdzsY7OlCY7yKeGl0dTzeBA=="
+}
