@@ -1,0 +1,10 @@
+{
+  "uuid": "1a848f5f-3888-4c82-80f8-fc8cfea8c430",
+  "display_id": 1450,
+  "title": "Blocker for REQ-conv-bias-init of conv.md: Conv*d bias init uses zeros, upstream uses U(-sqrt(k),sqrt(k)) with k=groups/(in_channels*prod(kernel_size))",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T08:36:53.011727004Z",
+  "updated_at": "2026-05-26T08:36:53.011727004Z"
+}
