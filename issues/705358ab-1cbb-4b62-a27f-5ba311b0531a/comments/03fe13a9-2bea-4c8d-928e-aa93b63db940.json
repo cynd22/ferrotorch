@@ -1,0 +1,10 @@
+{
+  "uuid": "03fe13a9-2bea-4c8d-928e-aa93b63db940",
+  "issue_uuid": "705358ab-1cbb-4b62-a27f-5ba311b0531a",
+  "author": "y4rr",
+  "content": "Plan: add Optimizer::set_momentum(group_idx, value) -> FerrotorchResult<()> trait method with default Err(InvalidArgument 'not supported'). SGD impls it (writes self.config.momentum + propagates via foreach buffers). CyclicLR + OneCycleLR add cycle_momentum/base_momentum/max_momentum fields and call set_momentum from step() when enabled. Bundles with #1474 since trait extension covers both schedulers.",
+  "created_at": "2026-05-26T17:22:45.331501552Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAetYLRBczyrnOFnPe5vjMy/RDG1aUEuD+fO0P2U5/EqxAXL58WhThSSx+HbACWwzu0O3esTM4aYV2v9pGXH39BQ=="
+}
