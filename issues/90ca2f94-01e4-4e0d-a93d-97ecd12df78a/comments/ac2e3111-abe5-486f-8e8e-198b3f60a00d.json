@@ -1,0 +1,10 @@
+{
+  "uuid": "ac2e3111-abe5-486f-8e8e-198b3f60a00d",
+  "issue_uuid": "90ca2f94-01e4-4e0d-a93d-97ecd12df78a",
+  "author": "y4rr",
+  "content": "Plan: wire dispatch_f32 arms for the 15 op_db shape ops (view, reshape, flatten, squeeze, unsqueeze, permute, transpose, expand, cat, stack, split, chunk, narrow, roll — broadcast_shapes excluded because it takes shapes-only, not tensors). The existing 'transpose'/'expand' branches at runner/src/main.rs:2749/2755 live inside the probe materializer, NOT dispatch_f32 — the prior dispatch's shape.md claim of 'runner arm: view|reshape in dispatch_f32' was false. This dispatch lands real arms before the '_ => Ok(None)' on line 2447 and adds the names to dispatch_ops(). For split/chunk/Vec-returning ops the runner picks expected_v = output[0] (main.rs:3147), so the arm returns the first chunk to gate value-equality. Manifest: tools/parity-sweep/runner/src/main.rs, .design/ferrotorch-core/grad_fns/shape.md (REQ updates ONLY when verified).",
+  "created_at": "2026-05-26T04:04:34.060886564Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAGJt9bV3iV0gQIVuYNpKBNawKHJbe0UilnItSIwve5U+q69+Vq571v0H5pKp75DnyGO2BUq+t6Sv7XV5pUTCpAA=="
+}
