@@ -1,0 +1,10 @@
+{
+  "uuid": "7a2b2593-6467-4c52-bec9-7bef7fd87761",
+  "issue_uuid": "750a6f86-eaaa-4864-bf49-a3a8c623734a",
+  "author": "y4rr",
+  "content": "Result: Cat B AUTO-CLOSE — work landed. Per plan comment 2026-05-23 08:31: PyTorch-style dispatch_floating_dtype! macro + 15 new bf16 PTX kernels + 15 trait impls + 16 dispatch site migrations all landed. RTX 3090 verification: probe sweep PASS 28/0, Maxine's add probe inverted to is_ok and passes, ViT/LayerNorm/GELU regression suites green, workspace + strict clippy clean. Follow-ups (broaden sweep to f16/i32/i64/bool, restore inplace/shape/sin/cos/sqrt ops) tracked under #1185 (GPU dtype parity epic, also COMPLETE). Closing under #1542 sweep.",
+  "created_at": "2026-05-26T22:04:59.688492566Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA5J2Ic3tA0mjDIUSKfu9Wvi8GEaOqzez8o7zq+yonXMZn9MmuIXiAJK0BZauWacNaVBDUjrxqi8lC0C0gCsWJBw=="
+}
