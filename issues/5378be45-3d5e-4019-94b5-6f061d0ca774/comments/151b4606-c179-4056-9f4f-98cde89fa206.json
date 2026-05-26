@@ -1,0 +1,10 @@
+{
+  "uuid": "151b4606-c179-4056-9f4f-98cde89fa206",
+  "issue_uuid": "5378be45-3d5e-4019-94b5-6f061d0ca774",
+  "author": "y4rr",
+  "content": "Audit: dispatch B wiring (#1472 cyclic_momentum, #1473 scale_fn) — 9/9 active probes PASS = GENUINELY WIRED. #1469 lbfgs uniform step, #1470 swa AveragedModel &dyn Module, #1474 one_cycle_lr cycle_momentum, #1475 plateau with_metric_scheduler, #1476 plateau extra builder args — all UNTOUCHED in dispatch B (zero LOC diff on lbfgs.rs/swa.rs/one_cycle_lr.rs/plateau.rs). Audit tests at ferrotorch-optim/tests/divergence_1469_1476_dispatch_b_wiring_audit.rs in commit fb2abf77e; ignored probes carry tracking issue numbers in #[ignore] string.",
+  "created_at": "2026-05-26T18:56:04.563042557Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAQ/dd0OJ88/SyZypzfVPAFewnOD1OYIN3wLcj8sy9e0ztmOXrLu9B5tYEGcx/2CrDYgZUyGB4IR31ikh45QctAw=="
+}
