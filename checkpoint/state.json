@@ -142,12 +142,16 @@
     "1293": {
       "agent_id": "y4rr",
       "claimed_at": "2026-05-26T02:15:58.939467574Z"
+    },
+    "1294": {
+      "agent_id": "y4rr",
+      "claimed_at": "2026-05-26T02:16:09.167444183Z"
     }
   },
   "issues": {},
   "watermark": {
-    "timestamp": "2026-05-26T02:15:58.939467574Z",
+    "timestamp": "2026-05-26T02:16:09.167444183Z",
     "agent_id": "y4rr",
-    "agent_seq": 1612
+    "agent_seq": 1613
   }
 }
