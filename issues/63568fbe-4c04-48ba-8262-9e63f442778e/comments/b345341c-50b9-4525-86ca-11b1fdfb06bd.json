@@ -1,0 +1,10 @@
+{
+  "uuid": "b345341c-50b9-4525-86ca-11b1fdfb06bd",
+  "issue_uuid": "63568fbe-4c04-48ba-8262-9e63f442778e",
+  "author": "y4rr",
+  "content": "Failing test at ferrotorch-gpu/tests/divergence_bf16_req7_embedding_gather_to_f32.rs (1 test, FAILS). The 6 OTHER REQ-7 primitives (embedding_gather_bf16, rope_half_bf16, transpose_to_heads_bf16, transpose_from_heads_bf16, repeat_kv_bf16, causal_mask_bf16) have non-test consumers in ferrotorch-llama/src/gpu.rs:551..649 — REQ-7 is partially SHIPPED. But gpu_embedding_gather_bf16_to_f32 has ZERO callers anywhere. Doc-author flagged citation imprecision in d99ba3e98; the citation defect on the other 6 is real (backend_impl.rs has zero hits) but production consumption exists, so this issue tracks only the missing-consumer case. Crosslink to #1346.",
+  "created_at": "2026-05-26T06:38:22.186922272Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAb+fXPddqgdicch2S2i6RIHmeikGQY370PzYhRQZ4AMWC4gBcxb/HEnxZGh6TAnYn0jMHhmsed1rY/qL7H7wkDA=="
+}
