@@ -2,11 +2,12 @@
   "uuid": "de3e71ad-1df2-4248-8d02-1b7958468140",
   "display_id": 1516,
   "title": "Blocker for REQ-5 of gaussian_noise: needs clip parameter clamp behavior",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T10:40:19.249488161Z",
-  "updated_at": "2026-05-26T10:40:20.657769350Z",
+  "updated_at": "2026-05-26T21:25:54.826134223Z",
+  "closed_at": "2026-05-26T21:25:54.826134223Z",
   "labels": [
     "blocker"
   ]
