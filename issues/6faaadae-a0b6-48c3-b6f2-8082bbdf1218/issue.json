@@ -1,0 +1,10 @@
+{
+  "uuid": "6faaadae-a0b6-48c3-b6f2-8082bbdf1218",
+  "display_id": 1491,
+  "title": "Blocker for REQ-5 of json_schema.md: needs precomputed per-(state,vocab) token transition cache to bring compute_mask below O(vocab*max_token_len)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T09:47:57.284228068Z",
+  "updated_at": "2026-05-26T09:47:57.284228068Z"
+}
