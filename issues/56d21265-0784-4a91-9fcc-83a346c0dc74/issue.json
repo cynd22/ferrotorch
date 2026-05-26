@@ -2,11 +2,12 @@
   "uuid": "56d21265-0784-4a91-9fcc-83a346c0dc74",
   "display_id": 1363,
   "title": "Translate ferrotorch-xpu crate (1 file)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T07:12:19.079208357Z",
-  "updated_at": "2026-05-26T07:12:20.796043331Z",
+  "updated_at": "2026-05-26T07:23:48.524838662Z",
+  "closed_at": "2026-05-26T07:23:48.524838662Z",
   "labels": [
     "feature"
   ]
