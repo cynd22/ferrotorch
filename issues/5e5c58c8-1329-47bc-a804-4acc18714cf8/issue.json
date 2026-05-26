@@ -1,0 +1,10 @@
+{
+  "uuid": "5e5c58c8-1329-47bc-a804-4acc18714cf8",
+  "display_id": 1332,
+  "title": "Blocker for transcendental.md: needs forward+backward+kernel impl for signbit (no fast_signbit / signbit{Backward} exists; UnaryOps.cpp  or BinaryOps.cpp signbit_stub un-translated)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T02:22:16.212866524Z",
+  "updated_at": "2026-05-26T02:22:16.212866524Z"
+}
