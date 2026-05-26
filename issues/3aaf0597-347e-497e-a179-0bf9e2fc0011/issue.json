@@ -2,11 +2,12 @@
   "uuid": "3aaf0597-347e-497e-a179-0bf9e2fc0011",
   "display_id": 1368,
   "title": "Translate ferrotorch-distributed high-level (6 files: ddp/fsdp/pipeline/rpc/checkpoint/sync_bn)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T07:39:27.791561904Z",
-  "updated_at": "2026-05-26T07:39:29.718568349Z",
+  "updated_at": "2026-05-26T17:03:41.437442951Z",
+  "closed_at": "2026-05-26T17:03:41.437442951Z",
   "labels": [
     "feature"
   ]
