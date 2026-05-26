@@ -1,0 +1,10 @@
+{
+  "uuid": "0a48e6ba-8b12-4d98-a191-2fef99ca1c0c",
+  "issue_uuid": "8f08a3f8-b9f6-42b7-9d95-9cf2b36f7a7f",
+  "author": "y4rr",
+  "content": "Translation plan: 11 ferrotorch-jit COMPILE-cluster files (codegen + fusion + optimize). Approach: (1) Read all 11 source files + upstream torch/_inductor headers. (2) Author .design/ferrotorch-jit/<file>.md design docs adapting to existing code with BINARY REQ classification (SHIPPED / NOT-STARTED). (3) Inject //! ## REQ status tables into each .rs file pointing at the corresponding doc. (4) Run gauntlet: cargo check + clippy -D warnings + cargo test --lib + cargo fmt --check. Files: codegen.rs (2445 LOC), codegen_cpu.rs (405), codegen_gpu.rs (1836), codegen_ir.rs (1414), codegen_jit.rs (988), dag_fusion.rs (777), fusion.rs (1658), fusion_gpu.rs (580), memory_plan.rs (452), optimize.rs (1118), autotune.rs (554). parity_ops = [] (compile cluster mirrors torch._inductor + torch.fx, no parity-sweep ops own this layer).",
+  "created_at": "2026-05-26T10:27:00.556950458Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAgOeqi1JnoIZt9FyCjcqJvMrRSBzqxkDNu5rye+JrFmF+j0Hlu/cSdd5MW0DOHv6lLNPkjuRP1tqhtEwjhRl7Cw=="
+}
