@@ -2,11 +2,12 @@
   "uuid": "717184dd-3ee4-4ac3-a564-ef254e3818d9",
   "display_id": 1367,
   "title": "Translate ferrotorch-distributed backend impls (12 files: gloo/mpi/nccl/ucc/gpu)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T07:39:25.331722420Z",
-  "updated_at": "2026-05-26T07:39:26.967074676Z",
+  "updated_at": "2026-05-26T17:03:43.050301702Z",
+  "closed_at": "2026-05-26T17:03:43.050301702Z",
   "labels": [
     "feature"
   ]
