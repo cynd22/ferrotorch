@@ -1,0 +1,10 @@
+{
+  "uuid": "676eb50d-fd75-4e62-a4b3-368aff439b3c",
+  "issue_uuid": "0f31a9b6-c4a8-42e2-833a-8d909c74cea7",
+  "author": "y4rr",
+  "content": "Plan: thread-local MT19937 Generator with manual_seed; rand/randn consume from thread-local; nn init helpers expose *_with_generator variants; byte-exact torch.manual_seed(42); torch.rand(10) parity verified live (per critic audit fb2abf77e). 5 init helpers wired (uniform/normal/xavier_uniform/xavier_normal/kaiming_uniform/kaiming_normal both directions). 4 init helpers (trunc_normal/orthogonal/sparse/dirac) thread-local-only — follow-up.",
+  "created_at": "2026-05-26T18:58:26.966842298Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA5YzNeiTsu+zcIA5ETsxcx1bZuI3rHE2OqXvzO03anHWPGVCWD12worHc6NpeX/8e95oeH5A+9robUmE7g2hsBQ=="
+}
