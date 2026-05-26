@@ -1,0 +1,10 @@
+{
+  "uuid": "410e19eb-3d8e-4fc0-b555-d87c4be876c7",
+  "display_id": 1323,
+  "title": "Blocker for transcendental.md: needs forward+backward+kernel impl for acosh (no fast_acosh / acosh{Backward} exists; UnaryOps.cpp  or BinaryOps.cpp acosh_stub un-translated)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T02:20:39.976412161Z",
+  "updated_at": "2026-05-26T02:20:39.976412161Z"
+}
