@@ -2,11 +2,12 @@
   "uuid": "94cfc129-140a-4584-8672-3f61bf309ca1",
   "display_id": 1413,
   "title": "Blocker for REQ-9 of one_hot_categorical: needs mean (=probs) / mode (=one_hot(argmax)) / variance (=p*(1-p)) overrides",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T08:19:30.468535115Z",
-  "updated_at": "2026-05-26T08:19:39.782928649Z",
+  "updated_at": "2026-05-26T23:57:07.108289393Z",
+  "closed_at": "2026-05-26T23:57:07.108289393Z",
   "labels": [
     "blocker"
   ]
