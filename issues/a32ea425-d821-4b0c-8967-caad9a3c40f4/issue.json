@@ -1,0 +1,10 @@
+{
+  "uuid": "a32ea425-d821-4b0c-8967-caad9a3c40f4",
+  "display_id": 1487,
+  "title": "Blocker for REQ-6 of schema.md: needs JSON-Schema numeric/length constraints (minLength/maxLength/minimum/maximum) + pattern + format",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T09:47:13.140281200Z",
+  "updated_at": "2026-05-26T09:47:13.140281200Z"
+}
