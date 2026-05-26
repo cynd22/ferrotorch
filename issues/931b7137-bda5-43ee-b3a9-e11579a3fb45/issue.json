@@ -1,0 +1,10 @@
+{
+  "uuid": "931b7137-bda5-43ee-b3a9-e11579a3fb45",
+  "display_id": 1276,
+  "title": "Audit pin: 3 divergences in 2847407e6/8a35a3aae/3d82aec1e index_fill chain (0-d backward panic + stale rejection claims + audit infra gap)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T00:31:51.790949735Z",
+  "updated_at": "2026-05-26T00:31:51.790949735Z"
+}
