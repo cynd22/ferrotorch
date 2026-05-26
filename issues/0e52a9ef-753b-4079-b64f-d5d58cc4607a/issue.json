@@ -1,0 +1,10 @@
+{
+  "uuid": "0e52a9ef-753b-4079-b64f-d5d58cc4607a",
+  "display_id": 1286,
+  "title": "Divergence batch in 8e98ee0d2: scatter_reduce/index_add/index_copy ship with 7 upstream-contract violations the parity smoke missed",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T01:45:39.085203433Z",
+  "updated_at": "2026-05-26T01:45:39.085203433Z"
+}
