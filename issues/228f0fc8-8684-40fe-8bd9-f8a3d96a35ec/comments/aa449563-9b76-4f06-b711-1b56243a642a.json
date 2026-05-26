@@ -1,0 +1,10 @@
+{
+  "uuid": "aa449563-9b76-4f06-b711-1b56243a642a",
+  "issue_uuid": "228f0fc8-8684-40fe-8bd9-f8a3d96a35ec",
+  "author": "y4rr",
+  "content": "Plan: add 9 concrete distribution overrides leveraging the Distribution trait extension (#1376). Each distribution overrides has_rsample/batch_shape/support/arg_constraints/expand + closed-form mean/mode/variance/cdf/icdf where natural. 6 blockers close: #1400 cauchy, #1405 pareto, #1419 gumbel, #1421 half_normal, #1428 student_t, #1436 weibull. +26 new tests, 406/406 lib pass.",
+  "created_at": "2026-05-26T21:45:48.071313639Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAlCwivOqiGsmirLoB6f8Ohw22HQ7gisofvPUpSIDcN6q+wKiH8L0pslOFti84yWnTd4d2gZ9fzAe9gHS+P5qbAA=="
+}
