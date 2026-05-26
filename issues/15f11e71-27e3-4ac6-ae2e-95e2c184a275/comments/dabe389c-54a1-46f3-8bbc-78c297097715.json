@@ -1,0 +1,10 @@
+{
+  "uuid": "dabe389c-54a1-46f3-8bbc-78c297097715",
+  "issue_uuid": "15f11e71-27e3-4ac6-ae2e-95e2c184a275",
+  "author": "y4rr",
+  "content": "Result: Cat A AUTO-CLOSE — already SHIPPED. ferrotorch-core/src/inplace.rs:311 Tensor::sub_ now delegates to sub_scaled_(other, 1.0) at :312, and sub_scaled_ at :282 delegates to add_scaled_(other, -alpha) mirroring upstream aten/src/ATen/native/BinaryOps.cpp:434-439 TORCH_IMPL_FUNC(sub_out) { add_stub(device_type(), *this, -alpha); }. arithmetic.md REQ-2 marks (sub, sub_scaled) SHIPPED with non-test consumer ferrotorch-core/src/methods.rs:18 Tensor::sub_t and arithmetic::sub. The alpha kwarg gap closed in commit 1527b3bd1 + the inplace delegate in #1192. Closing under #1542 sweep.",
+  "created_at": "2026-05-26T22:03:55.022073978Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAG5EUsR55nFfwh36rChtTIdcqX13m94/zD6gwQoHONEeSAi5twTIEeuw2K4I3xpziYgpXQbv++oGdha84sg9yBQ=="
+}
