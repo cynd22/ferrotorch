@@ -1,0 +1,10 @@
+{
+  "uuid": "cb50e4f2-fa85-4be4-919a-16439ebc9dbc",
+  "issue_uuid": "07f0c581-9243-4b0e-9647-b770c3424b6f",
+  "author": "y4rr",
+  "content": "Wire Learner::fit through EpochResult::new_with_defaults (helper exists at history.rs:66 but lacks a non-test caller); invert audit_1504 absence-probe to presence-probe + add audit_1498 production-caller probe in tests/divergence_1497_1504_dispatch_a_wiring_audit.rs; record builder/new_with_defaults wiring in .design/ferrotorch-train/learner.md REQ-3/REQ-4.",
+  "created_at": "2026-05-26T19:11:13.992741373Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA3hnC1YsEAXefmWvkxhd6DzSBCPCPFSdkoKLKx042ali0x9rsjM6yPMPJ+3CBYDfIke9BlWC+VgpfrzSRy1JyCQ=="
+}
