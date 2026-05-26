@@ -1,0 +1,10 @@
+{
+  "uuid": "70f70a2a-00f3-4a3c-a3a8-3111d67b63b7",
+  "display_id": 1277,
+  "title": "Div1 of #1276: 0-d backward path panics (Sonnet #1272 fixer dropped backward in 0-d unsqueeze handler)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T00:33:36.027738727Z",
+  "updated_at": "2026-05-26T00:33:36.027738727Z"
+}
