@@ -1,0 +1,10 @@
+{
+  "uuid": "942d1fee-2e57-4005-96e7-35ce97ed12b0",
+  "display_id": 1535,
+  "title": "Blocker: ferrotorch-core/src/ops/{indexing,search,tensor_ops,scatter,higher_order,phase2c}.rs CPU-only operations (searchsorted/bucketize/unique/unique_consecutive/histc/meshgrid/topk/triu/tril/diag/diagflat/cdist/scatter_add_segments/scatter/scatter_add/gather/where_cond/masked_select CPU branch) — most have GPU kernels in sibling fast paths but uncovered ops need GPU lowerings; under #1530",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T11:25:50.768290306Z",
+  "updated_at": "2026-05-26T11:25:50.768290306Z"
+}
