@@ -2,11 +2,12 @@
   "uuid": "1e8476cc-7907-48e4-9aa6-17a05cf57931",
   "display_id": 1497,
   "title": "Blocker for REQ-4 of ferrotorch-train/callback.md: EmaCallback needs Learner-driven param-update wiring",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T09:52:49.513083078Z",
-  "updated_at": "2026-05-26T09:52:51.083814716Z",
+  "updated_at": "2026-05-26T18:59:12.078480597Z",
+  "closed_at": "2026-05-26T18:59:12.078480597Z",
   "labels": [
     "blocker"
   ]
