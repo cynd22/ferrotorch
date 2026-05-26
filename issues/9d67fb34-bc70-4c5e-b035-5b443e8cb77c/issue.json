@@ -2,11 +2,12 @@
   "uuid": "9d67fb34-bc70-4c5e-b035-5b443e8cb77c",
   "display_id": 1209,
   "title": "Blocker for REQ-5 of inplace: non-test production consumer for Tensor::add_ — PyTorch's tensor.add_(other) is the canonical SGD/SGD-momentum parameter-update path (param -= lr*grad routes through param.add_(grad, alpha=-lr) upstream). ferrotorch-optim/src/sgd.rs currently computes new_values element-by-element rather than calling Tensor::add_; that rewire is the consumer-wiring this REQ needs",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-25T10:53:53.487130053Z",
-  "updated_at": "2026-05-25T10:53:54.752319750Z",
+  "updated_at": "2026-05-26T21:29:07.490731083Z",
+  "closed_at": "2026-05-26T21:29:07.490731083Z",
   "labels": [
     "blocker"
   ]
