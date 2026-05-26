@@ -1,0 +1,10 @@
+{
+  "uuid": "423afb5d-5f6b-468f-8647-e8328254f9d4",
+  "issue_uuid": "b10fd69d-c3a8-497c-ad25-ea0071959ca5",
+  "author": "y4rr",
+  "content": "Result: fully shipped in ff14fe66b — Uniform now overrides has_rsample (true)/support (HalfOpenInterval<f64> materialised from low/high bounds, mirroring uniform.py:80-83)/arg_constraints (low:Real, high:Real)/event_shape/expand. Pinned by tests/divergence_distribution_trait_surface.rs::uniform_*. Inter-parameter low<high check remains in the Uniform::new constructor's R-DEV-4 path (not part of arg_constraints metadata).",
+  "created_at": "2026-05-26T19:40:41.434774191Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA0du1hEQEaaDqC6sk1eeNInhIwO4Hc9udXIbMjVjgxTUZFIHkRlWGXWdf2+TWLp0wqfcw6n6xwZgfjkBbEKtJBQ=="
+}
