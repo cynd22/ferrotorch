@@ -2,11 +2,12 @@
   "uuid": "561477b3-c27c-4c8f-a584-d5716f9e6915",
   "display_id": 1353,
   "title": "Author ferrotorch-gpu linalg/blas cluster design docs (blas/conv/cufft/cusolver/cusparselt/sparse/flash_attention)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T05:55:40.218647043Z",
-  "updated_at": "2026-05-26T05:55:41.459146184Z",
+  "updated_at": "2026-05-26T06:06:42.081091481Z",
+  "closed_at": "2026-05-26T06:06:42.081091481Z",
   "labels": [
     "feature"
   ]
