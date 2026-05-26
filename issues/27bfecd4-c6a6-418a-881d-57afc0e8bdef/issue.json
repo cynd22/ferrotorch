@@ -2,11 +2,12 @@
   "uuid": "27bfecd4-c6a6-418a-881d-57afc0e8bdef",
   "display_id": 1455,
   "title": "Blocker for ferrotorch-nn attention: wire parity-sweep runner arms for nn.functional.scaled_dot_product_attention + multi_head_attention_forward",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T08:40:34.468389885Z",
-  "updated_at": "2026-05-26T08:40:36.035984979Z",
+  "updated_at": "2026-05-26T21:24:31.511774120Z",
+  "closed_at": "2026-05-26T21:24:31.511774120Z",
   "labels": [
     "blocker"
   ]
