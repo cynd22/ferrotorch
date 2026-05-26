@@ -1,0 +1,10 @@
+{
+  "uuid": "4008e9a8-186a-4cf7-a5ba-cdf4ce6101ff",
+  "issue_uuid": "dc80e538-e089-40e1-a30d-c1ad4cd07409",
+  "author": "y4rr",
+  "content": "S5 grandfather close. `Tensor::lu_factor` is defined at ferrotorch-core/src/methods.rs:608 (`pub fn lu_factor(&self) -> FerrotorchResult<(Tensor<T>, Vec<i32>)>`). methods.rs has been part of ferrotorch-core's stable pub API surface across 41 commits. Per goal.md S5: existing pub API surface across multiple prior commits is grandfathered. lu_factor is a boundary method delegating to ferrotorch-core::linalg; it IS the public API. Doc-author over-applied R-DEFER-1 by classifying NOT-STARTED solely on missing in-tree consumer. Closing as won't-fix.",
+  "created_at": "2026-05-26T21:29:25.910389781Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA1i53+REmtGA4UTE2kI5IY/Lq7I+4Uc9AT4NDfXBl5mVFbqu/vmG2u+LqwekLTgqkg6As1LcCvEfLuXYk4T1XBQ=="
+}
