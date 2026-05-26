@@ -1,0 +1,10 @@
+{
+  "uuid": "c28fbd90-bab0-4193-8090-b2e46b4bcddf",
+  "issue_uuid": "293b8d01-40a0-4d77-8592-461e6da41d7e",
+  "author": "y4rr",
+  "content": "S5 grandfather close. `Tensor::print` is defined at ferrotorch-core/src/methods.rs:1125. methods.rs has been part of ferrotorch-core's stable pub API surface across 41 commits. Per goal.md S5: existing pub API surface across multiple prior commits is grandfathered. `print` is a debug-utility boundary method (tracing-emit). Debug helpers don't require non-test production consumers — they're user-facing surface for interactive/notebook use. Closing as won't-fix.",
+  "created_at": "2026-05-26T21:29:35.251690605Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAj3Ku5EQ5Gfk/9J5EXvPqyXsA85/NfiUwXVA/ULNtSkXurfgo8iKitiAcTbgSez0mqukNICM/AC6rxnz3tn7iDA=="
+}
