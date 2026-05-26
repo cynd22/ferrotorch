@@ -6,5 +6,8 @@
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T05:55:18.676006586Z",
-  "updated_at": "2026-05-26T05:55:18.676006586Z"
+  "updated_at": "2026-05-26T05:55:20.189985596Z",
+  "labels": [
+    "feature"
+  ]
 }
