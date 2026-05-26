@@ -1,0 +1,10 @@
+{
+  "uuid": "56fb4079-0749-468d-8bcc-5eb706232023",
+  "display_id": 1313,
+  "title": "Blocker for transcendental.md: needs forward+backward+kernel impl for tan (no fast_tan / tan{Backward} exists; UnaryOps.cpp  or BinaryOps.cpp tan_stub un-translated)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T02:18:50.322701788Z",
+  "updated_at": "2026-05-26T02:18:50.322701788Z"
+}
