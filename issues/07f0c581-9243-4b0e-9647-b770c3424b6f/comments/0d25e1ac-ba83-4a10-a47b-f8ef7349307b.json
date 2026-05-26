@@ -1,0 +1,10 @@
+{
+  "uuid": "0d25e1ac-ba83-4a10-a47b-f8ef7349307b",
+  "issue_uuid": "07f0c581-9243-4b0e-9647-b770c3424b6f",
+  "author": "y4rr",
+  "content": "Closed by commit 404e1e226. Learner::fit now constructs EpochResult via EpochResult::new_with_defaults at learner.rs:570-575 then assigns metrics + duration_secs; pinned by audit_1498_fit_invokes_new_with_defaults_for_epoch_results in tests/divergence_1497_1504_dispatch_a_wiring_audit.rs. Gauntlet: 12/12 audit + 118/118 lib pass; clippy + fmt clean.",
+  "created_at": "2026-05-26T19:11:39.482059815Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA1P2Y3tmKGaFQeEym+tlVfoS5gk5t6CCYB2y+ZjXdZVrFf11GerPb4y5TtCo0dH2ITWrD9Q5X1QXlhMZVfYlTCg=="
+}
