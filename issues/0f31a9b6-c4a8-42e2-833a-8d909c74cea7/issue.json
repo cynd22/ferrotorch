@@ -2,11 +2,12 @@
   "uuid": "0f31a9b6-c4a8-42e2-833a-8d909c74cea7",
   "display_id": 1537,
   "title": "Blocker: ferrotorch-core/src/creation.rs rand/randn use xorshift PRNG seeded per-call from SystemTime+thread_id; no manual_seed/thread-local RNG state. Reproducibility and torch.manual_seed parity blocked; under #1530",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T11:26:11.143878835Z",
-  "updated_at": "2026-05-26T11:26:12.461271791Z",
+  "updated_at": "2026-05-26T18:58:30.040632601Z",
+  "closed_at": "2026-05-26T18:58:30.040632601Z",
   "labels": [
     "blocker"
   ]
