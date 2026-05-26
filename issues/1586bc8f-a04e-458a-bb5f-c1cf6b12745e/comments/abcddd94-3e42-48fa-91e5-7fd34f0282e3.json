@@ -1,0 +1,10 @@
+{
+  "uuid": "abcddd94-3e42-48fa-91e5-7fd34f0282e3",
+  "issue_uuid": "1586bc8f-a04e-458a-bb5f-c1cf6b12745e",
+  "author": "y4rr",
+  "content": "Refreshed all 24 stale cites in .design/ferrotorch-core/ops/cumulative.md per S3 (symbol anchors preferred). Verified by all_design_docs_cites_resolve_at_head: no remaining failures attribute to ops/cumulative.md.",
+  "created_at": "2026-05-26T00:58:27.446665841Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABACh9aPvAikGm6EcqwYutGh88suDhwmj9t6QBBAv9Zes5VSsIoTeNSBnhopqNpwYsBNiqFFqVRRuIXt/3cu4krCA=="
+}
