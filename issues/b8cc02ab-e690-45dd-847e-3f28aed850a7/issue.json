@@ -2,11 +2,12 @@
   "uuid": "b8cc02ab-e690-45dd-847e-3f28aed850a7",
   "display_id": 1461,
   "title": "Translate ferrotorch-optim main (9 files: sgd/adam/adamw/adagrad/adadelta/adamax/adafactor/asgd/ema)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T09:04:22.427898188Z",
-  "updated_at": "2026-05-26T09:04:23.995377094Z",
+  "updated_at": "2026-05-26T09:18:16.748980214Z",
+  "closed_at": "2026-05-26T09:18:16.748980214Z",
   "labels": [
     "feature"
   ]
