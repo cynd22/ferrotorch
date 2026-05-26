@@ -1,0 +1,10 @@
+{
+  "uuid": "2715e20c-16fb-4c76-a7aa-4a2ff835ec96",
+  "issue_uuid": "23094011-e8e8-4266-b2d1-436e1fe02b29",
+  "author": "y4rr",
+  "content": "Plan: Path 2 selected. 4-file manifest: (1) ops/linalg.rs::broadcast_matmul routed through mm_raw (per-batch slice -> mm_raw -> copy_from_slice), (2) grad_fns/linalg.rs::bmm CPU fallback per-batch via mm_raw, (3) tools/parity-sweep/runner/src/main.rs: add tolerance_for(op) -> (rtol, atol) returning (1e-4, 1e-7) for matmul-family and (1e-5, 1e-7) default; add 'matmul' + 'linalg.matmul' dispatch arms via matmul_differentiable; add linalg.matmul oracle_name alias to 'matmul' (no separate op_db registration). (4) .design REQ-3/REQ-4 SHIPPED with explicit tolerance contract documenting faer vs MKL cross-BLAS ULP reality. Gauntlet: build, lib tests, mm/bmm/matmul/linalg.matmul smoke=1, 13 regression ops, clippy, cite-drift. Future epic: MKL FFI for byte-for-byte parity.",
+  "created_at": "2026-05-26T05:19:29.354403055Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAAAzuuRX5mxJDbIbaUOia9Uq7Hh+cmD+5C3bLGKs4EQId9E6uchvQZptlZVNgqk1oa+fFCtw8jkkEiZbKz5hWBw=="
+}
