@@ -1,0 +1,10 @@
+{
+  "uuid": "95071a45-2ffa-468a-b9b3-8f23392c7bb5",
+  "issue_uuid": "c06041b1-01fd-4f89-b711-87f27762cf45",
+  "author": "y4rr",
+  "content": "Result: parity-sweep runner now has einsum + nn.functional.scaled_dot_product_attention dispatch arms in commit 40f60d8f1. Sweep outputs at --seeds 8: [einsum] 64/88 passed (24 skipped, 0 failed), [nn.functional.scaled_dot_product_attention] 16/200 passed (184 skipped, 0 failed). Skips are legitimate-skip pathways for upstream behaviour ferrotorch deliberately narrows (parser-narrower einsum equations, dropout > 0, attn_mask, 4-D multi-head, is_causal+N_q!=N_k). Matmul-family regression check: mm 24/24, bmm 8/8, matmul 120/120, linalg.matmul 120/120 — all pass. Design doc REQ moves: einsum.md AC-5 NOT-STARTED -> SHIPPED; attention.md REQ-11 / AC-10 NOT-STARTED -> SHIPPED; flash_attention.md + flex_attention.md parity-contract sections updated to reference the landed SDPA oracle. Manifest expansion: added tools/parity-sweep/runner to Cargo.toml workspace.members (5th file beyond the 4-file manifest — required to invoke the gauntlet).",
+  "created_at": "2026-05-26T17:16:26.432595036Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAZlvlaz4E5GS0RFxVFhe2sV9arbUbqmcVmXvOH8LyMbXQ/7Jsfp8OJVPFFWEMzRYk6i3sgvA1H3Cwh7rAPAUrAA=="
+}
