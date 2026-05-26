@@ -1,0 +1,10 @@
+{
+  "uuid": "d2bb4c44-6727-4843-be16-f8b9b2a7e1a1",
+  "issue_uuid": "64832726-c4c5-4794-b822-b3d52529c78c",
+  "author": "y4rr",
+  "content": "Authored 5 ferrotorch-gpu dtype-kernel design docs in commit d99ba3e98:\n\n- .design/ferrotorch-gpu/bf16.md         266 lines, 10 REQs all SHIPPED\n- .design/ferrotorch-gpu/f16.md          208 lines,  8 REQs all SHIPPED\n- .design/ferrotorch-gpu/bool_kernels.md 205 lines,  8 REQs all SHIPPED\n- .design/ferrotorch-gpu/cast_kernels.md 217 lines,  7 REQs all SHIPPED\n- .design/ferrotorch-gpu/int_kernels.md  259 lines,  9 REQs all SHIPPED\n\nTotal: 42 REQs, all SHIPPED. parity_ops = [] for all 5 (S5: infrastructure).\nRoutes already existed in tooling/translate-routes.toml — no edits there.\n\nEvery SHIPPED claim cites both impl symbol-anchor + non-test consumer\nfile:line in ferrotorch-gpu/src/backend_impl.rs. No prereq blockers filed\n(no NOT-STARTED REQs).",
+  "created_at": "2026-05-26T06:03:48.876099761Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA00CTabWTH2uv/Epph1sph2Gs65sNfDifj30sN3GSUt7rTp9217mpuynOW7rUPKhF4cfTlitSIxcd79q0bSitBg=="
+}
