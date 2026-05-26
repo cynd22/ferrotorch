@@ -1,0 +1,10 @@
+{
+  "uuid": "0b430541-35c3-40f8-88e9-15ef24656b80",
+  "issue_uuid": "d000e7d8-bfb5-41b2-8a67-06f850bff7fd",
+  "author": "y4rr",
+  "content": "Failing test at ferrotorch-gpu/tests/divergence_blas_req8_into_consumers.rs (2 tests, both FAIL): workspace-wide grep finds zero non-test, non-definition, non-re-export callers for gpu_matmul_f32_into or gpu_bmm_f32_into. Symbols are also listed in _surface_exclusions.toml:430-437 with reason=deferred. blas.md REQ-8 evidence at :239 claims backend_impl.rs consumer — claim is false. Doc-author self-flagged this in commit 8b7b4c207 as LEAST-confident REQ. Crosslink to #1346.",
+  "created_at": "2026-05-26T06:38:17.797468837Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA7qLKo6sGOboIjpDQpWd+rMbKpe7TEz3yXZUdq4R/WqK9JgCwn0XI5g/dcJ8oSfm1OXiFmJl7qez5fKXkimcqAQ=="
+}
