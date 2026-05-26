@@ -1,0 +1,10 @@
+{
+  "uuid": "505c5e3e-49ab-4cb6-9dc5-23cf6729a169",
+  "issue_uuid": "54420d09-adec-4020-b33d-5a619cf7bfdc",
+  "author": "y4rr",
+  "content": "Refresh 2026-05-26 under #1542: still open. grad_fns::comparison::where_ at comparison.rs:90 still has no non-test consumer; production workspace uses ops::indexing::where_cond instead. Cat C-bordering-D: needs either a Tensor::where_t method-style API surface OR migration of comparison::where_ callers to indexing variant. Tractable but requires consumer-design decision. Out of scope for closeout sweep — leaving open.",
+  "created_at": "2026-05-26T22:06:54.322793236Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAPGCIOLfGJDsz8a8cNY8+x2n64Cc9IjIK53VoQaK5VkMzCFBzXI9moFaMeI5jM/NevPw3JAn+HZHMIIzTH7LYAg=="
+}
