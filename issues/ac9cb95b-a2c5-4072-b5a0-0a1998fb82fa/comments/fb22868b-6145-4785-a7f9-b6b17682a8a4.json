@@ -1,0 +1,10 @@
+{
+  "uuid": "fb22868b-6145-4785-a7f9-b6b17682a8a4",
+  "issue_uuid": "ac9cb95b-a2c5-4072-b5a0-0a1998fb82fa",
+  "author": "y4rr",
+  "content": "Result: subsumed under umbrella #1545 (ferrotorch-core CPU-only paths needing GPU implementations). The 4 #1533/#1534/#1535/#1536 blockers all tracked 'CPU path works, GPU kernel needed' — consolidated to one actionable roadmap item. Design doc + module doc-comment cite updated to point at #1545. CPU SHIPPED status preserved (was already true: impl + non-test consumer + tests). Commit 381dd44976f1840ef064af6c575622d5d4bf5f8a.",
+  "created_at": "2026-05-26T19:39:47.315689959Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAwZC2W9R7IS+1L/wdBdElvxq9HyL2T3bFr+Uy0ixTZn2zEs20df2z5wzkW6UgZ6U27VUftC/aRt7JwnPXW8doBw=="
+}
