@@ -2,11 +2,12 @@
   "uuid": "16d52108-2fed-4a57-b630-c9e2ccb6e3fe",
   "display_id": 1338,
   "title": "Blocker for parity-sweep runner arms: 22 activation ops (relu, gelu, sigmoid, tanh, softmax, log_softmax, leaky_relu, elu, selu, silu, mish, hardtanh, hardsigmoid, hardswish, softplus, softsign, threshold, prelu, rrelu, celu, softmin, glu) all report 'oracle: unknown op' — file-family umbrella blocker per S5 (test-infra gap, not REQ blocker)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T02:38:49.950355396Z",
-  "updated_at": "2026-05-26T02:38:51.330484906Z",
+  "updated_at": "2026-05-26T03:57:39.861466515Z",
+  "closed_at": "2026-05-26T03:57:39.861466515Z",
   "labels": [
     "blocker"
   ]
