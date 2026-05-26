@@ -1,0 +1,10 @@
+{
+  "uuid": "d2370cf9-4870-4390-8581-72e68bc72a62",
+  "issue_uuid": "dec3eab0-6de2-4706-b953-19f458a8e847",
+  "author": "y4rr",
+  "content": "ferrotorch-mps crate translation DONE.\n\n3 design docs landed (entire crate covered):\n- .design/ferrotorch-mps/lib.md          (228 LOC, 5 REQs)\n- .design/ferrotorch-mps/backend.md      (363 LOC, 10 REQs)\n- .design/ferrotorch-mps/kernels.md      (243 LOC, 4 REQs)\n\n3 //! REQ status synopsis tables backfilled in the source files (per goal.md Step 6):\n- ferrotorch-mps/src/lib.rs            (+15 LOC for REQ table)\n- ferrotorch-mps/src/backend.rs        (+15 LOC for REQ table)\n- ferrotorch-mps/src/kernels/mod.rs    (+10 LOC for REQ table)\n\nTotal: 19 REQs. All classified SHIPPED with impl + non-test production consumer\n+ upstream cites. No NOT-STARTED REQs (this is a Sprint C.7 module that already\nlanded; the design doc adapts to the code per R-DOC-1).\n\nRoute fixed: tooling/translate-routes.toml kernels/mod.rs design path now\npoints at .design/ferrotorch-mps/kernels.md (was kernels/mod.md) matching the\ndispatcher's requested doc layout.\n\nGauntlet:\n  cargo check -p ferrotorch-mps --no-default-features: PASS\n  cargo clippy -p ferrotorch-mps --no-default-features -- -D warnings: PASS\n  cargo fmt -p ferrotorch-mps --check: PASS\n  cargo test -p ferrotorch-mps --no-default-features: 34 passed; 0 failed\n  cite-drift count for ferrotorch-mps: 0\n\nCommit: b3fabe5f5\n\nReferences #1346.",
+  "created_at": "2026-05-26T07:10:44.377682912Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAanoaNjtuds+HPwrmzKoetaZA4P0/fz0eHr2B9ckP7PO0YtjO90afQeOI+AWsd9De/EU+J9Wvg2csTJNY6ZhnAw=="
+}
