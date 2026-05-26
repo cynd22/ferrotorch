@@ -2,11 +2,12 @@
   "uuid": "6a928a47-a404-40e2-8281-70141555f304",
   "display_id": 1187,
   "title": "Phase 3 follow-up: resident-bool backward for masked_fill/where_cond + MaskedSelectBackward (#1185)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-23T15:44:40.203532653Z",
-  "updated_at": "2026-05-23T15:44:41.485088975Z",
+  "updated_at": "2026-05-26T22:05:31.792489726Z",
+  "closed_at": "2026-05-26T22:05:31.792489726Z",
   "labels": [
     "gpu"
   ]
