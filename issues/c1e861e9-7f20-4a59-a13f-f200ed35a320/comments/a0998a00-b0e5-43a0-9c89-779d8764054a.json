@@ -1,0 +1,10 @@
+{
+  "uuid": "a0998a00-b0e5-43a0-9c89-779d8764054a",
+  "issue_uuid": "c1e861e9-7f20-4a59-a13f-f200ed35a320",
+  "author": "y4rr",
+  "content": "Background: matmul-family ops (mm/bmm/matmul/linalg.matmul) currently pass parity-sweep at rtol=1e-4 (per-op override via tolerance_for in tools/parity-sweep/runner/src/main.rs). The widened envelope absorbs cross-BLAS-implementation f32 ULP variance: ferrotorch=faer (pure-Rust BLAS via Cargo.toml line 51) vs torch=MKL (Intel CPU BLAS). Empirically verified 2026-05-26 on op_db matmul seed=7 i=6 cell out[2,1,1] of [5,5,10]@[10,5]: torch=0.13889313, ferrotorch=0.13889723, diff ~4e-6 at |e|=0.14. Five summation strategies for the same 10-float dot yield 5 different f32 rounds. To achieve byte-for-byte parity vs torch's MKL, ferrotorch would need to FFI to MKL/OpenBLAS for the CPU matmul path. Scope: new FFI shim crate (similar pattern to cudarc for cuBLAS), build-system updates to link MKL/OpenBLAS, replacement of faer dispatch in ops::linalg::mm_raw/mm_raw_bt/mm_raw_at, and possibly dropping the rtol=1e-4 per-op override once parity is achieved.",
+  "created_at": "2026-05-26T05:28:07.160066848Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA63Mk/cDTfq2mJc3Kb6uGZv/5o+EBGdEApnuMocvbjeotMu4Eh5jiWEz+prXXB808g+vtxK67rS/i+BaJm808Aw=="
+}
