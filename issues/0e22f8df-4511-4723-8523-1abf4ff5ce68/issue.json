@@ -2,11 +2,12 @@
   "uuid": "0e22f8df-4511-4723-8523-1abf4ff5ce68",
   "display_id": 1359,
   "title": "Backfill //! REQ status tables in 33 ferrotorch-gpu source files (refs #1346)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T06:36:10.460824538Z",
-  "updated_at": "2026-05-26T06:36:11.829945509Z",
+  "updated_at": "2026-05-26T06:52:44.860804624Z",
+  "closed_at": "2026-05-26T06:52:44.860804624Z",
   "labels": [
     "feature"
   ]
