@@ -1,0 +1,10 @@
+{
+  "uuid": "1f455949-a6ac-4c18-8309-35d028b28004",
+  "display_id": 1501,
+  "title": "Blocker for REQ-3..6 of ferrotorch-train/amp.md: AmpContext needs production consumer (wire into Learner)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T09:57:45.307570606Z",
+  "updated_at": "2026-05-26T09:57:45.307570606Z"
+}
