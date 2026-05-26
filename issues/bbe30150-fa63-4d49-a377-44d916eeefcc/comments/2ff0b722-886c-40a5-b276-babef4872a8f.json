@@ -1,0 +1,10 @@
+{
+  "uuid": "2ff0b722-886c-40a5-b276-babef4872a8f",
+  "issue_uuid": "bbe30150-fa63-4d49-a377-44d916eeefcc",
+  "author": "y4rr",
+  "content": "Refresh 2026-05-26 under #1542: still open. 0-D tensor rejection still present at ops/indexing.rs:132 (gather), :204 (scatter), :280 (scatter_add). Cat C/D: needs 0-D handling in 4 op forward paths + backward path consistency. Tractable in 1-2 commits but requires shape-edge audit for each op. Out of scope for closeout sweep — leaving open.",
+  "created_at": "2026-05-26T22:06:29.045355274Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABADUbyT/88RkX05eKk1nx/2kO2YTqlL7aTbKwQbILvUeMbx0s8VWl/t/X9RoTQHNCBYnMj1LIRENazdM0cAGyvBw=="
+}
