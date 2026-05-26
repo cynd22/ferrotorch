@@ -1,0 +1,10 @@
+{
+  "uuid": "f83d2a2a-c6c8-4c43-8fbc-acd3a1317e4c",
+  "display_id": 1373,
+  "title": "Blocker for transforms.md: Transform missing register-based domain/codomain Constraint linkage, missing AbsTransform/PowerTransform/SoftmaxTransform/StickBreakingTransform/CatTransform/StackTransform/CorrCholeskyTransform/LowerCholeskyTransform/ReshapeTransform/IndependentTransform/CumulativeDistributionTransform — 5 of 16 upstream transforms ported",
+  "status": "open",
+  "priority": "medium",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T07:42:06.835411248Z",
+  "updated_at": "2026-05-26T07:42:06.835411248Z"
+}
