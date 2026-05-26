@@ -1,0 +1,10 @@
+{
+  "uuid": "7a71f5e0-f6e1-45b5-b2f1-28078a5bf3a8",
+  "display_id": 1342,
+  "title": "Umbrella: implement remaining torch shape ops in ferrotorch-core (unflatten, swapaxes, swapdims, expand_as, repeat, repeat_interleave, vstack, hstack, dstack, column_stack, tensor_split, unbind, broadcast_tensors, broadcast_to, movedim, moveaxis, tile, rot90, flip, fliplr, flipud)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T02:40:50.018534386Z",
+  "updated_at": "2026-05-26T02:40:50.018534386Z"
+}
