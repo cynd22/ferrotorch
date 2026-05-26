@@ -1,0 +1,10 @@
+{
+  "uuid": "93ca6e67-6bd5-4e34-8f8b-ce8def1c0e49",
+  "issue_uuid": "1cd73e8c-3180-4b50-b77e-561e89952397",
+  "author": "y4rr",
+  "content": "Plan: replace 0-d rejection at indexing.rs:1477-1487 with upstream unsqueeze pattern from TensorAdvancedIndexing.cpp:1917. When ndim==0, validate dim in {-1,0}, iterate index (must be 0 or out-of-bounds), apply fill value if any index==0, return 0-d scalar. Also update lib test index_fill_rejects_zero_dim_input to assert correct upstream behavior.",
+  "created_at": "2026-05-26T00:11:57.654249043Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA7GZ2IptqOQ6UqxAzKdxBOyay13QMg9oYn5zKelE1TUYX4cruHrY0e1oQoStg7KofIoMQRhuM3BlFhV1G2avLAQ=="
+}
