@@ -1,0 +1,10 @@
+{
+  "uuid": "a1f37df1-0f40-40fd-968b-4f17791e5384",
+  "display_id": 1543,
+  "title": "GPU bf16 matmul precision: ~50x worse than CPU bf16 and ~16x worse than torch GPU bf16 (forecast-bio/ferrotorch#25)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T17:18:22.264644269Z",
+  "updated_at": "2026-05-26T17:18:22.264644269Z"
+}
