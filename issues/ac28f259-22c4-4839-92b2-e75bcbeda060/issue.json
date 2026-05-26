@@ -1,0 +1,10 @@
+{
+  "uuid": "ac28f259-22c4-4839-92b2-e75bcbeda060",
+  "display_id": 1333,
+  "title": "Blocker for transcendental.md: needs forward+backward+kernel impl for clip (no fast_clip / clip{Backward} exists; UnaryOps.cpp  or BinaryOps.cpp clip_stub un-translated)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T02:22:25.764639541Z",
+  "updated_at": "2026-05-26T02:22:25.764639541Z"
+}
