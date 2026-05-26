@@ -1,0 +1,10 @@
+{
+  "uuid": "e2c8088e-cd12-4d0a-9920-2d91bc26d00b",
+  "display_id": 1356,
+  "title": "Blocker for REQ-1 of .design/ferrotorch-gpu/group_norm.md: needs group_norm_f32 trait method on GpuBackend + CudaBackendImpl consumer wiring",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T06:17:56.021451400Z",
+  "updated_at": "2026-05-26T06:17:56.021451400Z"
+}
