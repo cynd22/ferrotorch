@@ -1,0 +1,10 @@
+{
+  "uuid": "623edeaa-e2c6-45c6-8e19-e9ceb790427a",
+  "display_id": 1410,
+  "title": "Blocker for REQ-10 of categorical: needs logits ctor + N-D batched probs + expand + enumerate_support + arg_constraints + mean/mode/variance",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T08:18:58.717875441Z",
+  "updated_at": "2026-05-26T08:18:58.717875441Z"
+}
