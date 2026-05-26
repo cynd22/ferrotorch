@@ -1,0 +1,10 @@
+{
+  "uuid": "01168f21-8319-4af3-96ec-b783778915ab",
+  "issue_uuid": "911796f4-2260-4244-a9c4-45bae5b19cfd",
+  "author": "y4rr",
+  "content": "Applying minimal fix to ferrotorch-core/src/grad_fns/indexing.rs: replace strict-positive index check in pub fn index_fill with upstream wrap-then-bound from aten/src/ATen/native/cpu/IndexKernel.cpp:224-229 (idx in [-dim_size, dim_size); negatives wrap via idx + dim_size). Applies to both N-d forward and 0-d unsqueezed-to-1-d path. IndexFillBackward unchanged — iterates post-wrap Vec<usize>. In-file index_fill_rejects_negative_index unit test inverted to assert wrap behavior. Two pinned divergence tests FAIL->PASS.",
+  "created_at": "2026-05-26T00:19:36.138901530Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA1Clhz355NqTfdSppHrVl3QK62uPZQmr02nWXZXm4YAUjZKwpGGcV8qXhnlQzVlqWULjFsnMw6us2zfWgH9pkAg=="
+}
