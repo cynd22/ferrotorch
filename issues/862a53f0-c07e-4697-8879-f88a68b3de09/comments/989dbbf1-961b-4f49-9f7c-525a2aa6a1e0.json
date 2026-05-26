@@ -1,0 +1,10 @@
+{
+  "uuid": "989dbbf1-961b-4f49-9f7c-525a2aa6a1e0",
+  "issue_uuid": "862a53f0-c07e-4697-8879-f88a68b3de09",
+  "author": "y4rr",
+  "content": "Apply minimal fix: change self.epoch to self.epoch + 1 in the TrainingCheckpoint constructor at ferrotorch-train/src/learner.rs:533. Filename derivation (line 536) is unchanged so the first epoch checkpoint stays checkpoint_epoch_0.ftc — matching the audit test expectation at tests/divergence_1497_1504_dispatch_a_wiring_audit.rs:177. The encoded payload now stores the count of completed epochs (1 after fit-1-epoch), so load_checkpoint round-trip restores learner.epoch() == 1. Option B from dispatch (rejected Option A: reordering increment-before-save would change the filename and break the test filename assertion).",
+  "created_at": "2026-05-26T19:03:18.300099035Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAY0lxdlGSzSsvjQF4xPYJTUZbuYIge1rdCKDoft9A1MvZ4rtPn6K81lhcNsby0/4ia7uuBqk4Y9J+JrXM4mLcCg=="
+}
