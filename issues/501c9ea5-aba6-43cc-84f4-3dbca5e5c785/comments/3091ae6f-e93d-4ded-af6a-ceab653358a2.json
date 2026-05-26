@@ -1,0 +1,10 @@
+{
+  "uuid": "3091ae6f-e93d-4ded-af6a-ceab653358a2",
+  "issue_uuid": "501c9ea5-aba6-43cc-84f4-3dbca5e5c785",
+  "author": "y4rr",
+  "content": "Result: subsumed under umbrella #1545 (ferrotorch-core CPU-only paths needing GPU implementations). Same consolidation as #1533. fft.md + fft.rs cite updated. Commit 381dd44976f1840ef064af6c575622d5d4bf5f8a.",
+  "created_at": "2026-05-26T19:39:55.787860735Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA8IDvHuSAFRsH/9cwXE1kLWRkHGBg8KAP7aosA1KO6KTd0i+hWAUap1VezEN9C3Tt5Me6KuAyh26hMIdkbIK/Bw=="
+}
