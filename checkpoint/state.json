@@ -806,12 +806,16 @@
     "1519": {
       "agent_id": "y4rr",
       "claimed_at": "2026-05-26T10:42:27.177039230Z"
+    },
+    "1520": {
+      "agent_id": "y4rr",
+      "claimed_at": "2026-05-26T10:44:08.727675631Z"
     }
   },
   "issues": {},
   "watermark": {
-    "timestamp": "2026-05-26T10:42:27.177039230Z",
+    "timestamp": "2026-05-26T10:44:08.727675631Z",
     "agent_id": "y4rr",
-    "agent_seq": 1881
+    "agent_seq": 1882
   }
 }
