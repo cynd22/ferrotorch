@@ -1,0 +1,10 @@
+{
+  "uuid": "8f08a3f8-b9f6-42b7-9d95-9cf2b36f7a7f",
+  "display_id": 1505,
+  "title": "Translate ferrotorch-jit COMPILE cluster (11 files: codegen + fusion + optimize)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T10:07:30.446830969Z",
+  "updated_at": "2026-05-26T10:07:30.446830969Z"
+}
