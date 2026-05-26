@@ -1,0 +1,10 @@
+{
+  "uuid": "9e207f7a-c4de-4c85-b4bc-bfbaa99d1ed7",
+  "display_id": 1457,
+  "title": "Blocker for ferrotorch-nn rnn_utils: wire parity-sweep runner arms for pack_padded_sequence + pad_packed_sequence + pad_sequence",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T08:40:55.892002242Z",
+  "updated_at": "2026-05-26T08:40:55.892002242Z"
+}
