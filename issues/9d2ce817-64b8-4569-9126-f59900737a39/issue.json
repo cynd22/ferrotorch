@@ -2,11 +2,12 @@
   "uuid": "9d2ce817-64b8-4569-9126-f59900737a39",
   "display_id": 1365,
   "title": "Translate ferrotorch-data crate (7 files)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T07:12:39.896988048Z",
-  "updated_at": "2026-05-26T07:12:41.606636648Z",
+  "updated_at": "2026-05-26T07:28:05.866743683Z",
+  "closed_at": "2026-05-26T07:28:05.866743683Z",
   "labels": [
     "feature"
   ]
