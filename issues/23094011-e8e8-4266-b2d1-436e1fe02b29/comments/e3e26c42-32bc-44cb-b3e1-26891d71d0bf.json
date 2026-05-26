@@ -1,0 +1,10 @@
+{
+  "uuid": "e3e26c42-32bc-44cb-b3e1-26891d71d0bf",
+  "issue_uuid": "23094011-e8e8-4266-b2d1-436e1fe02b29",
+  "author": "y4rr",
+  "content": "Plan (re-dispatch): 4-file manifest. (1) ferrotorch-core/src/ops/linalg.rs::broadcast_matmul — replace naive (i,j,p) triple loop at lines 147-156 with per-batch mm_raw(&a_data[a_off..a_off+m*k], &b_data[b_off..b_off+k*n], m, k, n) + copy_from_slice to route through faer's BLAS-block-summation. (2) ferrotorch-core/src/grad_fns/linalg.rs::bmm CPU fallback at lines 1752-1771 — replace per-batch triple loop with per-batch ops::linalg::mm_raw call. (3) tools/parity-sweep/runner/src/main.rs — add 'matmul' and 'linalg.matmul' dispatch arms in dispatch_f32, both routing through grad_fns::linalg::matmul_differentiable; add to dispatch_ops() table; add 'linalg.matmul' -> 'linalg.matmul' to oracle_name (already-passthrough); update REQ-3/REQ-4-blocking comment in dispatch arm. (4) .design/ferrotorch-core/grad_fns/linalg.md — re-promote REQ-3/REQ-4 from NOT-STARTED to SHIPPED with parity evidence (m{atmul,linalg.matmul} N/N passed 0 failed); update AC-10 to reflect 4-of-4 matmul-family ops wired; update Verification + Parity-sweep status sections. Gauntlet: cargo build/test, parity on mm/bmm/matmul/linalg.matmul (smoke=1 required), 13 regression ops, clippy, cite-drift test.",
+  "created_at": "2026-05-26T04:55:18.674842018Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAsqCBINLgL64Z9DGv0q6M1ZsIlHkvtT0SdD3WPBqOkwUvva6l798y8LEss4zCgAJCuXGEkC2i768TKNF5d/5rBQ=="
+}
