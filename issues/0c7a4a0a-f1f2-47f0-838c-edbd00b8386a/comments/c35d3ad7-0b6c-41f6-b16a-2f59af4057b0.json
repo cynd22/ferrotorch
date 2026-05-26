@@ -1,0 +1,10 @@
+{
+  "uuid": "c35d3ad7-0b6c-41f6-b16a-2f59af4057b0",
+  "issue_uuid": "0c7a4a0a-f1f2-47f0-838c-edbd00b8386a",
+  "author": "y4rr",
+  "content": "S5 grandfather close. `Tensor::add_scalar_` is defined at ferrotorch-core/src/inplace.rs:85 (`pub fn add_scalar_(&self, value: T) -> FerrotorchResult<&Self>`). The method has been in the main pub API surface across 12 commits touching inplace.rs (history extends from d3615749f 'feat: add tensor-tensor in-place ops' through HEAD 9fe9cd8d2). Per goal.md S5: 'EXISTING pub API surface (in the codebase across multiple prior commits) is grandfathered — boundary methods like Tensor::add_t ARE the public API; they don't need further downstream callers to be SHIPPED.' R-DEFER-1 binds on newly-added APIs only — this is not new. The doc-author classification of REQ-1 as NOT-STARTED solely due to missing in-tree consumer was an over-application of R-DEFER-1 (goal.md S5 push-back guidance). Closing as won't-fix.",
+  "created_at": "2026-05-26T21:28:34.060831976Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAEwsXobuwyD4K3Oe6FUWrAPEY/BiRtf4ORSlBwvX7C0sdSK1+fpEOWg18xfEmzavXIg/p28+LhlTRh7fdhK9yDQ=="
+}
