@@ -1,0 +1,10 @@
+{
+  "uuid": "c05a5cad-2afb-456a-8d44-f216ae67414b",
+  "display_id": 1459,
+  "title": "Translate ferrotorch-optim foundations (7 files: lib/optimizer/param_key/foreach/differentiable/grad_accumulator/grad_scaler)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T09:03:55.111512185Z",
+  "updated_at": "2026-05-26T09:03:55.111512185Z"
+}
