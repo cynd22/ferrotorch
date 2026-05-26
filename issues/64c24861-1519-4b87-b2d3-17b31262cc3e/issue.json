@@ -2,11 +2,12 @@
   "uuid": "64c24861-1519-4b87-b2d3-17b31262cc3e",
   "display_id": 1476,
   "title": "Blocker for REQ-7 of plateau: cooldown/eps/threshold_mode='abs'/per-group min_lr features not exposed in builder",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T09:16:59.655492589Z",
-  "updated_at": "2026-05-26T09:17:01.084127908Z",
+  "updated_at": "2026-05-26T19:27:55.220864392Z",
+  "closed_at": "2026-05-26T19:27:55.220864392Z",
   "labels": [
     "blocker"
   ]
