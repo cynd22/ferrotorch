@@ -1,0 +1,10 @@
+{
+  "uuid": "1647552b-e5f9-426a-9727-cc70ee823af4",
+  "issue_uuid": "7f1c3346-08e9-4d1c-bad9-9626d855e30f",
+  "author": "y4rr",
+  "content": "Result: verified design docs at `.design/ferrotorch-vision/models/detection/{anchor_utils,fpn,rpn,faster_rcnn,fcos,keypoint_rcnn,mask_rcnn,retinanet,ssd,roi_heads_postprocess,mod}.md` + matching `## REQ status` tables in `//!` blocks of all 11 .rs files. Wave-system completion in commit c4d46c252 (ferrotorch-vision: REQ tables for 11 detection files). Closing as completed.",
+  "created_at": "2026-05-26T17:03:05.354923645Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA4GKPSUhoYAjt6ou2bB5n/5lMQEDcq91xEZGwdJOhOFBaT30BhQpQeNz0bmc2YdnBCfwR4xCS3dDOaQee/L6ICg=="
+}
