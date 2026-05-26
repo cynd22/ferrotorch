@@ -1,0 +1,10 @@
+{
+  "uuid": "b4ebe4ac-8dd4-492f-b602-28df3b7b769a",
+  "display_id": 1408,
+  "title": "Blocker for REQ-11 of beta: needs expand + arg_constraints + support + validate_args + scalar-broadcast ctor + exp-family hooks",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T08:18:39.763158143Z",
+  "updated_at": "2026-05-26T08:18:39.763158143Z"
+}
