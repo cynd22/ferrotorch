@@ -1,0 +1,10 @@
+{
+  "uuid": "1aff5bf6-5be8-47b6-8f6b-08dd5603b94f",
+  "issue_uuid": "931b7137-bda5-43ee-b3a9-e11579a3fb45",
+  "author": "y4rr",
+  "content": "Pinning audit divergence tests at ferrotorch-core/tests/divergence_index_fill_1272_zero_d_backward_panics.rs (3 tests, all panic at indexing.rs:1421), divergence_index_fill_1273_stale_doc_negative_rejection_claims.rs (3 tests, methods.rs + indexing.md stale claims), divergence_indexing_md_uncovered_by_generic_cite_drift_audit.rs (1 test). Will commit.",
+  "created_at": "2026-05-26T00:32:06.394220565Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAsPWt5JFH5yRFr8rPt//dCcdhFz0PgVkxG6rhVbxcPT5FtWx5+zrXVXKzgK0Kv2Daw37JUa3oT6CGV01x+aQdBg=="
+}
