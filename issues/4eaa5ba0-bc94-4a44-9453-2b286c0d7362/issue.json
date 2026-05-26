@@ -1,0 +1,10 @@
+{
+  "uuid": "4eaa5ba0-bc94-4a44-9453-2b286c0d7362",
+  "display_id": 1466,
+  "title": "Blocker for REQ-6 of muon.md: ferrotorch Muon uses L2 weight decay (grad += wd * param); upstream Muon uses DECOUPLED weight decay (theta_t <- theta_t - lr * wd * theta_t before NS-update apply). Also missing adjust_lr_fn ('original'/'match_rms_adamw') for RMS-aware LR scaling",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T09:07:46.896065957Z",
+  "updated_at": "2026-05-26T09:07:46.896065957Z"
+}
