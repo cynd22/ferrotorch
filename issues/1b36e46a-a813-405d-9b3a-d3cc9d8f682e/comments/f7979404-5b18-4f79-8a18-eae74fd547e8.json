@@ -1,0 +1,10 @@
+{
+  "uuid": "f7979404-5b18-4f79-8a18-eae74fd547e8",
+  "issue_uuid": "1b36e46a-a813-405d-9b3a-d3cc9d8f682e",
+  "author": "y4rr",
+  "content": "Result: landed; critic + fixer audit confirmed 0-failed parity for all closing-family ops.",
+  "created_at": "2026-05-26T21:24:25.102914159Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABALrwIhIFT/I0+ccLTjN5onBIvdvVRfV2bOCJYqfOqAHckPwIfKHDF3q+ryqfZyiiuIEDsjiQjKZZaDINDJQ3SDw=="
+}
