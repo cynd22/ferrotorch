@@ -1,0 +1,10 @@
+{
+  "uuid": "501c9ea5-aba6-43cc-84f4-3dbca5e5c785",
+  "display_id": 1536,
+  "title": "Blocker: ferrotorch-core/src/fft.rs CPU rustfft path used for f16/bf16 (cuFFT GPU path is f32/f64-only). bf16 dtype upcasts to f64 then back; documented but slow. Under #1530",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T11:26:00.945227602Z",
+  "updated_at": "2026-05-26T11:26:00.945227602Z"
+}
