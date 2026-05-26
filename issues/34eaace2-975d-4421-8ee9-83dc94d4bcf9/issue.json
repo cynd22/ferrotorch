@@ -1,0 +1,10 @@
+{
+  "uuid": "34eaace2-975d-4421-8ee9-83dc94d4bcf9",
+  "display_id": 1518,
+  "title": "Blocker for REQ-5 of random_rotation: needs interpolation/expand/center/fill parameters",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T10:42:13.416704749Z",
+  "updated_at": "2026-05-26T10:42:13.416704749Z"
+}
