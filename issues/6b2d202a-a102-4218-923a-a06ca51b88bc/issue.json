@@ -1,0 +1,10 @@
+{
+  "uuid": "6b2d202a-a102-4218-923a-a06ca51b88bc",
+  "display_id": 1442,
+  "title": "Blocker for REQ-Bilinear of linear.md: Bilinear layer not implemented in ferrotorch-nn/src/linear.rs",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T08:35:43.395560040Z",
+  "updated_at": "2026-05-26T08:35:43.395560040Z"
+}
