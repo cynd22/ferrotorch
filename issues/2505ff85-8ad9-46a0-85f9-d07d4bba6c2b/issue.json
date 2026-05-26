@@ -1,0 +1,10 @@
+{
+  "uuid": "2505ff85-8ad9-46a0-85f9-d07d4bba6c2b",
+  "display_id": 1355,
+  "title": "Blocker for graph.md REQ-3/4/5/6/7/9: wire CUDA graph capture into a production decode loop (e.g. Llama per-token, SD UNet replay) so make_graphed_callable, CapturedGraph, DeviceScalar, CapturePool, GraphPoolHandle have non-test consumers",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T06:12:22.258574393Z",
+  "updated_at": "2026-05-26T06:12:22.258574393Z"
+}
