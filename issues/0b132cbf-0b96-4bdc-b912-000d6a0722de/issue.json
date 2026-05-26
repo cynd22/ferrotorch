@@ -1,0 +1,10 @@
+{
+  "uuid": "0b132cbf-0b96-4bdc-b912-000d6a0722de",
+  "display_id": 1451,
+  "title": "Softmax2d GPU-resident forward (activation.rs translate batch #1439)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T08:37:04.303146380Z",
+  "updated_at": "2026-05-26T08:37:04.303146380Z"
+}
