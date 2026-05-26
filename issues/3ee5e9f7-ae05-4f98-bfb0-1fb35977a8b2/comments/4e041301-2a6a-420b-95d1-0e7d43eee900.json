@@ -1,0 +1,10 @@
+{
+  "uuid": "4e041301-2a6a-420b-95d1-0e7d43eee900",
+  "issue_uuid": "3ee5e9f7-ae05-4f98-bfb0-1fb35977a8b2",
+  "author": "y4rr",
+  "content": "Result: Cat E AUTO-CLOSE — open-ended 'investigate' issue, work decomposed and dispatched. The user-issue #23 investigation surfaced concrete blockers that were addressed:\n- #1184 bf16 dispatch refactor (PyTorch-style macro + 15 new bf16 kernels) — landed\n- #1185 GPU dtype parity epic (f16 + int + bool tensors on CUDA, 8 commits) — landed\n- #1186 cusolver test failures (CUDA 13.1 .so.12 vs .so.11 symbol gap) — fixed in build.rs shim\n- #1187 Phase 3 follow-up resident-bool masked backward — landed\n- #1188 Maxine commit audit + revert — landed\nThe 'continued problems' framing is now obsolete; specific concrete bugs are tracked individually. Closing as meta/dispatched under #1542 sweep.",
+  "created_at": "2026-05-26T22:04:50.250813508Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAira/+e9e2oJJoKYPRn9MNjwcSmo6r5XiubfKJB4YQl+20EavCTVXB0mYDjyzMn1wDNAVKkd/Gj9Nrw7/fq70Bg=="
+}
