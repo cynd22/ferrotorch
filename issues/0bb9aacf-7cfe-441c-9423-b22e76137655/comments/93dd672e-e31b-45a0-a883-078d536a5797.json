@@ -1,0 +1,10 @@
+{
+  "uuid": "93dd672e-e31b-45a0-a883-078d536a5797",
+  "issue_uuid": "0bb9aacf-7cfe-441c-9423-b22e76137655",
+  "author": "y4rr",
+  "content": "Plan: re-export the 6 N-D/Hermitian fft differentiable wrappers (fftn/ifftn/rfftn/irfftn/hfft/ihfft) from ferrotorch-core/src/lib.rs. The functions already exist in grad_fns/fft.rs but had no non-test consumer because they weren't re-exported. Adding them to the existing pub use line gives a workspace-level entry point matching the existing 4 1-D wrappers pattern. Update the //! REQ status synopsis in grad_fns/fft.rs to reflect the wiring.",
+  "created_at": "2026-05-26T22:02:50.529191429Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAZTrdgSTIOfKYkjIaTkkMTQ7YaC0nq3OmiFC8H2dciJhK5kgVHVN/92wDa1HxqnNXdJmBEVhb3UDxsZn8oo+7Cg=="
+}
