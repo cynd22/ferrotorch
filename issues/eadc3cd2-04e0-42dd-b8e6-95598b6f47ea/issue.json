@@ -1,0 +1,10 @@
+{
+  "uuid": "eadc3cd2-04e0-42dd-b8e6-95598b6f47ea",
+  "display_id": 1407,
+  "title": "Blocker for REQ-11 of poisson: needs ExponentialFamily machinery + expand + support",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T08:18:33.526297650Z",
+  "updated_at": "2026-05-26T08:18:33.526297650Z"
+}
