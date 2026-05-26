@@ -1,0 +1,10 @@
+{
+  "uuid": "3f4b0258-0f60-4012-ba6a-ff7446cb335b",
+  "display_id": 1375,
+  "title": "Blocker for kl.md: kl_divergence dispatch uses hardcoded downcast::<Type>() arms instead of PyTorch's register_kl decorator pattern + _dispatch_kl most-specific-subclass match. Replace with type-id registry to enable extension.",
+  "status": "open",
+  "priority": "low",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T07:42:26.191476678Z",
+  "updated_at": "2026-05-26T07:42:26.191476678Z"
+}
