@@ -1,0 +1,10 @@
+{
+  "uuid": "2d078468-ff72-43cc-8e6f-9911def6f098",
+  "display_id": 1534,
+  "title": "Blocker: ferrotorch-core/src/masked.rs masked_invalid/masked_equal/masked_where constructors are CPU-only — need GPU lowering through bool_tensor primitive ops; under #1530",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T11:25:40.135179988Z",
+  "updated_at": "2026-05-26T11:25:40.135179988Z"
+}
