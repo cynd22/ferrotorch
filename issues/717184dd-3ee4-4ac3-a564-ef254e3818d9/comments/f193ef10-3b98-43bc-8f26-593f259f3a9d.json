@@ -1,0 +1,10 @@
+{
+  "uuid": "f193ef10-3b98-43bc-8f26-593f259f3a9d",
+  "issue_uuid": "717184dd-3ee4-4ac3-a564-ef254e3818d9",
+  "author": "y4rr",
+  "content": "Result: verified design docs at `.design/ferrotorch-distributed/{gloo_backend,mpi_backend,nccl_backend,ucc_backend,gpu_collective,nccl_collective,nccl_sys,async_collective,collective,backend,p2p,hybrid_backend}.md` + matching `## REQ status` tables in all 12 `//!` blocks. Wave-system completion in commit 8ccd20f5d (ferrotorch-distributed: backfill ## REQ status tables in //! doc-comments of 12 BACKEND IMPL files). Closing as completed.",
+  "created_at": "2026-05-26T17:03:23.122249021Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAP+9Kw1xUrLObmFOJHl3lfgiZ9dfqkseNZFKaFNm9lztGWXGQ4jqoPsbo2ZYxXGBOVOxtgUN+4GzBlHbaW7KmCA=="
+}
