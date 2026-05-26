@@ -1,0 +1,10 @@
+{
+  "uuid": "9eb57f88-b145-486a-b6fb-8e9353b07d34",
+  "issue_uuid": "64c24861-1519-4b87-b2d3-17b31262cc3e",
+  "author": "y4rr",
+  "content": "Plan: extend ReduceLROnPlateau with .cooldown(usize), .eps(f64), .threshold_mode(ThresholdMode), .per_group_min_lr(Vec<f64>) builders. Add ThresholdMode {Rel, Abs} enum. Update is_better() to handle Abs mode, step() to apply eps/cooldown semantics. Per-group min_lr stored as Vec<f64>; min_lr() builder writes single broadcast value.",
+  "created_at": "2026-05-26T17:22:55.574795014Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAI4q8twhMnDUVKrZ0t1qT+0mqOLfydajUlZLA0jXSOhseBEl9nm6l0jKhIAtqwQ7DHPbQM/Tpz99HWMFTOufyBA=="
+}
