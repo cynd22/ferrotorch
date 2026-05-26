@@ -2,11 +2,12 @@
   "uuid": "41258458-b06f-46c6-b481-3ea6f8a0cad6",
   "display_id": 1312,
   "title": "Blocker for REQ-14 of grad_fns/reduction.md: any/all/count_nonzero unimplemented in reduction.rs (ReduceOps.cpp:1667-1691 + derivatives.yaml — bool/integer-output, non-differentiable)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T02:18:40.368241352Z",
-  "updated_at": "2026-05-26T02:18:42.753633918Z",
+  "updated_at": "2026-05-26T03:20:00.970293494Z",
+  "closed_at": "2026-05-26T03:20:00.970293494Z",
   "labels": [
     "blocker"
   ]
