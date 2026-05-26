@@ -1,0 +1,10 @@
+{
+  "uuid": "0b73fd4e-e873-4a16-b0a0-b546cbee6d9e",
+  "display_id": 1354,
+  "title": "Author ferrotorch-gpu misc cluster design docs (kernels/backend_impl/masked/reduce_arg/roll/rng/gather_int/graph/group_norm + 2)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T05:55:53.229843769Z",
+  "updated_at": "2026-05-26T05:55:53.229843769Z"
+}
