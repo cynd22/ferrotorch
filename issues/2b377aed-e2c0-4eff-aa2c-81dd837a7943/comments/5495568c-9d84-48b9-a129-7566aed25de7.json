@@ -1,0 +1,10 @@
+{
+  "uuid": "5495568c-9d84-48b9-a129-7566aed25de7",
+  "issue_uuid": "2b377aed-e2c0-4eff-aa2c-81dd837a7943",
+  "author": "y4rr",
+  "content": "Closed by commit b422a8b44 (the profiler agent's commit bundled my hub work-tree changes due to a git add race condition). All 7 design docs at .design/ferrotorch-hub/*.md with REQ status tables + the //! REQ tables in all 7 .rs files are committed. cargo check / clippy --lib -- -D warnings / fmt --check / test --lib (94 passed) all green. Refs #1346.",
+  "created_at": "2026-05-26T09:41:00.313991736Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAA7ChYNa3TFiv65LK4ZcbwDxQuBn/fxad8Pi97/QceYB82Y2CG5q3Wt7hRrL4S7tYuOuErIcD5aXI1NJSfR7yBQ=="
+}
