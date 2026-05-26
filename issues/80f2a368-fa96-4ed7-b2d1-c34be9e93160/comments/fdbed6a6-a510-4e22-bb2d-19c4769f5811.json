@@ -1,0 +1,10 @@
+{
+  "uuid": "fdbed6a6-a510-4e22-bb2d-19c4769f5811",
+  "issue_uuid": "80f2a368-fa96-4ed7-b2d1-c34be9e93160",
+  "author": "y4rr",
+  "content": "Audit: dispatch A's #1499 claim is PARTIAL. Implementation present (Learner::load_checkpoint at learner.rs:328-335, example consumes it via --resume at multi_epoch_train_dump.rs:607) BUT the round-trip is off-by-one — failing test audit_1499_load_checkpoint_restores_epoch_and_step pins this. Tracking the fix at #1544. Audit commit fb2abf77e.",
+  "created_at": "2026-05-26T18:56:37.853145670Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABALafL7bIbXSJkG+4v3JP5MbPmnddr7KzaQUkkblIt4D8VGo345YvnF1ev0PFrEykADGSJUFYqgvYgdRXQ0K9BAg=="
+}
