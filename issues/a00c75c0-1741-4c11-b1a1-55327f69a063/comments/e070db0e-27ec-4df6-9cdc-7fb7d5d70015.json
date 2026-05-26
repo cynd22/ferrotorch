@@ -1,0 +1,10 @@
+{
+  "uuid": "e070db0e-27ec-4df6-9cdc-7fb7d5d70015",
+  "issue_uuid": "a00c75c0-1741-4c11-b1a1-55327f69a063",
+  "author": "y4rr",
+  "content": "Result: Cat B AUTO-CLOSE — GPU dtype parity epic COMPLETE. Per result comment 2026-05-23 12:45: 8 commits cd85ca509..b7a7b4eda landed PyTorch-faithful (raw-byte storage + DType tag + runtime dispatch) f16 + integer + bool GPU tensors. Phase probes empirically verified on RTX 3090: bf16 28/0, f16 19/0, f64 18/0, dtype-tag 9/9, int-device 14/0, int-ops 32/0, argmax/gather/cast 13/0, bool 43/0, masked 7/0, clone-D2D 7/0. The only ferrotorch-gpu failures (12) were pre-existing cusolverDnGeqrf issues, since closed under #1186. Non-blocking follow-ups (GPU count_true, along-dim any/all, parallel-scan masked_select, MaskedSelectBackward) tracked separately. Closing the umbrella under #1542 sweep.",
+  "created_at": "2026-05-26T22:05:11.302317365Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAfJNFn80za+1ycCPCvusv12KWN/ILxvebJnefaObINtM3VwmNimI/6LzGTkLZLMnuOdDxgbLyTZxTvqeDPR8VBA=="
+}
