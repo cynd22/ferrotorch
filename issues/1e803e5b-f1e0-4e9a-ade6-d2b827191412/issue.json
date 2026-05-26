@@ -1,0 +1,10 @@
+{
+  "uuid": "1e803e5b-f1e0-4e9a-ade6-d2b827191412",
+  "display_id": 1310,
+  "title": "Blocker for REQ-13 of grad_fns/reduction.md: logsumexp autograd wrapper missing in grad_fns/reduction.rs (kernel exists at ops/elementwise.rs:1233 but no LogsumexpBackward grad_fn / parity-sweep runner arm)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T02:18:24.087746249Z",
+  "updated_at": "2026-05-26T02:18:24.087746249Z"
+}
