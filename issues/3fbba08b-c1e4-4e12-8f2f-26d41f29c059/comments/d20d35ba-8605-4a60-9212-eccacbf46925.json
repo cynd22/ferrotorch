@@ -1,0 +1,10 @@
+{
+  "uuid": "d20d35ba-8605-4a60-9212-eccacbf46925",
+  "issue_uuid": "3fbba08b-c1e4-4e12-8f2f-26d41f29c059",
+  "author": "y4rr",
+  "content": "Refreshed 55 stale cites in .design/ferrotorch-core/methods.md per goal.md S3: converted line-number cites to symbol anchors where possible (e.g. `pub fn view_t in methods.rs`, `fn test_method_chunk_even in methods.rs`, `struct NarrowBackward in methods.rs`), and fixed two unresolvable paths (`vit.rs:100` -> `ferrotorch-vision/src/models/vit.rs:100`, `nn/src/attention.rs:339` -> `ferrotorch-nn/src/attention.rs:339`). cargo test divergence_cite_drift_generic now reports zero methods.md failures. cargo test -p ferrotorch-core --lib: 1413 passed/0 failed.",
+  "created_at": "2026-05-26T00:53:56.385627304Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAEJizI4d8p2OYOal0+lu1qmJF0i2o1nExc/4WhYk0Ie3AnESruA4HPdaQPJsTgzFtng2jg74wXfvr/rDm05ewAw=="
+}
