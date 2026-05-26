@@ -1,0 +1,10 @@
+{
+  "uuid": "46969911-8dcb-4f19-8fa6-d208cf167781",
+  "display_id": 1438,
+  "title": "Translate ferrotorch-nn LAYERS (10 files: linear/conv/padding/embedding/dropout/lora + 4 lazy_*)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T08:32:58.580206337Z",
+  "updated_at": "2026-05-26T08:32:58.580206337Z"
+}
