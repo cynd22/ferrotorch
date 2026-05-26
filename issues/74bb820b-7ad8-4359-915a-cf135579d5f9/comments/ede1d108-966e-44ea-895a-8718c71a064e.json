@@ -1,0 +1,10 @@
+{
+  "uuid": "ede1d108-966e-44ea-895a-8718c71a064e",
+  "issue_uuid": "74bb820b-7ad8-4359-915a-cf135579d5f9",
+  "author": "y4rr",
+  "content": "Authored .design/ferrotorch-core/grad_fns/fft.md (542 LOC, 18 REQs all NOT-STARTED). Filed prereq blockers #1294 (parity-sweep oracle complex-dtype + 18 runner arms), #1296 (6 N-D/Hermitian wrappers lack pub-API consumer), #1299 (6 missing forward ops), #1300 (fft2/ifft2_differentiable wrappers missing). Per-op parity-sweep at seeds=4: 10 complex-input ops fail oracle with 'unsupported dtype: torch.complex64'; 6 real-input ops skip all samples (no runner arm); 2 forward-only ops similarly fail/skip. No op currently has passing parity smoke; per R-DEFER-2/R-DEFER-6 all 18 REQs are NOT-STARTED with concrete blockers cited.",
+  "created_at": "2026-05-26T02:21:06.832936412Z",
+  "kind": "note",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABANmvlZENXVbIaGBzsSr1X12qEjAc1tJTDvMe2rxI3HHUfBbliA/4JTqSN22L8Qckz7iX3K6DQ/UUtfDsAeOE3CA=="
+}
