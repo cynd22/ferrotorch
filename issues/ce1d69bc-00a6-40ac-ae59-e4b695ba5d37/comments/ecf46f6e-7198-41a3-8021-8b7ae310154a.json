@@ -1,0 +1,10 @@
+{
+  "uuid": "ecf46f6e-7198-41a3-8021-8b7ae310154a",
+  "issue_uuid": "ce1d69bc-00a6-40ac-ae59-e4b695ba5d37",
+  "author": "y4rr",
+  "content": "Plan: add Learner::with_metric_scheduler(Box<dyn MetricScheduler<T>>) field + builder; fit() per-epoch invokes metric_sched.step(opt, val_loss) when val_loss is available. Also re-export MetricScheduler from ferrotorch-train::lib so users have flat access.",
+  "created_at": "2026-05-26T17:22:52.819877495Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAavTUJylruchOoFINhAk6X2miMbScvPOWpVUsuNm3/Kn2q4G2P5n+1ROHzsD1c2uG/iNBmiwWZSAWeRym3dFaCA=="
+}
