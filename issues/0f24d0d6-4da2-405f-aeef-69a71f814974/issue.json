@@ -1,0 +1,10 @@
+{
+  "uuid": "0f24d0d6-4da2-405f-aeef-69a71f814974",
+  "display_id": 1465,
+  "title": "Blocker for REQ-5 of muon.md: ferrotorch Muon hardcodes Newton-Schulz to (3, -1, 0.5) iteration G @ (3I - G^T G) / 2; upstream torch.optim.Muon takes ns_coefficients=(a, b, c) defaulting to Keller's quintic (3.4445, -4.7750, 2.0315). Quintic produces orthogonalization in ~5 steps vs cubic in ~10 — convergence parity at default ns_steps=5 is impossible without quintic",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-26T09:07:36.408236023Z",
+  "updated_at": "2026-05-26T09:07:36.408236023Z"
+}
