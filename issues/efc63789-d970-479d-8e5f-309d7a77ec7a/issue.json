@@ -2,11 +2,12 @@
   "uuid": "efc63789-d970-479d-8e5f-309d7a77ec7a",
   "display_id": 1530,
   "title": "Translate ferrotorch-core specialized ops (15 files: creation/display/einops/einsum/fft/flex_attention/masked/special + ops/elementwise/higher_order/indexing/phase2c/scatter/search/tensor_ops)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T11:22:37.620726388Z",
-  "updated_at": "2026-05-26T11:22:38.905324338Z",
+  "updated_at": "2026-05-26T11:44:19.139430071Z",
+  "closed_at": "2026-05-26T11:44:19.139430071Z",
   "labels": [
     "feature"
   ]
