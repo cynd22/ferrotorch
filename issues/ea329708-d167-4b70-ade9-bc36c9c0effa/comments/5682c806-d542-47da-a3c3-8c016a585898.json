@@ -1,0 +1,10 @@
+{
+  "uuid": "5682c806-d542-47da-a3c3-8c016a585898",
+  "issue_uuid": "ea329708-d167-4b70-ade9-bc36c9c0effa",
+  "author": "y4rr",
+  "content": "Result: cross_boundary_post_pass in ferrotorch-grammar/src/gpu_dispatch.rs walks every token whose first codepoint matches a parent terminator through a CPU clone of the grammar (uses existing JsonGrammar: Clone + processor.grammar()). Tokens that succeed flip allow[i] from 0 to 1. Invoked at the tail of compute_mask_gpu unconditionally; cost bounded at O(terminator-prefixed-tokens x token-len-cap). CPU semantics pinned by 3 wave-F regression tests. Kernel-side composition stays open as a perf improvement. gpu_dispatch.rs REQ-8 doc moved NOT-STARTED to PARTIAL. audit_1493_gpu_dispatch_req8_status_marker now passes (the NOT-STARTED marker is gone). Gauntlet clean. Commit 810105144.",
+  "created_at": "2026-05-27T00:43:08.414213656Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA8ZF3XrAh+bwgXXB/h1ekWzRhnCPv0BgS0UFQTkru6udkHFeuaEaMDXBtGlbAPXDMUwC62ThESsRKZbW33+GCBw=="
+}
