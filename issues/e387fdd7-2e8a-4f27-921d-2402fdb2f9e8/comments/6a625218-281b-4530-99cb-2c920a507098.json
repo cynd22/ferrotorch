@@ -1,0 +1,10 @@
+{
+  "uuid": "6a625218-281b-4530-99cb-2c920a507098",
+  "issue_uuid": "e387fdd7-2e8a-4f27-921d-2402fdb2f9e8",
+  "author": "y4rr",
+  "content": "Plan: place example at ferrotorch/examples/script_macro_demo.rs (proc-macro crate cannot host examples that use its own macro). Register in ferrotorch/Cargo.toml.",
+  "created_at": "2026-05-27T00:00:55.131546033Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA0ZmO2iv6kedtVWpYAIXNvHZ8w7v4bo0vTCiM2YsO70Hn7ntWyeiP7iZGH74UImojd1f257FD+NpnZiRBBHTwDA=="
+}
