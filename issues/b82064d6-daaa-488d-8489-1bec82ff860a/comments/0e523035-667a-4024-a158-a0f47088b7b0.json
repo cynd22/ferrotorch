@@ -1,0 +1,10 @@
+{
+  "uuid": "0e523035-667a-4024-a158-a0f47088b7b0",
+  "issue_uuid": "b82064d6-daaa-488d-8489-1bec82ff860a",
+  "author": "y4rr",
+  "content": "FIXED in 3d1dafb6c (branch critic/reaudit-1542-nn-gradfns).\n\nkl_geometric_geometric now broadcasts p.probs() vs q.probs() right-aligned (NumPy/PyTorch), emitting a tensor of the broadcast shape, matching torch/distributions/kl.py:320-322. Formula unchanged (-p.entropy()-log1p(-q.probs)/p.probs-q.logits); only the broadcast was wrong.\n\nThe 2 pinned #1572 divergence tests are un-ignored and now PASS as permanent regression coverage:\n  divergence_kl_geometric_scalar_p_batched_q ... ok   (KL(0.3,[0.5,0.2]) -> [2])\n  divergence_kl_geometric_disjoint_2d_broadcast ... ok (KL([2,1],[1,3]) -> [2,3])\nelementwise control kl_geometric_elementwise_2x2_matches_torch ... ok; kl_doc_table_matches_dispatcher ... ok.\n\nGAUNTLET: cargo test -p ferrotorch-distributions 607 lib + integration 0 failed; clippy --lib -D warnings PASS; fmt --all --check PASS. parity_ops=[] for this route.\n\nSingle-file scope honored: only ferrotorch-distributions/src/kl.rs + the test file touched. No new pub API (helpers private; consumed in-file).",
+  "created_at": "2026-05-27T10:43:28.190761107Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAClvHJEtcwkbU3vxZdKf78pqVXNwZzgdcQpf16p/OcewT9ZrrZFYtABM9ptkWfK3aVT5855jtenoxPQKQZMIkAQ=="
+}
