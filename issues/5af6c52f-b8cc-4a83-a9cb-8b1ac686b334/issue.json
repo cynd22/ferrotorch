@@ -2,11 +2,12 @@
   "uuid": "5af6c52f-b8cc-4a83-a9cb-8b1ac686b334",
   "display_id": 1214,
   "title": "Blocker for REQ-10 of inplace: Tensor::clamp_ has two gaps relative to PyTorch. (a) ferrotorch's signature requires both min AND max (ferrotorch-core/src/inplace.rs:385 pub fn clamp_(&self, min: T, max: T)) while torch's clamp_ at torch/_tensor_docs.py:1141 is 'clamp_(min=None, max=None)' — either or both bounds may be None. The TORCH_IMPL_FUNC(clamp_out) impl at aten/src/ATen/native/TensorCompare.cpp:831-854 dispatches to clamp_scalar_stub / clamp_max_scalar_stub / clamp_min_scalar_stub depending on which bounds are provided, and uses fill_ with NaN if either bound is NaN. ferrotorch's clamp_ has no None-bound handling and no NaN-bound special case. (b) No non-test production consumer (gradient clipping in optim/utils.rs would be the natural caller). REQ-10 closes when both gaps fill",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-25T10:55:13.670867739Z",
-  "updated_at": "2026-05-25T10:55:15.097181723Z",
+  "updated_at": "2026-05-27T00:30:40.614634583Z",
+  "closed_at": "2026-05-27T00:30:40.614634583Z",
   "labels": [
     "blocker"
   ]
