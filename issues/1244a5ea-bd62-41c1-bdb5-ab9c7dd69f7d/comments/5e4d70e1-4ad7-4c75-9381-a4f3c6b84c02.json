@@ -1,0 +1,10 @@
+{
+  "uuid": "5e4d70e1-4ad7-4c75-9381-a4f3c6b84c02",
+  "issue_uuid": "1244a5ea-bd62-41c1-bdb5-ab9c7dd69f7d",
+  "author": "y4rr",
+  "content": "Failing test at ferrotorch-distributions/tests/divergence_wave_i_constraints_audit.rs:audit_1372_simplex_rejects_non_normalized_vector demonstrates the divergence. Simplex::check<T: Float>(value: T) is scalar-only; [0.2,0.5,0.4] (sum 1.1) is accepted per-element where upstream rejects the vector.",
+  "created_at": "2026-05-27T02:07:15.596825351Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAQVAb4bfInboo40nWI+RLZyRy5IgjxOVEOKMLLDdxeQfUh8vaDxjfH6g087+ARYv3NmBOzaE4V8Xvytf+VH74AA=="
+}
