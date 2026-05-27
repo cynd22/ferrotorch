@@ -2,11 +2,12 @@
   "uuid": "d44e8d99-35b3-43ef-9424-645052360082",
   "display_id": 1585,
   "title": "conformance_surface_coverage FAILS: 8 uncovered pub items from prior commits (c013b5432 etc.) — grad_fns::indexing::IndexSelectDimBackward, index_select_dim, grad_fns::shape::RollBackward::new, ops::scatter::scatter_add_segments (+re-export), storage::TensorStorage::meta_fill_value/meta_filled, tensor::Tensor::meta_fill_value. Keeps 'cargo test -p ferrotorch-core' (all targets) red. Fix: add conformance coverage refs OR _surface_exclusions.toml entries with justification.",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-27T17:14:43.537735310Z",
-  "updated_at": "2026-05-27T17:14:45.249515178Z",
+  "updated_at": "2026-05-27T17:21:38.076070091Z",
+  "closed_at": "2026-05-27T17:21:38.076070091Z",
   "labels": [
     "blocker"
   ]
