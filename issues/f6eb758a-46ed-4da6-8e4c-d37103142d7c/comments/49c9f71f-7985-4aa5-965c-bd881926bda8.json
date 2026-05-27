@@ -1,0 +1,10 @@
+{
+  "uuid": "49c9f71f-7985-4aa5-965c-bd881926bda8",
+  "issue_uuid": "f6eb758a-46ed-4da6-8e4c-d37103142d7c",
+  "author": "y4rr",
+  "content": "Surfaced by #1594's cuda-build fix: once ferrotorch-grammar/src/gpu_dispatch.rs compiled under --features cuda again, two pre-existing CUDA-runtime parity tests in mod cuda_tests now FAIL (they could never run before because the crate didn't compile under cuda since commit 810105144):\n\n  - gpu_dispatch::cuda_tests::string_gpu_mask_matches_cpu_in_body\n  - gpu_dispatch::cuda_tests::nested_string_in_array_after_open_quote\n\nBoth diverge at vocab index 60 = '\\\\' (the backslash, 0x20+60 in the ASCII char vocab). The CPU oracle (JsonSchemaProcessor::compute_mask) REJECTS '\\\\' in a string body (escapes are intentionally unsupported by the grammar per state.md REQ-5; compile_dfa_for_string routes class_backslash -> REJECT). The GPU mask ALLOWS it (allow[60] == 1 on GPU vs 0 on CPU). Root cause lives in compile_dfa_for_string / the kernel char-class lookup for the backslash class in gpu_dispatch.rs — NOT in compile_dfa_for_number (the #1594 fix). Strictly disjoint from the exponent fix.\n\nNOT bundled into the #1594 fix per R-FIX-1 (one divergence per dispatch). Needs its own acto-fixer dispatch: pin with the failing cuda test (already exists, just failing), fix the string DFA's backslash handling so GPU == CPU byte-for-byte. Reproduce:\n  cargo test -p ferrotorch-grammar --lib --features cuda gpu_dispatch::cuda_tests::string_gpu_mask_matches_cpu_in_body",
+  "created_at": "2026-05-27T21:22:40.095471132Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAvJZZU9bstb5Q4/hMbLpvpeWyo22dCnPoB+6b2FS5hti6Sjg6ydO6nLz/T6XOGvwnUH3TnqVo4UGh23dB1ooPAg=="
+}
