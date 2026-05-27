@@ -1,0 +1,10 @@
+{
+  "uuid": "75a9a0e5-801f-4cb6-bbb9-1990c0ba26cc",
+  "issue_uuid": "03931b32-3892-4452-8afb-bd40020879ce",
+  "author": "y4rr",
+  "content": "Result: SHIPPED in 0d2be00d5. Dirichlet::mode all-alpha<1 rows now return one_hot(argmax)=[1,0,..] per dirichlet.py:107-110 (clamped numerator all-zero -> argmax 0), not all-NaN. Probe audit_1412_dirichlet_mode_all_alpha_below_one_is_one_hot flips to PASS ([1,0,0]).",
+  "created_at": "2026-05-27T02:30:12.697573015Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAE9mH4JKUSA2T1JdYUEkwy8JeVFpmYMAs6CY78SO8xQjq6MXLPW2K3xaUwFKglAnjFbJOkjSprTjLLJTZOHuzDg=="
+}
