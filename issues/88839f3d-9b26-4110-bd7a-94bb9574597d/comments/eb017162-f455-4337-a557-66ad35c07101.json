@@ -1,0 +1,10 @@
+{
+  "uuid": "eb017162-f455-4337-a557-66ad35c07101",
+  "issue_uuid": "88839f3d-9b26-4110-bd7a-94bb9574597d",
+  "author": "y4rr",
+  "content": "Failing tests at ferrotorch-distributions/tests/divergence_kl_1374_transform_eq_identity.rs::{divergence_kl_td_distinct_reshape_must_raise, divergence_kl_td_distinct_independent_transform_must_raise} demonstrate the divergence. Root cause: Transform::transform_eq_key default (transforms.rs:166-168) returns name(); ReshapeTransform/IndependentTransform/CatTransform/StackTransform/CorrCholeskyTransform/CumulativeDistributionTransform do not override it, but torch's Transform.__eq__ (transforms.py:148-149) is identity (self is other) for those classes. So two distinct same-name instances get equal fingerprints -> kl_recurse_pair guard at kl.rs:210 passes -> ferrotorch returns base KL where _kl_transformed_transformed (kl.py:498) raises NotImplementedError. Verified vs live torch 2.11.0: ReshapeTransform((6,),(2,3)) distinct instances -> tp.transforms != tq.transforms -> NotImplementedError; ferrotorch returns Ok([0.1163..,1.3068..,...]).",
+  "created_at": "2026-05-27T12:17:22.367343434Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAZCpMcWoh2mZuNgwtmKQGzjI+KtipM0vvpJTgLO9MnFJ0LsZTsuO0uuBfsPsGUazKpsHmoC7891AWxbZws3sBDg=="
+}
