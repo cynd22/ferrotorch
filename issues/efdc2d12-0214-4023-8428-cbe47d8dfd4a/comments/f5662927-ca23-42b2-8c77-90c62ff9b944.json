@@ -1,0 +1,10 @@
+{
+  "uuid": "f5662927-ca23-42b2-8c77-90c62ff9b944",
+  "issue_uuid": "efdc2d12-0214-4023-8428-cbe47d8dfd4a",
+  "author": "y4rr",
+  "content": "Result: FIXED in dd3909703. apply_inplace_dropout returns Err('a leaf Variable that requires grad is being used in an in-place operation.') when grad is enabled and the input is a grad-requiring leaf, mirroring torch's check_inplace (torch/csrc/autograd/VariableTypeUtils.h:80-84). The leaf storage is left untouched. divergence_inplace_dropout_on_grad_leaf_must_error PASSES. Gauntlet green (test/clippy/fmt), parity 0 failed.",
+  "created_at": "2026-05-27T14:07:08.494591164Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAUDANGjj7C2Cn+QpDeL6XvikUYVSOwKrw19gOkrWqHpM+n0Q9NaIIYQZMui/Dl3ScFADNYX407b4Meucma8qwBw=="
+}
