@@ -1,0 +1,10 @@
+{
+  "uuid": "add1173e-8ae7-412a-a077-dcbdf965ecb6",
+  "display_id": 1560,
+  "title": "ConvTranspose{1,2,3}d forward parity FAIL (zeros mode) — ferrotorch=0 where torch nonzero at output boundary",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-27T07:04:54.041573144Z",
+  "updated_at": "2026-05-27T07:04:54.041573144Z"
+}
