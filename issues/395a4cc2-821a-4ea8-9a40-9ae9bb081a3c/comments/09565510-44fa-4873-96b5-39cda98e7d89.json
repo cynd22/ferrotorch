@@ -1,0 +1,10 @@
+{
+  "uuid": "09565510-44fa-4873-96b5-39cda98e7d89",
+  "issue_uuid": "395a4cc2-821a-4ea8-9a40-9ae9bb081a3c",
+  "author": "y4rr",
+  "content": "Fixed in 3608026e4. Added per-fn #[allow(clippy::identity_op, clippy::erasing_op, reason=...)] to all 6 test fns building NCHW flat-index expressions (divergence_batchnorm2d_gpu_train_output_vs_torch, _eval_output_vs_torch, _train_backward_vs_torch, _eval_backward_vs_torch, divergence_instancenorm2d_gpu_backward_vs_torch, divergence_local_response_norm_gpu_fwd_bwd_vs_torch). R-CODE-3 compliant (per-fn, not module-root). Also truncated 7 pre-existing clippy::excessive_precision f32 oracle literals in the same file to clippy's bit-identical suggestions. cargo clippy -p ferrotorch-nn --all-targets --features cuda -- -D warnings: divergence_critic_batchnorm_gpu.rs lint sites now 0. cargo fmt --all --check: PASS. File scope: ONLY divergence_critic_batchnorm_gpu.rs. Remaining clippy errors in norm_gpu_reaudit_oracle.rs / divergence_1560 / divergence_1443 are pre-existing in DIFFERENT files, out of scope (R-VERIFY-2).",
+  "created_at": "2026-05-27T13:35:58.654567436Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAxXh94Xce0oKYklN6uxV47AttNqef1v6e7PYG0kgft4hQLrDud+vT5yE3Alxg9HSwV1IHqKrkGZqqt6E1w2uBAA=="
+}
