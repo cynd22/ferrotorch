@@ -1,0 +1,11 @@
+{
+  "uuid": "a006c88e-9be2-49c0-8e07-6935cdb66463",
+  "display_id": 1556,
+  "title": "Divergence: ferrotorch_core::nextafter is a no-op for f32 (diverges from pytorch BinaryOps.cpp:551 nextafter_out)",
+  "description": "Re-audit of #1335 (commit 83f25f5fa). transcendental.rs::nextafter_scalar steps ONE ULP IN f64 then casts back via T::from(stepped). For T=f32 the f64-stepped value rounds straight back to the original f32, so nextafter is a no-op for every f32 input. Upstream BinaryOps.cpp:551 nextafter_out routes std::nextafter at the TENSOR dtype (f32 ULP for an f32 tensor). Oracle (torch f32): nextafter(1.0,2.0)=0x3f800001, ferrotorch=0x3f800000; nextafter(1.0,0.0)=0x3f7fffff, ferrotorch=0x3f800000; nextafter(0.0,1.0)=0x00000001 (subnormal), ferrotorch=0x00000000. f64 path is correct. Failing tests: ferrotorch-core/tests/divergence_critic_wave_j.rs::divergence_nextafter_f32_{up_is_a_noop,down_is_a_noop,from_zero_subnormal} (un-ignored, release-blocking).",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-27T03:50:38.561920549Z",
+  "updated_at": "2026-05-27T03:50:38.561920549Z"
+}
