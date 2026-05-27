@@ -1,0 +1,10 @@
+{
+  "uuid": "80be1142-f04f-4636-b0b2-5a2e09005030",
+  "issue_uuid": "a006c88e-9be2-49c0-8e07-6935cdb66463",
+  "author": "y4rr",
+  "content": "Failing tests at ferrotorch-core/tests/divergence_critic_wave_j.rs::divergence_nextafter_f32_{up_is_a_noop,down_is_a_noop,from_zero_subnormal} demonstrate the divergence (un-ignored, release-blocking). f64 path verified correct by nextafter_f64_up_matches_torch. Root cause: transcendental.rs nextafter_scalar steps one ULP in f64 then T::from casts back, which rounds to the original f32. Fix must step at the tensor dtype (e.g. f32::next_up/next_down or f32 bit manipulation).",
+  "created_at": "2026-05-27T03:51:11.344721078Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAAe999w/A8lklr7a4FDzQ9Pw5N4yg6SyIp7/TjLqdI5hhGap96BQkQ6SWoNHdbT6ETS6xE+APhLUVUt0D9KW3AQ=="
+}
