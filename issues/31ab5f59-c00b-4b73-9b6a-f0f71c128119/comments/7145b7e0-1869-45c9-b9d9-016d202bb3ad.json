@@ -1,0 +1,10 @@
+{
+  "uuid": "7145b7e0-1869-45c9-b9d9-016d202bb3ad",
+  "issue_uuid": "31ab5f59-c00b-4b73-9b6a-f0f71c128119",
+  "author": "y4rr",
+  "content": "Spillover from #1542 closeout sweep (21e019daf landed). File was authored in commit b05956c00 (wave-G) as 'audit probe' for #1443 Conv padding_mode kwarg + #1446 Dropout inplace=true + #1448 FeatureAlphaDropout NEW module. Three problems: (1) audit_1446_dropout_inplace_true_actually_mutates_input calls Dropout::<f32>::new_inplace(0.5, true) — a method that has NEVER existed on Dropout (only ::new(p: f64) exists per dropout.rs:268). Compile-error. (2) audit_1443 and audit_1448 are 'let exists = false; assert!(exists, ...)' patterns — they always fail at runtime to 'prove absence'. (3) Net effect: cargo test -p ferrotorch-nn (without --lib) cannot build at all. Fix options: (a) delete the file (the divergences it probes are tracked by #1443/#1446/#1448 directly), (b) wrap each test in #[cfg(any())] until the corresponding feature lands, (c) replace with compile_fail doc-tests. Recommend (a) since the runtime-false probes are not 'tests' in any meaningful sense and the existing blocker issues track the same gaps.",
+  "created_at": "2026-05-27T01:39:06.714127023Z",
+  "kind": "note",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAqYMWjubbdSw6L9bY8f/alrObJ9SMGKTF0V3aAOMgyqJm6pyo89UN6J6+2ed5YxYbTkaxC25wKNTpYZ21ioz9Cw=="
+}
