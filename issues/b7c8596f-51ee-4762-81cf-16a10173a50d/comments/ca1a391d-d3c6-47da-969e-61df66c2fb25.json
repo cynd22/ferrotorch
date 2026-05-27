@@ -1,0 +1,10 @@
+{
+  "uuid": "ca1a391d-d3c6-47da-969e-61df66c2fb25",
+  "issue_uuid": "b7c8596f-51ee-4762-81cf-16a10173a50d",
+  "author": "y4rr",
+  "content": "Failing test: ferrotorch-optim/tests/divergence_kfac_1467_ema_bias_and_stat_decay.rs::divergence_kfac_ema_zero_init_biases_factor_low — asserts A_batch[0,0]=0.5 (closed-form unbiased single-batch curvature), ferrotorch returns 0.04999999999999999 (=0.1*A_batch). Run: cargo test -p ferrotorch-optim --test divergence_kfac_1467_ema_bias_and_stat_decay -- --ignored",
+  "created_at": "2026-05-27T18:02:44.724891551Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAY2FmNwH/jqYSm6sWXKhqdFP+ur00p3JS4USmtXEnTUXbSxzuf9/rKJ9i+JU1oC+IJMcPwO0I12MHUiCGekkTAg=="
+}
