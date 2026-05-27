@@ -1,0 +1,10 @@
+{
+  "uuid": "c382e023-6b32-4419-afc2-58753b67a731",
+  "issue_uuid": "b385e13f-9275-4b9f-84e4-e45b8ab52305",
+  "author": "y4rr",
+  "content": "Plan: convert all 37 KL pair fns in kl.rs that used the non-broadcasting zip().cycle() scalar-broadcast pattern (emitting p.<param>().shape()) to broadcast p-vs-q via a new shared helper kl_broadcast_index_pairs (built on broadcast_shapes + kl_row_major_strides + kl_broadcast_flat_index, the #1572 helpers), emitting plan.out_shape. Multi-param dists (Normal loc+scale, Beta c1+c0, Gamma conc+rate, Pareto scale+alpha, Binomial count+probs, etc.) broadcast ALL params jointly: every p param indexed by pi, every q param by qi — sound because each ctor enforces equal-shape params within a dist. LEFT ALONE (do not use the cycle scalar pattern / reduce over event dim): categorical, onehotcategorical (scalar event-dim reduction), dirichlet (bespoke per-row), the 4 (LowRank)MVN pairs (full-vector scalar), the +inf kl_infinite_like arms (match torch _infinite_like single-tensor shape), and geometric_geometric (already fixed #1572). No FORMULA changes — equal-shape p/q values stay byte-identical; KL_SUPPORTED_PAIR_COUNT stays 71; kl_doc_table_matches_dispatcher stays green. Tests: 8 new broadcast characterization tests (scalar-p/batched-q + disjoint-2d for normal/beta/gamma/bernoulli) vs live torch 2.11 f64 oracle. Order: helper -> 37 fns -> tests -> kl.md doc fix.",
+  "created_at": "2026-05-27T10:59:05.337417757Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAMYB3g0VycKgZF/JIsMfB1jJeL/t8RcRYLCNZQrhaGs8P/5KrZFhxJnP7CthtRxjgY+DVUXDZsDDel/AjyS3FAA=="
+}
