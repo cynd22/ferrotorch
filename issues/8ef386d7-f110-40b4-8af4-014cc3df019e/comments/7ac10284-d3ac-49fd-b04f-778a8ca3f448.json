@@ -1,0 +1,10 @@
+{
+  "uuid": "7ac10284-d3ac-49fd-b04f-778a8ca3f448",
+  "issue_uuid": "8ef386d7-f110-40b4-8af4-014cc3df019e",
+  "author": "y4rr",
+  "content": "Closed after acto-critic adversarial re-audit (agent committed 16 regression-guard tests in 7ccd7fe70). VERDICT: NO DIVERGENCE FOUND. Full scope verified: all 18 torch.fft.* ops reach 0 skipped / 0 failed at --seeds 8 (was 24/64 with 40 skipped). norm (backward/ortho/forward) + arbitrary dim/s now honored. rtol=1e-4 in the runner is PROVEN legitimate f32-cast noise — the critic drove the f64/complex128 path directly and it matches torch float64 to <1e-9; norm scale factors exact (ortho=1/sqrt(n), forward=1/n) at machine precision; autograd adjoint_norm FD-verified to 1e-9 for all norms incl. non-default axis. Impl commit cffd5117d.",
+  "created_at": "2026-05-27T07:39:51.421160725Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA8fmnZgtSH0V0muhXULcAIWtPj8xnvo6ESYX2YB0kGh6h+JV7tMwGIwNiqJAoYkPe+KeT7F6JO1wj9/WYWaUGDQ=="
+}
