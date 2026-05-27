@@ -1,0 +1,10 @@
+{
+  "uuid": "5ca9aace-bced-43e3-a3df-94549b6dc06b",
+  "issue_uuid": "c236526f-a8c7-4182-9bb5-efd266b22a78",
+  "author": "y4rr",
+  "content": "Reopened: Embedding kwargs shipped but EmbeddingBag kwargs + in-place weight renorm (the full _no_grad_embedding_renorm_ semantics — currently clips output rows only, doesn't mutate persisted weight) remain. Incomplete.",
+  "created_at": "2026-05-27T06:34:34.164979326Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAX8ypJxZeANSfRGNPNqMSTZkGGnFJWW5j7YLVFoP0EdKRwQU3+npZedljDypZRdMnwf6QhnBWafWrn4ttv4IQDw=="
+}
