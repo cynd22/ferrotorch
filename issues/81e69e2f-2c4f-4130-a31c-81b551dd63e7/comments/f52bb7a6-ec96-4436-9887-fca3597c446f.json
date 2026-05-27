@@ -1,0 +1,10 @@
+{
+  "uuid": "f52bb7a6-ec96-4436-9887-fca3597c446f",
+  "issue_uuid": "81e69e2f-2c4f-4130-a31c-81b551dd63e7",
+  "author": "y4rr",
+  "content": "Failing test: ferrotorch-optim/tests/divergence_kfac_1467_ema_bias_and_stat_decay.rs::divergence_kfac_momentum_doubles_as_stat_decay — with momentum=0 (no gradient momentum) the factor EMA decays to overwrite-mode; A[0,0] from batch 1 = 0 after batch 2. Run with --ignored.",
+  "created_at": "2026-05-27T18:02:46.583951775Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAovnRGUQEg5S42C8KXs0oVsUVj1kUyZeT43MpMNq04zej7rcJ4TV00ZJKz3jyMxv98MhPgijB5k59fFVDRAWiDw=="
+}
