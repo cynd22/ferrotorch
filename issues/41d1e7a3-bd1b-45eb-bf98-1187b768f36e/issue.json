@@ -1,0 +1,11 @@
+{
+  "uuid": "41d1e7a3-bd1b-45eb-bf98-1187b768f36e",
+  "display_id": 1566,
+  "title": "R-DEFER-1: #1445 renorm/EmbeddingBag-kwargs are vocab-only — no production consumer exercises them",
+  "description": "Commit fbac4e055's REQ-9 evidence claims the renorm/EmbeddingBag kwargs have a non-test production consumer: 'held by ferrotorch-llama/src/model.rs embed_tokens'. VERIFIED FALSE for the new code path: ferrotorch-llama/src/model.rs:40 constructs Embedding::new(cfg.vocab_size, cfg.hidden_size, None) with max_norm=None, default norm_type, no with_max_norm/with_scale_grad_by_freq, and never uses EmbeddingBag. grep across all non-test, non-worktree .rs: the only consumers of with_max_norm/with_scale_grad_by_freq/with_norm_type/EmbeddingBag/forward_bag/renorm_weight are the lib.rs re-export and tests. The renorm in_place code path (the deliverable) is dead in production. Per R-DEFER-1 the 'production consumer' evidence in the REQ-9 status table (design doc embedding.md and embedding.rs doc-comment) is overstated and should be corrected to 'vocab-only; no live consumer of max_norm/EmbeddingBag'.",
+  "status": "open",
+  "priority": "medium",
+  "created_by": "y4rr",
+  "created_at": "2026-05-27T08:24:17.013888431Z",
+  "updated_at": "2026-05-27T08:24:17.013888431Z"
+}
