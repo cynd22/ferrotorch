@@ -1,0 +1,10 @@
+{
+  "uuid": "27b2b270-d421-4a2d-b3ad-d8a7db4019e4",
+  "issue_uuid": "f6f5382f-763d-4ed8-a79a-078ada7699e1",
+  "author": "y4rr",
+  "content": "FIXED in bd3387455 (ferrotorch-core/src/grad_fns/linalg.rs, +26 -2). Added torch's phase-invariance guard to EigBackwardV::grad_a_from_gv: after VhgV=V^H@gV and BEFORE the unit-norm projection (matching FunctionsManual.cpp:3865-3879 ordering), if any |imag(diag(VhgV))_i| > 1e-2 (allclose vs zeros, rtol=1e-2 atol=1e-2) return Err(InvalidArgument) with torch's exact message ('the eigenvectors in the complex case are specified up to multiplication by e^{i phi}. The specified loss function depends on this quantity, so it is ill-defined.'). Real-V cases have zero imag-diag so the guard never fires for phase-invariant losses. divergence_eig_1345_phase_check_missing::eig_backward_rejects_phase_dependent_loss_like_torch now PASSES (was FAILED at HEAD, returned A.grad=[0.354,-1.06,0.354,-0.354]). All 15 in-lib eig tests (phase-INVARIANT losses incl. eig_backward_complex_pair_2x2_matches_torch) STILL pass — guard does not fire for well-posed losses. clippy --lib -Dwarnings PASS; grad_fns/linalg.rs fmt-clean. Single-file scope; rest of the VJP unchanged. Parity: mm/bmm/matmul grep count=1 each (no regression); linalg.eig has no runner arm (pre-existing infra gap, backward-only guard not exercised by forward sweep).",
+  "created_at": "2026-05-27T19:45:22.270822897Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAuwCQ0iKgJqMYs8TAhKqTtapMB7DIy/A7APSnddFVU4amUbkcDeFKzAHdip2RUf9OM9W9y/DuDFGSxGV3VcnbAg=="
+}
