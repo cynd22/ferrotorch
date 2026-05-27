@@ -1,0 +1,10 @@
+{
+  "uuid": "7ab8c142-dd9e-45a9-a98e-9e20fdb45524",
+  "issue_uuid": "54420d09-adec-4020-b33d-5a619cf7bfdc",
+  "author": "y4rr",
+  "content": "Refresh under #1542: still OPEN. grad_fns::comparison::where_ at comparison.rs:90 has no non-test production consumer; workspace's production where path is ops::indexing::where_cond. Decision needed: (a) wire `Tensor::where_t` boundary method-style API that calls comparison::where_, OR (b) migrate the orphan path to indexing and delete comparison::where_. Requires architectural decision. Stale-blocker sweep #1542 also retargeted the comparison.rs route parity_ops to [] in tooling/translate-routes.toml so the global stopping-condition is no longer counting the misattributed 17 ops. Leaving OPEN for an explicit decision dispatch.",
+  "created_at": "2026-05-27T00:54:39.027092287Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAgycg/0h7xsNMBMN/UhOB7/PCU98tfyvAWd/xEa4N3E/3/JEaNOiiYHGrembXz49Db9Yg69NzOKERCG/SV++jCw=="
+}
