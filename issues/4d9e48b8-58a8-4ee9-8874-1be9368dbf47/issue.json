@@ -2,11 +2,12 @@
   "uuid": "4d9e48b8-58a8-4ee9-8874-1be9368dbf47",
   "display_id": 1302,
   "title": "Blocker for REQ-9 of grad_fns/reduction.md: max/min with dim (returns (values, indices) tuple) unimplemented in reduction.rs (ReduceOps.cpp + derivatives.yaml value_selecting_reduction_backward)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T02:17:16.947989564Z",
-  "updated_at": "2026-05-26T02:17:18.195527085Z",
+  "updated_at": "2026-05-27T01:23:49.536063853Z",
+  "closed_at": "2026-05-27T01:23:49.536063853Z",
   "labels": [
     "blocker"
   ]
