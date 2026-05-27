@@ -1,0 +1,10 @@
+{
+  "uuid": "ffbaa45e-33a0-4a7c-b591-3a17fba91b4f",
+  "issue_uuid": "c696a2db-4e06-4477-9c25-aa312753d9d6",
+  "author": "y4rr",
+  "content": "Plan: misc closeout — scatter scalar-src (#1258), where_/where_bt consumer wiring via Tensor methods (#1295/#1297), cite-drift sharpness gap fixes (#1271). 4 audit probes PASS.",
+  "created_at": "2026-05-27T01:58:10.122343332Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAC8k+zUG5xI9t/tgGPY7727KH52CeZ3z2LFXd8ojmvNmPkJgHWhKGgyHkD+GhAMlTVnjbv8ydZEf6XVgRL1jRCg=="
+}
