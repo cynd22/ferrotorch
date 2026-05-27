@@ -1,0 +1,10 @@
+{
+  "uuid": "43ebab3c-36d6-4370-b9c2-a73a1a215185",
+  "issue_uuid": "fe278d5d-4b73-4778-b018-14d80cd6c9c9",
+  "author": "y4rr",
+  "content": "Plan: wave-H grad_fns — 6 closures (atan2/signbit/copysign/hypot binary transcendentals + max/min/norm reduction-with-dim tuple-return). 18 audit probes PASS. Lib 1442/1442. Deferred: #1335 nextafter (IEEE-754 per-dtype helper), #1306 median (sorting + middle-element backward) — left open.",
+  "created_at": "2026-05-27T01:23:46.590579389Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAfGj6F/d3YZdrmVBfbP7SLDUdRcsYOmNiG5BYQ/VVmr+C2t6wgKMmPj7JKSgou2vSs2GOnbutgBgR0Tre310/Dw=="
+}
