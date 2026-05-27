@@ -2,11 +2,12 @@
   "uuid": "302da73d-49eb-4701-9eb1-711b38f36acf",
   "display_id": 1422,
   "title": "Blocker for REQ-7 of relaxed_one_hot_categorical: needs logits accessor + mean/mode/variance/support/expand",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T08:20:52.945344395Z",
-  "updated_at": "2026-05-26T08:21:09.399103011Z",
+  "updated_at": "2026-05-27T01:09:07.995491465Z",
+  "closed_at": "2026-05-27T01:09:07.995491465Z",
   "labels": [
     "blocker"
   ]
