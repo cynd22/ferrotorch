@@ -1,0 +1,10 @@
+{
+  "uuid": "9bea4cef-2c89-4412-aa2c-3d8559488387",
+  "issue_uuid": "395a4cc2-821a-4ea8-9a40-9ae9bb081a3c",
+  "author": "y4rr",
+  "content": "Spotted during #1443 build. PRE-EXISTING, out of #1443 manifest (file authored by 2858bca45 'critic re-audit #1449'). Lines 84 and 199 use literal '1 *' multipliers (e.g. ((1 * c + 5) * h + 3) * w + 4) that clippy::identity_op flags. Blocks cargo clippy -p ferrotorch-nn --all-targets -D warnings. Trivial one-line fixer: drop the '1 *' or add a per-fn #[allow(clippy::identity_op, reason=...)].",
+  "created_at": "2026-05-27T07:05:40.770674296Z",
+  "kind": "note",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAm4AhGzJLsFpoxMKH8/mJekBTRnor6C5NO3w5nlRAXmZamP9sAf/FzQn93qDV0NOyDZBCTQXP+TBNxs4NOXV0Cg=="
+}
