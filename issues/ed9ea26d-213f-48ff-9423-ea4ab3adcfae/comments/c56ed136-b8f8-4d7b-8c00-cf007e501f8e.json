@@ -1,0 +1,10 @@
+{
+  "uuid": "c56ed136-b8f8-4d7b-8c00-cf007e501f8e",
+  "issue_uuid": "ed9ea26d-213f-48ff-9423-ea4ab3adcfae",
+  "author": "y4rr",
+  "content": "Plan: wave-G distributions — 10 closures (LowRank #1386/#1387, Mixture #1388/#1389, Beta #1408, RelaxedBernoulli #1411, RelaxedOneHot #1422, VonMises #1432/#1433/#1434). Critic audit a3377988 verified 15/15 distributions probes PASS + 3 nn probes FAIL (#1443/#1446/#1448 vocab-only — left open). nn conv.rs/dropout.rs reverted.",
+  "created_at": "2026-05-27T01:08:37.548039014Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAJCt5jBaiwaC8fi8D7967DUaSXA1ytyaNo16OShs9PM4TSu1UvzAZM/TpO320AHpmCQc9oFjRFIoOhEY8QwCeDA=="
+}
