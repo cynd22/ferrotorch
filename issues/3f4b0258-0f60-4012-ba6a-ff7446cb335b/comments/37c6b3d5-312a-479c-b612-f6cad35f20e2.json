@@ -1,0 +1,10 @@
+{
+  "uuid": "37c6b3d5-312a-479c-b612-f6cad35f20e2",
+  "issue_uuid": "3f4b0258-0f60-4012-ba6a-ff7446cb335b",
+  "author": "y4rr",
+  "content": "Result: closed as a design decision in 910052e56 (Option B). The explicit Any::downcast_ref match in kl_dispatch is the deliberate Rust-idiomatic equivalent of PyTorch's @register_kl + _dispatch_kl (Python-runtime open-extension). The kl_doc_table_matches_dispatcher drift test pins the doc table, KL_SUPPORTED_PAIR_COUNT, and the dispatcher arms in lockstep — the maintainability a Lazy<HashMap<(TypeId,TypeId),Fn>> registry would buy, without runtime indirection or false cross-crate-extension promises (formulas need crate-private typed accessors). Documented in kl.md REQ-8 / transforms-side n/a. Consumer: pub fn kl_divergence invokes the match on every call.",
+  "created_at": "2026-05-27T04:38:24.099629686Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA1PeGqoZruFFwwvPFaGmUN4hyOAcZv2w9ngj1MAJEg39ac7Vw78AEev5LwWgQjDgFR7AJA1oKGLM9o1OH+Ez5DA=="
+}
