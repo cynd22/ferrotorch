@@ -1,0 +1,10 @@
+{
+  "uuid": "97fd93e6-1dd5-4e04-9057-6350456a337c",
+  "display_id": 1579,
+  "title": "Hygiene: ~662 clippy::excessive_precision warnings on oracle f64 literals in critic-authored test files (norm_gpu_reaudit_oracle.rs, divergence_critic_norm_gpu_backward_reaudit.rs, divergence_1560/1443*, etc.) keep 'cargo clippy --all-targets -D warnings' red workspace-wide. Lib clippy is clean; tests compile+pass. Fix: per-test-fn/module #[allow(clippy::excessive_precision, reason=...)] OR truncate literals to clippy's bit-identical suggestion (no oracle drift). Goal gauntlet Step 7 needs --all-targets clean.",
+  "status": "open",
+  "priority": "medium",
+  "created_by": "y4rr",
+  "created_at": "2026-05-27T13:50:23.730950968Z",
+  "updated_at": "2026-05-27T13:50:23.730950968Z"
+}
