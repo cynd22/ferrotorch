@@ -1,0 +1,10 @@
+{
+  "uuid": "cdca245c-a975-41ee-96d8-8a4f52a24afc",
+  "issue_uuid": "9be651af-c014-443d-8e4d-dc1ca536221a",
+  "author": "y4rr",
+  "content": "Critic re-audit of e9f446255: StudentT df gradient VERIFIED. Both reparam channels present (explicit df 0.5/sqrt(df*Z) and implicit -0.5*sqrt(df)*Z^-1.5*dZ/ddf), correct sign, correct 0.5 chain factor, and CORRECT standard_gamma_grad_one(alpha=df/2, x=chi2/2) arg order (matches Distributions.h:302 + native_functions.yaml:6851 self=alpha, output=x). Verified against (1) live torch._standard_gamma_grad(alpha,x) constants and (2) a pure reparameterization FD (invert P(alpha,sg)=const). Failing-test trap confirmed: swapped-arg call torch._standard_gamma_grad(sg,alpha) gives 1.2122 not 0.9534 (the #1555-class trap) — ferrotorch uses the correct order. Probe: ferrotorch-distributions/tests/divergence_critic_studentt_dfgrad.rs (3 tests pass), commit cb8171fb2. Safe to close #1427.",
+  "created_at": "2026-05-27T04:27:15.586679797Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAwa/klAtL/JIbLzzdfoMDa1J1V+p+ZIk8Ea3gZ6tgosYaRxcr+sIw12K2VddGiaYKHW5DYTqjsIoQrD//SIvYBw=="
+}
