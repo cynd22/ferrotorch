@@ -1,0 +1,10 @@
+{
+  "uuid": "fc296303-fc27-43b5-8dd5-28953b416d62",
+  "issue_uuid": "7a71f5e0-f6e1-45b5-b2f1-28078a5bf3a8",
+  "author": "y4rr",
+  "content": "Plan: close the remaining 17 #1342 shape ops in grad_fns/shape.rs + methods.rs wrappers + lib.rs re-exports + new tests/divergence_shape_ops_audit.rs + shape.md REQ moves. Abstraction split: (1) core kernel — FlipBackward + pub fn flip (CPU index-reversal, flip is its own inverse); (2) compositional autograd-inherited ops built ONLY from already-grad-aware primitives so no new Backward struct needed — fliplr=flip({1}), flipud=flip({0}), rot90 via flip+transpose, movedim via computed perm -> permute_t (PermuteBackward), moveaxis=movedim alias, broadcast_to=expand alias, broadcast_tensors=broadcast_shapes+expand, repeat via cat-composition (CatBackward), tile prepends 1s -> repeat, unbind via narrow+squeeze (NarrowBackward), tensor_split via narrow per section; (3) repeat_interleave — substantive CPU forward + RepeatInterleaveBackward (segment-sum adjoint). Wiring: Tensor methods (flip_t/fliplr_t/flipud_t/rot90_t/movedim_t/moveaxis_t/broadcast_to_t/repeat_t/tile_t/unbind_t/tensor_split_t/repeat_interleave_t) as non-test production consumers + lib.rs re-exports. Tests: lib tests (forward+backward, each grounded in TensorTransformations.cpp:36/134/180/186 and TensorShape.cpp:1909/1971/4367/4657/652/656/1099 hand-computed values) + new divergence_shape_ops_audit.rs integration coverage. shape.md REQ-13/14/17-20/23/25/26/27/29/30/31/33/34/35/36 NOT-STARTED -> SHIPPED. This dispatch CLOSES #1342 (all 36 REQ shipped).",
+  "created_at": "2026-05-27T04:43:08.587090625Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAqCFYhYqPuVKvBZyVwvP34pFh8pskRt7bjuyMRWGUrgEBmbWZdSf2FpDP/k63ljQp8A1iveUR43NKNxVSt3SICg=="
+}
