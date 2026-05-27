@@ -1,0 +1,10 @@
+{
+  "uuid": "82db0b78-1bae-49a8-a1fd-fe85cb75a930",
+  "issue_uuid": "0b0698ba-2186-4e23-a290-ffa87122110b",
+  "author": "y4rr",
+  "content": "Failing tests at ferrotorch-distributions/tests/divergence_kl_1374_both_types_exist_gaps.rs (divergence_kl_onehotcategorical_onehotcategorical_missing, divergence_kl_bernoulli_poisson_missing, divergence_kl_normal_laplace_missing) demonstrate 3 representative gaps. Full list of 28 both-types-exist pairs missing from kl_dispatch: OneHotCategorical-OneHotCategorical (kl.py:474, FINITE), Independent-Independent (kl.py:944), Bernoulli-Poisson (kl.py:513, commit MISCATEGORISED as Bernoulli-type-blocked though Bernoulli exists), Normal-Laplace (kl.py:782, FINITE), plus 24 cross-pairs: Beta-Pareto, Exponential-{Beta,Pareto,Uniform}, Gamma-{Beta,Pareto,Uniform}, Gumbel-{Beta,Exponential,Gamma,Pareto,Uniform}, Laplace-{Beta,Exponential,Gamma,Pareto,Uniform}, Normal-{Beta,Exponential,Gamma,Pareto}, Pareto-{Beta,Uniform}. SEPARATE legitimate type-prereqs (16 pairs): need Binomial (Binomial-Binomial, Poisson-Binomial), Geometric (Geometric-Geometric), ContinuousBernoulli (13 pairs). MVN/LowRankMVN formulas themselves verified numerically correct vs live torch f64 oracle.",
+  "created_at": "2026-05-27T07:30:23.079033948Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA4szUbBEwQUh7JHlrS+7VUrNSWcV2KjVjAIce8U3fRbmbs+vcLbhy/1anOZj9A4STL5CyFUrrp+nDQjlsp9QvAw=="
+}
