@@ -1,0 +1,10 @@
+{
+  "uuid": "7a4e96de-3e33-4c34-8c61-c42a4f2316d1",
+  "issue_uuid": "c81eb155-b4aa-4785-b954-52847b0e086c",
+  "author": "y4rr",
+  "content": "Action: routed comparison.rs `parity_ops` list trimmed from 17 misattributed ops to `[]` in tooling/translate-routes.toml. The 17 elementwise comparison ops (eq/ne/lt/le/gt/ge/logical_*/maximum/minimum/isnan/isinf/isfinite) were NOT implemented in this file; max/min are owned by grad_fns/reduction.rs (route line ~579). The parity-sweep `where` arm at tools/parity-sweep/runner/src/main.rs:920 dispatches to grad_fns::indexing::where_cond_bcast (not comparison::where_), so attributing `where` here would also be a false claim. When orphan where_/where_bt are wired to a production consumer (closing #1295/#1297) the route can be repopulated with `where` (and only `where`). Stopping-condition global parity-op set is now consistent with what runner arms actually exercise. Closing under stale-blocker sweep #1542.",
+  "created_at": "2026-05-27T00:54:26.382696727Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAaijq1R/Xvo5GS/vslSqVqY2ThQV4GIQ147YxpNKFxQA0eT5tyGSSfloquBdZrFrF6lQedBuwhuO20HhSls5eDw=="
+}
