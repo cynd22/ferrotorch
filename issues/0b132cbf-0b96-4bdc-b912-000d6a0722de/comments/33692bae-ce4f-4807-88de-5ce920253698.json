@@ -1,0 +1,10 @@
+{
+  "uuid": "33692bae-ce4f-4807-88de-5ce920253698",
+  "issue_uuid": "0b132cbf-0b96-4bdc-b912-000d6a0722de",
+  "author": "y4rr",
+  "content": "Result: SHIPPED in commit 25205e367. GpuBackend::softmax2d_f32 added + new gpu_softmax2d_f32 channel-axis softmax PTX kernel in group_norm.rs + CudaBackendImpl wiring + Softmax2d::forward GPU dispatch (activation.rs). Verified LIVE on CUDA: softmax2d_matches_cpu_small + softmax2d_columns_sum_to_one + nn-level softmax2d_forward_gpu_matches_cpu all pass max|delta|<1e-4. design/ferrotorch-nn/activation.md REQ-11 NOT-STARTED->SHIPPED. (PTX gotcha: a non-ASCII em-dash in a comment made the driver JIT reject the kernel; fixed.)",
+  "created_at": "2026-05-27T05:28:58.751563897Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAPWodHDeIO06HubBnNiX591J9p6xzXhhUkOYQSQAbRbLzJGFoqrW0nz+S1+BRHir9ALblGaXY+nR1KMHIU47aBg=="
+}
