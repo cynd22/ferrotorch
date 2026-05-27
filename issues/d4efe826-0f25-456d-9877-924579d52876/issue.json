@@ -2,11 +2,12 @@
   "uuid": "d4efe826-0f25-456d-9877-924579d52876",
   "display_id": 1409,
   "title": "Blocker for poisson log_prob: xlogy boundary case k=0,lambda=0 gives NaN vs upstream 0",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T08:18:55.559489838Z",
-  "updated_at": "2026-05-26T08:19:01.357515040Z",
+  "updated_at": "2026-05-27T00:47:33.846525081Z",
+  "closed_at": "2026-05-27T00:47:33.846525081Z",
   "labels": [
     "blocker"
   ]
