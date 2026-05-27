@@ -2,11 +2,12 @@
   "uuid": "3a460b02-9b52-467a-9670-f03b3dcce915",
   "display_id": 1384,
   "title": "Blocker for REQ-7 of kumaraswamy: mode boundary semantics divergence (ferrotorch returns 0, upstream returns NaN when a<=1 or b<1)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T08:08:29.499009488Z",
-  "updated_at": "2026-05-26T08:08:30.893808511Z",
+  "updated_at": "2026-05-27T00:47:10.867068634Z",
+  "closed_at": "2026-05-27T00:47:10.867068634Z",
   "labels": [
     "blocker"
   ]
