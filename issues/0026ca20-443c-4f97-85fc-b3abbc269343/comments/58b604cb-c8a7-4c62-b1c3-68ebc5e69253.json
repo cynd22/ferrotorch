@@ -1,0 +1,10 @@
+{
+  "uuid": "58b604cb-c8a7-4c62-b1c3-68ebc5e69253",
+  "issue_uuid": "0026ca20-443c-4f97-85fc-b3abbc269343",
+  "author": "y4rr",
+  "content": "Result: PARTIAL close — commit 8928451d5 wired the solve/inv/det/trace/outer subset only (REQ-10/18/20/29/35 -> SHIPPED). These five pub fn forwards in src/linalg.rs are now grad-aware (delegate to *_differentiable when is_grad_enabled() && requires_grad(); wrappers compute forward under no_grad to avoid re-entry). VJPs verified vs upstream (FunctionsManual.cpp:6160/4373, derivatives.yaml:916/1785/275-276) by 7 new public-forward-driven FD tests. Gauntlet: cargo test --lib grad_fns::linalg 25 passed/0 failed; clippy -D warnings PASS; fmt PASS. Parity smoke 0-failed on all 5 (trace/outer 0 skipped; det/inv/solve skip op_db batched/0-sized samples per AC-10, not a regression).\n\nNOTE — this issue is NOT fully resolved. The commit message's 'Closes #1583' overstates scope; KEEPING #1583 OPEN. Remaining unwired under #1583 (separate dispatches, out of this builder's manifest): REQ-5..9 addmm/addbmm/baddbmm/addmv/addr (need NEW public forwards — no pub fn exists), REQ-30..33 diagonal/diag/tril/triu (forwards in src/linalg.rs + src/ops/tensor_ops.rs not grad-aware), REQ-34 kron (no public pub fn kron forward exists at all). Orchestrator: re-scope #1583 to the remaining set or split into addmm-family + structural sub-blockers.",
+  "created_at": "2026-05-27T16:13:53.243494195Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA6WHKcgr4jZJLlx7R3FbGpLXVG9OuZkiZtkrcDfp4OXjCIFiKCdvW3JuxDCXHcqEUW4G9jSAkFqGt3ziZnwzvAA=="
+}
