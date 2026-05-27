@@ -1,0 +1,10 @@
+{
+  "uuid": "e4691bc0-3e9e-4885-bead-a4f9d9a1db28",
+  "issue_uuid": "4dba5d1d-7f71-465c-bdcd-9b6a154015dc",
+  "author": "y4rr",
+  "content": "Plan: lib.rs re-export + rsample compose via add(samples, sub(probs, probs.detach())) (auto-broadcasts [K]→[shape..K]); REQ-11 evidence row already lists the consumer path.",
+  "created_at": "2026-05-27T00:00:49.458801539Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAu7CzSxDLdJA5LVqMTPQUc8Lmcb54AoWCqpp9/KNaO5IDwB4mmXgLuUXidXbBGMB4reNT2jCPIGK9z89YyVGbCA=="
+}
