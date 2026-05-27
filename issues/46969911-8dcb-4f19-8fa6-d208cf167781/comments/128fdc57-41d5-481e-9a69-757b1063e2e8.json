@@ -1,0 +1,10 @@
+{
+  "uuid": "128fdc57-41d5-481e-9a69-757b1063e2e8",
+  "issue_uuid": "46969911-8dcb-4f19-8fa6-d208cf167781",
+  "author": "y4rr",
+  "content": "Result: Verified all 10 LAYERS files have ## REQ status tables in their //! doc-comments — ferrotorch-nn/src/{linear:17,conv:8,padding:10,embedding:11,dropout:12,lora:18,lazy_linear:32,lazy_conv:28,lazy_conv_transpose:6,lazy_norm:7}.rs. Backfill landed in commit 9df09ff96. Closing as SHIPPED.",
+  "created_at": "2026-05-27T01:36:39.792691742Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA1VmNUFwk8nArRBM04+zWCkTHghEAakVFfMRviBYFfOOq0w4amzyzELhX7Zl9wP0detbNSqkclUSI/qAkqY99AQ=="
+}
