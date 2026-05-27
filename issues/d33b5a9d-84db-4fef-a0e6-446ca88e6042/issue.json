@@ -2,11 +2,12 @@
   "uuid": "d33b5a9d-84db-4fef-a0e6-446ca88e6042",
   "display_id": 1578,
   "title": "Spillover from #1345 builder (qr/cholesky/slogdet): (1) the .design/ferrotorch-core/grad_fns/linalg.md SECOND '## REQ status table' appendix (REQ-1..35) is broadly stale — it marks solve/inv/det/trace/outer + the addmm/addbmm/baddbmm/addmv/addr/kron family NOT-STARTED despite those shipping in commit 6c2bbb286, AND uses forbidden target-file line-number cites (R-CITE-2b) throughout (~25 stale cites flagged by divergence_cite_drift_generic). Needs an acto-doc-author pass to reconcile the appendix with the top-of-doc REQ section + strip line numbers. (2) conformance_surface_coverage: 8 pre-existing uncovered pub items (grad_fns::indexing::{IndexSelectDimBackward,index_select_dim}, grad_fns::shape::RollBackward::new, ops::scatter::scatter_add_segments + re-export, storage/tensor meta_fill_value/meta_filled) need conformance refs or exclusion entries. (3) divergence_cite_drift_generic: 3218 stale cites across 307 design docs (workspace-wide, pre-existing). All orthogonal to the qr/cholesky/slogdet build; none in its manifest.",
-  "status": "open",
+  "status": "closed",
   "priority": "medium",
   "created_by": "y4rr",
   "created_at": "2026-05-27T13:21:22.746828403Z",
-  "updated_at": "2026-05-27T13:21:24.645567915Z",
+  "updated_at": "2026-05-27T15:59:25.690752213Z",
+  "closed_at": "2026-05-27T15:59:25.690752213Z",
   "labels": [
     "blocker"
   ]
