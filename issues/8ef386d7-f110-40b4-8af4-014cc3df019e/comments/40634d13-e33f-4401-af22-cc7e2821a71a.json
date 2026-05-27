@@ -1,0 +1,10 @@
+{
+  "uuid": "40634d13-e33f-4401-af22-cc7e2821a71a",
+  "issue_uuid": "8ef386d7-f110-40b4-8af4-014cc3df019e",
+  "author": "y4rr",
+  "content": "Refresh under #1542 builder dispatch (fada3c1d5): sister blockers #1296/#1299-forward/#1300 now CLOSED — all FFT impl + public-API consumers + in-file tests are in place. #1294 is now the SINGLE gating blocker for FFT parity (all 18 AC rows in grad_fns/fft.md). Concrete remaining scope: (1) oracle.py complex-dtype round-trip — add torch.complex64/complex128 to _DTYPE_TO_NAME + tensor_to_wire/wire_to_tensor (oracle.py:45/59/75), converting complex<->interleaved [...,2] real per ferrotorch's storage convention; (2) 18 FFT runner arms in main.rs decoding complex samples into [...,2] and dispatching to <op>_differentiable / the new forward ops. NOT half-shipped this dispatch — left open with this note rather than landing vocabulary-only arms that skip every sample.",
+  "created_at": "2026-05-27T02:53:16.830545221Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA7G1pEp0NwKhUee8lMD34hGOSAE5DQ9Op4x+4tBDtDhoyTC9uyP5t4rsEAZToJu4m9TS18zvxWqQeZaErTHz2Aw=="
+}
