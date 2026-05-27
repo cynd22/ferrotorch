@@ -1,0 +1,10 @@
+{
+  "uuid": "6272ac57-8611-4e67-b04e-4397159b5a70",
+  "issue_uuid": "8a252bf8-5ec0-4adf-a5b1-96d9c5e141db",
+  "author": "y4rr",
+  "content": "Closed after full forward+backward verification. GPU FORWARD shipped e09ae21d8 (critic-verified live 2858bca45). GPU BACKWARD shipped cbf8db6be: BatchNorm/InstanceNorm/LocalResponseNorm backward all compute on-device (no CPU round-trip). acto-critic re-audit (3e2e6a86b) independently re-verified grad_input/grad_weight/grad_bias VALUES vs live torch on the RTX 3090 for the GENERAL reduction (BN1d/2d/3d B>1/C>1/spatial>1, InstanceNorm B>1/C>1, LRN incl. even-size channel-window boundaries) — shapes the builder never tested, all <1e-3. Sole divergence #1567 (non-affine BatchNorm backward grad-vec length) FIXED in e7ffaa43d with the un-ignored GPU test passing on the 3090. Full scope (forward+backward, all 3 norms, GPU) complete.",
+  "created_at": "2026-05-27T09:00:16.786244297Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA3BSXccPubRgzfhxdM7lJymDWSRpxej5vpCWwSOLx/3+oHlYYDAhGQtWPFh+YLI+FvrnCDG4McZI7/zdos6EvDQ=="
+}
