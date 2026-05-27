@@ -1,0 +1,10 @@
+{
+  "uuid": "6aba3507-0490-4c44-8827-cc45db72e0e4",
+  "issue_uuid": "f83d2a2a-c6c8-4c43-8fbc-acd3a1317e4c",
+  "author": "y4rr",
+  "content": "Plan (#1373 transform domain/codomain): Add domain() -> Box<dyn DistConstraint> and codomain() -> Box<dyn DistConstraint> to the Transform<T> trait (object-safe via the existing DistConstraint surface in lib.rs, since Constraint::check is generic). Defaults: domain=Real, codomain=Real. Override per impl mirroring torch/distributions/transforms.py: ExpTransform R→Positive (581-582), SigmoidTransform R→UnitInterval (652-653), SoftplusTransform R→Positive (678-679), TanhTransform R→ClosedInterval(-1,1) (719-720), AffineTransform R→R (789-799), ComposeTransform first.domain→last.codomain (313-347). Consumer: the trait accessors are public API + a new test exercises them on the production transforms.",
+  "created_at": "2026-05-27T04:23:01.898999380Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAlX/2SxtEtfNDgMPFxktAPY2vzOgQS6FhHsdYwhx1g52MgrjWOySPpU+T/82gNnDGh1mpmTA8WiCLcpHp7euyDg=="
+}
