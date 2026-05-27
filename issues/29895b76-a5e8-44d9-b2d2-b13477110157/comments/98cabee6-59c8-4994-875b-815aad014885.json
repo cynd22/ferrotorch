@@ -1,0 +1,10 @@
+{
+  "uuid": "98cabee6-59c8-4994-875b-815aad014885",
+  "issue_uuid": "29895b76-a5e8-44d9-b2d2-b13477110157",
+  "author": "y4rr",
+  "content": "Reopened: acto-critic re-audit (R-BUILD-4, commit c9f041653) found 2 real divergences in the K-FAC factor EMA — the closure was premature (accepted on builder self-verification without an adversarial critic). #1588: zero-init EMA biases factors ~10x low on early steps (no bias correction; KFAC-PyTorch seeds the first batch). #1589:  doubles as both stat_decay (factor EMA) and gradient-momentum — reference keeps them independent (stat_decay=0.95 vs momentum=0.9). Kronecker identity/ordering for non-square weights verified CORRECT. Fixing both.",
+  "created_at": "2026-05-27T18:03:49.761053129Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAjNLz3hL5MLFPJ1XpmGtJdnVMc+NLM0cY4v1fY8E/RPE9EIZLg80aqpMw3Hi04cE9PUsFOGko3uhJZ+tPlczlBQ=="
+}
