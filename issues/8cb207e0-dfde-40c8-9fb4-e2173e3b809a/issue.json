@@ -2,11 +2,12 @@
   "uuid": "8cb207e0-dfde-40c8-9fb4-e2173e3b809a",
   "display_id": 1299,
   "title": "Blocker for FFT design doc: 6 missing forward ops (rfft2/irfft2/hfft2/ihfft2/hfftn/ihfftn) — listed in route's parity_ops but absent from fft.rs",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T02:16:33.154749182Z",
-  "updated_at": "2026-05-26T02:16:44.415195164Z",
+  "updated_at": "2026-05-27T02:52:52.421080955Z",
+  "closed_at": "2026-05-27T02:52:52.421080955Z",
   "labels": [
     "blocker"
   ]
