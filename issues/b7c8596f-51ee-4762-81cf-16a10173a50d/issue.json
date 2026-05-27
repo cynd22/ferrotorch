@@ -1,0 +1,11 @@
+{
+  "uuid": "b7c8596f-51ee-4762-81cf-16a10173a50d",
+  "display_id": 1588,
+  "title": "Divergence: ferrotorch-optim Kfac::update_factors zero-init EMA biases Kronecker factors ~10x low on early steps (natural_gradient.rs:330-368)",
+  "description": "K-FAC factor A must estimate curvature E[a aᵀ]; for a single mini-batch that is the unbiased A_batch=(1/N)Σ aᵢaᵢᵀ. update_factors zero-initializes A then applies A=momentum*A_old+(1-momentum)*A_batch with A_old=0, so after the first batch A=(1-momentum)*A_batch = 0.1*A_batch at default momentum=0.9 — biased ~10x low, with no bias correction. KFAC-PyTorch (alecwangcq/KFAC-Pytorch KFACOptimizer) seeds the running stat with the first batch's estimate so the factor is never down-scaled. Same bug in G. Failing test: ferrotorch-optim/tests/divergence_kfac_1467_ema_bias_and_stat_decay.rs::divergence_kfac_ema_zero_init_biases_factor_low (asserts A_batch[0,0]=0.5, gets 0.05). #1467 closed prematurely.",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-27T18:00:47.503624868Z",
+  "updated_at": "2026-05-27T18:00:47.503624868Z"
+}
