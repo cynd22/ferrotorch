@@ -1,0 +1,10 @@
+{
+  "uuid": "52387648-9ae9-4ed8-bf26-d7ca40b6b80f",
+  "issue_uuid": "9be651af-c014-443d-8e4d-dc1ca536221a",
+  "author": "y4rr",
+  "content": "Plan: implement the tractable loc/scale df portion. Investigation: the df gradient needs the Chi2 implicit-reparam gradient d(sg)/d(alpha) = -(d_alpha P)/pdf, which has no closed form in ferrotorch (PyTorch uses _standard_gamma_grad). The repo GammaRsampleBackward formula sg*(ln sg - digamma(alpha)) is WRONG for this (scipy gammaincinv: +0.953 vs -0.020). Shipping it would be a wrong gradient. Leaving df-grad None (documented partial); #1427 stays open; filed spillover #1555 for the incorrect Gamma formula.",
+  "created_at": "2026-05-27T03:38:47.029210744Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAxCVPjcVpolU36lcn3J2rARrTBnqOvPm77zC7BHCxqou8iOMJd1B8g9b3VBEwnha5dny9HHWCGKMcp8/WZKNFAA=="
+}
