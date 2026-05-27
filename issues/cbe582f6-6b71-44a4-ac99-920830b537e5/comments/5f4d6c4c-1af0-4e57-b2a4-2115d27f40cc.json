@@ -1,0 +1,10 @@
+{
+  "uuid": "5f4d6c4c-1af0-4e57-b2a4-2115d27f40cc",
+  "issue_uuid": "cbe582f6-6b71-44a4-ac99-920830b537e5",
+  "author": "y4rr",
+  "content": "Fixed in 78d0d50f5 on branch critic/reaudit-1542-nn-gradfns. Added check_tensor overrides to LowerCholesky and CorrCholesky in ferrotorch-distributions/src/constraints.rs (matching the existing Simplex pattern). LowerCholesky: trailing 2-D matrix must be lower-triangular (strict upper-triangle entries exactly 0, mirroring torch value.tril()==value) with strictly-positive diagonal (NaN diagonal also rejected, matching torch value.diagonal()>0). CorrCholesky: LowerCholesky-valid AND each row L2 norm within tol of 1.0, tol = T::epsilon()*ncols*10 (mirrors torch finfo(dtype).eps*size(-1)*10). The 3 divergence tests in divergence_1373_cholesky_constraints.rs are now un-ignored and PASS; the control corr_cholesky_constraint_accepts_valid_factor still PASSes (no over-rejection). Gauntlet: cargo test -p ferrotorch-distributions all pass; cargo clippy --lib -D warnings PASS; cargo fmt --all --check PASS. No new pub API (existing grandfathered structs); private helper lower_cholesky_check_tensor shared by both. Upstream cite: torch/distributions/constraints.py:574-598.",
+  "created_at": "2026-05-27T09:12:06.065558130Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAkllWzRxVojX6kAju6kxN1oNuQyGqND04fcLuA+T0oTC8dJjWt8iGNZJ023JxF7UTL/2cBFOEtaLndsfUJWA+DQ=="
+}
