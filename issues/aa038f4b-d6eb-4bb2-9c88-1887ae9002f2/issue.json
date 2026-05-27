@@ -1,0 +1,10 @@
+{
+  "uuid": "aa038f4b-d6eb-4bb2-9c88-1887ae9002f2",
+  "display_id": 1597,
+  "title": "Divergence: ferrotorch-grammar gpu_dispatch::compile_dfa_for_string accepts only 3 hex digits in \\uXXXX vs CPU oracle's 4 (state.rs:1819)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-27T22:13:27.850632611Z",
+  "updated_at": "2026-05-27T22:13:27.850632611Z"
+}
