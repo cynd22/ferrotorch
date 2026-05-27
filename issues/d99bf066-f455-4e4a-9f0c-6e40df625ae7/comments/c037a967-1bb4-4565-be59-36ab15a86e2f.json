@@ -1,0 +1,10 @@
+{
+  "uuid": "c037a967-1bb4-4565-be59-36ab15a86e2f",
+  "issue_uuid": "d99bf066-f455-4e4a-9f0c-6e40df625ae7",
+  "author": "y4rr",
+  "content": "Closed after builder (6078946b2) + acto-critic (af3a0f2bf, NO DIVERGENCE vs live hqq==0.2.1). Builder found+replaced wrong per-row impl with correct per-group axis=1 + split-half packing (HqqQ4Axis1/dequantize_hqq_q4_axis1/hqq_state_dict_to_dense) + production consumer LlamaForCausalLM::load_hqq_state_dict. Critic verified vs live HQQ reference: dequant formula + per-group broadcast bit-exact, split-half unpack (discriminating test, not adjacent-pair), group_size 64/128 multi-group, unsupported configs (nbits!=4/axis!=0/nested/view_as_float) error not silent, end-to-end weight loading. Nested-quant is a noted follow-up.",
+  "created_at": "2026-05-27T14:32:38.204690951Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAca5wIMIjQxbJ/zD163UbJXoebgnBbIwrujOtV+vHBkiNl3ImvCEtMhJbBImch5w2amCAYYGSEWsqOOaBliM9Aw=="
+}
