@@ -2,11 +2,12 @@
   "uuid": "cbe4ca25-a691-4b19-971b-5eca500c15fc",
   "display_id": 1321,
   "title": "Blocker for transcendental.md: needs forward+backward+kernel impl for tanh (no fast_tanh / tanh{Backward} exists; UnaryOps.cpp  or BinaryOps.cpp tanh_stub un-translated)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T02:20:12.043218627Z",
-  "updated_at": "2026-05-26T02:20:14.747288669Z",
+  "updated_at": "2026-05-27T00:53:12.628175230Z",
+  "closed_at": "2026-05-27T00:53:12.628175230Z",
   "labels": [
     "blocker"
   ]
