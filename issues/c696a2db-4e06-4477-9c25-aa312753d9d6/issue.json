@@ -3,11 +3,12 @@
   "display_id": 1258,
   "title": "Narrow-contract gap: ops::indexing::scatter has no scalar-src (scatter.value) overload",
   "description": "torch.scatter has a scatter.value overload (Scalar src, upstream at aten/src/ATen/native/TensorAdvancedIndexing.cpp:2278) NOT in ferrotorch. op_db emits both overloads; the runner arm added today (#1243) skips scalar-src samples (~16/seed). Filed under #1243 umbrella.",
-  "status": "open",
+  "status": "closed",
   "priority": "medium",
   "created_by": "y4rr",
   "created_at": "2026-05-25T19:38:35.952527071Z",
-  "updated_at": "2026-05-25T19:38:37.220912571Z",
+  "updated_at": "2026-05-27T01:58:13.099230662Z",
+  "closed_at": "2026-05-27T01:58:13.099230662Z",
   "labels": [
     "blocker"
   ]
