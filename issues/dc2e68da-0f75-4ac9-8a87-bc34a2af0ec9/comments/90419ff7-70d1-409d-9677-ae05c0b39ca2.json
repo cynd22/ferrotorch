@@ -1,0 +1,10 @@
+{
+  "uuid": "90419ff7-70d1-409d-9677-ae05c0b39ca2",
+  "issue_uuid": "dc2e68da-0f75-4ac9-8a87-bc34a2af0ec9",
+  "author": "y4rr",
+  "content": "Failing test: ferrotorch-nn/tests/divergence_critic_norm_gpu_backward_reaudit.rs::divergence_bn2d_gpu_nonaffine_train_backward_vs_torch (live RTX 3090, torch 2.11.0+cu130).\n\nRoot cause: BatchNorm{1,2,3}dBackward::inputs() returns a variable-length vec (1 elem when affine=false, 3 when affine=true: [input, weight, bias]), but BOTH the new GPU helper batch_norm_gpu_backward (ferrotorch-nn/src/norm.rs:262) AND the CPU path (norm.rs:2253) unconditionally return a 3-element grad vec [Some(grad_input), grad_weight_out, grad_bias_out]. For affine=false the forward registers only the input, so the autograd engine errors 'backward returned 3 gradients but expected 1'.\n\nScope: PRE-EXISTING (CPU path has the identical bug, verified). NOT introduced by cbf8db6be, but the commit's new GPU backward inherits it, so the commit's claim 'BatchNorm backward all run on-device and match torch' is false for affine=false. torch supports nn.BatchNorm2d(affine=False) backward (oracle captured cleanly). The GPU grad VALUES for the affine path are correct (verified live, full-array, B=4/C=5/spatial>1 + BN1d + BN3d + InstanceNorm new-shape + LRN even-size all PASS).\n\nThe fix belongs to the generator: BN{1,2,3}dBackward must return grad vec length matching inputs() (drop weight/bias grads when affine=false), in BOTH the GPU helper and the CPU return.",
+  "created_at": "2026-05-27T08:27:26.516603740Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAMak0BViN4O84eSerdcfWNZCW+P9MxCexllni97Frk8EoxBVZSIUKskkN650ZuDeWNFFr+Bcwy1hlk2ICIv6zCQ=="
+}
