@@ -1,0 +1,10 @@
+{
+  "uuid": "1ab935c6-cd0f-416e-a618-a6ff874b081e",
+  "issue_uuid": "fe278d5d-4b73-4778-b018-14d80cd6c9c9",
+  "author": "y4rr",
+  "content": "Result: `atan2` is genuinely NOT-STARTED — it is a BINARY op requiring broadcasting + 2-input backward (`(self / denom, -other / denom * grad)` per derivatives.yaml). Confirmed absent: grep -rn 'pub fn atan2' ferrotorch-core/src returns 0 hits. Upstream `BinaryOps.cpp:795 TORCH_IMPL_FUNC(atan2_out)`. Leaving OPEN — real Cat D work (broadcasting + 2-input grad infrastructure), out of scope for stale-blocker sweep #1542.",
+  "created_at": "2026-05-27T00:54:06.704247022Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA1XAwXQUCLO/u5Luqxnbmg1ExFdTmfOzlgdm+ON8dZtdHp7TbUCKrTcTKhS7P0FmQ/0RmD4uLHd/1NbBE/4MABA=="
+}
