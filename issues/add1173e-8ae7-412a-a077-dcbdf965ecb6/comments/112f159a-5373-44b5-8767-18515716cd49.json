@@ -1,0 +1,10 @@
+{
+  "uuid": "112f159a-5373-44b5-8767-18515716cd49",
+  "issue_uuid": "add1173e-8ae7-412a-a077-dcbdf965ecb6",
+  "author": "y4rr",
+  "content": "Spotted during #1443 (padding_mode) build. NOT introduced by #1443 — that commit only added the non-zeros REJECTION path for transpose; the Zeros forward/backward math is untouched.\n\nparity-sweep (LD_LIBRARY_PATH=/home/doll/.local/lib ./target/release/parity-sweep sweep --op OP --seeds 8):\n  conv_transpose1d: FAIL seed=7 i=6 shape=[1,2,8]: ferrotorch=0 vs torch=19.366032 at index 7\n  conv_transpose2d: FAIL seed=7 i=6 shape=[1,2,8,7]: ferrotorch=0 vs torch=-25.614899 at index 107\n  conv_transpose3d: FAIL seed=7 i=8 shape=[1,8,7,7,7]: ferrotorch=0.007637 vs torch=0.0076294 (diff 7.6e-6 — likely just f32 tolerance; the 1d/2d ones are real boundary zeros)\n\nThe ferrotorch=0 at the trailing output positions points at the output_padding / internal-pad boundary handling in the ConvTranspose forward (stride_insert_zeros + internal_pad_* path in conv.rs). The output_padding cells are left zero by design, but torch fills them via the dilation/stride boundary — needs a probe against torch's ConvTransposeNd output-size formula. Separate fixer dispatch.\n\nRefs #1441 (conv parity umbrella).",
+  "created_at": "2026-05-27T07:05:19.130563250Z",
+  "kind": "note",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABASvA/pu5gc7CR2PZS/jF/k3V/f4XwC+bjJtYp/g7yR4Q+rMRrrWHiIozWRBqunDwh2QU4eKCBUi1+XG0u44pUDQ=="
+}
