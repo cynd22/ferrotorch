@@ -1,0 +1,10 @@
+{
+  "uuid": "0efe6869-bce8-4b02-a857-7861f1dc1abc",
+  "issue_uuid": "f3c7952d-5de0-4ae4-9e27-0fbbf86b8c29",
+  "author": "y4rr",
+  "content": "Result: `log1p` is SHIPPED at ferrotorch-core/src/grad_fns/transcendental.rs:1319 (`pub fn log1p<T: Float>`) with `Log1pBackward` at transcendental.rs:1284. S5 grandfather applies (stale-blocker sweep #1542).",
+  "created_at": "2026-05-27T00:52:47.956596317Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAZ8OEv+GDRrLb1VYRC+UQOqUKTOXJVqN9vTdN4DxqJs1rrqF28EI5bW4MfHN6ZYSO5xy4yQU3j+L2fgm0AyxxBw=="
+}
