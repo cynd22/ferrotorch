@@ -1,0 +1,10 @@
+{
+  "uuid": "4ac608e1-a803-4729-9550-2a614d835f48",
+  "issue_uuid": "edbf709b-457a-4865-a3c3-1a65c481a6dc",
+  "author": "y4rr",
+  "content": "VERIFIED: c013b5432's prod/amax/amin scatter_reduce backward matches live torch==2.11.0 EXACTLY across 21 cases (delta 0), incl prod single/double/self zeros + amax/amin tie-splitting + 2-D coords. No divergence. Stale tests rewritten as passing characterization guards in 2071a0de2.",
+  "created_at": "2026-05-27T10:10:07.501850895Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA8LuD+3FQrAtTUxJIXkUmazsXOKRy3Zyz73ddulQF99xy3of9cvduQtr4Jnp+XbRlw3jg+QlNzHnPU0aDkuQ9Aw=="
+}
