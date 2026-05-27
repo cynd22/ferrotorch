@@ -1,0 +1,10 @@
+{
+  "uuid": "03931b32-3892-4452-8afb-bd40020879ce",
+  "display_id": 1549,
+  "title": "Divergence: ferrotorch_distributions::Dirichlet::mode returns all-NaN for all-alpha<1; diverges from pytorch torch/distributions/dirichlet.py:106-113 (must return one-hot)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-27T02:06:57.264880992Z",
+  "updated_at": "2026-05-27T02:06:57.264880992Z"
+}
