@@ -3,11 +3,12 @@
   "display_id": 1571,
   "title": "Divergence: ferrotorch_core::multigammaln returns NaN out-of-domain; torch returns finite/inf (pytorch UnaryOps.cpp:887)",
   "description": "Commit 8577b8acd (#1379) added a fabricated domain guard at special.rs:891 (`af <= (pf-1.0)/2.0 -> NaN`). torch.special.multigammaln (aten/src/ATen/native/UnaryOps.cpp:887-905 mvlgamma) performs NO domain check beyond p>=1; it computes args.lgamma_().sum(-1)+C verbatim. So out-of-domain inputs yield the ordinary finite value of Sum lgamma(a-(i-1)/2), or +inf when an arg hits a lgamma pole. Live torch 2.11: multigammaln(0.3,3)=6.026863353182922; multigammaln(-0.4,2)=4.244962700260123; multigammaln(0.5,3)=+inf. ferrotorch returns NaN for all three. The inline test multigammaln_domain_violation_is_nan (special.rs:2284) encodes the divergence AS correct. Failing pins at ferrotorch-core/tests/divergence_special_1379_multigammaln_domain.rs.",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-27T10:16:25.598529863Z",
-  "updated_at": "2026-05-27T10:16:27.145446970Z",
+  "updated_at": "2026-05-27T10:21:25.004926749Z",
+  "closed_at": "2026-05-27T10:21:25.004926749Z",
   "labels": [
     "blocker"
   ]
