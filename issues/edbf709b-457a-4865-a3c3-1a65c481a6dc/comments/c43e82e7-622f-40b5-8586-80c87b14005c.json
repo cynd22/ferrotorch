@@ -1,0 +1,10 @@
+{
+  "uuid": "c43e82e7-622f-40b5-8586-80c87b14005c",
+  "issue_uuid": "edbf709b-457a-4865-a3c3-1a65c481a6dc",
+  "author": "y4rr",
+  "content": "Closed: acto-critic verified c013b5432's scatter_reduce prod/amax/amin backward CORRECT vs live torch 2.11 across 21 cases (prod-with-zeros single/double/self, amax/amin tie-splitting, include_self true/false, 2-D). #1258/#1271/#1295/#1297 were correctly closed. The compile-break (missing result field, now fixed) had hidden 2 stale tests asserting superseded behavior; rewritten as passing characterization guards (2071a0de2). No production divergence.",
+  "created_at": "2026-05-27T10:12:20.676246803Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAgNOIBdpiq+rMgiCbH9mpApUn/vgjAxRGrxZjVLZ7YOB1kdC/CSXEyTVwqRXOEqLBUQsqUx8x4djTjQzpR84kBw=="
+}
