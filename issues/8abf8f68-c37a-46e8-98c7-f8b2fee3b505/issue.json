@@ -2,11 +2,12 @@
   "uuid": "8abf8f68-c37a-46e8-98c7-f8b2fee3b505",
   "display_id": 1315,
   "title": "Blocker for transcendental.md: needs forward+backward+kernel impl for asin (no fast_asin / asin{Backward} exists; UnaryOps.cpp  or BinaryOps.cpp asin_stub un-translated)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T02:19:08.076353392Z",
-  "updated_at": "2026-05-26T02:19:15.481899769Z",
+  "updated_at": "2026-05-27T00:52:54.748864695Z",
+  "closed_at": "2026-05-27T00:52:54.748864695Z",
   "labels": [
     "blocker"
   ]
