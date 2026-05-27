@@ -3,12 +3,13 @@
   "display_id": 1550,
   "title": "Divergence: ferrotorch_nn::Conv2d non-zero padding_mode severs input autograd graph",
   "description": "Conv2d with padding_mode != Zeros (Reflect/Replicate/Circular) pre-pads via crate::padding::functional_pad_2d, which returns a tensor with requires_grad=false (ferrotorch-nn/src/padding.rs:654 'Tensor::from_storage(..., false)'). This severs the autograd graph: after loss.backward(), the input's .grad is None. Upstream torch/nn/modules/conv.py _ConvNd._conv_forward routes non-zero modes through F.pad which IS differentiable, so gradients flow back to the input. Committed in a21490bb6 (closes #1443). Forward output is correct (reflect/replicate/circular differ from zero-pad as required); only the backward path diverges. Failing test: ferrotorch-nn/tests/divergence_reaudit_nn_features.rs::conv2d_reflect_padding_preserves_input_autograd. Control conv2d_zero_padding_preserves_input_autograd_control PASSES, proving severance is specific to the padding_mode pre-pad path.",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "parent_uuid": "5378be45-3d5e-4019-94b5-6f061d0ca774",
   "created_by": "y4rr",
   "created_at": "2026-05-27T02:12:40.095209251Z",
-  "updated_at": "2026-05-27T02:12:41.505384405Z",
+  "updated_at": "2026-05-27T02:25:00.677383462Z",
+  "closed_at": "2026-05-27T02:25:00.677383462Z",
   "labels": [
     "blocker"
   ]
