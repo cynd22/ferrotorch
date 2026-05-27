@@ -1,0 +1,10 @@
+{
+  "uuid": "042df3e3-707f-497f-b5bc-5c1a2168f9c0",
+  "issue_uuid": "01aabd99-b116-4b39-bfc3-af1845cf06cd",
+  "author": "y4rr",
+  "content": "Plan (acto-builder, svd backward — last #1577 op): ABSTRACTION: add the split-node SvdBackward family to grad_fns/linalg.rs mirroring torch svd_backward (FunctionsManual.cpp:3605) for the REAL case. The (U,S,Vh) outputs are jointly-linear in gA so I split into 3 single-output nodes (SvdBackwardU on U, SvdBackwardS on S, SvdBackwardV on Vh) accumulated into A.grad — same strategy as eigh (W/V) and qr (Q/R). Each node computes its partial: U-node uses gU-only core ret_U[i,j]=skew(U^T gU)[i,j]/E[i,j]*S[j] + the m>n projector (I-UU^T)gU S^-1 V^T; S-node uses U@diag(gS)@Vh; V-node uses gVh-only core ret_V[i,j]=S[i]*skew(Vh gVh^T)[i,j]/E[i,j] + the m<n projector U S^-1 gVh^T (I-VV^T). E[j,k]=S^2[k]-S^2[j] off-diag, 1 on diag. WIRING: pub fn svd in src/linalg.rs becomes grad-aware (CPU) delegating to svd_differentiable (forward under no_grad), mirroring the qr/cholesky/eigh pattern; CUDA stays forward-only. TESTS: A.grad vs LIVE torch 2.11.0 float64 torch.linalg.svd(full_matrices=False) for square 3x3 / tall 4x3 / wide 3x4 / S-only — using a gauge-INVARIANT loss sum((U*U)*MU)+sum((Vh*Vh)*MV)+sum(S*c) (verified maxdiff=0 under joint U/Vh column sign flips in torch), because ferray=faer and torch=LAPACK emit different SVD gauge signs (same situation eigh #1584 documents). R-CHAR-3: oracle values are live torch float64. DOC: REQ-11 NOT-STARTED -> SHIPPED in linalg.md + module REQ table. Manifest: grad_fns/linalg.rs, src/linalg.rs, .design/.../linalg.md.",
+  "created_at": "2026-05-27T18:24:42.118346405Z",
+  "kind": "note",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAw6MhC2k3BHiwctAYz4v9Ib3+1aI0kdm90B5A0SO1sApeJa/HP/Y2IxK7hMDf2raMaJcz9zezQrYgGPbOKT4ADg=="
+}
