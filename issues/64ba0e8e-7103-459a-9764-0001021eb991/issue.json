@@ -2,11 +2,12 @@
   "uuid": "64ba0e8e-7103-459a-9764-0001021eb991",
   "display_id": 1593,
   "title": "Divergence: ferrotorch_optim::SparseAdam::step not atomic-on-error — applies masked step to earlier params before rejecting a later param's dense grad (torch sparse_adam.py:88-92 raises before any F.sparse_adam write)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-27T20:36:11.022830743Z",
-  "updated_at": "2026-05-27T20:36:12.487724763Z",
+  "updated_at": "2026-05-27T20:41:47.898515499Z",
+  "closed_at": "2026-05-27T20:41:47.898515499Z",
   "labels": [
     "blocker"
   ]
