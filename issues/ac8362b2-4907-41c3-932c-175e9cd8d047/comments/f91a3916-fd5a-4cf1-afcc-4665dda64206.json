@@ -1,0 +1,10 @@
+{
+  "uuid": "f91a3916-fd5a-4cf1-afcc-4665dda64206",
+  "issue_uuid": "ac8362b2-4907-41c3-932c-175e9cd8d047",
+  "author": "y4rr",
+  "content": "Plan: wave-F distributions math — 16 closures (rsample inverse-CDF, ExponentialFamily natural params, MVN accessors, Poisson xlogy fix, Categorical from_logits, Independent passthrough). +25 lib tests, +21 audit probes; 431/431 PASS. Custom GradFn nodes (KumaraswamyRsampleBackward, ParetoRsampleBackward, WeibullRsampleBackward) for autograd-aware inverse-CDF transform.",
+  "created_at": "2026-05-27T00:46:54.642836824Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAao1PKrkWb7822pvE4ZUgziCCfOmnq9L3TYwDB+iNVHsPhxoxE9VcaU16+7woKAT5xZm/l8/5HNronxAQ8bUvCg=="
+}
