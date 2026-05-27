@@ -1,0 +1,10 @@
+{
+  "uuid": "0de20c9f-c463-4d9b-a6c2-a61c24cba2bc",
+  "issue_uuid": "01aabd99-b116-4b39-bfc3-af1845cf06cd",
+  "author": "y4rr",
+  "content": "Reopened: critic verified 8/9 shipped VJPs torch-exact (lu/pinv/lstsq/eigvalsh/cross/norm/lu_factor/matrix_rank) but svd backward — explicitly in #1577's title scope (svd/eigh/eigvalsh/pinv/lstsq/lu) — was NOT shipped (deferred for the rectangular gauge-fixed 3-output VJP) and is only tracked in #1345's catch-all. #1577 stays OPEN for svd backward. Separately #1584 pins the eigh eigenvector-gauge divergence.",
+  "created_at": "2026-05-27T17:05:50.021453243Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAS73nQX/cHFa6dTvf35eO1dl0AELp4ProZax1TKRaxjr8zIwc6uhS9N7OKLDsi1PTvZ1r3RHH3NfAMKUwBd7zBw=="
+}
