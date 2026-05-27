@@ -1,0 +1,10 @@
+{
+  "uuid": "731a0146-b3e3-401a-aa46-5b93286c166e",
+  "issue_uuid": "c2c3762f-ebd3-4210-8435-b2345ecac56d",
+  "author": "y4rr",
+  "content": "Result: `expm1` is SHIPPED at ferrotorch-core/src/grad_fns/transcendental.rs:1170 (`pub fn expm1<T: Float>`) with `Expm1Backward` at transcendental.rs:1134 mirroring derivatives.yaml `expm1: grad * (result + 1)`. Blocker text 'no fast_expm1 / expm1Backward exists' is STALE. S5 grandfather applies. Closing under stale-blocker sweep #1542.",
+  "created_at": "2026-05-27T00:52:35.323517440Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA/BWPcawrYhR9tLRtb49paEfxocHjQ2eIupQ5H9PCpI+e/41mr+covoQfNQtKI7/RFeuKl7GaMlXtb3ebIUS1AA=="
+}
