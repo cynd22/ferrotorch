@@ -1,0 +1,10 @@
+{
+  "uuid": "39fa7902-d673-4de4-bb4d-55ba571c0c90",
+  "issue_uuid": "ef0a2f0c-d026-4bbf-802a-79def50b8d33",
+  "author": "y4rr",
+  "content": "Fixed in 0f45e0813. The f32 no-op divergence (REQ-32 nextafter) is resolved: ULP step now happens at native dtype width via f32_one_ulp/f64_one_ulp/u16_one_ulp instead of stepping in f64 then casting back (which rounded f32 straight back to the original). Bit-exact f32 + f64 vs torch std::nextafter. See #1556.",
+  "created_at": "2026-05-27T03:58:51.486101200Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAP1t/rUROwjzfBqnzv7xiGdbB4dMGBTNxejbHAKpOans8CRquksJ4u5WL/5PhA8xkyXR7fpqg2jnFIUZm8vZrBw=="
+}
