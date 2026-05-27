@@ -1,0 +1,10 @@
+{
+  "uuid": "4f703d12-fa49-43bd-9926-cf1156656567",
+  "issue_uuid": "f6f5382f-763d-4ed8-a79a-078ada7699e1",
+  "author": "y4rr",
+  "content": "Failing test pinning the divergence: ferrotorch-core/tests/divergence_eig_1345_phase_check_missing.rs::eig_backward_rejects_phase_dependent_loss_like_torch. It asserts loss.backward() returns Err (matching torch's RuntimeError) for the phase-dependent loss sum(V.real) on A=[[1,-1],[1,1]]; FAILS at HEAD 97ebfdf16 because EigBackwardV silently succeeds. Left UN-ignored (release-blocker class: silent ill-defined gradient where torch errors). Fix belongs to the generator: add the imag(diag(V^H gV)) ~= 0 check (atol/rtol 1e-2) in EigBackwardV::grad_a_from_gv before the Econj divide, returning an error matching FunctionsManual.cpp:3871-3879.",
+  "created_at": "2026-05-27T19:38:19.298287462Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA2fMI4wYr2GLnVLBiVo8Nb2pC2p3xv+D7kc/cRsmu4dJqXgbVVFlazci4yZo8Z977C3mdrEHvSdi+3AuxkzjYBg=="
+}
