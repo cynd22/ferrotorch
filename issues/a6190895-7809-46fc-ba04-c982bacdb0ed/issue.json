@@ -1,0 +1,10 @@
+{
+  "uuid": "a6190895-7809-46fc-ba04-c982bacdb0ed",
+  "display_id": 1584,
+  "title": "Divergence: ferrotorch_core::linalg::eigh eigenvector sign convention diverges from torch (LAPACK syevd) — eigenvector-path A.grad wrong for non-sign-invariant losses (bbf40a490, #1577)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-27T17:02:33.446027889Z",
+  "updated_at": "2026-05-27T17:02:33.446027889Z"
+}
