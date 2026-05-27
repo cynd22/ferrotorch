@@ -3,11 +3,12 @@
   "display_id": 1564,
   "title": "Divergence: ferrotorch-nn embedding renorm diverges from pytorch Embedding.cpp:202-204 for norm_type=inf (and norm_type=0)",
   "description": "renorm_weight_rows_in_place (ferrotorch-nn/src/embedding.rs:108-113) computes the row norm via a generic finite p-norm: acc += |v|.powf(norm_type); norm = acc.powf(1/norm_type). PyTorch embedding_renorm_cpu_ (aten/src/ATen/native/Embedding.cpp:202-203) calls row.norm(norm_type)=at::norm which special-cases norm_type=+inf as the infinity norm max|x| and norm_type=0 as the L0 nonzero count. For norm_type=inf, ferrotorch computes (3^inf+4^inf)^(1/inf)=inf^0=1.0 and skips the clip, leaving the row un-renormed; torch scales row [3,4] by 2/(4+1e-7) to [1.4999999625,1.99999995] (live torch 2.11.0). Failing test: ferrotorch-nn/tests/divergence_1445_embedding_renorm_norm_type.rs::divergence_renorm_norm_type_inf_max. Control test renorm_norm_type_2_control_matches_torch passes. Same shared fn backs EmbeddingBag(max_norm). Introduced by commit fbac4e055 (#1445).",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-27T08:22:57.761759785Z",
-  "updated_at": "2026-05-27T08:22:59.426385464Z",
+  "updated_at": "2026-05-27T08:38:57.101383201Z",
+  "closed_at": "2026-05-27T08:38:57.101383201Z",
   "labels": [
     "blocker"
   ]
