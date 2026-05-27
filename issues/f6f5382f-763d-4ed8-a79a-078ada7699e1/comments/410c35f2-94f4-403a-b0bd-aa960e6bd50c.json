@@ -1,0 +1,10 @@
+{
+  "uuid": "410c35f2-94f4-403a-b0bd-aa960e6bd50c",
+  "issue_uuid": "f6f5382f-763d-4ed8-a79a-078ada7699e1",
+  "author": "y4rr",
+  "content": "Fix plan (acto-fixer): add torch's phase-invariance guard to EigBackwardV::grad_a_from_gv in ferrotorch-core/src/grad_fns/linalg.rs. After computing VhgV = V^H @ gV (and BEFORE the unit-norm tangent projection, matching FunctionsManual.cpp:3865-3879 where diag_VhgV is taken right after the matmul), compute imag(diag(VhgV)) and TORCH_CHECK-equivalent: if any |imag(diag(VhgV)_i)| > atol(1e-2) + rtol(1e-2)*|0| = 1e-2 (allclose vs zeros, rtol=1e-2 atol=1e-2), return Err(FerrotorchError::InvalidArgument) mirroring torch's message ('the eigenvectors in the complex case are specified up to multiplication by e^{i phi}. The specified loss function depends on this quantity, so it is ill-defined.'). Real-V cases have zero imag diag so guard never fires for phase-invariant losses. Then un-ignore the #1590 test (already a regular #[test] per its docstring). Single-file scope. Gauntlet: cargo test -p ferrotorch-core, clippy --lib -Dwarnings, fmt --check, plus linalg.eig parity smoke.",
+  "created_at": "2026-05-27T19:41:32.342906635Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAbCp1SrOoBBbhc4GlPSsIjGNGzDI/KiY1nYdy8HHUMCpU+1LUqVxYe5Wi+pkE/1+8Cs/huWvZkebTMn1S1x+ZCg=="
+}
