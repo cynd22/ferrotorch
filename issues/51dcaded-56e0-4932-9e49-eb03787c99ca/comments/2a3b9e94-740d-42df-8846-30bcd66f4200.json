@@ -1,0 +1,10 @@
+{
+  "uuid": "2a3b9e94-740d-42df-8846-30bcd66f4200",
+  "issue_uuid": "51dcaded-56e0-4932-9e49-eb03787c99ca",
+  "author": "y4rr",
+  "content": "Plan: ship median_with_dim/nanmedian_with_dim in reduction.rs returning (values, indices) per Sorting.cpp:503-607 — lower-median rank (effective-1)/2 over a stable index sort with the ip[i]<ip[j]||(==&&i<j) tie-break; median NaN-poisons, nanmedian skips NaNs. Backward = value_selecting_reduction_backward (derivatives.yaml:1179-1185), reusing the existing MaxMinDimBackward scatter node. Re-export via lib.rs. Tests: forward odd/even/2d + NaN cases + backward scatter + finite-difference one-hot.",
+  "created_at": "2026-05-27T03:38:25.778041965Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAZYlb04RiHw0t9OIDUrbaykFTz5NoaUTDJiYaWqL0GiFOT0OtwiR7VkM3r6Hctf9pdvMLqG4ruZVUIxYuled8BQ=="
+}
