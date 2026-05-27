@@ -1,0 +1,10 @@
+{
+  "uuid": "5c867a3a-d818-4700-8ec4-833942a4cdff",
+  "issue_uuid": "880ada57-45ff-4afb-9465-897883c1f57f",
+  "author": "y4rr",
+  "content": "Failing test at ferrotorch-distributions/tests/divergence_kl_1573_dirichlet_disjoint.rs:divergence_kl_1573_dirichlet_disjoint_batch_broadcast demonstrates the divergence. Dirichlet([2,1,3]) || Dirichlet([1,2,3]) should broadcast batch dims to [2,2] (torch 2.11 kl_divergence returns shape (2,2) = [0.8068528194400547, 0.5511973816621554, 0.0, 0.24434456222210077]); ferrotorch emits shape [2,1] with only 2 elements because kl_dirichlet_dirichlet (kl.rs:1599-1616) iterates bi in 0..b over p's batch only and uses qbi = if qa.len()==k {0} else {bi}, never broadcasting disjoint batch dims. The #1573 commit (e579271f6) explicitly LEFT Dirichlet alone claiming the left-alone pairs 'already produce torch-matching shapes for batched inputs' — false for disjoint batch. Pre-existing bug surfaced by the #1573 broadcast-contract audit.",
+  "created_at": "2026-05-27T11:06:49.120444668Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA+J80gjnuobXg9Qx6IfW9YX8H3wEuqZAS2G7NRs7denCHEWuCaJlB9wRP7y4PGYRqlUUmICHbOvCyPJKn7ur0CQ=="
+}
