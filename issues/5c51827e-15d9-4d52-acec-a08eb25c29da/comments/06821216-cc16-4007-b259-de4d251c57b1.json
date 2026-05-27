@@ -1,0 +1,10 @@
+{
+  "uuid": "06821216-cc16-4007-b259-de4d251c57b1",
+  "issue_uuid": "5c51827e-15d9-4d52-acec-a08eb25c29da",
+  "author": "y4rr",
+  "content": "Result: `copysign` is genuinely NOT-STARTED — binary op, no `CopysignBackward`, no `pub fn copysign` in workspace (confirmed via grep). Upstream `BinaryOps.cpp:865 TORCH_IMPL_FUNC(copysign_out)`. Leaving OPEN — real Cat D work (broadcasting + 2-input gradient), out of scope for stale-blocker sweep #1542.",
+  "created_at": "2026-05-27T00:54:12.225448311Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAKxSm2T9XIbAAB9nkO11a9dz2QqlPYgTzmyHHEpjkyahk7FZdpWIZZXRnWxbvex3BgNrhOcbJyDWe3zITS3qfCA=="
+}
