@@ -1,0 +1,10 @@
+{
+  "uuid": "0b73d689-0627-4d34-8bf6-a86dbd572c09",
+  "issue_uuid": "cbe582f6-6b71-44a4-ac99-920830b537e5",
+  "author": "y4rr",
+  "content": "Failing tests at ferrotorch-distributions/tests/divergence_1373_cholesky_constraints.rs:{divergence_corr_cholesky_constraint_rejects_non_unit_norm_rows, divergence_lower_cholesky_constraint_rejects_upper_triangle, divergence_lower_cholesky_constraint_rejects_negative_diagonal} demonstrate the divergence (run with --ignored). Control test corr_cholesky_constraint_accepts_valid_factor passes, pinning that a fix must validate the matrix structure (lower-triangular, positive/nonneg diagonal, unit-norm rows) rather than over-reject. All forward/inverse/log_abs_det_jacobian math for the 11 transforms is PARITY-CLEAN (8+2 oracle tests pass).",
+  "created_at": "2026-05-27T09:06:38.028465256Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAn2gI2t5zD47OPRH4Zl4RmBNR+Qd4TcQAGKST9Z7USFLbPWXJH7p9/9kJOji1xhtHTEwmRxJHiuGlM2hh5SJeCw=="
+}
