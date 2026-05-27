@@ -1,0 +1,10 @@
+{
+  "uuid": "2bba17dc-5bac-4417-8993-b698c5fbaddd",
+  "issue_uuid": "add1173e-8ae7-412a-a077-dcbdf965ecb6",
+  "author": "y4rr",
+  "content": "FIXED in 1eb481430. Root cause: ConvTranspose{1,2,3}d forward ran the internal stride-1 conv and copied only *_out_base columns, leaving the output_padding boundary cells at 0. Per upstream col2im (aten/src/ATen/native/im2col.h:104-142) scattering into an output of size (in-1)*stride - 2*pad + dilation*(k-1) + output_padding + 1 (NaiveConvolutionTranspose2d.cpp:109-112), those trailing cells DO receive kernel-tap contributions. Fix: append output_padding trailing zeros to the stride-inserted upsampled signal so the internal conv emits all output cells directly, then copy all of them. Applied to 1d/2d/3d. ConvTranspose1d i=6 index7 now ferro=19.366 == torch=19.366. Backward unchanged (already loops over full l_out/h_out/w_out; verified exact adjoint by finite-difference). Gauntlet: cargo test -p ferrotorch-nn 23/23 binaries ok 0 failed; #1560 test moved #[ignore]->#[test] and passes; clippy --lib clean; fmt clean; parity conv_transpose1d 0 failed (grep -c '0 failed)' = 1), conv_transpose2d 0 failed (=1).",
+  "created_at": "2026-05-27T09:24:45.865062485Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAzwopENmI37OhHEDmjSdCDbj1QpZdszt+9mdqB5tUqWI/3+AfuiC3BTlpeKis5Sl/ESajnqQBMPBSjOK8++MjBQ=="
+}
