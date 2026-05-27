@@ -1,0 +1,10 @@
+{
+  "uuid": "506a1e48-a54e-4be2-85cb-fa65250a0f26",
+  "issue_uuid": "b82064d6-daaa-488d-8489-1bec82ff860a",
+  "author": "y4rr",
+  "content": "Plan (acto-fixer, branch critic/reaudit-1542-nn-gradfns): fix kl_geometric_geometric broadcast divergence vs torch/distributions/kl.py:320-322.\n\nROOT CAUSE: kl_geometric_geometric used p_probs.iter().zip(q_probs.iter().cycle()) and emitted shape p.probs().shape() — same #1569 bug class. Drops q elements for scalar-p/batched-q; never broadcasts disjoint batch dims.\n\nFIX (single file ferrotorch-distributions/src/kl.rs): broadcast p.probs() vs q.probs() with right-aligned NumPy/PyTorch rules. Import pub broadcast_shapes from ferrotorch_core::shape; add two small private helpers kl_row_major_strides + kl_broadcast_flat_index (mirror the FIXED geometric.rs/binomial.rs module-private helpers). Iterate 0..numel(out_shape), map each out flat index to source flat indices, compute -p.entropy()-log1p(-q.probs)/p.probs-q.logits, emit tensor of broadcast shape.\n\nTESTS: un-ignore the 2 #1572 divergence tests in divergence_kl_geometric_a9c160511_broadcast.rs (now PASS); elementwise control + kl_doc_table_matches_dispatcher stay green.\n\nGAUNTLET: cargo test -p ferrotorch-distributions (607 lib + integration, 0 failed); clippy --lib -D warnings PASS; fmt --all --check PASS. parity_ops=[] for this route.",
+  "created_at": "2026-05-27T10:42:54.485582040Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAhfKQjvJwtgLk4l5u+MZcN2anEGJA2WbhT7t1ejTNkO0ZKnP7b66W9rtDQkLD54bEGALogGHNWbkU+ah4OldiBg=="
+}
