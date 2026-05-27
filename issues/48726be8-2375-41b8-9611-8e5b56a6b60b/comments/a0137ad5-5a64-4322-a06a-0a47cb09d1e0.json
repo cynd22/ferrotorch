@@ -1,0 +1,10 @@
+{
+  "uuid": "a0137ad5-5a64-4322-a06a-0a47cb09d1e0",
+  "issue_uuid": "48726be8-2375-41b8-9611-8e5b56a6b60b",
+  "author": "y4rr",
+  "content": "Result (acto-builder): PARTIAL — wired 5 new parity-sweep runner arms in tools/parity-sweep/runner/src/main.rs (dispatch_f32 + supported-op list + tolerance_for), landed in commit 25205e367.\n\nNEW ARMS (each 0 failed at seeds=8):\n- trace -> grad_fns::linalg::trace_differentiable (8/8 passed, 0 skipped, 0 failed)\n- outer -> grad_fns::linalg::outer_differentiable (8/8 passed, 0 skipped, 0 failed)\n- linalg.det -> grad_fns::linalg::det_differentiable (16/72 passed, 56 skipped, 0 failed)\n- linalg.inv -> grad_fns::linalg::inv_differentiable (8/64 passed, 56 skipped, 0 failed)\n- linalg.solve -> grad_fns::linalg::solve_differentiable (24/192 passed, 168 skipped, 0 failed)\n\noracle_name passthrough used (all 5 are direct op_db names; verified present in torch.testing._internal.common_methods_invocations.op_db). tolerance_for: linalg.det/inv/solve at rtol=1e-4 (faer LU vs LAPACK ULP drift, same structural cross-impl variance as the matmul family); trace/outer exact at tol_f32(). det/inv/solve legitimately skip op_db batched (3D) / 0-sized samples — the faer forward is square-2-D-only.\n\nNo regression: mm 12/12, bmm 4/4, matmul 60/60 still pass (0 failed) after the tolerance_for match-arm addition.\n\nREMAINING: the other ~30 route ops (svd/qr/cholesky/eigh/... factorization family + fused add{mm,bmm,mv,r}/baddbmm/kron + diagonal/diag/tril/triu) have no runner arm yet — they require a backward GradFn to exist first (tracked on #1345). #1344 stays OPEN for those arms.",
+  "created_at": "2026-05-27T05:30:42.675388064Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABABXtZVcJiiPsCBgzsFc+uPZyw5amdAn4Ih2yEGwhyaYTObB6QKiG6knmz2a+4fbCjEOu78h+qPEEBzutD3wl7AQ=="
+}
