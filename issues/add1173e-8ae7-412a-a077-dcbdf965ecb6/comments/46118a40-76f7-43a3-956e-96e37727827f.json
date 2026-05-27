@@ -1,0 +1,10 @@
+{
+  "uuid": "46118a40-76f7-43a3-956e-96e37727827f",
+  "issue_uuid": "add1173e-8ae7-412a-a077-dcbdf965ecb6",
+  "author": "y4rr",
+  "content": "Failing test artifact pinning this divergence (self-contained, op_db i=6 fixture): ferrotorch-nn/tests/divergence_1560_convtranspose_zeros_boundary.rs::divergence_convtranspose1d_zeros_padding_outpad_matches_torch (run with --ignored). Confirms: ConvTranspose1d Zeros forward with stride=2,padding=1,output_padding=1 leaves the trailing output_padding cell of each channel = 0 (ferro index 7=0.0, 15=0.0) vs torch 19.366032 / 7.282. Verdict from #1443 reaudit: this is OUT OF #1443's scope — 69525542c only added the non-zeros padding_mode REJECTION builder for ConvTranspose; it touched no ConvTranspose forward body. #1443 can close independently.",
+  "created_at": "2026-05-27T07:38:03.787773989Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAbVd/T3ftiBx3D1PnD9j5DGB5CMfM9bJP2o8kHu6t/r6u4hCo0BK6fJKONdHgsV1AGCTaROU0jGfPpR6HAkQ/Bw=="
+}
