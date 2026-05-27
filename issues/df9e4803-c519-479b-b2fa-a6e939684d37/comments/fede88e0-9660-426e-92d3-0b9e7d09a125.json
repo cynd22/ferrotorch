@@ -1,0 +1,10 @@
+{
+  "uuid": "fede88e0-9660-426e-92d3-0b9e7d09a125",
+  "issue_uuid": "df9e4803-c519-479b-b2fa-a6e939684d37",
+  "author": "y4rr",
+  "content": "Fixed in 89091b2c4. renorm_weight_rows_in_place now special-cases the row norm per at::norm (aten/src/ATen/native/cpu/ReduceOpsKernel.cpp:191-203): norm_type=0 -> NormZeroOps L0 nonzero count, +inf -> AbsMaxOps max|x|, -inf -> AbsMinOps min|x|, else generic finite p-norm. norm_type=+inf row [3,4] max_norm=2 now scales by 2/(4+1e-7) -> [1.499999962500001, 1.9999999500000012] matching live torch 2.11.0, instead of the prior inf^0=1.0 no-clip. Test divergence_renorm_norm_type_inf_max ... ok (was FAILED), un-ignored as permanent regression coverage; control renorm_norm_type_2_control_matches_torch still ok. cargo test -p ferrotorch-nn: 0 failed; clippy --lib -D warnings: PASS. Same shared fn backs Embedding + EmbeddingBag.",
+  "created_at": "2026-05-27T08:38:48.960293428Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA5NqlnnerhGKVV+C1CFUd33WHx2Y6E7Q4HBW+cGuKI7dIo9Fq04KRrNBIKJ/qmbtqzr027CGyjf/EniHrPSdSAw=="
+}
