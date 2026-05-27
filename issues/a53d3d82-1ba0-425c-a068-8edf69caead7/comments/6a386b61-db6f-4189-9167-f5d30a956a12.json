@@ -1,0 +1,10 @@
+{
+  "uuid": "6a386b61-db6f-4189-9167-f5d30a956a12",
+  "issue_uuid": "a53d3d82-1ba0-425c-a068-8edf69caead7",
+  "author": "y4rr",
+  "content": "Surfaced during #1550 parity smoke. ./target/release/parity-sweep sweep --op nn.functional.pad --seeds 8 panics: 'range end index 3 out of range for slice of length 0' at ferrotorch-nn/src/padding.rs:78:64 (pad_1d_constant's out[dst_start..dst_start+inner].copy_from_slice). Reached via functional_pad_1d when op_db emits a pad call whose input tensor has an empty data buffer but a non-empty declared shape (inner>0, data.len()==0). This is a PRE-EXISTING 1d-path robustness gap, untouched by the #1550 fix (which only touched functional_pad_2d and added Pad2dBackward, all after line 618). Fix direction: pad_1d_constant (and likely the 1d reflect/replicate/circular siblings) should validate that data.len() >= rows*inner, or the functional_pad_1d entry should reject/short-circuit empty inputs the way torch F.pad does. NOT fixed under #1550 per one-divergence-per-dispatch.",
+  "created_at": "2026-05-27T02:25:32.992434988Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAp5zgVrRS1z+AtsVCKJQc5QCtFddxPHXeUbQxY+wlVyCF8KdopoloXVZLVSk1gbjJXAEtwfVXtu97ASosTng8AA=="
+}
