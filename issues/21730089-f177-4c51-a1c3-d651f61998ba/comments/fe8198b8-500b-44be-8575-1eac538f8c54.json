@@ -1,0 +1,10 @@
+{
+  "uuid": "fe8198b8-500b-44be-8575-1eac538f8c54",
+  "issue_uuid": "21730089-f177-4c51-a1c3-d651f61998ba",
+  "author": "y4rr",
+  "content": "Result: Dirichlet full PyTorch surface (REQ-12) SHIPPED in 0d2be00d5 — N-D batched concentration + expand + mode one-hot + support + arg_constraints. dirichlet.md REQ-12 NOT-STARTED -> SHIPPED.",
+  "created_at": "2026-05-27T02:30:22.849414645Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA4lDx1ak7k6iMXq2AEqR7mQUWMo6gEKT0Jfh9KU323ESelJB/Te4gFGzfL1udXcJZaPGEg+s/7+hNKMLR467ADw=="
+}
