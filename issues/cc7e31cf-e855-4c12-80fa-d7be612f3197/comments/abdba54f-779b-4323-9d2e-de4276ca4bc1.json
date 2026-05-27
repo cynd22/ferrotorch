@@ -1,0 +1,10 @@
+{
+  "uuid": "abdba54f-779b-4323-9d2e-de4276ca4bc1",
+  "issue_uuid": "cc7e31cf-e855-4c12-80fa-d7be612f3197",
+  "author": "y4rr",
+  "content": "Failing tests at ferrotorch-distributions/tests/divergence_binomial_3d1dd0881_batch_shape.rs demonstrate the divergence: divergence_binomial_log_prob_batched_probs_scalar_value, divergence_binomial_sample_extends_batch_shape, divergence_binomial_enumerate_support_batch_and_expand, divergence_binomial_f64_clamp_eps_too_coarse. All 4 fail against commit 3d1dd0881; scalar-input behavior (the committed unit tests) passes.",
+  "created_at": "2026-05-27T09:45:23.923377646Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAd+pvccdk9HOHD99QPu6JPVxJenFqjhF+MG+O9Gd5G7B/mw7xQld75OaHjtZkVz6Ei4EZUZdDDTt499S1N+GwCA=="
+}
