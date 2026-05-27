@@ -2,11 +2,12 @@
   "uuid": "6abd62de-d011-49a2-b233-85739b21630a",
   "display_id": 1330,
   "title": "Blocker for transcendental.md: needs forward+backward+kernel impl for frac (no fast_frac / frac{Backward} exists; UnaryOps.cpp  or BinaryOps.cpp frac_stub un-translated)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T02:21:53.911457892Z",
-  "updated_at": "2026-05-26T02:21:56.557747987Z",
+  "updated_at": "2026-05-27T00:53:51.782855830Z",
+  "closed_at": "2026-05-27T00:53:51.782855830Z",
   "labels": [
     "blocker"
   ]
