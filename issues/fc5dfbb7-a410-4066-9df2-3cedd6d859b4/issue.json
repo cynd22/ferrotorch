@@ -1,0 +1,10 @@
+{
+  "uuid": "fc5dfbb7-a410-4066-9df2-3cedd6d859b4",
+  "display_id": 1580,
+  "title": "Divergence: ferrotorch-nn Dropout::forward(inplace=true) silently corrupts a parallel branch's gradient on a shared-input graph; torch raises RuntimeError (version-counter)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-27T13:56:09.320235434Z",
+  "updated_at": "2026-05-27T13:56:09.320235434Z"
+}
