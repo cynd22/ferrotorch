@@ -1,0 +1,10 @@
+{
+  "uuid": "1ae7af22-73fd-451c-a6f1-4071d3a40d31",
+  "issue_uuid": "46dee3a2-9e85-4367-8716-6c8574914af5",
+  "author": "y4rr",
+  "content": "Closed: all title-listed special functions SHIPPED + verified. polygamma/trigamma/hurwitz_zeta (72312d32a), erf/erfc/erfinv (prior tensor-level), and beta/log_beta/gammainc/gammaincc/multigammaln/mvlgamma/gammaln_sign now shipped as PUBLIC ferrotorch_core::special ops (8577b8acd) per goal.md S5 (public torch.special surface IS the consumer). acto-critic verified all vs live torch 2.11/scipy 1.17: gammainc/gammaincc both gser/gcf regimes + identity, log_beta/beta, gammaln_sign incl. negative non-integers + poles. Sole divergence #1571 (multigammaln fabricated NaN domain-guard) FIXED in aa6b8538f — now matches torch (finite/+inf), tautological inline test corrected. Prior over-application of R-DEFER-1 (deferring 'no consumer') corrected per S5.",
+  "created_at": "2026-05-27T10:22:19.140804665Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAIqZB5tAvkP6pfEL2Wk6sAtDWjUbQ1QcD3JTh9+oHT9YDcvW5+hrPFucjXjd6fXHI18StI6MVYaYJ/qncMCLcBg=="
+}
