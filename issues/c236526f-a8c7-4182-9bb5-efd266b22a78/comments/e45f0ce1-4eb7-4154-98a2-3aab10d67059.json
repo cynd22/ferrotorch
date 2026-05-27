@@ -1,0 +1,10 @@
+{
+  "uuid": "e45f0ce1-4eb7-4154-98a2-3aab10d67059",
+  "issue_uuid": "c236526f-a8c7-4182-9bb5-efd266b22a78",
+  "author": "y4rr",
+  "content": "Closed after acto-critic re-audit (58dbc8f88) + 3 fixes. Builder fbac4e055 shipped EmbeddingBag kwargs (sum/mean/max + sparse/include_last_offset/padding_idx) + in-place persisted weight renorm. Critic verified ALL bag modes + padding_idx exclusion from mean divisor + include_last_offset + scale_grad_by_freq grad values + finite-norm renorm boundary/dedup/persistence vs live torch. Three critic-found bugs all FIXED: #1564 (renorm now special-cases norm_type=inf/0/-inf per at::norm, commit 89091b2c4), #1565 (Embedding::forward now accepts N-D index -> (*input_shape, embedding_dim), commit e7ffaa43d), #1566 (false llama-consumer cite corrected to S5 boundary-API grandfather). Full scope complete.",
+  "created_at": "2026-05-27T09:14:23.345386726Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA29VEfzdUYiuMOUAYBT7vmIvqJ7V4wYIiUxG/r6A37xGj8PLvT32jKvm5o2kiWMH4cju7Vl0XiUACP0AceOFbDQ=="
+}
