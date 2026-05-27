@@ -1,0 +1,10 @@
+{
+  "uuid": "071389fc-b392-4259-ae1c-7189ca972dc4",
+  "issue_uuid": "48df5959-22b2-4803-a45d-d0a7b2c3238b",
+  "author": "y4rr",
+  "content": "Result: Constraint trait + concrete impls (Real, Positive, NonNegative, HalfOpenInterval, ...) now have non-test production consumers. Verified at: normal.rs:296 fn support, normal.rs:301 fn arg_constraints, gamma.rs:377 fn support, gamma.rs:382 fn arg_constraints, uniform.rs:325 fn support, uniform.rs:339 fn arg_constraints, half_normal.rs:273 fn support, half_normal.rs:278 fn arg_constraints, pareto.rs:300 fn support, pareto.rs:318 fn arg_constraints. The Distribution trait extension (commit ff14fe66b) ships the trait surface; concrete distributions wire DistConstraint impls through. Closing as SHIPPED.",
+  "created_at": "2026-05-27T01:37:05.528848235Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABApmnBhu6AqJGtRM5TdfSTWUefPri/iNP2IeST2bV1gPbvhMO7Por1avMN1cb72xzrIzE1VY1eJuzsOozcb7DTCg=="
+}
