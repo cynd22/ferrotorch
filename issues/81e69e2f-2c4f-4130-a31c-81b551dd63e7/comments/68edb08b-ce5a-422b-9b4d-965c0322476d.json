@@ -1,0 +1,10 @@
+{
+  "uuid": "68edb08b-ce5a-422b-9b4d-965c0322476d",
+  "issue_uuid": "81e69e2f-2c4f-4130-a31c-81b551dd63e7",
+  "author": "y4rr",
+  "content": "Fixed (e0aa11306) + critic re-audit (d62641a6a, NO DIVERGENCE): separate stat_decay field (default 0.95, factor EMA) decoupled from momentum (0.9, gradient buffer). Independence verified both directions (stat_decay=0 overwrites factor while momentum independent; stat_decay=0.9 retains curvature with momentum=0).",
+  "created_at": "2026-05-27T18:20:51.563066649Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAlsckj04I56Eax9EcYRvf1glM6en3bfWmCGnMM8j5WC3HDa23ausoWw3yxsfyZ4Sc8c3PGkSyw7IU5JLZZy1lCQ=="
+}
