@@ -1,0 +1,10 @@
+{
+  "uuid": "c91b63d7-a36d-4066-b397-872fed926c21",
+  "issue_uuid": "eea97bff-bf0e-4e85-8b68-685394392ac6",
+  "author": "y4rr",
+  "content": "RESOLVED in aa6b8538f473b9e3e4fd400628c7ec24d1cf38bd.\n\nRemoved the fabricated NaN domain-guard from multigammaln_scalar (ferrotorch-core/src/special.rs). torch's mvlgamma (UnaryOps.cpp:884 mvlgamma_check) only checks p>=1, then computes args.lgamma_().sum(-1).add_(C) verbatim for any a (UnaryOps.cpp:902-904) — yielding finite values or +inf at lgamma poles, never a fabricated NaN. Kept the p>=1 / p==0 error check in pub fn multigammaln.\n\nAll 3 #1571 divergence tests now PASS:\n  divergence_multigammaln_out_of_domain_returns_finite_p3 ... ok (0.3,3 -> 6.026863353182922)\n  divergence_multigammaln_out_of_domain_returns_finite_p2 ... ok (-0.4,2 -> 4.244962700260123)\n  divergence_multigammaln_pole_argument_is_pos_inf_not_nan ... ok (0.5,3 -> +inf)\n\nAlso rewrote the tautological inline test multigammaln_domain_violation_is_nan -> multigammaln_out_of_domain_matches_torch (R-CHAR-3) and corrected REQ-15 in .design/ferrotorch-core/special.md.\n\nGauntlet: lib 1546 passed/0 failed; divergence test 3 passed/0 failed; clippy -D warnings PASS; cargo fmt --all --check PASS.",
+  "created_at": "2026-05-27T10:21:23.353010922Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABANlpINeVt9ab+d8I7zKVzReZVXpBC0S7Lpw65fvevQ3IPA9UbKqLD2qCc486szMvpn2/Cy1oTXooTsNufpGG9CA=="
+}
