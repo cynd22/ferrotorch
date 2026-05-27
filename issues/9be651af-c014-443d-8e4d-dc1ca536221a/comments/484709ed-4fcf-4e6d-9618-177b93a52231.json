@@ -1,0 +1,10 @@
+{
+  "uuid": "484709ed-4fcf-4e6d-9618-177b93a52231",
+  "issue_uuid": "9be651af-c014-443d-8e4d-dc1ca536221a",
+  "author": "y4rr",
+  "content": "Result (PARTIAL — issue stays OPEN): commit 83f25f5fa documents and pins the df-gradient situation. The tractable loc/scale gradients were already shipped (REQ-6). The df gradient requires the Chi2 implicit-reparam gradient d(sg)/d(alpha) = -(d_alpha P)/pdf, which has no ferrotorch primitive; the repo GammaRsampleBackward closed form is provably wrong for it (scipy gammaincinv +0.953 vs repo -0.020, pinned by test_repo_gamma_implicit_grad_formula_is_incorrect). df slot remains None. Unblocking #1427 depends on a correct _standard_gamma_grad-style primitive, tracked alongside spillover #1555.",
+  "created_at": "2026-05-27T03:39:58.573457827Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA4krgUWPwU4VQfZR7jTXp6PQWdWOr2+u36GpAH2sGen1QZOv2keZlvDaGpuaiKFcooR4B8rHhQ3HomickvK8oDw=="
+}
