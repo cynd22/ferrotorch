@@ -2,11 +2,12 @@
   "uuid": "8b4be5cc-ca25-4b3e-ad07-ba5ebb4e919f",
   "display_id": 1586,
   "title": "Fix arithmetic.md stale target-side line cites -> symbol anchors (R-CITE-2b); fails divergence_addcmul_req15_runner_cite_shift + divergence_arithmetic_req_status_table_stale_cites",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-27T17:25:12.078108472Z",
-  "updated_at": "2026-05-27T17:25:13.521721426Z",
+  "updated_at": "2026-05-27T17:30:22.586297555Z",
+  "closed_at": "2026-05-27T17:30:22.586297555Z",
   "labels": [
     "blocker"
   ]
