@@ -1,0 +1,10 @@
+{
+  "uuid": "e00c608a-d1bb-4daf-96a9-99b23aa83af8",
+  "issue_uuid": "6b6512f0-0030-4b82-9d4d-30a8fb58711e",
+  "author": "y4rr",
+  "content": "After #1555 (commit fae8ca185) replaced GammaRsampleBackward / BetaRsampleBackward conc-grad with the pathwise standard_gamma_grad_one, the design doc .design/ferrotorch-distributions/gamma.md still describes the OLD score-function formula in THREE places and now misdescribes the shipped code: (1) REQ-11 'd(out)/d(alpha) = standard_gamma * (ln(standard_gamma) - psi(alpha)) / rate ; implicit'; (2) Architecture > GammaRsampleBackward 'd(out)/d(alpha) = standard_gamma * (ln(standard_gamma) - psi(alpha)) / rate'; (3) the REQ-11 row in the REQ status table ('implicit-reparam through standard-Gamma' wording is fine but the formula above it is wrong). The doc should describe d(standard_gamma)/d(alpha) = standard_gamma_grad_one(alpha, sg) = -(d/dalpha cdf(sg;alpha))/pdf(sg;alpha), chained through 1/rate, ported from aten/src/ATen/native/Distributions.h:302. beta.md should be checked for the same staleness. Doc-only change -> acto-doc-author / doc edit, not a fixer.",
+  "created_at": "2026-05-27T04:02:33.462204697Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAxlWbPTll6tzADHWUFNF/fxdGmiMdUVcZjEk0d/G7ga/9VisVyLMQigLGd/NJ14eol9sDr/cxvNX3iAHoHCrcBA=="
+}
