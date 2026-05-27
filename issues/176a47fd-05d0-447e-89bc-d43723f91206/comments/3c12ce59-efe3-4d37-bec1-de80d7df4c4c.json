@@ -1,0 +1,10 @@
+{
+  "uuid": "3c12ce59-efe3-4d37-bec1-de80d7df4c4c",
+  "issue_uuid": "176a47fd-05d0-447e-89bc-d43723f91206",
+  "author": "y4rr",
+  "content": "Result: `sinh` is SHIPPED at ferrotorch-core/src/grad_fns/transcendental.rs:880 (`pub fn sinh<T: Float>`) with `SinhBackward` at transcendental.rs:846. S5 grandfather applies (stale-blocker sweep #1542).",
+  "created_at": "2026-05-27T00:53:05.482862066Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA4EOxhRexf89mQACnDDyTnFtY5kCHc3MsuFxSNu4Tkj2ASdwNMJPQ6QpWrVJ9EMwfmWTJxMLFwl5M0oNBAmdkBQ=="
+}
