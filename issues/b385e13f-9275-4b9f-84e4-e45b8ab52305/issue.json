@@ -2,11 +2,12 @@
   "uuid": "b385e13f-9275-4b9f-84e4-e45b8ab52305",
   "display_id": 1573,
   "title": "Systemic: ~30 kl.rs pair functions use non-broadcasting zip().cycle() emitting p.param().shape() — silently drop elements for scalar-p/batched-q + fail disjoint-dim broadcast (the #1569/#1572 class). torch broadcasts all KL pairs via broadcast_all (kl.py). Fix all pairs to broadcast via the kl_broadcast_flat_index/broadcast_shapes helpers now in kl.rs.",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-27T10:44:41.247218548Z",
-  "updated_at": "2026-05-27T10:44:42.730742956Z",
+  "updated_at": "2026-05-27T10:59:48.433225239Z",
+  "closed_at": "2026-05-27T10:59:48.433225239Z",
   "labels": [
     "blocker"
   ]
