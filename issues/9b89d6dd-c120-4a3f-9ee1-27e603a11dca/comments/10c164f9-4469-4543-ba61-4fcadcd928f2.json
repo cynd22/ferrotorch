@@ -1,0 +1,10 @@
+{
+  "uuid": "10c164f9-4469-4543-ba61-4fcadcd928f2",
+  "issue_uuid": "9b89d6dd-c120-4a3f-9ee1-27e603a11dca",
+  "author": "y4rr",
+  "content": "Result: shipped Gamma::cdf = regularized lower incomplete gamma via gammp_f64 (commit 83f25f5fa). Series + Lentz CF, verified to 1e-12 vs scipy.special.gammainc; 7 tests pass.",
+  "created_at": "2026-05-27T03:39:33.383020882Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAch0YrwNFM9pKklstvXgVJ4eDsySYaR19jXhSzwK+Xr3qvxD82Ei3ZUirYGqC9ZDMNX5c3CDkbBLsaB/KGOAPDA=="
+}
