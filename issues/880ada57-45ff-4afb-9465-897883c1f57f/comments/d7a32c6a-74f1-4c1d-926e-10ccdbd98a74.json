@@ -1,0 +1,10 @@
+{
+  "uuid": "d7a32c6a-74f1-4c1d-926e-10ccdbd98a74",
+  "issue_uuid": "880ada57-45ff-4afb-9465-897883c1f57f",
+  "author": "y4rr",
+  "content": "FIXED in commit fb7685fd8 (branch critic/reaudit-1542-nn-gradfns).\n\nkl_dirichlet_dirichlet (ferrotorch-distributions/src/kl.rs) now broadcasts disjoint P/Q batch dims. The per-vector Dirichlet KL reduces over the trailing event dim K; the leading batch dims of P and Q are broadcast via the existing kl_broadcast_index_pairs helper (same machinery every other KL pair uses). For each broadcast batch element it reads p-row at pi*K and q-row at qi*K and emits plan.out_shape.\n\nDirichlet([2,1,3]) || Dirichlet([1,2,3]):\n  BEFORE: shape [2,1] (truncated to P's batch, 2 of 4 elems)\n  AFTER:  shape [2,2], values [0.8068528194400547, 0.5511973816621554, 0.0, 0.24434456222210077] (matches live torch 2.11 f64, per kl.py:263-272).\n\nThe per-vector formula (t1/t2/t3/t4) is byte-identical to before — only batch handling changed.\n\nGAUNTLET:\n  - divergence_kl_1573_dirichlet_disjoint_batch_broadcast ... ok (was the pinned FAILING release-blocker; already a live #[test], no #[ignore] to remove)\n  - cargo test -p ferrotorch-distributions: 0 failed; same-batch wave-M Dirichlet audits + kl_doc_table_matches_dispatcher stay green\n  - cargo clippy -p ferrotorch-distributions --lib -- -D warnings: PASS\n  - cargo fmt --all --check: scoped files clean at edition 2024\n\nNo new pub API (R-DEFER-1 N/A). kl.rs route parity_ops = [] (KL verified via live-torch oracle constants, R-CHAR-3).",
+  "created_at": "2026-05-27T11:13:27.748537658Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA/N3BcMuFBdxWJj8/7pe9RHmyUxVomBcSLBol3/trA5iCzOaQL3KUxBCfvBoDdNIGTE7mPTAU7p6hIIBEWclOBQ=="
+}
