@@ -1,0 +1,10 @@
+{
+  "uuid": "ee5ded16-020b-4805-a9ad-bf2d8f2237f5",
+  "issue_uuid": "83b86d23-22a3-4a40-acf7-adf46d6f66a3",
+  "author": "y4rr",
+  "content": "Plan: thread inplace:bool through all 6 dropout layers in ferrotorch-nn/src/dropout.rs.\n\nABSTRACTION: `inplace` field + `with_inplace(bool)` builder + `inplace()` getter on Dropout/Dropout1d/Dropout2d/Dropout3d/AlphaDropout/FeatureAlphaDropout. Shared free fn `write_inplace(input, &new_data)` calls the existing `Tensor::update_data` (same in-place primitive embedding renorm uses) to mutate the input storage.\n\nWIRING: the four standard dropouts honor inplace in <Module>::forward CPU path (mutate input buffer + return mask-backward node). AlphaDropout/FeatureAlphaDropout carry the field for ABI parity but, matching upstream torch (dropout.py:265-269,319-323 — module forward never forwards self.inplace), do NOT mutate. Upstream: torch/nn/functional.py:1448-1450,1515-1519,1578-1582,1628-1632 (_VF.dropout_/_VF.feature_dropout_).\n\nAUTOGRAD: mask-based backward (DropoutBackward/Dropout2dBackward) routes grad via the SAVED mask, never reading the (mutated) input data — so in-place forward stays graph-correct, matching torch's dropout_ contract.\n\nTESTS: (a) inplace mutates input storage, (b) output==mutated-input element-wise, (c) backward routes through survivors only, (d) eval-mode/p==0 inplace identity, (e) all 4 standard variants + 2 alpha-variant API-parity tests.\n\nSCOPE: dropout.rs + .design/ferrotorch-nn/dropout.md only. GPU inplace remains follow-up (no in-place GPU dropout kernel; out-of-place fallback, functionally identical result). Do NOT close — orchestrator runs acto-critic.",
+  "created_at": "2026-05-27T13:47:39.668371955Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAEvdvazDPui+qxsHf7YhZ82qENRDp8kSby9UFQOIbAFdt7zSxxGS2MrvpDmpCh0xENDvQu/GxCjLlUy4vh4CzAw=="
+}
