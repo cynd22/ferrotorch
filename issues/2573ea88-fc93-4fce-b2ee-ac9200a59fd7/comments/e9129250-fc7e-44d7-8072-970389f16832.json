@@ -1,0 +1,10 @@
+{
+  "uuid": "e9129250-fc7e-44d7-8072-970389f16832",
+  "issue_uuid": "2573ea88-fc93-4fce-b2ee-ac9200a59fd7",
+  "author": "y4rr",
+  "content": "Pre-existing break (NOT introduced by the #1358 graph-decode work; outside that dispatch's manifest). Commit 810105144 extended ferrotorch-grammar::state::NumberEmissionStage with three exponent variants (AfterExponentMarker/AfterExponentSign/AfterExponentDigits, state.rs:306-310) but did NOT update the two start_state match arms in gpu_dispatch.rs (lines 113 and 196) nor the GPU DFA transition tables (which model no exponent transitions at all). Result: ferrotorch-grammar fails to compile under --features cuda with E0004 non-exhaustive patterns. This breaks every downstream --features cuda build that pulls grammar (ferrotorch-llama re-exports it at lib.rs:156).\n\nCorrect fix needs the GPU number DFA extended to model exponent emission (transitions for 'e'/'E', sign, exponent digits) so the new stages map to real DFA states with the right complete_states — a grammar feature, separate dispatch. acto-fixer single-file scope (gpu_dispatch.rs) once the DFA design is settled.\n\nBlocks the live-GPU verification of #1358 (cannot cargo test -p ferrotorch-llama --features cuda until grammar compiles).",
+  "created_at": "2026-05-27T20:51:35.049134819Z",
+  "kind": "note",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABApH9CZ/yJYrAh5PIN6S40eoD+CZaXKEPvMKyDOd1LRGPDY/44Fe03zukyOwDJ7d7eszwqFGnnlJp0QKVsdmlQAA=="
+}
