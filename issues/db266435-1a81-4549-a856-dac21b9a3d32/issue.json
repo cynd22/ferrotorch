@@ -2,11 +2,12 @@
   "uuid": "db266435-1a81-4549-a856-dac21b9a3d32",
   "display_id": 1212,
   "title": "Blocker for REQ-8 of inplace: Tensor::mul_ has two gaps. (a) The current impl at ferrotorch-core/src/inplace.rs:292 rejects mismatched-shape inputs (line 294-302) — PyTorch's mul_(other) per torch/_tensor_docs.py:3441 follows the binary-op broadcasting rules where 'other may be broadcast to self.shape() as long as the broadcast result equals self.shape()' (matching mul/mul_out at BinaryOps.cpp:441). ferrotorch's mul_ is shape-strict, diverging from torch. (b) No non-test production consumer of mul_ exists. REQ-8 closes when broadcasting parity lands AND a non-test consumer wires it in (natural targets: Adam/AdamW second-moment update, layernorm scaling)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-25T10:54:41.720774587Z",
-  "updated_at": "2026-05-25T10:54:43.088308341Z",
+  "updated_at": "2026-05-27T00:30:27.304442969Z",
+  "closed_at": "2026-05-27T00:30:27.304442969Z",
   "labels": [
     "blocker"
   ]
