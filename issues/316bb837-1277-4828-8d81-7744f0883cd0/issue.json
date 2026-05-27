@@ -2,11 +2,12 @@
   "uuid": "316bb837-1277-4828-8d81-7744f0883cd0",
   "display_id": 1434,
   "title": "Blocker for von_mises entropy exactness: ferrotorch uses I_1/I_0 ratio approximation; upstream lacks closed-form entropy entirely (R-DEV-7 enhancement)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T08:23:47.835453315Z",
-  "updated_at": "2026-05-26T08:23:49.211743302Z",
+  "updated_at": "2026-05-27T00:47:44.670033462Z",
+  "closed_at": "2026-05-27T00:47:44.670033462Z",
   "labels": [
     "blocker"
   ]
