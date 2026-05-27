@@ -1,0 +1,10 @@
+{
+  "uuid": "ac45c79a-ed34-48cb-bdb2-56b33560a988",
+  "issue_uuid": "95f11f63-cc01-46e3-aaae-cf78f55b5774",
+  "author": "y4rr",
+  "content": "Closed: SparseAdam now consumes sparse-COO grads correctly. Build (9f5218b16) fixed the prior WRONG dense-Adam formula → the true masked SparseAdam update (step_size=lr*sqrt(bc2)/bc1, eps outside) + dense-grad rejection (matches torch) + duplicate-index coalescing + global step counting. acto-critic verified math vs live torch.optim.SparseAdam 2.11 (multi-step trajectory, per-step different rows, coalescing, untouched-row invariance all byte-match) and found 1 divergence #1593 (step not atomic-on-error) which is FIXED (4c8b49d1b, validate-all-then-apply) + verified. Producer = Embedding(sparse=true)::sparse_grad; consumer = SparseAdam::collect_sparse_grad_from_embedding; end-to-end chain tested.",
+  "created_at": "2026-05-27T20:43:12.439025772Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAzUXX232U6ckRgopHRyuEsIbqhChGoXdAWZwpBXO9iXM4415325wxKw4mvG9EfLU2CiEbxuqaIi/OdNit2HtYAQ=="
+}
