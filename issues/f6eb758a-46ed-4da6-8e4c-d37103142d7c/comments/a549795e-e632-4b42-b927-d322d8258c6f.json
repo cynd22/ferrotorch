@@ -1,0 +1,10 @@
+{
+  "uuid": "a549795e-e632-4b42-b927-d322d8258c6f",
+  "issue_uuid": "f6eb758a-46ed-4da6-8e4c-d37103142d7c",
+  "author": "y4rr",
+  "content": "FIXED in 07d4ee6b5. Direction was inverted in the blocker body: the CPU oracle ALLOWS '\\' in a Schema::String body (state.rs REQ-5 escapes SHIPPED — valid_next_chars_for content set is 0x20..=0x7E minus only '\"', and apply_step steps into Phase::StringEscape on '\\'). The GPU's compile_dfa_for_string was UNDER-allowing it (class_backslash -> REJECT). Fixed compile_dfa_for_string to mirror the CPU body+escape DFA byte-for-byte (8 states x 8 classes: body admits '\\' -> escape-start; escape-start accepts \" \\ / b f n r t u; 'u' opens a 4-hex-digit \\uXXXX walk). Corrected the two cuda_tests' stale allow[bs]==0 sanity assertions to ==1 (with a cpu_mask oracle anchor). Updated .design/ferrotorch-grammar/gpu_dispatch.md stale 'backslash always REJECT' claims.\n\nGauntlet: build --features cuda PASS; test --features cuda lib 84/84 PASS (string_gpu_mask_matches_cpu_in_body ok, nested_string_in_array_after_open_quote ok); non-cuda 51+21+14 PASS; clippy --features cuda -D warnings PASS; fmt --check PASS. GPU string DFA == CPU oracle confirmed, including '\\' acceptance and the nested-in-array case.",
+  "created_at": "2026-05-27T22:08:56.158760783Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAxgCpviQflt7qp+JtXXchUp9AAMcltW8qY8wRMLBuL/bl4ulAcdThMgwjp6Epb40exar1ahYKNNkb+F8JjBffAw=="
+}
