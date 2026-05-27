@@ -1,0 +1,10 @@
+{
+  "uuid": "584ba7db-26e5-45a4-871b-3dc5a2701df9",
+  "issue_uuid": "5d958d5d-6c69-405b-a6cd-539003683e52",
+  "author": "y4rr",
+  "content": "Closed: CUDA graph infra now has a non-test production consumer (Llama GraphedDecoder per-token decode), unblocked by the private graph-capture mempool #1595. graph.md REQ-3..7,9 SHIPPED with the consumer cite; live-GPU critic-verified (aa2483075 + a113c450f).",
+  "created_at": "2026-05-27T22:03:04.519912922Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABArh12kkValbXtWMLyCxbgjq3iKWzQPH3iBS3Wdql5e8tAZKIEm97t46fXvOcwupAW/QQinWAxTSaLSJFZWAqMAA=="
+}
