@@ -1,0 +1,10 @@
+{
+  "uuid": "faba16ec-c98c-4f56-b599-48a12117243a",
+  "issue_uuid": "8cb5ea1a-204c-4646-9ea2-00c8461833d3",
+  "author": "y4rr",
+  "content": "Builder STOP-and-escalate: 3 independent blockers — (1) ferrotorch-llama lacks a ferrotorch-cubecl dep; (2) cubecl server::Handle has no bridge to cudarc CudaSlice<u16> (the llama GPU path); (3) no GGUF-on-GPU loader entry point exists (gguf_streaming module is aspirational). Genuinely deferred — needs a cross-runtime Handle↔CudaSlice bridge (multi-file infra) first. Also: quant.md REQ-7 apply_token_mask_to_gpu is a phantom consumer (only in doc-comments, never called).",
+  "created_at": "2026-05-27T06:31:33.072733488Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA0EqpYTouym/ynF4fqFzx/5iefPdmqwQeo5y7MxZmz4lp6zRKQOsUMLlyv5PAj8XK+kt9S6GJXW10gLL41IEWAQ=="
+}
