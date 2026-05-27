@@ -1,0 +1,10 @@
+{
+  "uuid": "e15b836c-9415-4c84-947e-77ac3db1048a",
+  "issue_uuid": "dde7ea76-d223-44c0-aa19-295f51648637",
+  "author": "y4rr",
+  "content": "Closed: ALL linalg autograd ops SHIPPED + critic-verified vs live torch. Fused-affine (addmm/addbmm/baddbmm/addmv/addr/kron, FD-audited) + structural (diagonal/diag/tril/triu) + solve/inv/det/slogdet/trace/outer + qr/cholesky (8c6f23450) + eigvalsh/eigh/pinv/lstsq/lu/lu_factor/cross/norm (bbf40a490) + svd (c9830de42, rectangular projectors) + householder_product (94e08dbd0, forward [m,k] fix) + eig/eigvals (97ebfdf16, complex VJP via manual [.,2] complex toolkit). svd/eigh/eig carry the documented R-DEV-1 eigenvector/singular-vector gauge caveat (sign/phase-invariant losses match torch exactly; gauge-dependent losses are ill-defined). eig phase-guard (#1590) + phase canonicalization (#1591) verified across 3 critic rounds. Every public forward is grad-aware (production consumer). Remaining linalg edge cases (rectangular-LU/rank-deficient-lstsq/non-p2-norm/parity-runner-arms #1344) are separate follow-ups, not #1345 ops.",
+  "created_at": "2026-05-27T20:07:47.559097299Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAQPHV5B7gtx5J3VyBUlrWv9THrXlPybFAek5ThtSVVcWOleGV9ckbsGL4Mxsmhb12++XIuc9ZHq3re2ZtEpV2DA=="
+}
