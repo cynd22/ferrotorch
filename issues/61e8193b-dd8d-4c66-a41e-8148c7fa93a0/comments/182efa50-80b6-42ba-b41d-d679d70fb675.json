@@ -1,0 +1,10 @@
+{
+  "uuid": "182efa50-80b6-42ba-b41d-d679d70fb675",
+  "issue_uuid": "61e8193b-dd8d-4c66-a41e-8148c7fa93a0",
+  "author": "y4rr",
+  "content": "Refresh under #1542: still OPEN. fft2/ifft2 forward in fft.rs but missing fft2_differentiable / ifft2_differentiable autograd wrappers. Cat D translation work. Leaving OPEN.",
+  "created_at": "2026-05-27T00:54:54.761944608Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA6OKm7VRTt2q5DDs/+ANukbXQlfVUjroINKeIjG+h6/MQlt3fbemcQLhVm0Bw/Mdqoztt8M8KBJesdVK+NYfXDg=="
+}
