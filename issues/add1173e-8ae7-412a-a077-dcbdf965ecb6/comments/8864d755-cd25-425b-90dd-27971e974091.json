@@ -1,0 +1,10 @@
+{
+  "uuid": "8864d755-cd25-425b-90dd-27971e974091",
+  "issue_uuid": "add1173e-8ae7-412a-a077-dcbdf965ecb6",
+  "author": "y4rr",
+  "content": "Fix ConvTranspose forward output_padding boundary zeroing. Root cause: forward stride-inserts zeros, runs internal symmetric-pad conv producing h_out_base columns, then copies only those and leaves the output_padding cells at 0. Upstream (aten/src/ATen/native/im2col.h:104-146 col2im + NaiveConvolutionTranspose2d.cpp:109-112 output-size formula) scatters into a target of size (in-1)*stride - 2*pad + dilation*(k-1) + output_padding + 1, so output_padding cells DO receive transposed-conv contributions. Minimal fix: append output_padding trailing zeros to the upsampled tensor before im2col so the internal conv produces all h_out columns directly; copy all of them. Apply to ConvTranspose1d/2d/3d forward (shared math path). Verified numerically vs the live-torch fixture in divergence_1560 (index7 = 19.366). Backward already loops over l_out/h_out so it stays the adjoint. Files: ferrotorch-nn/src/conv.rs + the #1560 test (un-ignore).",
+  "created_at": "2026-05-27T09:18:57.715224335Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAt6O2lacxtTkYO5pEDyWrq/TDILf+tHOaeQbkcIfu406WSIHiv3OxFmEYAOS0EuggXkD2uCruwd2IcV6ckh0ODg=="
+}
