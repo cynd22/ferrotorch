@@ -1,0 +1,10 @@
+{
+  "uuid": "ed59cbd4-b1e1-4b25-ba11-f84896e6e54a",
+  "issue_uuid": "f83d2a2a-c6c8-4c43-8fbc-acd3a1317e4c",
+  "author": "y4rr",
+  "content": "Closed after acto-critic re-audit (cff7d6359) + #1568 fix (78d0d50f5). All 16 title-scoped transforms present (5 prior + 11 new in a2ab04347). The 11 new transforms (Abs/Power/Softmax/StickBreaking/Cat/Stack/CorrCholesky/LowerCholesky/Reshape/Independent/CumulativeDistribution) are parity-clean: forward/inverse/log_abs_det_jacobian all verified vs live torch 2.11 incl. the subtle StickBreaking off-by-one + CorrCholesky tanh/stick-breaking + Independent dim-sum + CDF=log_prob Jacobians. domain/codomain linkage SHIPPED. The tautological CorrCholesky/LowerCholesky constraints (critic-pinned #1568) are FIXED — now validate lower-triangular + positive diagonal + unit-norm rows per torch tolerance. Sole remainder PositiveDefiniteTransform (torch's 18th) is explicitly out of #1373's stated 16-transform scope (design doc marks NOT-STARTED).",
+  "created_at": "2026-05-27T09:14:12.119745450Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAAGJNwmqrKYblF1pfR9QzGdBlIEk+ux+mWgzSvfkdmbq5uiKQTykoq8ty3VrQ85mDI1JO9zLua51AKwZ0JabSBQ=="
+}
