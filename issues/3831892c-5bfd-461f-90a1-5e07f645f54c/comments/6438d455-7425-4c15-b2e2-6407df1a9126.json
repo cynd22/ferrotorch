@@ -1,0 +1,10 @@
+{
+  "uuid": "6438d455-7425-4c15-b2e2-6407df1a9126",
+  "issue_uuid": "3831892c-5bfd-461f-90a1-5e07f645f54c",
+  "author": "y4rr",
+  "content": "Plan (acto-builder, Binomial sub-part): Ship ferrotorch-distributions/src/binomial.rs translating torch/distributions/binomial.py — struct Binomial<T:Float>{total_count:Tensor<T>, probs:Tensor<T>} storing probs canonically (logits ctor via sigmoid). Surface mirrors bernoulli.rs Distribution impl: new(total_count,probs)+from_logits, accessors total_count()/probs()/logits(), sample (sum of n Bernoulli draws), rsample errors, log_prob (lgamma form binomial.py:140-158), mean=n*p, variance=n*p*(1-p), mode (binomial.py:115), entropy via enumerate (binomial.py:160-168), support integer_interval(0,n), arg_constraints, has_enumerate_support, enumerate_support. Then kl.rs: kl_binomial_binomial (kl.py:231-244: requires p.n>=q.n; n*(p*(logit_p-logit_q)+log1p(-p)-log1p(-q)); p.n>q.n -> +inf) + Poisson-Binomial arm (kl.py:842 _kl_poisson_infinity -> kl_infinite_like(p.rate)). Bump KL_SUPPORTED_PAIR_COUNT 68->70 + 2 doc-table rows + dispatcher arms + error message in lockstep (keep kl_doc_table_matches_dispatcher green). lib.rs pub use Binomial. New design doc binomial.md + kl.md REQ-7 bump. Tests: oracle-derived from live torch 2.11 (R-CHAR-3) in binomial.rs mod tests + kl.rs mod tests. Consumer per S5: Binomial IS boundary public API (pub use); KL arms are in-crate production consumers. Manifest: binomial.rs(NEW), kl.rs, lib.rs, binomial.md(NEW), kl.md, translate-routes.toml (route added). NOTE: worktree fast-forwarded from stale main(12 pairs) to critic/reaudit-1542-nn-gradfns(68 pairs) which is the live cherry-pick target.",
+  "created_at": "2026-05-27T09:21:29.302044482Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAoXQFLMNwnKavwxIfo98QjUD+RQIYc3eEZ5XSleqLDrESwu1QIg2CI8tlWoJPk7x5McqmqhhoE4cwlEtHs3AFCQ=="
+}
