@@ -1,0 +1,10 @@
+{
+  "uuid": "5a85a1a6-680d-41ad-a873-6f025b4b760f",
+  "issue_uuid": "f9c1b2a5-63ed-451a-81d7-1db3091d64a7",
+  "author": "y4rr",
+  "content": "RESOLVED in dec7c57f9 (branch critic/reaudit-1542-nn-gradfns). DETERMINATION: TEST-WRONG — impl is a faithful translation of upstream's quintic Newton-Schulz.\n\nCanonical-coefficient check (the decisive evidence): the exact upstream _zeropower_via_newtonschulz (torch/optim/_muon.py:61-66) run with the canonical Keller-Jordan quintic (3.4445,-4.7750,2.0315) on [[3,1],[1,2]] for 5 steps gives dot01=-0.257302 — byte-identical to ferrotorch AND to the panic value -0.25730201274461. The impl is correct.\n\nThe quintic is non-orthogonalizing BY DESIGN: upstream docstring (_muon.py:34-41) says it 'does not produce UV^T but rather US'V^T where S'_{ii} ~ Uniform(0.5,1.5)'. dot01 never -> 0 (oscillates ~0.28-0.32 even at 50 steps). The old assertion dot01.abs()<0.1 was mathematically false for the quintic.\n\nFIX: test now asserts the quintic's actual contract — output singular values in [0.5,1.5] (squared singular values = eigenvalues of G^TG in [0.25,2.25], closed-form 2x2). Cite _muon.py:34-41. No production change.\n\nGauntlet: cargo test -p ferrotorch-optim = 350 passed / 0 failed (lib), all bins green; clippy --lib -D warnings PASS; fmt --check PASS.",
+  "created_at": "2026-05-27T17:47:00.726924299Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAiibDtgahWHYqnxbXt8K/c12iEuHB9uiDvZj5gxWKi7v7ZZ1qfOHU3Euvj8wK5n1PXzDuhIkWyb6DoOuK9blyCw=="
+}
