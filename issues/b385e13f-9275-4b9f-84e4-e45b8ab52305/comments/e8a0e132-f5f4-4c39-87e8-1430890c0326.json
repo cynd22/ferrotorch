@@ -1,0 +1,10 @@
+{
+  "uuid": "e8a0e132-f5f4-4c39-87e8-1430890c0326",
+  "issue_uuid": "b385e13f-9275-4b9f-84e4-e45b8ab52305",
+  "author": "y4rr",
+  "content": "Result: SHA e579271f6394620e7682dd219b70cc47d660e585 on critic/reaudit-1542-nn-gradfns. Converted all 37 finite KL pair fns from the zip().cycle()/p.<param>().shape() pattern to p-vs-q broadcast via new shared helper kl_broadcast_index_pairs (broadcast_shapes + the #1572 stride/flat-index helpers), emitting plan.out_shape. Multi-param dists broadcast all params jointly. Left alone (correctly, not the cycle scalar pattern): categorical, onehotcategorical, dirichlet, the 4 (LowRank)MVN pairs, the +inf kl_infinite_like arms, geometric (already #1572). No FORMULA change; KL_SUPPORTED_PAIR_COUNT stays 71; kl_doc_table_matches_dispatcher green. +8 broadcast characterization tests (scalar-p/batched-q + disjoint-2d for normal/beta/gamma/bernoulli) vs live torch 2.11 f64. Gauntlet: cargo test 913 passed / 0 failed / 4 ignored; clippy --lib -D warnings PASS; cargo fmt --all --check PASS. Note: torch's _kl_bernoulli_bernoulli (kl.py:204-216) IndexErrors on disjoint p/q broadcast (non-broadcast masked-assign) — ferrotorch is correct there; that test's oracle is the element-wise closed form on torch.broadcast_tensors(p,q). parity_ops=[] for kl (no parity smoke applies). Also fixed kl.md REQ-4/REQ-5 sections that described the removed cycle pattern.",
+  "created_at": "2026-05-27T10:59:46.687697460Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA3AqnRp2Vc1/eQiIuMLfMxNG6sqS0AfXBij/CYlgjE22bxJB5PLCMH7430mcny+00Fq4eCyXySWsNsf+gJwEfDA=="
+}
