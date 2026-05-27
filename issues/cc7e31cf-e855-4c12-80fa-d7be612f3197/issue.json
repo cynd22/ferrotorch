@@ -1,0 +1,11 @@
+{
+  "uuid": "cc7e31cf-e855-4c12-80fa-d7be612f3197",
+  "display_id": 1569,
+  "title": "Divergence: ferrotorch-distributions Binomial diverges from pytorch binomial.py — batched shape contracts (log_prob/sample/enumerate_support) collapsed + f64 clamp eps too coarse",
+  "description": "Audit of commit 3d1dd0881 (#1374 Binomial sub-part). Scalar-input behavior matches torch 2.11 (log_prob/mean/variance/mode/entropy/logits conversion, KL Binomial-Binomial finite formula + n_p>n_q -> +inf + n_p<n_q -> raise, Poisson-Binomial -> +inf all PASS). But four batched/broadcast divergences from torch/distributions/binomial.py:\n\n1. binomial.py:140-158 log_prob: Binomial(10,[0.3,0.5]).log_prob(scalar 3.0) -> torch shape [2]=[-1.321151277766889,-2.1439800628174055]; ferrotorch iterates over value tensor (len 1), returns shape [] (1 elem), never sees probs[1].\n\n2. binomial.py:133-138 sample: Binomial(10,[0.3,0.5]).sample((4,)) -> torch _extended_shape = sample_shape+batch_shape = [4,2]; ferrotorch returns [4].\n\n3. binomial.py:170-182 enumerate_support: Binomial(4,[0.3,0.5]).enumerate_support(False) -> torch (5,1); (True) -> (5,2); ferrotorch returns [5] for both, ignoring batch shape AND the expand flag.\n\n4. binomial.py:121-127,140-158 (utils.clamp_probs): ferrotorch hardcodes eps=1e-7 for all dtypes; torch uses finfo(dtype).eps (=2.22e-16 for f64). f64 p=1-1e-9: torch logits=20.723265864228342, ferrotorch=16.118 (clamped); torch log_prob(k=10)=-1.0000007932831068e-08, ferrotorch ~-1.0e-6 (100x off).\n\nReference values: live torch 2.11.0+cu130, 2026-05-27. Failing test: ferrotorch-distributions/tests/divergence_binomial_3d1dd0881_batch_shape.rs (4 tests, all red).",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-27T09:45:03.270118310Z",
+  "updated_at": "2026-05-27T09:45:03.270118310Z"
+}
