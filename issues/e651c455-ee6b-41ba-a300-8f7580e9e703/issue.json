@@ -2,11 +2,12 @@
   "uuid": "e651c455-ee6b-41ba-a300-8f7580e9e703",
   "display_id": 1328,
   "title": "Blocker for transcendental.md: needs forward+backward+kernel impl for round (no fast_round / round{Backward} exists; UnaryOps.cpp  or BinaryOps.cpp round_stub un-translated)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T02:21:34.936560439Z",
-  "updated_at": "2026-05-26T02:21:36.237562322Z",
+  "updated_at": "2026-05-27T00:53:41.400599971Z",
+  "closed_at": "2026-05-27T00:53:41.400599971Z",
   "labels": [
     "blocker"
   ]
