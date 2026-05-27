@@ -1,0 +1,10 @@
+{
+  "uuid": "530bd7b4-b1ef-4b8b-8ef5-c1330f712a1e",
+  "issue_uuid": "83b86d23-22a3-4a40-acf7-adf46d6f66a3",
+  "author": "y4rr",
+  "content": "Closed after builder (6a843eeab) + critic (#1580/#1581) + safety fix (dd3909703). inplace=true now threaded through Dropout/Dropout1d/2d/3d (mutate via update_data) + AlphaDropout/FeatureAlphaDropout (field for ABI, no mutation — matching torch which doesn't forward self.inplace to the functional, R-INJECT-2 verified). Critic caught 2 autograd-safety divergences (ferrotorch lacks torch's version-counter): #1580 (shared-graph corruption) + #1581 (leaf mutation). FIXED: leaf+requires_grad errors like torch; non-leaf+requires_grad falls back to out-of-place (no corruption, R-DEV-7 deviation documented); grad-disabled/non-grad mutates in place. All variants critic-verified vs torch incl. channel-wise 2d/3d + eval identity.",
+  "created_at": "2026-05-27T14:08:28.698471197Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAPpr0sVYkUpqGJWq7qvT50FCqb8CL7ZKQL/+bIFfeLgTsPmFC1/PegzawexCcbfhWjODNWDvbTBFvyUjxnaHiCw=="
+}
