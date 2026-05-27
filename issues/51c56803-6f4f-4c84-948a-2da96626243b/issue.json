@@ -1,0 +1,10 @@
+{
+  "uuid": "51c56803-6f4f-4c84-948a-2da96626243b",
+  "display_id": 1595,
+  "title": "Blocker for graph.md REQ-3..9 full consumer: cudarc/ferrotorch lack a private CUDA mempool for graph capture — captured async allocs corrupt the shared device pool on replay",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-27T21:09:41.157340777Z",
+  "updated_at": "2026-05-27T21:09:41.157340777Z"
+}
