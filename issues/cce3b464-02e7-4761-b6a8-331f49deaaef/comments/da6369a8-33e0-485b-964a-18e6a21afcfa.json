@@ -1,0 +1,10 @@
+{
+  "uuid": "da6369a8-33e0-485b-964a-18e6a21afcfa",
+  "issue_uuid": "cce3b464-02e7-4761-b6a8-331f49deaaef",
+  "author": "y4rr",
+  "content": "Failing tests audit_1412_dirichlet_nd_batched_sample_shape / _log_prob_shape / _batch_shape and audit_1412_dirichlet_expand_to_new_batch demonstrate the divergence. Dirichlet::new rejects ndim!=1 and expand rejects non-empty batch_shape.",
+  "created_at": "2026-05-27T02:07:17.093907598Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAiJG5RFHROMwaQW0JL7KZGKhc5xq6NZYT/GDlwVjIo5FhARaZTPcY0K16g5lRHS1OFyjgM9eFUo+K0yk+qaAjDg=="
+}
