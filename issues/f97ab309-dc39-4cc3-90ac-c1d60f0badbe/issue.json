@@ -2,11 +2,12 @@
   "uuid": "f97ab309-dc39-4cc3-90ac-c1d60f0badbe",
   "display_id": 1308,
   "title": "Blocker for REQ-12 of grad_fns/reduction.md: norm unimplemented in reduction.rs (ReduceOps.cpp:1590-1599 TORCH_IMPL_FUNC norm_out, p-norm reductions and gradient)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T02:18:09.335849576Z",
-  "updated_at": "2026-05-26T02:18:13.959682376Z",
+  "updated_at": "2026-05-27T01:23:52.339089785Z",
+  "closed_at": "2026-05-27T01:23:52.339089785Z",
   "labels": [
     "blocker"
   ]
