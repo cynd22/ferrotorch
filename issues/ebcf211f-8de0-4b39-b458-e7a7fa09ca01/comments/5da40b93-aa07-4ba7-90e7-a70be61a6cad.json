@@ -1,0 +1,10 @@
+{
+  "uuid": "5da40b93-aa07-4ba7-90e7-a70be61a6cad",
+  "issue_uuid": "ebcf211f-8de0-4b39-b458-e7a7fa09ca01",
+  "author": "y4rr",
+  "content": "Result: commit aa01b9108 on critic/reaudit-1542-nn-gradfns. RoIHeads postprocess was ALREADY shipped (ee768a354) and is genuinely wired into production — faster_rcnn.rs:441 consumes box_deltas, faster_rcnn.rs:446 calls postprocess_detections, mask_rcnn.rs:424 calls postprocess_masks(paste=true). The #1542 stale-refresh claim was wrong. This iter closed the R-CHAR-3 gap: added ferrotorch-vision/tests/roi_heads_postprocess_torchvision_oracle.rs (+3 tests) asserting byte-level agreement with a live torchvision 0.26.0+cu130 oracle: decode_per_class==BoxCoder.decode (<1e-3), full postprocess_detections==RoIHeads.postprocess_detections incl exact batched_nms ordering det_labels==[2,1,1,2] + top-K slice (scores<1e-4, boxes<1e-3), postprocess_masks(paste=false)==maskrcnn_inference (<1e-5). All 3 pass. Also fixed the route upstream (was /home/doll/pytorch/torch/, now torchvision roi_heads.py+_utils.py) and updated the design doc Verification section. Gauntlet: vision lib detection 85/85 pass, oracle test 3/3 pass, clippy --lib + test target -D warnings PASS, fmt PASS. The 9 vision failures (feature_extractor/aspp/deeplabv3 segmentation) are PRE-EXISTING and unrelated. No missing prereq: nms/batched_nms/clip_boxes_to_image/remove_small_boxes all exist in ops.rs. Mask paste-to-image IS shipped (folded torchvision's GeneralizedRCNNTransform.postprocess paste into postprocess_masks paste=true, consumed by MaskRcnn::forward) — documented, not deferred. NOT closing — orchestrator runs acto-critic then closes.",
+  "created_at": "2026-05-27T14:47:17.654530081Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAPJk+6k4/UtWEHXa8zHcA43UtpF5Q8ArqcawISvRWRLYPHdg6cdO05PYxt+B1QZNzi9tDk08OMH2nrxKYxuGHDA=="
+}
