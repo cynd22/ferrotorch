@@ -1,0 +1,10 @@
+{
+  "uuid": "09bc9008-8ce5-456e-b7bd-01287cbddc83",
+  "issue_uuid": "1244a5ea-bd62-41c1-bdb5-ab9c7dd69f7d",
+  "author": "y4rr",
+  "content": "Plan: ship Constraint::check_tensor (Simplex full-vector check, #1547) + N-D batched Dirichlet new/sample/log_prob/mean/variance/entropy/expand (#1548) + mode one-hot for all-alpha<1 (#1549). Consumer for check_tensor: Dirichlet::log_prob validates value against Simplex support. Files: constraints.rs, dirichlet.rs, divergence_wave_i_constraints_audit.rs, constraints.md, dirichlet.md. Upstream: dirichlet.py:61-130, constraints.py:_Simplex.check.",
+  "created_at": "2026-05-27T02:15:54.946686915Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA0pnzi8XDogsAFOYzA6y4ywAayETu1BZT8pu/hKkKuDh82m4yQPQaeQU95sMXnVUsUVJstqmbPTw+/5EbERaHAA=="
+}
