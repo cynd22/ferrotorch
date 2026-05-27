@@ -1,0 +1,10 @@
+{
+  "uuid": "4f39fc90-eb8e-4ca8-8150-14355782b944",
+  "issue_uuid": "d33b5a9d-84db-4fef-a0e6-446ca88e6042",
+  "author": "y4rr",
+  "content": "Reconcile .design/ferrotorch-core/grad_fns/linalg.md + commit 10 untracked detection design docs. (1) linalg.md: read grad_fns/linalg.rs + src/linalg.rs + src/ops/tensor_ops.rs. Found the code shipped MANY MORE GradFns than the doc claimed (Addmm/Addbmm/Baddbmm/Addmv/Addr/Kron/Diagonal/Diag/Triangular + Linalg{Solve,Inv,Det}/Trace/Outer Backward all exist) BUT only qr/cholesky/slogdet have grad-aware forwards wiring them to a non-test production consumer; the rest are called only by the parity-sweep runner (test-side, R-DOC-4 disqualifies) + in-file tests. Reconciled Summary, AC-10/11/12, Requirements REQ-5..35, Architecture prose, Parity-contract table, and the REQ status table to two states: SHIPPED = matmul-family (REQ-1..4) + qr/cholesky/slogdet (REQ-16/17/21) ONLY; everything else NOT-STARTED end-to-end. Converted all 25 forbidden .rs:NNN target cites to symbol anchors (R-CITE-2b). Filed consumer-wiring blocker #1583 for the GradFn-bearing-but-unwired REQs. linalg.md now CLEARED from divergence_cite_drift_generic. (2) Verified all 10 untracked detection docs are coherent, route-backed, grounded in their .rs sources (none stubs); committing them. NO .rs edits. Out of scope: workspace-wide 3218-cite backlog.",
+  "created_at": "2026-05-27T15:58:23.513263219Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAp7h6jmLWxWCk4rf3NV4b+84ZLmDeJTnrsRwV65zELf2BhjEwkSMbLcjaV9zRAQBs2eClcvIfnhKAfgz2lTA9Dw=="
+}
