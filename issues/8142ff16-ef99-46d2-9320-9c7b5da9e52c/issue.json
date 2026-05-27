@@ -1,0 +1,10 @@
+{
+  "uuid": "8142ff16-ef99-46d2-9320-9c7b5da9e52c",
+  "display_id": 1553,
+  "title": "nn.functional.pad constant mode ignores value kwarg — functional_pad_{1,2,3}d discard value, always fill 0 (256 sweep failures, ferrotorch=0 vs torch=2)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-27T02:53:55.446258994Z",
+  "updated_at": "2026-05-27T02:53:55.446258994Z"
+}
