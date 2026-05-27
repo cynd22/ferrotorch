@@ -1,0 +1,10 @@
+{
+  "uuid": "72a2943b-0a64-4ed7-b1cd-4f71c9b2d304",
+  "issue_uuid": "e2c8088e-cd12-4d0a-9920-2d91bc26d00b",
+  "author": "y4rr",
+  "content": "Plan: add GpuBackend::group_norm_f32 trait method (default InvalidArgument) in gpu_dispatch.rs; override in CudaBackendImpl (backend_impl.rs) calling the pre-existing gpu_group_norm_f32 PTX kernel; consume from GroupNorm::forward GPU fast path (norm.rs). Manifest: gpu_dispatch.rs, group_norm.rs, backend_impl.rs, norm.rs, activation.rs, design docs+tests.",
+  "created_at": "2026-05-27T05:28:31.695612921Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA6oqIyk/7v55qIeirtEX6VjKJRCCRLbmspCW0DiCJlI35u8pXZQfBkFRkV3ok4rfDlYhrcV3WMNsT1J+Cl2DKAA=="
+}
