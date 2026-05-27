@@ -1,0 +1,10 @@
+{
+  "uuid": "395a4cc2-821a-4ea8-9a40-9ae9bb081a3c",
+  "display_id": 1561,
+  "title": "clippy identity_op in ferrotorch-nn/tests/divergence_critic_batchnorm_gpu.rs:84,199 fails --all-targets -D warnings",
+  "status": "open",
+  "priority": "low",
+  "created_by": "y4rr",
+  "created_at": "2026-05-27T07:05:20.682898689Z",
+  "updated_at": "2026-05-27T07:05:20.682898689Z"
+}
