@@ -1,0 +1,10 @@
+{
+  "uuid": "b29265d6-5c02-4953-9f84-410ee941e6cc",
+  "issue_uuid": "a6190895-7809-46fc-ba04-c982bacdb0ed",
+  "author": "y4rr",
+  "content": "Failing tests at ferrotorch-core/tests/divergence_eigh_1577_eigenvector_sign_convention.rs (3 tests: 3x3 vec-only, 3x3 combined, 4x4 vec-only) demonstrate the divergence vs LIVE torch 2.11.0 float64 A.grad.\n\nROOT CAUSE: ferray's eigh forward emits eigenvectors with a per-column SIGN CONVENTION that differs matrix-by-matrix from LAPACK syevd (what torch.linalg.eigh returns). On the builder's own 3x3 test matrix [4,0.5,0.3, 0.5,2.5,0.2, 0.3,0.2,1.0], ferray flips columns 0 and 2; on a 4x4 it flips columns 0 and 3. EigenVALUES match torch exactly.\n\nWHY THE SHIPPED VJP PASSES FD BUT FAILS TORCH: the EighBackwardV formula (skew-symm projection + Econj=w_j-w_i + U@ret@U^T) is internally CORRECT — it self-consistently mirrors ferray's own forward, so the builder's FD-against-own-forward test passes. Verified by forcing torch to ferray's sign convention (loss seed columns sign-flipped): torch's vec-only A.grad then equals ferrotorch's EXACTLY ([0.04053874, -0.07237543, ...]). So the divergence is the forward SIGN CONVENTION, not the backward formula.\n\nOBSERVABLE IMPACT: any loss not invariant under eigenvector sign flips (i.e. any linear/training functional of eigenvector entries) gets the WRONG gradient vs torch. The eigenVALUE-only path (eigvalsh + eigh w-output) is sign-invariant and matches torch exactly — only the eigenVECTOR path diverges.\n\nSCOPE: the other 8 ops shipped in bbf40a490 (eigvalsh, pinv tall+wide, lstsq dA+dB, lu pivoted, lu_factor, cross, vector_norm incl. zero-guard, matrix_norm) all match LIVE torch float64 EXACTLY — no divergence found in them.",
+  "created_at": "2026-05-27T17:02:58.398560229Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAKTvqIEAn+pGYdW/WZ4o7GMKEu/WrZQQYKQj1HUb2wNPej1p8PPEztNlP7h6l/zp1QTtLAPKDKv/vmLoiSggsDg=="
+}
