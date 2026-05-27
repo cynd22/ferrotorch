@@ -1,0 +1,10 @@
+{
+  "uuid": "37c77a90-0e2d-4dfc-9eb7-1537c43f0f2d",
+  "issue_uuid": "6af3d81d-63a9-4205-a893-30584d241e94",
+  "author": "y4rr",
+  "content": "Result: whitespace-permissive mode pops Phase::NumberDigits on ASCII whitespace once had_digits=true AND not mid-decimal AND not mid-exponent-without-digit. valid_next_chars adds whitespace to mask; step_char silently consumes and pops the frame. New regression: 5 tests (1 positive + 3 still_rejects gates + 1 strict-mode guard). audit_1490_whitespace_permissive_accepts_padded_object now passes. Gauntlet clean. Commit 810105144.",
+  "created_at": "2026-05-27T00:43:04.835411773Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAORXZV0u78pB/6+c2SrzASydLoDs/aF572wyIgp/LSE/2pPCCCDBmzR03C1jsWucW9vlSdBVOMFvMyErsQ8PxDg=="
+}
