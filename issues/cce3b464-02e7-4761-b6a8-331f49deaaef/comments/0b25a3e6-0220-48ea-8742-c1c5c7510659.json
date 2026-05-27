@@ -1,0 +1,10 @@
+{
+  "uuid": "0b25a3e6-0220-48ea-8742-c1c5c7510659",
+  "issue_uuid": "cce3b464-02e7-4761-b6a8-331f49deaaef",
+  "author": "y4rr",
+  "content": "Result: SHIPPED in 0d2be00d5. Dirichlet::new accepts [*batch,K] (ndim>=1); batch_shape=shape[:-1]; sample/rsample/log_prob/mean/variance/entropy iterate b=prod(batch_shape) rows; expand([new_batch]) broadcast-materializes to new_batch++[K]; DirichletRsampleBackward accumulates per-row grads. Probes audit_1412_dirichlet_nd_batched_sample_shape/_log_prob_shape/_nd_batch_shape/_expand_to_new_batch flip to PASS. dirichlet.py:66-72,76-83.",
+  "created_at": "2026-05-27T02:30:11.163065726Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAss7VCWm9/h1lfRA9HG9msdqJhYHxvyZUWTb/DJ/e33R9dki/domuxtc6gs8JbiJcDMGaP00Eoa9bZ3igNwWBAg=="
+}
