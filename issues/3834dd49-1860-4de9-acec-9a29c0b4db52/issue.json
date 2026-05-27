@@ -2,11 +2,12 @@
   "uuid": "3834dd49-1860-4de9-acec-9a29c0b4db52",
   "display_id": 1563,
   "title": "Divergence: ferrotorch_distributions::kl::kl_normal_uniform returns finite, diverges from pytorch torch/distributions/kl.py:766-768 (_kl_normal_infinity returns +inf)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-27T08:20:43.721207092Z",
-  "updated_at": "2026-05-27T08:20:45.419048539Z",
+  "updated_at": "2026-05-27T08:36:55.294385478Z",
+  "closed_at": "2026-05-27T08:36:55.294385478Z",
   "labels": [
     "blocker"
   ]
