@@ -2,11 +2,12 @@
   "uuid": "f4e514c5-f5ed-45f5-a435-614750ebb54a",
   "display_id": 1425,
   "title": "Blocker for REQ-9 of relaxed_one_hot_categorical: needs differentiable rsample (autograd through Gumbel-softmax)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T08:21:42.239525083Z",
-  "updated_at": "2026-05-26T08:21:43.685471720Z",
+  "updated_at": "2026-05-27T03:52:45.691326356Z",
+  "closed_at": "2026-05-27T03:52:45.691326356Z",
   "labels": [
     "blocker"
   ]
