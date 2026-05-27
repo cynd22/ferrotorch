@@ -1,0 +1,10 @@
+{
+  "uuid": "e5e8f2db-acf8-4d50-a4d0-22d2b3c547f3",
+  "issue_uuid": "46dee3a2-9e85-4367-8716-6c8574914af5",
+  "author": "y4rr",
+  "content": "Assessment (no change — left open): erf/erfc/erfinv at TENSOR level already SHIPPED in ferrotorch_core::special (special.rs:692 erf fdlibm, :701 erfc direct-right-tail, :709 erfinv Winitzki) and re-exported at ferrotorch-core/src/lib.rs:205. The distributions special_fns.rs is correctly scoped per its design doc (.design/ferrotorch-distributions/special_fns.md) to crate-internal SCALAR lgamma_scalar/digamma_scalar for per-element distribution formulas (parity_ops=[]); it intentionally delegates tensor-level erf to core. The genuinely-missing items are substantive: polygamma(n,x) needs the Hurwitz zeta series; zeta, gammainc (regularized lower/upper incomplete gamma via continued fractions), beta/log_beta, gammaln_sign all need real numerical kernels + a non-test consumer to satisfy R-DEFER-1. None are one-line aliases. Leaving #1379 open for a dedicated builder dispatch with a manifest covering special.rs + a consumer site. NOT adding vocabulary-only scalars (would violate R-DEFER-1).",
+  "created_at": "2026-05-27T03:06:22.819881512Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAOa9v9ZBqt4FhFH9xLbdNdoULiHkzO32URMWM6duhdHQmfl4h1mEWt4jCnztKT8jEdiOCnpJn6CpBe/hZMqByDQ=="
+}
