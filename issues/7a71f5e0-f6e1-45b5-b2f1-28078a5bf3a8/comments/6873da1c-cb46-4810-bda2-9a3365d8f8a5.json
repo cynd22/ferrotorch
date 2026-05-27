@@ -1,0 +1,10 @@
+{
+  "uuid": "6873da1c-cb46-4810-bda2-9a3365d8f8a5",
+  "issue_uuid": "7a71f5e0-f6e1-45b5-b2f1-28078a5bf3a8",
+  "author": "y4rr",
+  "content": "Result: 4 of 21 shape ops SHIPPED in 98af9d358 — unflatten (REQ-4), swapaxes (REQ-9), swapdims (REQ-10), expand_as (REQ-12). Each has a free fn in grad_fns/shape.rs + a non-test production consumer Tensor method in methods.rs (Tensor::unflatten_t / swapaxes / swapdims / expand_as_t) + crate-root re-export. shape.md REQ table updated NOT-STARTED -> SHIPPED for all 4. Gauntlet green: core lib 1464 passed (grad_fns::shape 46, +11 new tests), distributions lib 458 passed, clippy/fmt clean on the 4 manifest files. Parity smoke shows the documented S5 runner-arm gap (#1340): unflatten 0/80 (80 skipped 0 failed), expand_as 0/24 (24 skipped 0 failed), swapaxes/swapdims 'unknown op' in oracle — 0 failed across the board, no regression. UMBRELLA STAYS OPEN: 17 substantive non-alias ops remain (repeat, repeat_interleave, vstack, hstack, dstack, column_stack, tensor_split, unbind, broadcast_tensors, broadcast_to, movedim, moveaxis, tile, rot90, flip, fliplr, flipud) — each needs a real kernel/forward, not a one-line alias.",
+  "created_at": "2026-05-27T03:06:08.629008088Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA21NIJLe8yDGZQAX+iCMhwDE823AYd6htnwg1d6/5Gf+FDSIdNIZG0ljBdX1oDMPk5t1ACONcupFGIbuYoTwJCw=="
+}
