@@ -1,0 +1,10 @@
+{
+  "uuid": "824e3074-2aa4-451c-8252-c36f9c2c354d",
+  "issue_uuid": "795175ec-a61d-4a0b-9433-bd772bd9ff9c",
+  "author": "y4rr",
+  "content": "Result: HalfNormal full PyTorch surface SHIPPED — expand at half_normal.rs:286, arg_constraints at half_normal.rs:278, support at half_normal.rs:273, cdf (erf-based) at half_normal.rs:218, icdf (erfinv-based) at half_normal.rs:239, has_rsample. Mirrors torch/distributions/half_normal.py:33-36, 68-73. Non-test consumer: trait dispatch via pub use HalfNormal. Pinning tests: test_half_normal_cdf_at_zero_is_zero, test_half_normal_cdf_icdf_roundtrip, test_half_normal_expand. Closing as SHIPPED.",
+  "created_at": "2026-05-27T01:37:56.870031874Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAdeI96mfW6Pzms1YJOft7ESU+Nn+FrDxkNpURyJ3ITa9NjUpqe6/qy3QU4kls///lkCYLr6fbUETgG5rjKKC8AQ=="
+}
