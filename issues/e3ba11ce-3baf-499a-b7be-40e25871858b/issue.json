@@ -2,11 +2,12 @@
   "uuid": "e3ba11ce-3baf-499a-b7be-40e25871858b",
   "display_id": 1307,
   "title": "Blocker for transcendental.md: needs forward+backward+kernel impl for log2 (no fast_log2 / log2{Backward} exists; UnaryOps.cpp  or BinaryOps.cpp log2_stub un-translated)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T02:17:54.146148977Z",
-  "updated_at": "2026-05-26T02:18:04.449463485Z",
+  "updated_at": "2026-05-27T00:52:39.707332203Z",
+  "closed_at": "2026-05-27T00:52:39.707332203Z",
   "labels": [
     "blocker"
   ]
