@@ -2,11 +2,12 @@
   "uuid": "cd0b0c11-8f39-4b38-89db-39a46138dc65",
   "display_id": 1426,
   "title": "Blocker for REQ-10 of relaxed_one_hot_categorical: needs batched probs (B,K shape) support",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T08:21:55.607687094Z",
-  "updated_at": "2026-05-26T08:21:57.092099862Z",
+  "updated_at": "2026-05-27T03:52:48.444204421Z",
+  "closed_at": "2026-05-27T03:52:48.444204421Z",
   "labels": [
     "blocker"
   ]
