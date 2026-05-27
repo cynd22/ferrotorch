@@ -1,0 +1,10 @@
+{
+  "uuid": "66a2a857-cb59-4433-91c2-82fb790e46e5",
+  "issue_uuid": "e60ba56f-c703-45d1-99b9-ba1da6b7df31",
+  "author": "y4rr",
+  "content": "Closed after acto-critic adversarial re-audit (agent committed 19 oracle-derived tests in 2f0c69952). VERDICT: NO DIVERGENCE FOUND in scope. Full scope verified: Conv1d/Conv3d now thread padding_mode (reflect/replicate/circular) with torch-matching forward AND backward-grad VALUES for asymmetric padding (the _reversed_padding_repeated_twice per-dim-order trap and circular wrap-direction both verified). ConvTranspose{1,2,3}d reject non-zeros padding_mode with byte-identical ValueError text. Pad1d/Pad3dBackward scatter-add adjoints are the exact gather-transpose (fixes the #1550 autograd-sever class for 1d/3d). #1560 (ConvTranspose zeros-mode forward output_padding boundary bug) is a SEPARATE pre-existing transpose-math bug, untouched by this commit — does not block #1443. Impl commit 69525542c.",
+  "created_at": "2026-05-27T07:40:01.942950063Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAq0TzaEAnOYMm1wFsUpOmoznWPUF51pHTKnrnKcZ0UChxGHCpC2wDaoMxcZsx+GndKwyzRz9qM8A6iLQE4CfIAA=="
+}
