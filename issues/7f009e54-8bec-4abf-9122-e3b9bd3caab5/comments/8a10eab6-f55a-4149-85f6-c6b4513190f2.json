@@ -1,0 +1,10 @@
+{
+  "uuid": "8a10eab6-f55a-4149-85f6-c6b4513190f2",
+  "issue_uuid": "7f009e54-8bec-4abf-9122-e3b9bd3caab5",
+  "author": "y4rr",
+  "content": "Result: landed; critic audit a98d423 + fixer probe PASSED.",
+  "created_at": "2026-05-27T00:30:59.000305803Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAfdYTQ/Tchfej2/FzE5YV0tYlxjDYKr6Dek+0HzwGzf5HwowBS+JGCWDFlGY1P/NaXQNmEBpLHGyC1IZi1teoDQ=="
+}
