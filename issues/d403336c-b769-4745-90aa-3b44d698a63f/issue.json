@@ -2,11 +2,12 @@
   "uuid": "d403336c-b769-4745-90aa-3b44d698a63f",
   "display_id": 1591,
   "title": "Divergence: ferrotorch-core EigBackwardV phase guard fires in faer gauge not torch LAPACK gauge (linalg.rs:6078-6088)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-27T19:51:09.603138367Z",
-  "updated_at": "2026-05-27T19:51:11.020079346Z",
+  "updated_at": "2026-05-27T20:02:21.401610903Z",
+  "closed_at": "2026-05-27T20:02:21.401610903Z",
   "labels": [
     "blocker"
   ]
