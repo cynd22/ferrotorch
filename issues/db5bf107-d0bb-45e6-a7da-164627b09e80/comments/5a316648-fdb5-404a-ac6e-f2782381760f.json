@@ -1,0 +1,10 @@
+{
+  "uuid": "5a316648-fdb5-404a-ac6e-f2782381760f",
+  "issue_uuid": "db5bf107-d0bb-45e6-a7da-164627b09e80",
+  "author": "y4rr",
+  "content": "Result: SHIPPED in commit 25205e367. GroupNorm::forward (norm.rs) now dispatches to backend.group_norm_f32(...) for CUDA input, replacing NotImplementedOnCuda reject. design/ferrotorch-gpu/group_norm.md REQ-5 + design/ferrotorch-nn/norm.md updated. Verified LIVE: nn-level group_norm_forward_gpu_matches_cpu (module moved to CUDA via to_device, non-trivial affine) passes max|delta|<1e-4. GPU backward remains NotImplementedOnCuda (forward-only, separate follow-up).",
+  "created_at": "2026-05-27T05:28:57.253438847Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAJ8hbkafoNE+dUgigVOvm8tNHlR/fnmEOcVUyRjxA8t3jygyLEKRb9rwRh5sSE1FJxNWrCdmDH75RJEhZqiQ7Aw=="
+}
