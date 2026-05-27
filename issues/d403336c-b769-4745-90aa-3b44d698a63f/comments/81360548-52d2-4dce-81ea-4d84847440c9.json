@@ -1,0 +1,10 @@
+{
+  "uuid": "81360548-52d2-4dce-81ea-4d84847440c9",
+  "issue_uuid": "d403336c-b769-4745-90aa-3b44d698a63f",
+  "author": "y4rr",
+  "content": "Failing test: ferrotorch-core/tests/divergence_eig_1590_phase_guard_boundary.rs::gauge_sensitive_boundary_torch_raises_ferrotorch_must_too demonstrates the divergence.\n\nROOT CAUSE: commit bd3387455's guard in EigBackwardV::grad_a_from_gv (linalg.rs:6078-6088) checks |imag(diag(V^H gV))_i| > 1e-2, mirroring torch FunctionsManual.cpp:3867-3879 allclose(imag(diag_VhgV), 0, rtol=1e-2, atol=1e-2). The CHECK is correct, but it is evaluated on ferrotorch's V which comes from faer, whose per-column complex-eigenvector PHASE differs from torch's LAPACK gauge. Since imag(diag(V^H gV)) is gauge-DEPENDENT, the guard fires at a different coefficient than torch.\n\nDEMONSTRATION (A=[[0,-1,0.5],[1,0,0.3],[0.2,0.1,2]], loss = c*sum(V.real)):\n  torch  V complex col0 = [0.710717+0j, ...]  base |imag(diag)|_max = 0.699141 -> torch raises when c > 0.014304\n  ferray V complex col0 = [0.298106+0.645175j, ...] base |imag(diag)|_max = 0.272959 -> ferray fires when c > 0.036636\nAt c=0.025: LIVE torch 2.11.0+cu130 RAISES 'ill-defined'; ferrotorch returns Ok A.grad=[0.0125,0.0117,0.0099,...]. Window 0.0143 < c < 0.0366 all diverge (torch err, ferray Ok). For the gauge-matched A=[[1,-1],[1,1]] the boundary tests pass; the bug only surfaces when faer's gauge != LAPACK's.\n\nGauge-INVARIANT losses (sum(|V|^2*M)) match torch to 1e-5 on the SAME matrix (mixed_3x3_phase_invariant_matches_torch passes), confirming the VJP math is fine and only the guard's gauge is wrong.",
+  "created_at": "2026-05-27T19:51:34.664845749Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABANt7/eRJKFh2ls+aTmNSrUSEAgn9W3j42o46CiCbhXYolYThE8q0usw8qBwZlRQD6L7+fkCSEMrIgp8Jy5RoXBw=="
+}
