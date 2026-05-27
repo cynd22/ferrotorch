@@ -1,0 +1,10 @@
+{
+  "uuid": "bd0ad91e-f810-489a-b6f3-9efd9c7e2238",
+  "issue_uuid": "3831892c-5bfd-461f-90a1-5e07f645f54c",
+  "author": "y4rr",
+  "content": "Plan (#1374 ContinuousBernoulli sub-part): Translate torch.distributions.ContinuousBernoulli + wire its 13 KL pairs. Manifest: continuous_bernoulli.rs (NEW) + continuous_bernoulli.md (NEW) + kl.rs + kl.md + lib.rs + translate-routes.toml + the two wave-audit count-pins (divergence_wave_{l,m}_audit.rs).\n\nCB surface: probs/logits constructors (clamp_probs eps=finfo.eps), Distribution impl (sample/rsample via differentiable icdf, has_rsample=true), log_prob (=value*logits + _cont_bern_log_norm via stable BCE-with-logits), mean/variance/entropy/cdf/icdf — all carrying the _lims=(0.499,0.501) Taylor cutoff about probs=0.5 byte-for-byte (cont_bern_log_norm/mean/variance Taylor series), support=UnitInterval. Crate-visible scalar helpers (cont_bern_log_norm_scalar/mean_scalar/entropy_scalar/variance_scalar/logits_scalar) are the production consumers reused by the KL formulas.\n\nKL pairs (13): 6 finite — CB-CB (kl.py:255), Beta-CB (518), CB-Exp (586), CB-Normal (595), CB-Uniform (607, where-mask +inf on q.low>=0|q.high<=1), Uniform-CB (871, where-mask +inf on p.high>=1|p.low<=0); 7 +inf via kl_infinite_like — CB-Pareto (581), {Exp,Gamma,Gumbel,Laplace,Normal,Pareto}-CB (621,666,719,741,762,796). Finite pairs use the kl_broadcast_index_pairs plan (right-aligned p-vs-q broadcast, NOT iter().cycle()). KL_SUPPORTED_PAIR_COUNT 71->84; doc table + dispatcher arms + both wave pins moved in lockstep (kl_doc_table_matches_dispatcher green).\n\nTests: live-torch 2.11 f64 oracle (R-CHAR-3). #1374 STAYS OPEN (Independent-Independent + Transformed/ExponentialFamily KL recursion remain).",
+  "created_at": "2026-05-27T11:32:33.121000484Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAWC2BYw4KK24R/aTm1TgMxUBkyAq65784euIZBjJYjVcBqn3Q9xBlctY09yP8Tzh/3XEjPxII57jYD6guG+xrDA=="
+}
