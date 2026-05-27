@@ -1,0 +1,10 @@
+{
+  "uuid": "c5b4c1d7-105f-4f3d-9172-c0fea21df200",
+  "issue_uuid": "0026ca20-443c-4f97-85fc-b3abbc269343",
+  "author": "y4rr",
+  "content": "Plan: wire the solve/inv/det/trace/outer subset of #1583 (the dispatch-scoped 5 ops). Each forward in src/linalg.rs (pub fn solve/inv/det/trace/outer) was returning a non-grad tensor (vocab-only: the *_differentiable wrappers + *Backward GradFns existed but only the parity-sweep runner — test-side — called them). Mirror the qr/cholesky/slogdet pattern (commit 9332cb285): (1) make each *_differentiable wrapper compute its forward under no_grad (det also wraps its internal inv) to prevent re-entry; (2) make each pub fn forward delegate to its wrapper when is_grad_enabled() && requires_grad(). VJPs verified vs upstream FunctionsManual.cpp:6160 (solve), :4373 (det), derivatives.yaml:916 (inv), :1785 (trace), :275-276 (outer). Add 7 public-forward-driven FD tests (R-CHAR-3). Move REQ-10/18/20/29/35 NOT-STARTED->SHIPPED in the design doc. Manifest: src/linalg.rs, src/grad_fns/linalg.rs, .design/ferrotorch-core/grad_fns/linalg.md. addmm-family / kron / diag / tril / triu / diagonal remain under #1583 (out of this dispatch's scope).",
+  "created_at": "2026-05-27T16:12:53.432763883Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAyt2MWakzM52TC+P/B6OWiFaFQl6J9e5A0MBI8VbFMPEhLlIG3eANbPD8FevC3jvNNF8P212sG/Fq+wKkeF2HDw=="
+}
