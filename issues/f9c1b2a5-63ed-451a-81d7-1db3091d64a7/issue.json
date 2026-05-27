@@ -1,0 +1,10 @@
+{
+  "uuid": "f9c1b2a5-63ed-451a-81d7-1db3091d64a7",
+  "display_id": 1587,
+  "title": "ferrotorch-optim muon::test_newton_schulz_with_custom_coefficients_quintic FAILS deterministically (dot01=-0.2573, columns not near-orthogonal after quintic Newton-Schulz). Real Muon-optimizer correctness issue keeping 'cargo test -p ferrotorch-optim' red. Determine: is the quintic Newton-Schulz impl wrong vs the Muon paper coefficients, or is the test's custom-coefficient expectation wrong? Single-file muon.rs.",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-27T17:42:52.984102447Z",
+  "updated_at": "2026-05-27T17:42:52.984102447Z"
+}
