@@ -3,11 +3,12 @@
   "display_id": 1589,
   "title": "Divergence: ferrotorch-optim KfacConfig conflates stat_decay (factor EMA) with momentum (gradient buffer) — cannot match K-FAC reference (natural_gradient.rs:322,547-582)",
   "description": "KFAC-PyTorch (KFACOptimizer) uses TWO independent hyperparameters: stat_decay (default 0.95) for the Kronecker-factor EMA and momentum (default 0.9) for the parameter-update buffer. ferrotorch's KfacConfig has only , used as BOTH the factor-EMA decay in update_factors (natural_gradient.rs:322,361-368) AND the gradient-momentum coefficient in step (natural_gradient.rs:547-582). Consequence: a user wanting NO gradient momentum sets momentum=0.0, which silently turns the factor EMA into an overwrite (A=0*A_old+1*A_batch) — the factor is no longer a running average and forgets all prior batches. The reference defaults (stat_decay=0.95, momentum=0.9) are unreachable. Failing test: ferrotorch-optim/tests/divergence_kfac_1467_ema_bias_and_stat_decay.rs::divergence_kfac_momentum_doubles_as_stat_decay (with momentum=0, A[0,0] from batch 1 = 0 after batch 2 overwrites). #1467 closed prematurely.",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-27T18:01:10.154016393Z",
-  "updated_at": "2026-05-27T18:01:11.874057643Z",
+  "updated_at": "2026-05-27T18:20:53.177130466Z",
+  "closed_at": "2026-05-27T18:20:53.177130466Z",
   "labels": [
     "blocker"
   ]
