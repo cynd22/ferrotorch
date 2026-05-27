@@ -1,0 +1,10 @@
+{
+  "uuid": "b0643ab4-dad5-4eb8-b4b4-b11154b4dc4f",
+  "issue_uuid": "64ba0e8e-7103-459a-9764-0001021eb991",
+  "author": "y4rr",
+  "content": "Failing tests at ferrotorch-optim/tests/divergence_1463_sparse_adam_dense_reject_atomicity_critic.rs::{divergence_1463_dense_reject_leaves_earlier_param_unmutated, divergence_1463_dense_reject_atomicity_across_groups} demonstrate the divergence. ferrotorch left p0 at 0.9000000316227666 (masked step already applied) where live torch.optim.SparseAdam 2.11.0 leaves it at 1.0 (RuntimeError raised in the collect loop before F.sparse_adam runs). Same in the across-groups case: group-0 param at 9.900000031622767 vs torch 10.0. Root cause: SparseAdam::step (sparse_adam.rs:331-387) writes each param via tensor.update_data inside the per-param loop, then returns the dense-grad Err on a later param, leaving the optimizer half-applied; torch (sparse_adam.py:76-127) collects all grads and raises before any param-data write.",
+  "created_at": "2026-05-27T20:36:30.851097192Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAHZ7ix0+FBl1q5bMinrixLwuz8Gd/mOoUmkgotER8aCsbvHwswlvVN/5nnAHmFBlcNYJ2UHLikf/E1E9JCU5nDg=="
+}
