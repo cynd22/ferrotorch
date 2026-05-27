@@ -1,0 +1,10 @@
+{
+  "uuid": "31e22234-2dd7-47ef-a696-bb3912469f75",
+  "issue_uuid": "efdc2d12-0214-4023-8428-cbe47d8dfd4a",
+  "author": "y4rr",
+  "content": "Failing test at ferrotorch-nn/tests/divergence_1446_dropout_inplace_leaf_requires_grad.rs:divergence_inplace_dropout_on_grad_leaf_must_error demonstrates the divergence. A leaf with requires_grad=true passed to Dropout(0.5, inplace=True).forward is silently mutated ([1,2,3,4,5,6] -> e.g. [2,4,0,0,10,12]) and returns Ok. dropout.rs:419-421 calls write_inplace with no input.is_leaf()/requires_grad() guard. Torch raises 'a leaf Variable that requires grad is being used in an in-place operation.'",
+  "created_at": "2026-05-27T13:56:45.362346688Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA0oI6TODEC9zNWhh4Hl3livBZY4GN5fJMODHdOeIyYmn3NAUeScgfRPsX6UZUqzI6qgZW2bWiOv1rUZnoooq9DQ=="
+}
