@@ -1,0 +1,10 @@
+{
+  "uuid": "2dad1bc0-4314-44d7-8dc8-03e6d62ae0f6",
+  "issue_uuid": "2505ff85-8ad9-46a0-85f9-d07d4bba6c2b",
+  "author": "y4rr",
+  "content": "Closed: CUDA graph capture wired into a production decode loop — ferrotorch-llama GraphedDecoder::capture/decode_step is the non-test production consumer of make_graphed_callable/CapturedGraph/DeviceScalar/CapturePool, via the private mempool (#1595). Live-verified on the RTX 3090: graphed per-token decode bit-identical to eager across 12 steps + interleaved with eager forwards (aa2483075, critic a113c450f). graph.md REQ-3/4/5/6/7/9 → SHIPPED.",
+  "created_at": "2026-05-27T22:03:01.399856903Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABANlB24qFOvY44Gv2jiVLLKQCJ9vFkM1HTibEI1Md6OXZ+Th2NPBTIyRwiBqWXeCWp6bd50QoK0PXUBjIz2rbdAw=="
+}
