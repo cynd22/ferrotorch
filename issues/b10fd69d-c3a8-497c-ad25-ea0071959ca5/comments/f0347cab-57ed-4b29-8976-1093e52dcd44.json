@@ -1,0 +1,10 @@
+{
+  "uuid": "f0347cab-57ed-4b29-8976-1093e52dcd44",
+  "issue_uuid": "b10fd69d-c3a8-497c-ad25-ea0071959ca5",
+  "author": "y4rr",
+  "content": "Result: landed; divergence_wave_f_audit probe PASSED.",
+  "created_at": "2026-05-27T00:47:40.477604224Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA76ndHbbwMLupQjEgaZ9/DGk5biBh/qNhpA1nF/fkZdCZlA7fFm3E2vUjdDuIcvxtw1EkdBk0Kt1AXpue7eh5Cg=="
+}
