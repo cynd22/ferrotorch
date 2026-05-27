@@ -1,0 +1,10 @@
+{
+  "uuid": "912329dd-74cb-4985-85d9-2de4efb5ac43",
+  "issue_uuid": "3f4b0258-0f60-4012-ba6a-ff7446cb335b",
+  "author": "y4rr",
+  "content": "Plan (#1375 dispatch pattern): Choose Option B — document the explicit Any::downcast_ref match as the deliberate Rust-idiomatic design and close. Rationale: PyTorch's @register_kl decorator + _dispatch_kl most-specific-subclass lookup is a Python-runtime open-extension pattern; Rust's idiomatic static equivalent is the explicit match in a closed crate, and the kl_doc_table_matches_dispatcher drift test already keeps the table, the const count, and the dispatcher in lockstep — which is exactly the maintainability guarantee the registry would provide. A HashMap<(TypeId,TypeId),Fn> registry adds runtime indirection + a Lazy global without enabling cross-crate extension (the formulas need the concrete distribution accessors). Documenting the decision in kl.md REQ-8.",
+  "created_at": "2026-05-27T04:22:58.242270644Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAhCLT/KlSQKW+8jnrf9A8SgnlRfIY7UKQsqOhrUfFC0LK5uOpqzz03hVk0qi+ruiBns22xX2hPzGPNn1fs3rcDA=="
+}
