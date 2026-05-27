@@ -1,0 +1,10 @@
+{
+  "uuid": "def37551-8e27-4658-a635-923e4015f527",
+  "issue_uuid": "8142ff16-ef99-46d2-9320-9c7b5da9e52c",
+  "author": "y4rr",
+  "content": "FIXED. Two-layer divergence both addressed:\n\n(1) Production: ferrotorch-nn/src/padding.rs functional_pad_{1,2,3}d Zeros arm hardcoded <T>::zero() and dropped value (let _ = value;). Now threads the caller's value into pad_{1,2,3}d_constant. Mirrors aten/src/ATen/native/PadNd.cpp:94 output.fill_(value).\n\n(2) Test harness: tools/parity-sweep/runner/src/main.rs nn.functional.pad arm read mode/value from kwargs, but op_db sample_inputs supply them POSITIONALLY (args[2]=mode, args[3]=value) per torch/nn/functional.py:5532 pad(input, pad, mode='constant', value=None). Now reads positional first, kwargs fallback. Without this the value never reached the (now-fixed) production fn.\n\nParity-sweep nn.functional.pad: 120/408 passed (256 failed) -> 376/408 passed (0 failed). 32 skipped = negative-pad crop samples (documented usize-type divergence, .design/ferrotorch-nn/padding.md).\n\n3 regression tests added in padding.rs mod tests (1d/2d/3d constant uses value): all pass. ferrotorch-nn lib: 1207 passed, 0 failed. clippy + fmt clean on both files.\n\nSpawned doc blocker #1554 (REQ-2 prose now stale re: 'Zeros uses value=T::zero()').",
+  "created_at": "2026-05-27T03:03:21.260133171Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAeKFPG0UOKmp3OygNFw0ObrwhreJPOA1iBpIj0upOI1NxMS7iel4APwajB7K5hJ/CtL1hTwYR15DjaPnqrgAQAQ=="
+}
