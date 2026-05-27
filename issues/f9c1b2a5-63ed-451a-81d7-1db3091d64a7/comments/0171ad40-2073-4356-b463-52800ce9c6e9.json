@@ -1,0 +1,10 @@
+{
+  "uuid": "0171ad40-2073-4356-b463-52800ce9c6e9",
+  "issue_uuid": "f9c1b2a5-63ed-451a-81d7-1db3091d64a7",
+  "author": "y4rr",
+  "content": "DETERMINATION: TEST-WRONG (impl is a faithful translation of upstream).\n\nPROOF (canonical-coefficient check the dispatch required): ran the EXACT upstream _zeropower_via_newtonschulz (torch/optim/_muon.py:61-66) on the test input [[3,1],[1,2]] with the CANONICAL Keller-Jordan quintic (3.4445,-4.7750,2.0315), 5 steps. Result byte-identical to ferrotorch impl AND to the panic value in the issue:\n  out = [0.82965305, -0.14278008, -0.14278008, 0.97243313]\n  dot01 = -0.257302  (== issue's -0.25730201274461)\nThe impl computes a*X + b*(XX^T)X + c*(XX^T)^2 X via the algebraically-equal X(X^TX) factoring; identical to upstream torch.addmm chain. Impl is CORRECT.\n\nWHY the test assertion is unjustified: upstream docstring (_muon.py:34-41) states the quintic 'does not produce UV^T but rather something like US'V^T where S'_{ii} ~ Uniform(0.5,1.5)'. The quintic deliberately does NOT drive columns to orthogonality. Verified: dot01 NEVER -> 0 even at 50 steps (oscillates ~0.28-0.32). So 'dot01.abs()<0.1' is mathematically false for the quintic on this input. The 'near-orthogonal columns' expectation contradicts the upstream contract the impl mirrors.\n\nFIX: correct the test to assert what the quintic DOES guarantee per the docstring: the output's singular values land in [0.5,1.5], i.e. eigenvalues of X^T X (computable closed-form from dot00/dot11/dot01 for 2x2) lie in [0.25,2.25]. Cite _muon.py:34-41. No impl change. Single-file muon.rs #[cfg(test)] block.\n\nGauntlet: cargo test -p ferrotorch-optim ; clippy --lib -D warnings ; fmt --check.",
+  "created_at": "2026-05-27T17:45:38.285359462Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABABOyEbRkPQiRgvfhcAE2fAUxoxCadlxocQK0yiFZ0yFhUw4aM3yKzKEhgM4BEcRwUgfvFKtMdfvyjPEs/Jlv+Bw=="
+}
