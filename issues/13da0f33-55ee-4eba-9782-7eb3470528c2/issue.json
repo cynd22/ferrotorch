@@ -1,0 +1,10 @@
+{
+  "uuid": "13da0f33-55ee-4eba-9782-7eb3470528c2",
+  "display_id": 1582,
+  "title": "9 ferrotorch-vision segmentation lib tests (aspp/deeplabv3/feature_extractor *_output_shape*) fail: ASPP image-pooling branch makes [1,256,1,1], BatchNorm in TRAIN mode count=1 -> #1558 guard errors (CORRECTLY — torch _verify_batch_size also errors). Tests are inference shape-checks run in default(train) mode without .eval(). Fix: call model.eval() before forward (verify Module::eval propagates to submodule BatchNorms) OR use batch>1. The #1558 guard is correct; the tests are the bug.",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-27T14:49:30.030428570Z",
+  "updated_at": "2026-05-27T14:49:30.030428570Z"
+}
