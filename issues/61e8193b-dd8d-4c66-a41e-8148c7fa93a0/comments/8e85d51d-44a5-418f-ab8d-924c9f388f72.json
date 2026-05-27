@@ -1,0 +1,10 @@
+{
+  "uuid": "8e85d51d-44a5-418f-ab8d-924c9f388f72",
+  "issue_uuid": "61e8193b-dd8d-4c66-a41e-8148c7fa93a0",
+  "author": "y4rr",
+  "content": "Result: CLOSED in fada3c1d5. fft2_differentiable + Fft2Backward and ifft2_differentiable + Ifft2Backward shipped in ferrotorch-core/src/grad_fns/fft.rs (VJP = FftnBackward/IfftnBackward restricted to trailing 2 axes, norm_n=rows*cols, per SpectralOps.cpp:644-652 fft_fft2_symint delegation). Re-exported in lib.rs as production consumers. 6 new in-file tests (attach/no-grad/norm_n/corner-impulse-backward/roundtrip) pass; lib suite 1453 passed (was 1442). clippy --lib + fmt clean on touched files.",
+  "created_at": "2026-05-27T02:52:32.570879165Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAAiB5gUFySt+Ptiv/QG5MZMEKQhkgi2b3bF7Ziv1lpE55vwxQMECeR3eLTl7vkkx33h7skFAMAE9pvsmErwm3CQ=="
+}
