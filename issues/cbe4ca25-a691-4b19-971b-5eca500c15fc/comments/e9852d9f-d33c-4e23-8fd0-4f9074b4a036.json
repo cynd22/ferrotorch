@@ -1,0 +1,10 @@
+{
+  "uuid": "e9852d9f-d33c-4e23-8fd0-4f9074b4a036",
+  "issue_uuid": "cbe4ca25-a691-4b19-971b-5eca500c15fc",
+  "author": "y4rr",
+  "content": "Result: `tanh` is SHIPPED at ferrotorch-core/src/grad_fns/activation.rs:819 (`pub fn tanh<T: Float>`) with `TanhBackward` at activation.rs:215; SIMD primitive `fast_tanh` at ferrotorch-core/src/ops/elementwise.rs:727 directly contradicts blocker text 'no fast_tanh exists'. tanh is owned by activation.rs (not transcendental.rs) because PyTorch treats tanh as a nonlinearity primitive (registered in derivatives.yaml under both Activation.cpp and UnaryOps.cpp paths). S5 grandfather applies (stale-blocker sweep #1542).",
+  "created_at": "2026-05-27T00:53:11.255065017Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA1WBbGLZqqgYWDystRz/DH4dgJIO/Abd+hrQN2RUulX5bS2Mbi9WwgsY3OK7iDdKsYkNKvPyBaOC6f/0+jS4OCg=="
+}
