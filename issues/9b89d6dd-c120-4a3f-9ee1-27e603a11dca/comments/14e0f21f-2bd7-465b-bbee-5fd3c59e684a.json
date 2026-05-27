@@ -1,0 +1,10 @@
+{
+  "uuid": "14e0f21f-2bd7-465b-bbee-5fd3c59e684a",
+  "issue_uuid": "9b89d6dd-c120-4a3f-9ee1-27e603a11dca",
+  "author": "y4rr",
+  "content": "Plan: ship Gamma::cdf override = regularized lower incomplete gamma P(conc, rate*x) via lower_incomplete_gamma_regularized/gammp_f64 (Numerical-Recipes gammp: series for x<s+1, Lentz continued fraction for x>=s+1) per gamma.py:116-119 torch.special.gammainc. Verify against scipy.special.gammainc to 1e-12.",
+  "created_at": "2026-05-27T03:38:45.555601159Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAVTNTDe9XvV6frHn1pbdCr9zWcEWL/zjFIJxXbuQ5llQ4A2g3EZu4eGlRYimZqpf8gtcHZIbHlmkJISM5MvFXBQ=="
+}
