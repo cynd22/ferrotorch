@@ -1,0 +1,10 @@
+{
+  "uuid": "103c574e-9cc3-4f54-bde4-5c0a774d412b",
+  "issue_uuid": "cc7e31cf-e855-4c12-80fa-d7be612f3197",
+  "author": "y4rr",
+  "content": "Result: FIXED in commit 78c9a07f4 (branch critic/reaudit-1542-nn-gradfns).\n\nAll 4 pinned divergences fixed by making Binomial honour torch's batch/broadcast shape contract:\n1. log_prob now broadcasts `value` against the param batch_shape; B(10,[0.3,0.5]).log_prob(3.0) -> [2]=[-1.321151277766889,-2.1439800628174055] (binomial.py:156-158).\n2. sample returns _extended_shape = sample_shape ++ batch_shape; B(10,[0.3,0.5]).sample((4,)) -> [4,2] (binomial.py:133-138 + distribution.py:266-278).\n3. enumerate_support views {0..n} as (-1,)+(1,)*ndim(batch) / (-1,)+batch_shape; B(4,[0.3,0.5]): (False)->(5,1),(True)->(5,2) (binomial.py:179-182).\n4. clamp eps now T::epsilon() (= clamp_probs finfo(dtype).eps, utils.py:124); f64 logits(1-1e-9)=20.723265864228342, log_prob(k=10,p=1-1e-9)=-1.0000007932831068e-08 (was 100x off).\n\nImplementation: added row_major_strides + broadcast_flat_index helpers, stored batch_shape=broadcast_shapes(total_count,probs) in the struct, rewrote sample/log_prob/enumerate_support/mean/variance/mode/entropy to broadcast via right-aligned indexing.\n\nThe 4 #1569 tests are un-ignored (0 #[ignore] attrs) and pass as permanent regression coverage.\n\nGauntlet:\n  cargo test -p ferrotorch-distributions: 877 passed, 0 failed\n  cargo clippy -p ferrotorch-distributions --lib -- -D warnings: PASS (exit 0)\n  cargo fmt --all --check: PASS (all 3 files canonical)\n\nDesign-doc REQ table (binomial.md) updated for REQ-1/4/6/9 + clamp note.",
+  "created_at": "2026-05-27T09:59:41.085440277Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAIrs2rujiD4tFvld+N2Wr3n4dbExxm8tfhbiMQLNG67egmoS6WjlT7gOC9rrICHXii60twjnhbtNwCHLB6AHYDg=="
+}
