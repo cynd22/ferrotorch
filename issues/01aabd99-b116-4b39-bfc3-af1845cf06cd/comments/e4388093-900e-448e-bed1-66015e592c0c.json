@@ -1,0 +1,10 @@
+{
+  "uuid": "e4388093-900e-448e-bed1-66015e592c0c",
+  "issue_uuid": "01aabd99-b116-4b39-bfc3-af1845cf06cd",
+  "author": "y4rr",
+  "content": "Closed: all 6 named-scope linalg backward ops SHIPPED + critic-verified vs live torch — svd (c9830de42, critic 0e404b994: F-matrix close-singular + tall5x2/wide2x5 rectangular projectors + U/V/S-only partials + gauge consistency + degenerate handling all bit-exact), eigh/eigvalsh/pinv/lstsq/lu/lu_factor (bbf40a490, critic). svd/eigh carry the documented R-DEV-1 eigenvector/singular-vector gauge caveat (sign-invariant losses match torch exactly; gauge-dependent losses are ill-posed). Remaining linalg autograd (eig/eigvals — need complex-tensor autograd; householder_product) tracked under #1345.",
+  "created_at": "2026-05-27T18:43:39.163778974Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAysQpJ1V9yNg7V7gltDYaS4iw+sTZkN8U0yxonUbLL5dgjDPZx8UBD/+KydfvzGcEMICgLYw2ZzZ2GEidE7cXCw=="
+}
