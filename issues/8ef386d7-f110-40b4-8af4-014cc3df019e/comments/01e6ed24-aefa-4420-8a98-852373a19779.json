@@ -1,0 +1,10 @@
+{
+  "uuid": "01e6ed24-aefa-4420-8a98-852373a19779",
+  "issue_uuid": "8ef386d7-f110-40b4-8af4-014cc3df019e",
+  "author": "y4rr",
+  "content": "Result: Landed in 26c648654 (branch critic/reaudit-1542-nn-gradfns). 4 manifest files: oracle.py (+47), runner/src/main.rs (+167: complex64/128 to_f32 decode arm + 18-op dispatch_fft), grad_fns/fft.md + fft.md (REQ-1..18 NOT-STARTED->SHIPPED, AC-1..18 checked). All 18 torch.fft.* ops verify at --seeds 8 with K>=1 passed / 0 failed: fft.fft/ifft/rfft/irfft/hfft/ihfft 24/64; fft2/ifft2/rfft2/irfft2/hfft2/ihfft2 8/56; fftn/ifftn/rfftn/irfftn/hfftn/ihfftn 16/72. The non-default norm/dim/s op_db samples are legitimately skipped (fixed-axis backward-norm kernels) - supporting them is a noted follow-up, not a divergence. Control op add 44/44 no-regression. clippy/fmt clean; ferrotorch-core --lib fft 56 passed.",
+  "created_at": "2026-05-27T06:30:24.385588151Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAWZ5zcl/JyRdkbsn8NTZzuVur51GJNjrQUmwvWDks/+yXCFErDcM71gv4rSSgommQeC5Qsijuq80jAcQlhfkTBg=="
+}
