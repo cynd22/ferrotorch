@@ -2,11 +2,12 @@
   "uuid": "6af3d81d-63a9-4205-a893-30584d241e94",
   "display_id": 1490,
   "title": "Blocker for REQ-7 of state.md: needs optional whitespace-permissive grammar mode (current grammar emits compact JSON only)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T09:47:46.436094219Z",
-  "updated_at": "2026-05-26T09:47:48.116883838Z",
+  "updated_at": "2026-05-27T00:43:22.129763644Z",
+  "closed_at": "2026-05-27T00:43:22.129763644Z",
   "labels": [
     "blocker"
   ]
