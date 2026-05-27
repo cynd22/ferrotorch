@@ -1,0 +1,10 @@
+{
+  "uuid": "00168ef4-734a-4d20-ab5d-84ba15a9ca39",
+  "issue_uuid": "35575ab9-64cb-4c29-9385-2838627ae15a",
+  "author": "y4rr",
+  "content": "Plan: Land oneOf/anyOf as new Schema::OneOf(Vec<Schema>) + Schema::AnyOf(Vec<Schema>) variants; state machine commits frame to the first branch whose start state accepts the emitted char, mirroring Nullable's commit-on-first-char shape. allOf remains Unsupported (intersection-state tracking out of scope) — partial closure with audit_1486_allof_still_unsupported_pinned pinning the limitation. Manifest: schema.rs, state.rs, tests/divergence_wave_f_grammar_audit.rs.",
+  "created_at": "2026-05-27T00:41:18.765396554Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABADQcpf9tLevarSrfrkLuITVcvRGr3NeNG6G1BbF5iK58fR4l6jo4azEQmWzWKOUItab3GzL5Owq1BncgQIvqLDg=="
+}
