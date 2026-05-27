@@ -2,11 +2,12 @@
   "uuid": "e387fdd7-2e8a-4f27-921d-2402fdb2f9e8",
   "display_id": 1482,
   "title": "Blocker for REQ-1 of ferrotorch-jit-script/lib.md: #[script] proc-macro has no non-test production consumer — meta crate re-exports it (ferrotorch/src/lib.rs:95 pub use ferrotorch_jit_script::*;) but no in-tree production code currently invokes #[script]; needs an actual production caller (e.g. a benchmark or example binary)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T09:30:15.591172130Z",
-  "updated_at": "2026-05-26T09:30:17.520491479Z",
+  "updated_at": "2026-05-27T00:30:51.881546271Z",
+  "closed_at": "2026-05-27T00:30:51.881546271Z",
   "labels": [
     "blocker"
   ]
