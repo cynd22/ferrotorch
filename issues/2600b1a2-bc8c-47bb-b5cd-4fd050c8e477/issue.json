@@ -2,11 +2,12 @@
   "uuid": "2600b1a2-bc8c-47bb-b5cd-4fd050c8e477",
   "display_id": 1420,
   "title": "Blocker for REQ-9 of relaxed_bernoulli: needs differentiable rsample (autograd graph through Concrete forward)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T08:20:11.591037452Z",
-  "updated_at": "2026-05-26T08:20:33.853061407Z",
+  "updated_at": "2026-05-27T03:52:40.124571447Z",
+  "closed_at": "2026-05-27T03:52:40.124571447Z",
   "labels": [
     "blocker"
   ]
