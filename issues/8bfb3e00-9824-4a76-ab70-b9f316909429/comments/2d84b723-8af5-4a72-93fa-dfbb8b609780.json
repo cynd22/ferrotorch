@@ -1,0 +1,10 @@
+{
+  "uuid": "2d84b723-8af5-4a72-93fa-dfbb8b609780",
+  "issue_uuid": "8bfb3e00-9824-4a76-ab70-b9f316909429",
+  "author": "y4rr",
+  "content": "Independently confirmed via the REAL GammaRsampleBackward code path (commit 83f25f5fa). Failing test ferrotorch-distributions/tests/divergence_critic_wave_j.rs::divergence_gamma_rsample_conc_grad_sign_contradicts_torch_pathwise: at alpha=2.5, drawn sg=0.5586, the shipped formula returns conc-grad -0.7181, but torch._standard_gamma_grad(alpha=2.5, sample) is strictly positive (live-torch: min +0.0295 over 2e6 draws). Wrong sign. Reconfirmed the spread: Beta (beta.rs:401-402) uses the IDENTICAL formula ga*(ln ga - digamma(alpha)) / gb*(ln gb - digamma(beta)). Kumaraswamy/Pareto/Weibull are NOT affected — they use closed-form inverse-CDF reparameterizations, not the Gamma implicit-reparam formula.",
+  "created_at": "2026-05-27T03:51:12.995088110Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA02X1Yy17/m07lEaNTDKSGx5/d4M62X/MJpZgUnpwLOroKtaN9vRitIPWWdIwDjkT5McRSdB16BP3I6yrpoRcBg=="
+}
