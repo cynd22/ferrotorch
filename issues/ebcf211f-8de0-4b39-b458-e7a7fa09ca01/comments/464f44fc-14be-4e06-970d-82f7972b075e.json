@@ -1,0 +1,10 @@
+{
+  "uuid": "464f44fc-14be-4e06-970d-82f7972b075e",
+  "issue_uuid": "ebcf211f-8de0-4b39-b458-e7a7fa09ca01",
+  "author": "y4rr",
+  "content": "Closed: postprocess shipped ee768a354 (production-wired: FasterRcnn::forward + MaskRcnn::forward), oracle-verified aa01b9108, edge-case critic-audited 7ece1ccfa vs live torchvision 0.26 — NO DIVERGENCE across all 8 edge cases + byte-level mask paste: all-background→empty, strict score_thresh (f32-demoted >), remove_small_boxes both-dims, clip-before-filter, per-class batched_nms cross-class survival + same-class suppression, top-k desc ordering, multi-image no-cross-contamination, mask label-index (no-bg-offset, off-by-one trap excluded), NMS tie-break lowest-index. nms/batched_nms/clip/remove_small_boxes/box_iou all present in ops.rs.",
+  "created_at": "2026-05-27T15:10:45.628815724Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAiN3zshW7z0oBM3lVFKkBkYtH59Ax8s5NABfD7Q8EUhpE/ar1NkxN4+k6yZlFmt9OCY2lOUYKJhfbPw+Iy/g1Cw=="
+}
