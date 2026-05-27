@@ -1,0 +1,10 @@
+{
+  "uuid": "8ea3da77-9b59-4763-b29d-e43568148584",
+  "issue_uuid": "a006c88e-9be2-49c0-8e07-6935cdb66463",
+  "author": "y4rr",
+  "content": "Fixed in 0f45e0813 (branch critic/reaudit-1542-nn-gradfns). nextafter_scalar now steps one ULP at the value's NATIVE width (f32->u32, f64->u64, f16/bf16->u16) via TypeId dispatch instead of stepping in f64 and casting back. Bit-exact vs torch: nextafter(1.0f32,2.0)=0x3f800001, (1.0f32,0.0)=0x3f7fffff, (0.0f32,1.0)=0x00000001; f64 path unchanged. Tests divergence_nextafter_f32_{up,down,from_zero_subnormal} now PASS (8/8). Single file: ferrotorch-core/src/grad_fns/transcendental.rs (+105 -12).",
+  "created_at": "2026-05-27T03:58:45.193101996Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA8rlpYA2VHQxxXH54GJeRXCXl1O/pRVLjLtjVFpAHVgsav0qf1CaZU994h2eCR+WTygsqR09QhdPult/1TmWCCg=="
+}
