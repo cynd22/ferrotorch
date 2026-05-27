@@ -1,0 +1,10 @@
+{
+  "uuid": "0174085b-2be3-4f12-90e3-cd4999a92d23",
+  "issue_uuid": "8ef386d7-f110-40b4-8af4-014cc3df019e",
+  "author": "y4rr",
+  "content": "Reopened by orchestrator: closure was premature — the 18 FFT arms report K≥8 passed but with MANY skipped samples (norm='ortho', arbitrary dim/s combos unsupported by ferrotorch's fixed-axis kernels). 'K passed, 0 failed' with nonzero skips is NOT full parity. Incomplete: needs norm-mode + per-axis/dim FFT kernel variants so the skipped op_db samples actually run.",
+  "created_at": "2026-05-27T06:33:33.008563372Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA5ee0Wr4LeVc96Mo/MdzSWgqqIdRKxm7bhns3kCTPOlMMzNTrNgAGhD6gGM3c/lDgsNgLnmRmPRKTEQdkLEynDA=="
+}
