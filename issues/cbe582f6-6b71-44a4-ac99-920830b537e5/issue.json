@@ -1,0 +1,11 @@
+{
+  "uuid": "cbe582f6-6b71-44a4-ac99-920830b537e5",
+  "display_id": 1568,
+  "title": "Divergence: ferrotorch CorrCholesky/LowerCholesky constraints (constraints.rs) check is tautological (!is_nan), accepts invalid matrices torch rejects",
+  "description": "Shipped in a2ab04347 (#1373). CorrCholesky::check and LowerCholesky::check at constraints.rs:448-485 return !value.is_nan() per element, so the default check_tensor AND-reduces to accept ANY finite matrix. torch corr_cholesky.check rejects non-unit-norm rows; torch lower_cholesky.check rejects nonzero upper-triangle and negative diagonal (constraints.py:_CorrCholesky.check / _LowerCholesky.check). Failing tests: ferrotorch-distributions/tests/divergence_1373_cholesky_constraints.rs (3 of 4 fail; control accepts valid factor).",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-27T09:05:45.627614453Z",
+  "updated_at": "2026-05-27T09:05:45.627614453Z"
+}
