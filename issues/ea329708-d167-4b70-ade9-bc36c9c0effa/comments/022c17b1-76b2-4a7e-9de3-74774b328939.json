@@ -1,0 +1,10 @@
+{
+  "uuid": "022c17b1-76b2-4a7e-9de3-74774b328939",
+  "issue_uuid": "ea329708-d167-4b70-ade9-bc36c9c0effa",
+  "author": "y4rr",
+  "content": "Plan: Add fn cross_boundary_post_pass to gpu_dispatch.rs that walks every token whose first codepoint matches a parent terminator through a CPU clone of the grammar; tokens that succeed flip allow[i] from 0 to 1, recovering the canonical  cross-boundary case the GPU DFA's popped-sink under-allows. Invoked at the tail of compute_mask_gpu. Partial close: leading-terminator CPU-walk recovery; kernel-side composition stays out of scope. Manifest: gpu_dispatch.rs, tests/divergence_wave_f_grammar_audit.rs.",
+  "created_at": "2026-05-27T00:41:24.442967231Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAnFGMGSxlXyuGBiPMDICWq1b0obBqyn+mNnDUGj4ghlYxL34qzrfmHj8HFvf+/W/wM+QU8a/LvDHjNUbtKpHhBw=="
+}
