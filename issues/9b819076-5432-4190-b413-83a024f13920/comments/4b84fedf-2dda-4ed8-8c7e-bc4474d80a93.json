@@ -1,0 +1,10 @@
+{
+  "uuid": "4b84fedf-2dda-4ed8-8c7e-bc4474d80a93",
+  "issue_uuid": "9b819076-5432-4190-b413-83a024f13920",
+  "author": "y4rr",
+  "content": "Plan (#1385 Woodbury): Add a Woodbury fast path to LowRankMVN log_prob without forming the dense d×d Σ. (1) build the r×r capacitance matrix C = I_r + Wᵀ D⁻¹ W on the CPU (O(d·r²)); (2) Cholesky(C) for the determinant via the matrix-determinant lemma log|Σ| = 2·Σ log(diag(chol(C))) + Σ log(D); (3) Mahalanobis via Woodbury: M = (diff²/D).sum - |chol(C)⁻¹ Wᵀ D⁻¹ diff|²; (4) log_prob = -0.5·(d·ln(2π) + log|Σ| + M). Override Distribution::log_prob on LowRankMVN to use this path; the dense inner MVN stays for sample/scale_tril. FD-verify the Woodbury log_prob matches the dense-path value (new tests + divergence_wave_l_audit). Consumer: the Distribution::log_prob override is reached via the pub use re-export.",
+  "created_at": "2026-05-27T04:22:47.095427546Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAyUD+GQlipHuTC+uce57gym3DO9o5eL5k551QuHiUuZq3/xTs/IEysHlBZl0GvlH28YfiAiB+bCzWtHmKTmwcAw=="
+}
