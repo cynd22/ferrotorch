@@ -1,0 +1,10 @@
+{
+  "uuid": "c19f4a61-824c-4142-a648-483c62646035",
+  "issue_uuid": "601cb7eb-1be3-4bb0-9211-2b48c55ede9f",
+  "author": "y4rr",
+  "content": "Result: `exp2` is SHIPPED at ferrotorch-core/src/grad_fns/transcendental.rs:1115 (`pub fn exp2<T: Float>`) with `Exp2Backward` at transcendental.rs:1078 mirroring derivatives.yaml exp2 VJP. Blocker text 'no fast_exp2 / exp2Backward exists' is STALE. S5 grandfather applies: forward+backward have been on main across multiple prior commits, are part of the established pub API. Closing under stale-blocker sweep #1542.",
+  "created_at": "2026-05-27T00:52:32.403002412Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAHeRtLRfv6Mt8MXyD9CLC7NLpEeNeCMN3Gut5mkLgKqGLuKWoGmSBzSKepYaw7HAEobkrIscA4cQeqBl3y7SKCQ=="
+}
