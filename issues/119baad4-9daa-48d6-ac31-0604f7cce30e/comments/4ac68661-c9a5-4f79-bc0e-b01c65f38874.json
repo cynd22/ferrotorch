@@ -1,0 +1,10 @@
+{
+  "uuid": "4ac68661-c9a5-4f79-bc0e-b01c65f38874",
+  "issue_uuid": "119baad4-9daa-48d6-ac31-0604f7cce30e",
+  "author": "y4rr",
+  "content": "Result: `atan` is SHIPPED at ferrotorch-core/src/grad_fns/transcendental.rs:832 (`pub fn atan<T: Float>`) with `AtanBackward` at transcendental.rs:797. S5 grandfather applies (stale-blocker sweep #1542).",
+  "created_at": "2026-05-27T00:53:02.612492868Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAa91j7Y+C4ZiLy5iNA3JF3hFZRUfyDdUBy1B+Tu/z9ROD4ywF0HuI3GcCrHxBmPRYLFCdeuXwLcaqqb7TMXrMDA=="
+}
