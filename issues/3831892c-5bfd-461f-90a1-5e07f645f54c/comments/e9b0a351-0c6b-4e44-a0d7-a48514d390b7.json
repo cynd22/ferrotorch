@@ -1,0 +1,10 @@
+{
+  "uuid": "e9b0a351-0c6b-4e44-a0d7-a48514d390b7",
+  "issue_uuid": "3831892c-5bfd-461f-90a1-5e07f645f54c",
+  "author": "y4rr",
+  "content": "Reopened: closed at 37/~75 pairs. Title-listed common pairs Dirichlet-Dirichlet + MultivariateNormal-MultivariateNormal are NOT 'rare long-tail' — they're standard. Incomplete until the common-pair set (incl. Dirichlet-Dirichlet, MVN-MVN, Binomial, Geometric) lands.",
+  "created_at": "2026-05-27T06:34:26.755079759Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAe73ljJojBTc8ir9vV+6TyEYS6hLGAw64R3NtJu0Iyn5tVx7DA1PtbxCWJnOitmrCfMj4NMEn5rEwFOlXn2PsCQ=="
+}
