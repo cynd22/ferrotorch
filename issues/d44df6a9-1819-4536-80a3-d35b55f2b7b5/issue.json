@@ -2,11 +2,12 @@
   "uuid": "d44df6a9-1819-4536-80a3-d35b55f2b7b5",
   "display_id": 1404,
   "title": "Blocker for REQ-13 of normal: needs ExponentialFamily interface (_natural_params/_log_normalizer/_mean_carrier_measure)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T08:18:09.632049406Z",
-  "updated_at": "2026-05-26T08:18:12.447495787Z",
+  "updated_at": "2026-05-27T00:47:28.467849673Z",
+  "closed_at": "2026-05-27T00:47:28.467849673Z",
   "labels": [
     "blocker"
   ]
