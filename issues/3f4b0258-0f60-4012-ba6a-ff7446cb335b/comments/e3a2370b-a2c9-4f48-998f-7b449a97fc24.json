@@ -1,0 +1,10 @@
+{
+  "uuid": "e3a2370b-a2c9-4f48-998f-7b449a97fc24",
+  "issue_uuid": "3f4b0258-0f60-4012-ba6a-ff7446cb335b",
+  "author": "y4rr",
+  "content": "Result: SHIPPED + verified. #1427 critic-FD-verified (cb8171fb2, both gradient channels correct, 5e-3 match at df∈{1.6,3,5,20}). #1385/#1375/#1373 in commit 910052e56 (Woodbury 1e-9 vs dense oracle).",
+  "created_at": "2026-05-27T04:40:01.375009947Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA5xIC5muVnYz2Amc2MH7PWYv5vTVPbqYbee+wAIiOZJSH2dv5wB/hpmdcVn9G1xIf+rIcXLfT08UWbhXkjtThBA=="
+}
