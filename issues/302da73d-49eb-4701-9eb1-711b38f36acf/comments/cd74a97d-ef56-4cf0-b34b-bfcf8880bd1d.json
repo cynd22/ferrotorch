@@ -1,0 +1,10 @@
+{
+  "uuid": "cd74a97d-ef56-4cf0-b34b-bfcf8880bd1d",
+  "issue_uuid": "302da73d-49eb-4701-9eb1-711b38f36acf",
+  "author": "y4rr",
+  "content": "Result: landed; critic audit a3377988 probe PASSED.",
+  "created_at": "2026-05-27T01:09:06.361563893Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAo64worvsqsd9SgA0qci8afdsveaW6/49Tg/tnlP3gtxq/ZXxqFJd1e32+JiFRNqFcuC+pKBmUnlhsMpGChLHBA=="
+}
