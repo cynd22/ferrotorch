@@ -1,0 +1,10 @@
+{
+  "uuid": "d31f78a9-ee23-4c84-907f-68f4e5298562",
+  "issue_uuid": "4d9e48b8-58a8-4ee9-8874-1be9368dbf47",
+  "author": "y4rr",
+  "content": "Refresh under #1542: still OPEN. max/min with dim returning (values, indices) tuple is unimplemented in reduction.rs. Requires value_selecting_reduction_backward path per derivatives.yaml + tuple-return surface. Cat D translation work — out of scope for stale-blocker sweep. Leaving OPEN.",
+  "created_at": "2026-05-27T00:54:56.774922704Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA1Jo7JSylLXOWcvNmDc+yrWhF6Y1VBKpEBxm57FeAnMcxO4ER9ov7DfgM51Ro3CA1Lt715NeuloWp1xsHsRoABg=="
+}
