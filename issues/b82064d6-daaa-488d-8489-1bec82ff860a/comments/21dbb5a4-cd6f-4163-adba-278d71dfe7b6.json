@@ -1,0 +1,10 @@
+{
+  "uuid": "21dbb5a4-cd6f-4163-adba-278d71dfe7b6",
+  "issue_uuid": "b82064d6-daaa-488d-8489-1bec82ff860a",
+  "author": "y4rr",
+  "content": "Failing tests at ferrotorch-distributions/tests/divergence_kl_geometric_a9c160511_broadcast.rs: divergence_kl_geometric_scalar_p_batched_q (torch [2], ferrotorch []) and divergence_kl_geometric_disjoint_2d_broadcast (torch [2,3], ferrotorch [2,1]) demonstrate the divergence. Root cause: kl_geometric_geometric in src/kl.rs uses p_probs.iter().zip(q_probs.iter().cycle()) and outputs p.probs().shape() — the exact #1569 bug class the Geometric distribution methods themselves correctly avoided via broadcast_flat_index. Fix should broadcast p.probs() and q.probs() (broadcast_shapes + broadcast_flat_index) like the distribution methods do.",
+  "created_at": "2026-05-27T10:37:33.862811369Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAKbLcK/iqDO++1QvoERw3N4hzBCjym9XfoITQ8eJlDD2/e+Tj0ku492FyF5qJaT1oIDni6t5R/n3HYtR9Uu/eCQ=="
+}
