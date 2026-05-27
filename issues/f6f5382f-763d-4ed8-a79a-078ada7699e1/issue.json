@@ -3,11 +3,12 @@
   "display_id": 1590,
   "title": "Divergence: ferrotorch-core eig backward (EigBackwardV) missing phase-invariance guard vs pytorch FunctionsManual.cpp:3867-3879",
   "description": "torch.linalg.eig backward RAISES RuntimeError when the loss is not invariant under the per-column eigenvector phase V_j -> V_j e^{i phi} (torch/csrc/autograd/FunctionsManual.cpp:3867-3879: checks imag(diag(V^H gV)) ~= 0). ferrotorch-core/src/grad_fns/linalg.rs EigBackwardV::grad_a_from_gv (lines 6055-6096) has NO such guard and SILENTLY returns a gauge-dependent (ill-defined) A.grad. Repro (LIVE torch 2.11.0): A=[[1,-1],[1,1]], loss=V.real.sum() -> torch RuntimeError; ferrotorch returns A.grad=[0.354,-1.06,0.354,-0.354]. Failing test pins it. Commit audited: 97ebfdf16 (#1345). The corroborating complex-arithmetic tests (general dense / mixed complex+real 3x3 / asymmetric 2x2 / repeated diagonalizable eigvals) all PASS, so the complex toolkit math is correct; this is the one behavioral divergence.",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-27T19:37:54.632159196Z",
-  "updated_at": "2026-05-27T19:37:56.639965921Z",
+  "updated_at": "2026-05-27T19:45:23.818458927Z",
+  "closed_at": "2026-05-27T19:45:23.818458927Z",
   "labels": [
     "blocker"
   ]
