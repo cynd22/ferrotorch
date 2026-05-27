@@ -1,0 +1,10 @@
+{
+  "uuid": "3c1fa8be-aaba-4ebb-a89b-e1565e46d6fb",
+  "issue_uuid": "b7c8596f-51ee-4762-81cf-16a10173a50d",
+  "author": "y4rr",
+  "content": "Fixed (e0aa11306) + critic re-audit (d62641a6a, NO DIVERGENCE): seed-on-first-update — first batch's covariance stored verbatim (no 0.1x down-scale), matching KFAC-PyTorch m_aa=aa seed. Verified with non-diagonal covariance to catch transpose bugs.",
+  "created_at": "2026-05-27T18:20:39.122980776Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAp/wKmC+UwJZFt2PYfM8OFYjntGwUbdTcpAmEh3OEhdTXAXfCd3LuQ0GzMHF+1ncecWWucgpjE0RTNDjR+aUaDQ=="
+}
