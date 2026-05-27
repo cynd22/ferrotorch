@@ -1,0 +1,10 @@
+{
+  "uuid": "e7ded96b-40f7-497c-ac8f-73009201f747",
+  "issue_uuid": "afbe8178-e665-4af6-9cb6-a7f24f81d09a",
+  "author": "y4rr",
+  "content": "Result: `log10` is SHIPPED at ferrotorch-core/src/grad_fns/transcendental.rs:1274 (`pub fn log10<T: Float>`) with `Log10Backward` at transcendental.rs:1238. Blocker text 'no fast_log10 / log10Backward exists' is STALE. S5 grandfather applies. Closing under stale-blocker sweep #1542.",
+  "created_at": "2026-05-27T00:52:41.171219795Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA7n4J6TG4NLyuKd88VvpPjBPRmA9m04xvJHBcyF5Q5KSwQkNGlT9qXoQTY6Fre8UJkmXwt149RdaHbVuQ0MRQDA=="
+}
