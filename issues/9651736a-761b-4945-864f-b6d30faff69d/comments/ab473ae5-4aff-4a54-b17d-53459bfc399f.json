@@ -1,0 +1,10 @@
+{
+  "uuid": "ab473ae5-4aff-4a54-b17d-53459bfc399f",
+  "issue_uuid": "9651736a-761b-4945-864f-b6d30faff69d",
+  "author": "y4rr",
+  "content": "Fixed: Embedding::forward now accepts N-D index input and returns (*input_shape, embedding_dim), mirroring upstream embedding_symint (aten/src/ATen/native/Embedding.cpp:43-53). Removed the ndim()!=1 rejection; output_shape = [*input.shape(), embedding_dim] (was hardcoded vec![n,dim] on both GPU+CPU paths). Backward generalizes unchanged: EmbeddingBackward scatters flat per-element grad rows to a [num_embeddings, dim] weight grad, matching embedding_dense_backward_cpu (Embedding.cpp:112-179). Divergence test divergence_embedding_2d_index_input_shape un-ignored + passing; added divergence_embedding_2d_index_backward_to_weight pinning N-D backward correctness. Gauntlet: cargo test -p ferrotorch-nn all pass 0 failed; clippy --lib -D warnings PASS; fmt --all --check PASS. Commit e7ffaa43d. NOTE: commit accidentally swept in a concurrent agent's pre-staged norm.rs changes (R-GIT-2) — flagged to orchestrator; git reset is hook-blocked so the human must split the commit.",
+  "created_at": "2026-05-27T08:49:28.166193966Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAMD5gUW5DaAxWp4+HSsGmP/nmj8Ad+uzva4PGspnag8EfK5v1FGMvOKbLTm8mLytNKYWLg1lsNMuGUAIGVTIvAg=="
+}
