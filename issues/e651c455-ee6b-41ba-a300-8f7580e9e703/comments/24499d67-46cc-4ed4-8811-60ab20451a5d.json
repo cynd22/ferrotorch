@@ -1,0 +1,10 @@
+{
+  "uuid": "24499d67-46cc-4ed4-8811-60ab20451a5d",
+  "issue_uuid": "e651c455-ee6b-41ba-a300-8f7580e9e703",
+  "author": "y4rr",
+  "content": "Result: `round` is SHIPPED at ferrotorch-core/src/grad_fns/transcendental.rs:1385 (`pub fn round<T: Float>`) with round-half-to-even tie-break at transcendental.rs:1397 matching PyTorch's nearbyint-based kernel + ZerosLikeBackward(name=\"RoundBackward\"). S5 grandfather applies (stale-blocker sweep #1542).",
+  "created_at": "2026-05-27T00:53:39.938566078Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAQNYim8zETExkbmVtEz1zcXpBrJXNyeiOr0yL7SiW+6aGC8a4qck3hOY5TupztANK1K5LE+B5QBC8zWOGmo2FCw=="
+}
