@@ -1,0 +1,10 @@
+{
+  "uuid": "098131a9-4c83-4b3f-8ca3-a02655901536",
+  "issue_uuid": "b86cd196-a95c-40cd-bb41-daa16871dd7b",
+  "author": "y4rr",
+  "content": "Delivered: functional_pad_2d now attaches Pad2dBackward (scatter-add adjoint of the pad gather) when the input requires grad, reconnecting the autograd graph that the prior requires_grad=false from_storage severed. Single-file change in ferrotorch-nn/src/padding.rs (+160 -? src; +139 test). Pinned test conv2d_reflect_padding_preserves_input_autograd now PASSES (ignore removed -> permanent regression coverage). Added 4 finite-multiplicity adjoint VALUE tests (reflect/replicate/circular/zeros) — all PASS, confirming the boundary fold-back is mathematically correct, not just graph-connected. Gauntlet: clippy -D warnings clean; 1201/1201 lib tests pass; rustfmt --check clean on both files; cargo check clean. Parity smoke nn.functional.conv2d 24/240 passed 0 failed (no regression; forward unchanged). Spillover (NOT fixed, separate blocker): nn.functional.pad panics at padding.rs:78 in pad_1d_constant on a degenerate empty-shape op_db input — pre-existing 1d-path robustness gap untouched by this fix.",
+  "created_at": "2026-05-27T02:24:39.940561442Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABArMs1v/B9mGyldXGi0HKllyJ3zDJas5Ql96G9kitw+WcseqLkYYv2lanqhGOGFDE02+PKn5j9oEPKbzs67txqCg=="
+}
