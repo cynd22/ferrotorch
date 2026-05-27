@@ -1,0 +1,10 @@
+{
+  "uuid": "b6345705-6215-47e4-b842-f3b2ce439909",
+  "issue_uuid": "35575ab9-64cb-4c29-9385-2838627ae15a",
+  "author": "y4rr",
+  "content": "Result: oneOf and anyOf composition keywords ship as Schema::OneOf(Vec<Schema>) and Schema::AnyOf(Vec<Schema>) in ferrotorch-grammar/src/schema.rs:139-153 (variants) + parse_composition at schema.rs:208-230 (compile-time recursion); state-machine support in ferrotorch-grammar/src/state.rs (valid_next_chars_for branch + apply_step commit-on-first-char arm). allOf remains Unsupported (intersection-state tracking out of scope); audit_1486_allof_still_unsupported_pinned pins that limitation. New regression: 5 oneOf/anyOf tests in ferrotorch-grammar/tests/divergence_wave_f_grammar_audit.rs. Gauntlet clean. Commit 810105144.",
+  "created_at": "2026-05-27T00:43:02.223481526Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAcPJFDw5hQkXx6/psSwC2vvDaUnOTctnnQ2JhEe3r10Rt6CCQsSdc9HI1NuGLzG8TPll+rJDSG32OAHggLSO2DA=="
+}
