@@ -1,0 +1,10 @@
+{
+  "uuid": "27ade4d8-2e51-4ce4-9fdd-ad78663114ec",
+  "issue_uuid": "29895b76-a5e8-44d9-b2d2-b13477110157",
+  "author": "y4rr",
+  "content": "Closed: K-FAC genuinely complete. Algorithm shipped + R-DEV-7 upstream-cite exemption (Martens&Grosse 2015 + KFAC-PyTorch) + Kronecker-identity verification (vs independent dense-Fisher solve, non-square ordering). The 2 factor-EMA divergences a re-audit caught (#1588 zero-init bias, #1589 stat_decay/momentum conflation) are FIXED + critic-verified (e0aa11306/d62641a6a). Preconditioner math intact.",
+  "created_at": "2026-05-27T18:21:04.467058946Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAKhAQ7GIow3tGCZZ7sweNfwiorIRvo1ZISKYNoaDuGrfcm3otOUOluMjHxlDU/mYlwBqdx7h09A1TSWpuiFneAg=="
+}
