@@ -2,11 +2,12 @@
   "uuid": "ef0a2f0c-d026-4bbf-802a-79def50b8d33",
   "display_id": 1335,
   "title": "Blocker for transcendental.md: needs forward+backward+kernel impl for nextafter (no fast_nextafter / nextafter{Backward} exists; UnaryOps.cpp  or BinaryOps.cpp nextafter_stub un-translated)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T02:22:44.898627585Z",
-  "updated_at": "2026-05-26T02:22:46.243893386Z",
+  "updated_at": "2026-05-27T03:39:47.789054120Z",
+  "closed_at": "2026-05-27T03:39:47.789054120Z",
   "labels": [
     "blocker"
   ]
