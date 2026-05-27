@@ -2,11 +2,12 @@
   "uuid": "08da09e8-1fb7-4201-bd4d-0ef6eea7ccc0",
   "display_id": 1395,
   "title": "Blocker for REQ-9 of pareto: needs rsample reparameterization (TransformedDistribution chain or hand-rolled backward)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T08:17:50.466048212Z",
-  "updated_at": "2026-05-26T08:17:51.871398886Z",
+  "updated_at": "2026-05-27T00:47:25.557941854Z",
+  "closed_at": "2026-05-27T00:47:25.557941854Z",
   "labels": [
     "blocker"
   ]
