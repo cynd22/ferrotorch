@@ -1,0 +1,10 @@
+{
+  "uuid": "4b462ed4-75e9-400c-a1f4-3b6c2854c5c1",
+  "issue_uuid": "8cb207e0-dfde-40c8-9fb4-e2173e3b809a",
+  "author": "y4rr",
+  "content": "Result: forward ops CLOSED in fada3c1d5. rfft2/irfft2/hfft2/ihfft2/hfftn/ihfftn forward kernels shipped in ferrotorch-core/src/fft.rs, each delegating to ferray_fft 0.3.8's native entry point (rfft2/hfft2 = trailing-2-axes specialization of rfftn/hfftn per SpectralOps.cpp:664-714). Re-exported in lib.rs as production consumers. 5 new in-file roundtrip/equivalence tests pass. The *_differentiable autograd wrappers for these 6 are a follow-up (no in-tree autograd consumer requires them yet; the gated #1299 deliverable was the forward ops). Parity verification for all 6 remains blocked on #1294 (oracle complex).",
+  "created_at": "2026-05-27T02:52:35.736172304Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAUfNQ1qdURWkvnhkgNHHW/8Y7Ut6iAZKUY3paYwv0HifkrusbADcrgybjVGBBjP2tig+35PXHDWXWIh6Ls1FzAw=="
+}
