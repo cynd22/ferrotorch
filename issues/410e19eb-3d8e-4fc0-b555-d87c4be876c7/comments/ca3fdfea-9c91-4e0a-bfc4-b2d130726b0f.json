@@ -1,0 +1,10 @@
+{
+  "uuid": "ca3fdfea-9c91-4e0a-bfc4-b2d130726b0f",
+  "issue_uuid": "410e19eb-3d8e-4fc0-b555-d87c4be876c7",
+  "author": "y4rr",
+  "content": "Result: `acosh` is SHIPPED at ferrotorch-core/src/grad_fns/transcendental.rs:1018 (`pub fn acosh<T: Float>`) with `AcoshBackward` at transcendental.rs:983. S5 grandfather applies (stale-blocker sweep #1542).",
+  "created_at": "2026-05-27T00:53:20.527376042Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAWYPN4PVLGg/gzL9q+PozK94ZbYIiEJkoW0K35mg54tPhy7NGxZpipkKqI+0My7gy0c4bw4dqG9uD42OyLdgkBg=="
+}
