@@ -1,0 +1,10 @@
+{
+  "uuid": "e3d062c3-55fb-4750-905b-31901dc90af1",
+  "issue_uuid": "51dcaded-56e0-4932-9e49-eb03787c99ca",
+  "author": "y4rr",
+  "content": "Refresh under #1542: still OPEN. median/nanmedian unimplemented in reduction.rs (needs evenly_distribute_backward path per derivatives.yaml:1157-1163). Cat D translation work — out of scope. Leaving OPEN.",
+  "created_at": "2026-05-27T00:54:58.293203575Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA1PUp1jcXcXW08+qKSc3y2baF9b4UhB6a7ThfgrYFEVLFsznuG5IgWuMgwVfpIBvKHO/BDspLJr5u2Kzl/f1wBQ=="
+}
