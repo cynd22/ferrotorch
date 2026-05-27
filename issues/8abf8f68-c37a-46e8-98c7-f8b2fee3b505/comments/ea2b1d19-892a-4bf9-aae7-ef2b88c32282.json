@@ -1,0 +1,10 @@
+{
+  "uuid": "ea2b1d19-892a-4bf9-aae7-ef2b88c32282",
+  "issue_uuid": "8abf8f68-c37a-46e8-98c7-f8b2fee3b505",
+  "author": "y4rr",
+  "content": "Result: `asin` is SHIPPED at ferrotorch-core/src/grad_fns/transcendental.rs:742 (`pub fn asin<T: Float>`) with `AsinBackward` at transcendental.rs:707. S5 grandfather applies (stale-blocker sweep #1542).",
+  "created_at": "2026-05-27T00:52:53.399272710Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAh2CFjMf1Z4PxkwkBW9VDgfEaLmI+1wKQ5vg6Ev0uXB7GkWT2sA9/ENPaoYnFJ5Nm97evE+Gd8fipwng5LIbcAw=="
+}
