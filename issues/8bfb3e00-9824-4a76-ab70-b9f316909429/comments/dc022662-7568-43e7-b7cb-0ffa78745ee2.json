@@ -1,0 +1,10 @@
+{
+  "uuid": "dc022662-7568-43e7-b7cb-0ffa78745ee2",
+  "issue_uuid": "8bfb3e00-9824-4a76-ab70-b9f316909429",
+  "author": "y4rr",
+  "content": "Discovered while implementing StudentT df gradient (#1427). GammaRsampleBackward (gamma.rs:454-464) computes d(sample)/d(concentration) as sg*(ln(sg)-digamma(alpha)). The CORRECT implicit-reparameterization gradient is d(sg)/d(alpha) = -(d_alpha P(alpha,sg))/pdf(sg). Verified via scipy.special.gammaincinv: at alpha=2.5, sg=2 the correct value is +0.953 but the repo formula gives -0.020 (wrong sign and magnitude). PyTorch uses _standard_gamma_grad (a polynomial series). Needs a correct implicit-Gamma grad primitive. Pinned by student_t.rs::test_repo_gamma_implicit_grad_formula_is_incorrect. Not fixed in this dispatch (gamma.rs GammaRsampleBackward is out of the #1306/#1335/#1397/#1427 build's tractable scope and affects Gamma/Beta rsample backward broadly).",
+  "created_at": "2026-05-27T03:31:25.326133192Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA5IIQ3cnUwTnzAYoNVMhqzT2jitg0GVntTisIdKlZwOTD8407AvWAgE5t5domN+EZ9guzzTFaviqhyJ9YXHvhBQ=="
+}
