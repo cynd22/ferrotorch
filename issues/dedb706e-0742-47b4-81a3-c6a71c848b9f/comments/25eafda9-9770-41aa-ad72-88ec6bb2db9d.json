@@ -1,0 +1,10 @@
+{
+  "uuid": "25eafda9-9770-41aa-ad72-88ec6bb2db9d",
+  "issue_uuid": "dedb706e-0742-47b4-81a3-c6a71c848b9f",
+  "author": "y4rr",
+  "content": "Result: REQ-8 constraints advance + Simplex full-vector check_tensor SHIPPED in 0d2be00d5. IntegerInterval/NonNegativeInteger genuinely wired (critic VERIFIED); Simplex::check_tensor closes the sum-to-one gap.",
+  "created_at": "2026-05-27T02:30:21.418817555Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAhtFnU6c3Fx4IIoGB+SJBVlptpiRvHUwsAn0aLN7nPOM5Dtp3/TF0xUIt74fkUiEeMa4TTFosyxeXcKoK8mOWCA=="
+}
