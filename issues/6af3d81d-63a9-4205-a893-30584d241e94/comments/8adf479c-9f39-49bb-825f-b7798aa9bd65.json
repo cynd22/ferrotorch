@@ -1,0 +1,10 @@
+{
+  "uuid": "8adf479c-9f39-49bb-825f-b7798aa9bd65",
+  "issue_uuid": "6af3d81d-63a9-4205-a893-30584d241e94",
+  "author": "y4rr",
+  "content": "Plan: Extend valid_next_chars to add ASCII whitespace when top frame is Phase::NumberDigits with had_digits=true AND not mid-decimal AND not mid-exponent-without-digit. step_char pops the number frame and silently consumes when those conditions hold. Manifest: state.rs, tests/divergence_wave_f_grammar_audit.rs.",
+  "created_at": "2026-05-27T00:41:21.807029284Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAs32kUwISh30PF6VOCkRZvpZiHqMIQhGM89emshdnXq42tgxXlT7g7avUgi9huVM/v4O4SjajqoGhIKOoTriCBA=="
+}
