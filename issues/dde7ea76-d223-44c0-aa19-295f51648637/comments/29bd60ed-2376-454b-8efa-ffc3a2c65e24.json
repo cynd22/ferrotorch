@@ -1,0 +1,10 @@
+{
+  "uuid": "29bd60ed-2376-454b-8efa-ffc3a2c65e24",
+  "issue_uuid": "dde7ea76-d223-44c0-aa19-295f51648637",
+  "author": "y4rr",
+  "content": "Plan (acto-builder, eig/eigvals backward — the LAST #1345 linalg autograd gap):\n\nABSTRACTION: a private complex-linalg toolkit on the [.,2] real/imag layout in grad_fns/linalg.rs (c_add/sub/mul/div/conj, c_matmul, c_conj_transpose, c_inverse via Gauss-Jordan partial pivot, c_solve, c_econj_gap). Then EigvalsBackward (eigvals shortcut gA = solve(V^H, diag(gL) V^H), real part) + split EigBackwardW/EigBackwardV (gA = solve(V^H, (diag(gL) + VhgV/Econj) V^H) with unit-norm tangent projection), mirroring linalg_eig_backward at FunctionsManual.cpp:3820 (non-Hermitian branch) + handle_r_to_c real-part (derivatives.yaml:1740).\n\nWIRING: pub fn eig / pub fn eigvals in src/linalg.rs delegate to eig_differentiable / eigvals_differentiable when grad is enabled (forward under no_grad). Also normalize ferray's eigenvector columns to UNIT 2-NORM in the forward to match torch's contract (FunctionsManual.cpp:3837-3839) so the VJP's unit-norm projection is correct and V matches torch up to phase.\n\nTESTS: drive the PUBLIC grad-aware forwards through real-scalar losses; verify A.grad vs LIVE torch 2.11.0 float64 — eigvals + eig on a 3x3 REAL distinct-eigenvalue matrix (V real) AND a 2x2 COMPLEX-conjugate-pair matrix [[1,-1],[1,1]] (eigenvalues 1±i, V genuinely complex). eig uses a phase-invariant |V_ij|^2 loss (R-DEV-1 gauge note). Plus a V-only split-node test and a no-grad-contract test.\n\nMANIFEST: grad_fns/linalg.rs, src/linalg.rs, .design/ferrotorch-core/grad_fns/linalg.md, in-file tests. Defective/repeated-eigenvalue inputs: V singular -> c_inverse SingularMatrix, matching torch's no-defined-gradient.",
+  "created_at": "2026-05-27T19:18:55.366818138Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAYk2z5EpDsZSLG/QaO5C/iFyxPDEutCUmJbrb84+Hqqzc3DJQQkgpuL9nErDQBXKyZcaioSN7BLryceiGggirBQ=="
+}
