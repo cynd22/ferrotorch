@@ -1,0 +1,10 @@
+{
+  "uuid": "b48b39ac-65b3-4515-8c30-47544cf7e552",
+  "issue_uuid": "51c56803-6f4f-4c84-948a-2da96626243b",
+  "author": "y4rr",
+  "content": "Confirmed the blocker is at the cudarc 0.19.4 API boundary: the private-mempool fix (cuDeviceSetMemPool to isolate the captured allocations) is NOT reachable from cudarc's SAFE surface — CudaContext::cu_device is pub(crate), so a downstream crate cannot obtain the CUdevice handle that result::device::set_mem_pool requires. cudarc also exposes no pool-scoped begin_capture (no cuStreamBeginCaptureToGraph / capture-to-pool). So a working multi-step graphed decode needs EITHER (a) a cudarc upgrade/fork exposing pool-scoped capture or the CUdevice handle, OR (b) a ferrotorch-gpu allocator that routes the captured forward's intermediates through a private cuMemPool (touches device.rs + allocator + every bf16 kernel alloc site). Both are CORE changes beyond a single graph-decode builder dispatch.\n\nRecommend: orchestrator splits a dedicated 'private graph-capture mempool' builder dispatch (ferrotorch-gpu allocator + cudarc bump) as the prereq, then re-dispatches the Llama graphed-decode consumer on top.",
+  "created_at": "2026-05-27T21:12:10.108774338Z",
+  "kind": "note",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAUhZm1pxehodiqvqfyx8QSTs8ApzvuU5hGjQ5IyTvjQg35ffrv3stZcx+p8WA45ydFXpSRW4UwlSodqx/lmRtAw=="
+}
