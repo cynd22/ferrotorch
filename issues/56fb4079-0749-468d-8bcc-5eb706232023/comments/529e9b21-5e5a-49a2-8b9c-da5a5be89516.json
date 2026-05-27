@@ -1,0 +1,10 @@
+{
+  "uuid": "529e9b21-5e5a-49a2-8b9c-da5a5be89516",
+  "issue_uuid": "56fb4079-0749-468d-8bcc-5eb706232023",
+  "author": "y4rr",
+  "content": "Result: `tan` is SHIPPED at ferrotorch-core/src/grad_fns/transcendental.rs:684 (`pub fn tan<T: Float>`) with `TanBackward` at transcendental.rs:648. S5 grandfather applies (stale-blocker sweep #1542).",
+  "created_at": "2026-05-27T00:52:50.686013916Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABADcXFRjtakF/+MgaHDi5muPV2grA4+CBekzpn0fn/MwydDnxSQzCfV1VcHV1EZA3kJfDxII7MtbVVE4FteQMGBQ=="
+}
