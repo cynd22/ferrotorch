@@ -1,0 +1,10 @@
+{
+  "uuid": "5d46f861-31a6-4ec3-8cf8-ad651ea21da9",
+  "issue_uuid": "d99bf066-f455-4e4a-9f0c-6e40df625ae7",
+  "author": "y4rr",
+  "content": "Result: HQQ Q4 axis=1 grouped dequant loader SHIPPED with production consumer. Commit 6078946b2 (branch critic/reaudit-1542-nn-gradfns).\n\nLANDED:\n- HqqQ4Axis1 + dequantize_hqq_q4_axis1 (per-group scale/zero, pack_4bit_u8 split-half packing) in quant_loaders.rs\n- hqq_q4_axis1_to_dense + hqq_state_dict_to_dense (raw HQQ StateDict -> dense weights) in quant_loaders.rs\n- LlamaForCausalLM::load_hqq_state_dict in model.rs — the production consumer (R-DEFER-1 satisfied: new pub API + non-test caller in same commit)\n- lib.rs re-exports the new surface; stale 'HQQ deferred — #1172' module-doc comment fixed\n- design doc: REQ-10..12 + REQ status rows + production-consumer section + oracle parity contract\n- route upstream now cites the pinned mobiusml/hqq v0.2.1 github URLs\n\nNESTED QUANT: not in scope; nbits!=4 / axis!=1 return Err (no silent wrong weights). Follow-up.\n\nDEQUANT CORRECTNESS: oracle from mobiusml/hqq v0.2.1 Quantizer.quantize+dequantize on known matrices (gs=8 one-group/row, gs=4 two-groups/row). ferrotorch dequant == HQQ reference within f32 tol. R-CHAR-3 satisfied.\n\nGAUNTLET: cargo test -p ferrotorch-llama PASS (80 lib + integration; 3 network #[ignore]); clippy --lib -D warnings PASS; fmt --check PASS. parity_ops=[] for this route — no parity-sweep op applies.\n\nNOT closing per dispatch instruction — orchestrator runs acto-critic re-audit of the 6-file manifest first.",
+  "created_at": "2026-05-27T14:23:22.101383003Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAzsPp3yY3E2NQAy2Zn1zIIAfRidl/y2GVG3O177qeOS+B6END3zukPjMQd6H2WpWZsbZh3dqaHeUC13Z5QS3bBg=="
+}
