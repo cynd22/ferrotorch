@@ -1,0 +1,11 @@
+{
+  "uuid": "75ea1572-52e4-4b35-aef9-b752300da856",
+  "display_id": 1558,
+  "title": "Divergence: BatchNorm{1,2,3}d::forward missing torch _verify_batch_size guard (count==1 per channel in train must ValueError)",
+  "description": "torch.nn.functional.batch_norm calls _verify_batch_size (torch/nn/functional.py:2813), raising ValueError('Expected more than 1 value per channel when training, got input size ...') when training with exactly one value per channel (e.g. [1,C,1,1]). ferrotorch BatchNorm2d::forward (both CPU and the new #1449 GPU fast path) silently returns Ok([0,0,0]) for [1,3,1,1] train. Verified live on RTX 3090: GPU returns Ok, torch raises. Pre-existing CPU-path gap inherited by the GPU path; not a GPU-kernel numeric bug. Failing test: ferrotorch-nn/tests/divergence_critic_batchnorm_verify_batch_size.rs::divergence_batchnorm2d_train_count1_must_reject (currently #[ignore]).",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-27T05:58:29.808281586Z",
+  "updated_at": "2026-05-27T05:58:29.808281586Z"
+}
