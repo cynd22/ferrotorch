@@ -1,0 +1,10 @@
+{
+  "uuid": "776b4fb2-f63c-4ecc-aee8-f6b4f93f7b8b",
+  "issue_uuid": "89dcbeae-ada6-469a-a1f7-39de0c5bbc10",
+  "author": "y4rr",
+  "content": "Plan: route example through Graph::new (build dummy y vec of zeros) before forward, exercise num_nodes()/num_features()/edge_src().",
+  "created_at": "2026-05-27T00:00:53.622610843Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA148dSWZ/wHPlqlqK5mdxuX3rsWPIhkk3ur0+RHGrF41diMo/NQMfHsrN3au0FL2Kh+7xok/ys+h7Bkz6b0+gCg=="
+}
