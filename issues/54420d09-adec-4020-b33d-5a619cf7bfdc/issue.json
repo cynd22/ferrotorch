@@ -2,11 +2,12 @@
   "uuid": "54420d09-adec-4020-b33d-5a619cf7bfdc",
   "display_id": 1295,
   "title": "Blocker for REQ-1 of grad_fns/comparison.md: where_ needs non-test production consumer. Only test callers (conformance_elementwise.rs:899); production code paths use grad_fns::indexing::where_cond_bcast instead. Either wire Tensor::where_t method-style API or migrate where_ callers to indexing variant.",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T02:16:04.971563615Z",
-  "updated_at": "2026-05-26T02:16:14.959094060Z",
+  "updated_at": "2026-05-27T01:58:26.528111752Z",
+  "closed_at": "2026-05-27T01:58:26.528111752Z",
   "labels": [
     "blocker"
   ]
