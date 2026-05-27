@@ -1,0 +1,10 @@
+{
+  "uuid": "2a96e270-638a-4e7c-af6e-931a04848687",
+  "issue_uuid": "b86cd196-a95c-40cd-bb41-daa16871dd7b",
+  "author": "y4rr",
+  "content": "Approach: functional_pad_2d (the Conv2d non-zero padding_mode pre-pad) was returning Tensor::from_storage(..., requires_grad=false), severing the autograd graph. Fix: attach a Pad2dBackward GradFn via Tensor::from_operation when input.requires_grad() && is_grad_enabled(). Every pad mode (Zeros/Reflect/Replicate/Circular) is a pure gather out[k]=in[src_index_2d(k)]; the adjoint is a scatter-add grad_in[src]+=grad_out[k] using the same per-mode index map. This is correct for all four modes simultaneously (Zeros=crop, Reflect/Replicate/Circular=boundary fold-back via repeated source indices). Single-file change in ferrotorch-nn/src/padding.rs. Production consumer already exists: ferrotorch-nn/src/conv.rs:577 Conv2d::forward calls functional_pad_2d. Added finite-multiplicity adjoint VALUE tests for all 4 modes.",
+  "created_at": "2026-05-27T02:24:02.222666732Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA+JTMxwJoYkWxctRZBmq+RjhlZfko1jriooA+fYgIF+DZ0F93d8X6K4I+hdRzi9EwDwmjFVRbuNouHOzBNybrDQ=="
+}
