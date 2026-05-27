@@ -2,11 +2,12 @@
   "uuid": "73dc40b8-0036-42ac-88a2-7cba92f4dd1c",
   "display_id": 1325,
   "title": "Blocker for transcendental.md: needs forward+backward+kernel impl for sinc (no fast_sinc / sinc{Backward} exists; UnaryOps.cpp  or BinaryOps.cpp sinc_stub un-translated)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T02:21:05.426016582Z",
-  "updated_at": "2026-05-26T02:21:08.078111043Z",
+  "updated_at": "2026-05-27T00:53:27.807199157Z",
+  "closed_at": "2026-05-27T00:53:27.807199157Z",
   "labels": [
     "blocker"
   ]
