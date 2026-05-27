@@ -1,0 +1,10 @@
+{
+  "uuid": "f486b6fc-875f-49bd-9cd0-b3552f1f101b",
+  "issue_uuid": "ac28f259-22c4-4839-92b2-e75bcbeda060",
+  "author": "y4rr",
+  "content": "Result: `clip` is upstream-aliased to `clamp` (per torch/overrides.py + torch/_torch_docs.py — `torch.clip` is a documented alias of `torch.clamp`). `clamp` is SHIPPED at ferrotorch-core/src/grad_fns/transcendental.rs:548 (`pub fn clamp<T: Float>(input, min, max)`) with GPU fast path (lines 549-575) + CPU path + `ClampBackward` at transcendental.rs:467 (gradient flows through only where min <= x <= max, zero at clamped boundaries). Blocker text 'no fast_clip / clipBackward exists' is STALE — the implementation lives under the canonical PyTorch name. S5 grandfather applies (stale-blocker sweep #1542).",
+  "created_at": "2026-05-27T00:53:56.363731110Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABACB2ZBhEaNGxtCgTxCv8FjqIlOSKvcnQWqTjhKyMUAFdOmoTeX/vudI0LEz8Dzt1QWwkeMJzp151C44Vnil4PCg=="
+}
