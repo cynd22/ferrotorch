@@ -8,5 +8,8 @@
   "parent_uuid": "5378be45-3d5e-4019-94b5-6f061d0ca774",
   "created_by": "y4rr",
   "created_at": "2026-05-27T02:12:40.095209251Z",
-  "updated_at": "2026-05-27T02:12:40.095209251Z"
+  "updated_at": "2026-05-27T02:12:41.505384405Z",
+  "labels": [
+    "blocker"
+  ]
 }
