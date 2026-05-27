@@ -1,0 +1,10 @@
+{
+  "uuid": "0026ca20-443c-4f97-85fc-b3abbc269343",
+  "display_id": 1583,
+  "title": "Blocker for REQ-5..9/10/18/20/29..35 of grad_fns/linalg.md: GradFns shipped (Addmm/Addmv/Addr/Baddbmm/Addbmm/Kron/Diagonal/Diag/Triangular + Linalg{Solve,Inv,Det}/Trace/Outer Backward) but the src/linalg.rs + src/ops/tensor_ops.rs forwards (solve/inv/det/trace/outer/diagonal/diag/tril/triu) are NOT grad-aware and there are NO addmm-family/kron public forwards at all — only the parity-sweep runner (test-side) + in-file #[cfg(test)] tests call the *_differentiable wrappers. Needs grad-aware forward wiring (is_grad_enabled() && requires_grad() delegation, like qr/cholesky/slogdet already have) before these REQs can be SHIPPED end-to-end per R-DOC-4 (impl + non-test production consumer).",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-27T15:50:17.770830439Z",
+  "updated_at": "2026-05-27T15:50:17.770830439Z"
+}
