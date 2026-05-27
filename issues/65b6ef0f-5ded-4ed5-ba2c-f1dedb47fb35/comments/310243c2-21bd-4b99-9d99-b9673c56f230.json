@@ -1,0 +1,10 @@
+{
+  "uuid": "310243c2-21bd-4b99-9d99-b9673c56f230",
+  "issue_uuid": "65b6ef0f-5ded-4ed5-ba2c-f1dedb47fb35",
+  "author": "y4rr",
+  "content": "Result: Pareto full surface SHIPPED — mode at pareto.rs:233 (returns scale per torch/distributions/pareto.py:60-61), support at pareto.rs:300 (greater_than_eq descriptor), expand at pareto.rs:327, cdf at pareto.rs:239 (1 - (scale/x)^alpha), icdf at pareto.rs:264, arg_constraints at pareto.rs:318. Mirrors torch/distributions/pareto.py:31, 69-71. Non-test consumer: trait dispatch via pub use Pareto. Pinning tests: test_pareto_mode_equals_scale, test_pareto_cdf_at_scale_is_zero, test_pareto_cdf_icdf_roundtrip, test_pareto_expand. Closing as SHIPPED via commit 250d7331d.",
+  "created_at": "2026-05-27T01:38:22.000373661Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAv/6O1s5ypRXkgsgnaT2BFryu0I6U+xDqJa4p78f+OnBr5u9OAqlFm+xdjGoz8jaYaHHp/Hz/d4bHNWSMWNtSAg=="
+}
