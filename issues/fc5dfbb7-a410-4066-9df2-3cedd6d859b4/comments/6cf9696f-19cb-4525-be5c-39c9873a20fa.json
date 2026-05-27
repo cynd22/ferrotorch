@@ -1,0 +1,10 @@
+{
+  "uuid": "6cf9696f-19cb-4525-be5c-39c9873a20fa",
+  "issue_uuid": "fc5dfbb7-a410-4066-9df2-3cedd6d859b4",
+  "author": "y4rr",
+  "content": "Plan: make in-place dropout autograd-safe via apply_inplace_dropout in ferrotorch-nn/src/dropout.rs. Policy (training path, 4 standard dropouts): (1) grad enabled + grad-requiring LEAF -> Err mirroring torch leaf guard (VariableTypeUtils.h:80-84) [#1581]; (2) grad enabled + grad-requiring NON-LEAF -> out-of-place fallback (ferrotorch has no version counter saved_variable.cpp:170-186; R-DEV-7 deviation, declines to mutate shared Arc storage instead of corrupting the parallel branch grad) [#1580]; (3) grad disabled or !requires_grad -> mutate in place as before (matches _VF.dropout_). All 4 mutating variants route the if-self.inplace branch through the new helper; raw write_inplace gated to the safe path only. Tests + design-doc R-DEV-7 deviation in same commit. Manifest: dropout.rs + .design/ferrotorch-nn/dropout.md + 2 critic test files.",
+  "created_at": "2026-05-27T14:06:31.693962326Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAV8u875fBZEa06piOh5pKIau55m2RahRJM/7v6PJAhTDHT471z1wHzt596n4xXOy2a9yW1+3pBjNw51Usk45jCA=="
+}
