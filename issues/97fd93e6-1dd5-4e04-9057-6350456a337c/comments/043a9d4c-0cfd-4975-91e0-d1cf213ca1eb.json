@@ -1,0 +1,10 @@
+{
+  "uuid": "043a9d4c-0cfd-4975-91e0-d1cf213ca1eb",
+  "issue_uuid": "97fd93e6-1dd5-4e04-9057-6350456a337c",
+  "author": "y4rr",
+  "content": "Plan: auto-truncate clippy::excessive_precision oracle literals to their shortest bit-identical (round-trips to same f32/f64 bit pattern) form via 'cargo clippy --fix' scoped to -W excessive_precision/-W approx_constant only (-A clippy::all suppresses other lints). Zero oracle drift — literals are bit-identical. Manifest (TEST FILES ONLY): ferrotorch-nn/tests/{norm_gpu_reaudit_oracle, divergence_1560_convtranspose_zeros_boundary, divergence_1443_conv3d_perdim_order, divergence_1443_conv_padding_mode_asymmetric}.rs; ferrotorch-core/tests/{divergence_fft_1294_f32_cast_envelope, divergence_fft_1294_f64_vs_torch_float64, divergence_linalg_decomp_torch_parity_1345, divergence_rsqrt_req10_edge_coverage}.rs; ferrotorch-distributions/tests/{divergence_1373_cat_stack, divergence_1373_transforms_oracle, divergence_critic_studentt_dfgrad}.rs. approx_constant (FFT oracle values == sqrt(2)/sqrt(6)/etc): per-fn #[allow(clippy::approx_constant, reason=...)] per R-CODE-3, NOT mangled. NON-test src reverted: ferrotorch-core/src/grad_fns/quantize_grad.rs (useless_asref, out of scope). ESCALATION: ferrotorch-distributions/src/transforms.rs has excessive_precision+approx_constant(LN_2) in its #[cfg(test)] mod but the file is production src NOT in manifest — reverted, needs manifest expansion. Test strategy: re-run every touched test binary to prove bit-identical = no drift.",
+  "created_at": "2026-05-27T15:21:15.080368144Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA9TYYK2H33Tjtu1IU3qWPVboPo3XfGk3k/EB4Vvdr+X4oux5X1KMFAdWHYkOpr9QWOyaL5lHisujoxMK1bxk4AA=="
+}
