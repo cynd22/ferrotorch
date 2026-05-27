@@ -1,0 +1,10 @@
+{
+  "uuid": "39307445-927b-4c5c-8f82-8e69e813f53c",
+  "issue_uuid": "ebcf211f-8de0-4b39-b458-e7a7fa09ca01",
+  "author": "y4rr",
+  "content": "Plan: re-audit found RoIHeads postprocess ALREADY landed in ee768a354 (roi_heads_postprocess.rs: decode_per_class + postprocess_detections + postprocess_masks), wired into FasterRcnn::forward (faster_rcnn.rs:446) and MaskRcnn::forward (mask_rcnn.rs:424, paste=true). The 2026-05-26 #1542 refresh observation ('still discards box_deltas') is STALE — box_deltas is consumed at faster_rcnn.rs:441. The real gap is R-CHAR-3: existing tests were hand-constructed, not torchvision-oracle-derived. Build: (1) add ferrotorch-vision/tests/roi_heads_postprocess_torchvision_oracle.rs asserting decode_per_class vs BoxCoder.decode, full pipeline vs RoIHeads.postprocess_detections (incl exact batched_nms ordering det_labels==[2,1,1,2]), postprocess_masks vs maskrcnn_inference — all from a live torchvision 0.26.0 call; (2) fix route upstream (was /home/doll/pytorch/torch/, now torchvision roi_heads.py + _utils.py); (3) doc Verification section. No missing prereq: nms/batched_nms/clip_boxes_to_image/remove_small_boxes all exist in ops.rs. Mask paste-to-image is shipped (postprocess_masks paste=true), folded from torchvision's GeneralizedRCNNTransform.postprocess into RoIHeads-level — documented.",
+  "created_at": "2026-05-27T14:46:14.562733773Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAVLGB4aWerT3OwjqBQPPLhMemr1mPv2abPLmt6g4uuw2ZwtDUEUBal5MhcEl9YAOPfAro5Af1Qz9BMGxNhCVODQ=="
+}
