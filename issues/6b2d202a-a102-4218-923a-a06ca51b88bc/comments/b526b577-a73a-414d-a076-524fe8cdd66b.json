@@ -1,0 +1,10 @@
+{
+  "uuid": "b526b577-a73a-414d-a076-524fe8cdd66b",
+  "issue_uuid": "6b2d202a-a102-4218-923a-a06ca51b88bc",
+  "author": "y4rr",
+  "content": "Result: SHIPPED in commit a21490bb6 + critic-verified (re-audit a1f89b5a). #1443 backward autograd additionally fixed in #1550 (87d304ad6). Close was missed in the original dispatch (hook blocked sub-agent crosslink call).",
+  "created_at": "2026-05-27T03:07:43.270072372Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA1a+IFsB1AV/uHs0U3kaBfH1c+PXGWzgZ/5/OPpi8epz2898jq3HmPnmeJx2XjsPwOlSRaOZM10CQuCplNkNRCg=="
+}
