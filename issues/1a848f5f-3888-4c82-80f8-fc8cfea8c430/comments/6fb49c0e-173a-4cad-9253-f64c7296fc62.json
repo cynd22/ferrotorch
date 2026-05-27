@@ -1,0 +1,10 @@
+{
+  "uuid": "6fb49c0e-173a-4cad-9253-f64c7296fc62",
+  "issue_uuid": "1a848f5f-3888-4c82-80f8-fc8cfea8c430",
+  "author": "y4rr",
+  "content": "Plan: Replace zeros_init bias init with U(-bound, bound), bound=1/sqrt(fan_in), across all 6 Conv*d constructors (Conv1d/Conv2d/Conv3d + ConvTranspose1d/2d/3d) mirroring torch/nn/modules/conv.py:198-201. Also fix Linear's bias init the same way (REQ-6 had the same divergence). Add 2 pinning tests. Update conv.md/linear.md REQ tables. Manifest: ferrotorch-nn/src/{conv,linear}.rs + .design/ferrotorch-nn/{conv,linear}.md.",
+  "created_at": "2026-05-27T01:34:32.827943929Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAhU7UbvfDNB4eCsf8TEp8vpRkfP0//S3v1/2sdytXvAHfzDHlYoIwb610w5CQSc7gLgBYcZ+OFjVQHY1NescsBQ=="
+}
