@@ -2,11 +2,12 @@
   "uuid": "56599fd3-3508-4cff-b5d0-90192e0d8393",
   "display_id": 1297,
   "title": "Blocker for REQ-2 of grad_fns/comparison.md: where_bt (BoolTensor variant) needs non-test production consumer; currently only conformance_elementwise.rs:948 invokes it. Wire into Tensor::where_bt_t method or similar boundary.",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T02:16:23.052362532Z",
-  "updated_at": "2026-05-26T02:16:34.257688992Z",
+  "updated_at": "2026-05-27T01:58:29.460352647Z",
+  "closed_at": "2026-05-27T01:58:29.460352647Z",
   "labels": [
     "blocker"
   ]
