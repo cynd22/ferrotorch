@@ -2,11 +2,12 @@
   "uuid": "48df5959-22b2-4803-a45d-d0a7b2c3238b",
   "display_id": 1371,
   "title": "Blocker for REQ-N of constraints.md: no concrete distribution wires arg_constraints / support — Constraint trait + concrete impls (Real, Positive, ...) have only test consumers",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-26T07:41:46.944259219Z",
-  "updated_at": "2026-05-26T07:41:48.326251430Z",
+  "updated_at": "2026-05-27T01:37:07.020637404Z",
+  "closed_at": "2026-05-27T01:37:07.020637404Z",
   "labels": [
     "blocker"
   ]
