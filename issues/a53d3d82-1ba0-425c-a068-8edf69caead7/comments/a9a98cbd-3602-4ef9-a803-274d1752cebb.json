@@ -1,0 +1,10 @@
+{
+  "uuid": "a9a98cbd-3602-4ef9-a803-274d1752cebb",
+  "issue_uuid": "a53d3d82-1ba0-425c-a068-8edf69caead7",
+  "author": "y4rr",
+  "content": "Fixed in 4717d9eac. pad_1d_constant / pad_2d_constant / pad_3d_constant now guard the source-copy loop with 'if !data.is_empty()', mirroring upstream aten/src/ATen/native/PadNd.cpp:94-106 (fill_(value) then no-op copy_ of empty source). nn.functional.pad --seeds 8 NO LONGER PANICS: was a hard crash at padding.rs:78:64, now runs to completion 120/408 passed (0 panics). 3 regression tests added (test_constant_pad{1,2,3}d_empty_numel_no_panic). Gauntlet: lib 1204 passed/0 failed, clippy clean, fmt clean. Remaining 256 sweep failures are a SEPARATE pre-existing divergence (constant-pad ignores the value kwarg, ferrotorch=0 vs torch=2) -- out of scope per R-FIX-1, reported as spillover for a new blocker.",
+  "created_at": "2026-05-27T02:41:21.091867441Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAooU9R6/a+0igiuCgU9aDsL1Pbe0nxGaa4n2rhDeGwvPYEghFgX5Mq4ectoPWUrQii/11V2XsQMcYXBa1i9yKAg=="
+}
