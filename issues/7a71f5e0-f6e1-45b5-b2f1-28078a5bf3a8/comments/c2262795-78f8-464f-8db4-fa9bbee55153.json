@@ -1,0 +1,10 @@
+{
+  "uuid": "c2262795-78f8-464f-8db4-fa9bbee55153",
+  "issue_uuid": "7a71f5e0-f6e1-45b5-b2f1-28078a5bf3a8",
+  "author": "y4rr",
+  "content": "Result: all 17 remaining shape ops SHIPPED in commit 5a487ed1a — repeat/repeat_interleave/vstack/hstack/dstack/column_stack/tensor_split/unbind/broadcast_tensors/broadcast_to/movedim/moveaxis/tile/rot90/flip/fliplr/flipud (REQ-13/14/17-20/23/25/26/27/29/30/31/33/34/35/36). With the 4 prior ops (98af9d358) all 36 REQs in shape.md are now SHIPPED — umbrella fully closed. Impl strategies: (1) pure aliases broadcast_to/moveaxis/fliplr/flipud; (2) compositional autograd-inherited rot90(flip+transpose), movedim(perm->permute_t/PermuteBackward), repeat(cat/CatBackward), tile, unbind(narrow+squeeze), tensor_split(narrow), *stack(atleast_Nd+cat), broadcast_tensors(broadcast_shapes+expand); (3) new backward only for flip(FlipBackward, self-inverse) + repeat_interleave(RepeatInterleaveBackward segment-sum). Each has a non-test production consumer (Tensor::*_t method in methods.rs, or lib.rs crate-root re-export for broadcast_tensors). Gauntlet green: core lib 1516 passed (grad_fns::shape 86, +40 new lib tests), new tests/divergence_shape_ops_audit.rs 19 passed driving the public method wrappers, clippy --lib -D warnings clean, fmt clean. Parity smoke produced 0 for all ops because the parity-sweep binary cannot launch (libmkl_rt.so.2 absent system-wide — env bootstrap gap, precedes op dispatch, NOT a regression); per the doc's S5 runner-arm gap #1340 and Parity contract, shape ops are SHIPPED on impl + non-test consumer + lib tests. shape.md REQ table + module-doc + ACs updated NOT-STARTED->SHIPPED for all 17.",
+  "created_at": "2026-05-27T04:59:09.341513695Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAIiI4huLfYrbsC0JNoRXMTVmKdOC9QAf/L5Zkb1p9xCAOC/3W3ILW46rna1nUFlBawDLl2tDj31QtOl94HL1mCQ=="
+}
