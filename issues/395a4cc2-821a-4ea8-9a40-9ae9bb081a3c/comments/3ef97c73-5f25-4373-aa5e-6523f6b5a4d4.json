@@ -1,0 +1,10 @@
+{
+  "uuid": "3ef97c73-5f25-4373-aa5e-6523f6b5a4d4",
+  "issue_uuid": "395a4cc2-821a-4ea8-9a40-9ae9bb081a3c",
+  "author": "y4rr",
+  "content": "Plan: fix clippy::identity_op / clippy::erasing_op in ferrotorch-nn/tests/divergence_critic_batchnorm_gpu.rs (R-CODE-3 compliant). Adding per-FUNCTION #[allow(clippy::identity_op, clippy::erasing_op, reason=...)] on each of the 6 test fns that build NCHW flat-index expressions (b*CHW + c*HW + h*W + w with explicit 0*/1* terms for layout legibility) rather than mangling the index math. Per-fn allow, NOT module-root (R-CODE-3 forbids #![allow]). Also truncating 7 pre-existing clippy::excessive_precision f32 oracle literals in the SAME file (bit-identical f32 values, clippy's own suggested truncation) since they block the same -D warnings gauntlet. File scope: ONLY divergence_critic_batchnorm_gpu.rs. Other files' clippy errors (norm_gpu_reaudit_oracle.rs, divergence_1560/1443) are pre-existing and out of scope (R-VERIFY-2).",
+  "created_at": "2026-05-27T13:35:20.211556153Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAnrfGDILR+4urKCOYdsiHBR0X9yCSDBS2P7i5jh4ar2mnBqWbObz0/gISnxKHT1PL3MN4pojF/jiIpN4lE0M3Cg=="
+}
