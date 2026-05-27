@@ -1,0 +1,10 @@
+{
+  "uuid": "752cabaa-b72d-425e-add7-0db145d3f0ac",
+  "issue_uuid": "67df9401-dae6-4b4a-84cf-3f22f6ce2fe0",
+  "author": "y4rr",
+  "content": "Plan: add with_metric_callback(Box<dyn FnMut(&Tensor,&Tensor)->FerrotorchResult<(usize,usize)>>) — per HONESTY scope-down. Sidesteps cross-crate trait extension.",
+  "created_at": "2026-05-27T00:00:52.038162733Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAJFTA6dViVBAci1Ur0kFvdGfdK5gT7quLG7ermWjEHhFFD2Ntq5ToF1C7UuRLQ0FIfNqdCasZ0hMG8lpQub25BA=="
+}
