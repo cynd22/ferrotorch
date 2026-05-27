@@ -1,0 +1,10 @@
+{
+  "uuid": "385c3189-04d3-463a-b08c-b7ec6ef23e0f",
+  "issue_uuid": "41d1e7a3-bd1b-45eb-bf98-1187b768f36e",
+  "author": "y4rr",
+  "content": "Corrected in 89091b2c4. The false REQ-9 evidence (renorm/EmbeddingBag consumer = ferrotorch-llama/src/model.rs embed_tokens) is removed from both the embedding.rs module doc-comment and .design/ferrotorch-nn/embedding.md (REQ-9 row + Non-test production consumers section). Replaced with the goal.md S5 boundary-API grandfather rationale: Embedding/EmbeddingBag ARE the public API mirroring torch.nn.Embedding/nn.EmbeddingBag field-for-field; the builder kwargs + forward/forward_bag are the consumer surface, SHIPPED without a further downstream caller per S5. The doc now explicitly notes model.rs builds Embedding::new(.., None) and is the REQ-1/2/3 consumer only, NOT a consumer of max_norm/EmbeddingBag. No fake consumer invented.",
+  "created_at": "2026-05-27T08:38:52.686498204Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAQUYxsAwP36Agg6YXEjmaNgRyr2UFSGbLse46E/sTmmk2aCs44NP9914sgoCXUL6KcPCf7vRZ0HLGYTK3/n88Bg=="
+}
