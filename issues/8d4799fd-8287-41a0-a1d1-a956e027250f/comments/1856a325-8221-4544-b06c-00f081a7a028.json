@@ -1,0 +1,10 @@
+{
+  "uuid": "1856a325-8221-4544-b06c-00f081a7a028",
+  "issue_uuid": "8d4799fd-8287-41a0-a1d1-a956e027250f",
+  "author": "y4rr",
+  "content": "Result: `ceil` is SHIPPED at ferrotorch-core/src/grad_fns/transcendental.rs:1360 (`pub fn ceil<T: Float>`) with ZerosLikeBackward(name=\"CeilBackward\") matching PyTorch's non-differentiable contract per UnaryOps.cpp:316. S5 grandfather applies (stale-blocker sweep #1542).",
+  "created_at": "2026-05-27T00:53:34.108006023Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABASDn38D2pnLvYAlZ967DjsgjdOp9iFTQ0IoZXurYWDD8SXKoUnIQEM+e/1Yu5/a70qUmGpUb9tnphMYO3FjQODQ=="
+}
