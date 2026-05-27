@@ -1,0 +1,10 @@
+{
+  "uuid": "716cd1d1-efd4-4910-8906-a46327a8d197",
+  "issue_uuid": "9b819076-5432-4190-b413-83a024f13920",
+  "author": "y4rr",
+  "content": "Result: SHIPPED in 910052e56. LowRankMultivariateNormal::log_prob now uses the Woodbury matrix identity + matrix-determinant lemma over the r×r capacitance matrix C = I_r + Wᵀ D⁻¹ W (woodbury_log_prob + capacitance_tril in low_rank_multivariate_normal.rs) — O(d·r²+r³), no dense [d,d] Σ⁻¹ formed; mirrors lowrank_multivariate_normal.py:16-51,225-240. Consumer: the Distribution::log_prob override on every dist.log_prob via the pub use re-export. Cross-checked to 1e-9 against an independent dense Gauss-Jordan oracle (test_low_rank_woodbury_matches_dense_path_{rank1,rank2}, audit_1385_*). Gauntlet: lib 514 passed, clippy --lib clean, fmt exit 0, divergence_wave_l_audit 11 passed.",
+  "created_at": "2026-05-27T04:38:22.570230418Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAFP0NFrPW6ZNZLOVvdRye4wN+FxeOFTT8i2fMg+4xtk8FN6ZIXuh6hqoRzKfxcQG0TM865e3MHqqHHBKeUiBlCA=="
+}
