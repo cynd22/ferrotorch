@@ -1,0 +1,10 @@
+{
+  "uuid": "a49f9122-e10d-4ceb-8408-5d3612a9dedb",
+  "issue_uuid": "11c1083d-73b6-4267-909a-bc72ba8cd33b",
+  "author": "y4rr",
+  "content": "Result: `hypot` is genuinely NOT-STARTED — binary op, no `HypotBackward`, no `pub fn hypot` in workspace. Upstream `BinaryOps.cpp:548 CREATE_BINARY_TORCH_IMPL_FUNC(hypot_out, hypot_stub)`. Backward: `(grad * self / result, grad * other / result)` per derivatives.yaml. Leaving OPEN — real Cat D work, out of scope for stale-blocker sweep #1542.",
+  "created_at": "2026-05-27T00:54:21.441901860Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA4wxCjcgc//mdwgnxR5cs6bM39H1+R+EoosCMBe/xSE0bz9Ymc8reUdK6EwueEeJBKICWifX7trxe6rwO7Wd0Ag=="
+}
