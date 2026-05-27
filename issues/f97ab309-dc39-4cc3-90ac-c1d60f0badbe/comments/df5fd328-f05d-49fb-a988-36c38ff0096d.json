@@ -1,0 +1,10 @@
+{
+  "uuid": "df5fd328-f05d-49fb-a988-36c38ff0096d",
+  "issue_uuid": "f97ab309-dc39-4cc3-90ac-c1d60f0badbe",
+  "author": "y4rr",
+  "content": "Refresh under #1542: still OPEN. norm unimplemented in reduction.rs (p-norm reductions + gradient per ReduceOps.cpp:1590-1599 TORCH_IMPL_FUNC norm_out). Cat D translation work — out of scope. Leaving OPEN.",
+  "created_at": "2026-05-27T00:54:59.805049722Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAleiiilPpqlLFk7fAjqCoV/Bjl8o8S6AHmzgMIm9zpZ5VvhkChAAkVcoClca2eCTCt3tCfX9u7Br9O0mOsqSOCA=="
+}
