@@ -1,0 +1,10 @@
+{
+  "uuid": "b1bc7898-7a37-4b3d-ab0d-3af29643ea87",
+  "issue_uuid": "d8edd831-dd90-4b16-8f77-f11648c7959f",
+  "author": "y4rr",
+  "content": "Refresh under #1542: still OPEN. Per S5 grandfather, missing parity-sweep runner arms for SHIPPED transcendental ops (exp/log/sin/cos/clamp/exp2/expm1/log2/log10/log1p/tan/asin/acos/atan/sinh/cosh/asinh/acosh/atanh/sinc/ceil/floor/round/trunc/frac/sign/clamp) are TEST-INFRASTRUCTURE gaps, NOT REQ blockers. The REQs (REQ-1..REQ-28 in transcendental.md, save the genuine NOT-STARTEDs #1318/#1332/#1334/#1335/#1336) are SHIPPED end-to-end with lib tests + impl + (where applicable) production consumers via Tensor method-style boundaries. Cat C-bordering-D: one umbrella runner-arm dispatch could land ~25 arms in one batch. Leaving OPEN as the umbrella tracking blocker for the whole transcendental-runner-arms task.",
+  "created_at": "2026-05-27T00:54:46.418248823Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAHMmorEFZM9U/ZyhNRCiVhlih8X6Tw+z44tOd8iJtYG2Ojdc6bpmhH9FbXxG7nu+0p3+IChOmo9eGBXC3S/koBQ=="
+}
