@@ -1,0 +1,10 @@
+{
+  "uuid": "bc48d4af-f4f5-463f-b234-78c95e683c09",
+  "issue_uuid": "46dee3a2-9e85-4367-8716-6c8574914af5",
+  "author": "y4rr",
+  "content": "Result: SHIPPED (commit 72312d32a). trigamma/polygamma(n,x) + hurwitz_zeta added, scipy-verified by hand at trigamma(2.5)=0.49035776 / polygamma(2,1.5)=-0.82879664; digamma path critic-verified (613d1e18f). multigammaln deliberately omitted — no Wishart family consumer (R-DEFER-1 vocab-without-consumer).",
+  "created_at": "2026-05-27T05:08:12.117757853Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAyJPsTnTxkfO5r3FvCUatzijfC1H/FuSiy9+/3XyCP9OAQs00TGY8E1ePrsCxWwIAWZ4BtLgGMP5G0Zv+8ohADQ=="
+}
