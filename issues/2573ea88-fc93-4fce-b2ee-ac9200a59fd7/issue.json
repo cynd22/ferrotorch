@@ -1,0 +1,10 @@
+{
+  "uuid": "2573ea88-fc93-4fce-b2ee-ac9200a59fd7",
+  "display_id": 1594,
+  "title": "Blocker: ferrotorch-grammar gpu_dispatch.rs non-exhaustive match on NumberEmissionStage exponent variants breaks all --features cuda builds",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-27T20:51:07.828691974Z",
+  "updated_at": "2026-05-27T20:51:07.828691974Z"
+}
