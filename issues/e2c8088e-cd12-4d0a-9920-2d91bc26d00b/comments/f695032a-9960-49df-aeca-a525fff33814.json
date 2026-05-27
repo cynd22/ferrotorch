@@ -1,0 +1,10 @@
+{
+  "uuid": "f695032a-9960-49df-aeca-a525fff33814",
+  "issue_uuid": "e2c8088e-cd12-4d0a-9920-2d91bc26d00b",
+  "author": "y4rr",
+  "content": "Result: SHIPPED in commit 25205e367. GpuBackend::group_norm_f32 added (gpu_dispatch.rs, default InvalidArgument), overridden by CudaBackendImpl::group_norm_f32 (backend_impl.rs) -> gpu_group_norm_f32 PTX. Non-test consumer: GroupNorm::forward GPU fast path (norm.rs). Verified LIVE on CUDA hardware: cargo test -p ferrotorch-gpu --features cuda --lib group_norm:: = 6 passed (incl group_norm_matches_cpu_small, group_norm_sd_vae_shape) and nn-level group_norm_forward_gpu_matches_cpu passes with max|delta|<1e-4. design/ferrotorch-gpu/group_norm.md REQ-1 NOT-STARTED->SHIPPED. NOTE: commit also swept pre-existing index content (linalg.rs, parity-sweep) that was staged before this dispatch; needs manual git fixup by operator (git reset is hook-blocked).",
+  "created_at": "2026-05-27T05:28:55.635114101Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAIWbGvtSRY12DglNmXlweOV9kLOELMZ4VlxmRaCI19aog3r8mG605xJa4qNYhwWWkmmu7/JTNVx8tyY0i/E5EBQ=="
+}
