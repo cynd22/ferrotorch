@@ -2,11 +2,12 @@
   "uuid": "2c33e240-7279-46da-a1af-a8336fa8dff0",
   "display_id": 1213,
   "title": "Blocker for REQ-9 of inplace: Tensor::div_ has two gaps. (a) Shape-strict at ferrotorch-core/src/inplace.rs:337-345 while torch's div_(other) per torch/_tensor_docs.py:1746 inherits broadcasting from BinaryOps.cpp:447 TORCH_IMPL_FUNC(div_out). div_'s torch signature also carries 'rounding_mode=None' which ferrotorch lacks entirely (the floor / trunc modes are equivalent to floor_divide_ / trunc_divide_, themselves NOT-STARTED in arithmetic.rs per #1197). (b) No non-test production consumer. REQ-9 closes when broadcasting+rounding_mode parity lands AND a non-test consumer wires it in (natural target: Adam bias-correction division)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-25T10:54:57.310354851Z",
-  "updated_at": "2026-05-25T10:54:58.708210859Z",
+  "updated_at": "2026-05-27T00:30:37.552633103Z",
+  "closed_at": "2026-05-27T00:30:37.552633103Z",
   "labels": [
     "blocker"
   ]
