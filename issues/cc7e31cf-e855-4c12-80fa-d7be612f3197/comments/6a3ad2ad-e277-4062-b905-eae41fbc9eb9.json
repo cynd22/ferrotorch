@@ -1,0 +1,10 @@
+{
+  "uuid": "6a3ad2ad-e277-4062-b905-eae41fbc9eb9",
+  "issue_uuid": "cc7e31cf-e855-4c12-80fa-d7be612f3197",
+  "author": "y4rr",
+  "content": "Plan: fix the 4 pinned Binomial batch/broadcast divergences in ferrotorch-distributions/src/binomial.rs by mirroring torch's broadcast contract:\n1. log_prob: broadcast `value` against the param batch_shape (broadcast of total_count/probs shapes), output = broadcast(value.shape, batch_shape), per torch/distributions/binomial.py:140-158 (value*self.logits broadcasts).\n2. sample: output = _extended_shape(sample_shape) = sample_shape ++ batch_shape, per binomial.py:133-138 + distribution.py:266-278.\n3. enumerate_support: values {0..n} viewed as (-1,)+(1,)*ndim(batch); if expand, expanded to (-1,)+batch_shape, per binomial.py:170-182. Output (5,1) no-expand / (5,2) expand for n=4 batch=[2].\n4. clamp eps: T::epsilon() (= finfo(dtype).eps = clamp_probs, utils.py:124) instead of hardcoded 1e-7; f64 -> 2.22e-16.\nStore broadcasted batch_shape in the struct (computed via ferrotorch_core::broadcast_shapes in new/from_logits). Add row_major_strides + broadcast_flat_index private helpers. Then un-ignore the 4 #1569 tests and update the design-doc REQ table. Gauntlet: cargo test -p ferrotorch-distributions, clippy --lib, fmt --check.",
+  "created_at": "2026-05-27T09:53:52.067646769Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAX9j3or+TImCfm/MtyeY5OPL59+uadpvBeN1f/mOBe2KHqNcfAXdZ9d2IIELDKp+315VUH4RCM8UMaWGWOhToCg=="
+}
