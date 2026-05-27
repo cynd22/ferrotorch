@@ -1,0 +1,10 @@
+{
+  "uuid": "6a179c3e-ab6e-4c34-b224-d417b360c509",
+  "issue_uuid": "56599fd3-3508-4cff-b5d0-90192e0d8393",
+  "author": "y4rr",
+  "content": "Refresh under #1542: still OPEN. grad_fns::comparison::where_bt at comparison.rs:130 has no non-test production consumer; workspace's production BoolTensor where path is ops::indexing::where_cond_bt (different module). Same architectural decision as #1295: wire `Tensor::where_bt_t` method-style boundary or migrate to indexing. Leaving OPEN.",
+  "created_at": "2026-05-27T00:54:41.067162670Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAdGZ4t3LUSzMYhvZq5jYzOn9VTH8jyaf/3H0s22d3GxhIVyATygg5iPjFmt0bQE7quCVbA7FoT9MTYyWDaV2nDg=="
+}
