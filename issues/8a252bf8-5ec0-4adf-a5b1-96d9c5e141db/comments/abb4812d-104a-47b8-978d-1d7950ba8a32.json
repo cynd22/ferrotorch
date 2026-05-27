@@ -1,0 +1,10 @@
+{
+  "uuid": "abb4812d-104a-47b8-978d-1d7950ba8a32",
+  "issue_uuid": "8a252bf8-5ec0-4adf-a5b1-96d9c5e141db",
+  "author": "y4rr",
+  "content": "Result: BatchNorm/InstanceNorm GPU forward SHIPPED (commit e09ae21d8), critic-verified LIVE on RTX 3090 (commit 2858bca45): train output, running_mean, unbiased running_var, eval output, InstanceNorm all match torch 2.11 to <1e-3/<1e-5. The running-stats trap (biased-for-normalize / unbiased-for-running_var / correct momentum) is handled correctly. LRN GPU + BatchNorm GPU backward deferred (forward-only, matching GroupNorm pattern). The _verify_batch_size guard gap is a separate shared CPU+GPU validation issue → #1558.",
+  "created_at": "2026-05-27T06:00:54.904105739Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAUs9xnTCA5G+gMl7NUwFSegzWTxZF5v8L6pNH+hBODL0MQpuKMUe+Ex7VN9rjwWqFg/cIetylRq4tJOlzds8cAQ=="
+}
