@@ -1,0 +1,10 @@
+{
+  "uuid": "ac20f3e1-9e28-4142-bff2-cfab8bb97ae2",
+  "issue_uuid": "b86cd196-a95c-40cd-bb41-daa16871dd7b",
+  "author": "y4rr",
+  "content": "Failing test pinned at ferrotorch-nn/tests/divergence_reaudit_nn_features.rs::conv2d_reflect_padding_preserves_input_autograd (marked #[ignore], tracking this issue). Control test conv2d_zero_padding_preserves_input_autograd_control in the same file PASSES, isolating the severance to the non-zero padding_mode pre-pad path. Fix direction (for generator, not critic): make functional_pad_2d autograd-aware or route the pre-pad through a differentiable pad grad_fn so the input gradient flows.",
+  "created_at": "2026-05-27T02:13:08.887148161Z",
+  "kind": "note",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAQs1qovSvNJzTgC7tnj0e/xL02w8DLz+4l5ty6YLHI5AW2NVhUnEsM/AJNYw56GYPPFHScaI3YyOSLB8Ymmr5Bg=="
+}
