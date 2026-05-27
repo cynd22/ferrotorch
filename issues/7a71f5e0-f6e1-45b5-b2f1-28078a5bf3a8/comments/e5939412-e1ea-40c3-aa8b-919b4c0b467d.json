@@ -1,0 +1,10 @@
+{
+  "uuid": "e5939412-e1ea-40c3-aa8b-919b4c0b467d",
+  "issue_uuid": "7a71f5e0-f6e1-45b5-b2f1-28078a5bf3a8",
+  "author": "y4rr",
+  "content": "Plan: implement the 4 small shape-op aliases from the #1342 umbrella that my dispatch scopes — unflatten (REQ-4), swapaxes (REQ-9), swapdims (REQ-10), expand_as (REQ-12). Abstraction: free fns in grad_fns/shape.rs (unflatten reshapes a single dim into sizes via reshape+ReshapeBackward; swapaxes/swapdims literal transpose aliases; expand_as delegates to expand with other.shape()). Wiring: Tensor methods unflatten_t/swapaxes/swapdims/expand_as_t in methods.rs as non-test production consumers + lib.rs re-exports. Tests: lib tests in grad_fns/shape.rs (forward + backward + roundtrip + transpose-alias equivalence). The remaining 17 umbrella ops (repeat, repeat_interleave, vstack, hstack, dstack, column_stack, tensor_split, unbind, broadcast_tensors, broadcast_to, movedim, moveaxis, tile, rot90, flip, fliplr, flipud) are substantive (non-alias) and stay open under #1342 — this dispatch does NOT close the umbrella.",
+  "created_at": "2026-05-27T02:56:43.685680814Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAsTpTUh1FE2W+YSCAFE7sGweI1OWRJ7ItRD0W/Gu3HwAnejQ5rSS5HbdEeh58xaNG7Qs/ko0eqVpd+BhK60ejDA=="
+}
