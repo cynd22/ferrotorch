@@ -1,0 +1,10 @@
+{
+  "uuid": "06bc73e0-aa09-4817-9cef-0ad28ff4cbf2",
+  "issue_uuid": "aa038f4b-d6eb-4bb2-9c88-1887ae9002f2",
+  "author": "y4rr",
+  "content": "RE-AUDIT COMPLETE (RTX 3090, driver 591.86, CUDA 13.1) — NO DIVERGENCE FOUND. The e64fd7cc8 3->4 hex-walk fix is verified across the full \\uXXXX edge-case surface, not just the \\u123\" boundary. New green regression test: ferrotorch-grammar/tests/divergence_1597_reaudit_uescape_edge_cases.rs (commit c74f285d0), 8 tests covering: non-hex at each of positions 1-4; truncated prefixes \\u/\\u1/\\u12/\\u123/\\u1234; upper/lower/mixed/all-digit hex + b/f dual-class; JSON surrogate pairs (\\uD800\\uDC00, treated as two independent escapes); multiple escapes incl. incomplete-then-reescape \\u123\\u1234 (a dimension the original tests missed); regression of all short escapes + plain bodies. Master assertion is byte-for-byte cpu.allow==gpu.allow over the adversarial vocab (R-CHAR-3: expected from live compute_mask, no GPU copy). Discrimination proof: against the pre-fix e8350c48b code the master test FAILS naming \\u123\", \\u123g, \\u123G, \\u123\\u1234 (CPU=0 GPU=1); against post-fix all 8 PASS — the test is sensitive, not vacuous. Full grammar suite green on GPU. #1597 can close.",
+  "created_at": "2026-05-28T04:33:51.526959507Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA1fENAgThBJtXEHyjJmOZ0ih9iOhHijrC6EtZp0WH7FG3qz7axjWZx8aNG1bZlgsv3f/Q8ZySrQ4dlmmMzSAODw=="
+}
