@@ -1,0 +1,10 @@
+{
+  "uuid": "72c79e8c-f935-465c-a64f-0071160b3899",
+  "issue_uuid": "c00d4a7c-d2b5-41e2-b539-3a2846490fc9",
+  "author": "y4rr",
+  "content": "Audit artifact committed as 5ac21e1c8. VERDICT: the negative-pad FORWARD chain (#1611..#1629) is PROVABLY CLEAN under the new deterministic cold-fork + additive-shift oracle (all 4 modes value/shape/panic/accept/reject/dev6_accepted = 0, circular dev6_carveout = 4060, reproducible 0-diff across >=3 generator runs and 2 full Rust grid runs). The #1629 overlap gate matches torch exactly. The chain CANNOT fully close while this one DEFINED-case BACKWARD divergence (#1631) remains: circular over-crop backward PANICS (R-CODE-2) where torch grad is [0,4]/[0,4,4,4]. Generator must make PadNdSignedModeBackward mirror the holistic forward gather (circular_slicecopy_block), not the per-axis circular_axis_src map.",
+  "created_at": "2026-05-28T21:16:10.812136542Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAWr1zmLGn2ybLLhXD0DqLX+65Q9X6IEnLHvMUf3Ibt/00Snk55dlkOvlgPN0IUfloS9BXERDS+9osDl5PGC3pAA=="
+}
