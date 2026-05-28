@@ -2,11 +2,12 @@
   "uuid": "ee9e3231-5a91-4f89-bb4a-d9bd58594def",
   "display_id": 1623,
   "title": "Divergence: ferrotorch-nn padding reflect legality uses abs(pad)>=size, diverges from pytorch ReflectionPad.cpp:48-49 signed pad<input_w",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-28T16:38:05.760206660Z",
-  "updated_at": "2026-05-28T16:38:07.524945674Z",
+  "updated_at": "2026-05-28T22:25:08.351580122Z",
+  "closed_at": "2026-05-28T22:25:08.351580122Z",
   "labels": [
     "blocker"
   ]
