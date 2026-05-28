@@ -1,0 +1,10 @@
+{
+  "uuid": "81d54308-1396-4107-80d5-de8d3ecfd762",
+  "issue_uuid": "cd5346ed-c977-4de4-9199-1d966d83d906",
+  "author": "y4rr",
+  "content": "Plan: Add groups+dilation to Conv3d, mirroring Conv2d's im2col-based grouped/dilated CPU forward+backward in conv.rs.\n\nABSTRACTION:\n- Conv3d gains `dilation: (usize,usize,usize)` + `groups: usize` fields (matching torch `Conv3d(..., dilation=1, groups=1)`, conv.py:689-690, R-DEV-2). Weight [out, in/groups, kD,kH,kW] per conv.py:171.\n- New `im2col_3d_dilated` / `col2im_3d_dilated` helpers (existing im2col_3d/col2im_3d lack dilation; eff_k=dil*(k-1)+1 per ConvUtils.h:255).\n- New `pub fn new_full(in, out, k, stride, padding, dilation, groups, bias)`; `new` delegates. Validates in%groups/out%groups (conv.py:107-110).\n\nWIRING (R-DEFER-1): `Conv3d::new` delegates to new_full in production; `new` called by lazy_conv.rs LazyConv3d::materialize. from_parts stays dense.\n\nFORWARD: per-group split (Convolution.cpp:1723-1729) + dilated im2col_3d. BACKWARD: Conv3dBackward gains dilation/groups, mirrors Conv2dBackward grouped 3-way grad.\n\nTESTS (live torch 2.11 oracle): grouped+dilated conv3d groups=2 dilation=2 (forward+grad_x+grad_w+grad_b), grouped conv3d groups=2 dilation=1 sanity, in%groups!=0 error.\n\nNOTE: conv3d grouped+dilated backward is the harder case (5-D index arithmetic across the per-group col2im_3d_dilated); will report honestly on difficulty.\n\nGAUNTLET: cargo test/clippy/fmt -p ferrotorch-nn.",
+  "created_at": "2026-05-28T06:38:48.549462749Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA8uuzos1K0s7qPU4USiISdTe9JYuGgwj55zH1PXdGBcvHyIDSuDyexvzYbjgHKq/JzJ9HOa+N8hB2YzYePLJHDw=="
+}
