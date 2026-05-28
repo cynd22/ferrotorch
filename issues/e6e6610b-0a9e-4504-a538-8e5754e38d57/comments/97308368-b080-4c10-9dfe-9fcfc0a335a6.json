@@ -1,0 +1,10 @@
+{
+  "uuid": "97308368-b080-4c10-9dfe-9fcfc0a335a6",
+  "issue_uuid": "e6e6610b-0a9e-4504-a538-8e5754e38d57",
+  "author": "y4rr",
+  "content": "Closed: JIT tracer recovers Sub/Add from AddScaledBackward scale (commit 1df19cf69) + acto-critic re-audit (c1318c992, NO DIVERGENCE). map_name_to_op reads AddScaledBackward::scalar_args() (true saved scale): -1.0->IrOpKind::Sub, 1.0->IrOpKind::Add, any other scale->fail-fast InvalidArgument. Matches torch's aten::sub/aten::add (the internal add_stub(-alpha) delegation, BinaryOps.cpp:434-439, is implementation-internal). Critic verified: (a) scale=+-1 maps correctly; (b) non-+-1 (e.g. sub_scaled(a,b,2.0) saving -2.0) fail-fasts with NO silent wrong op / NO panic — the key guard; (c) scalar_args returns true forward scale; (d) mul(sub(a,b),c) traces end-to-end to Sub+Mul (was an error before); (e) no regression (jit suite + arithmetic 0 failed). Unblocks tracing for sub_t/dual_sub/grad_penalty::sub/rsub + nn/vision sub-callers. arithmetic.md continuation cites converted to symbol anchors per goal.md S3 to kill the recurring cite-drift. Shipped in 0.6.0 line.",
+  "created_at": "2026-05-28T23:04:17.812055762Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABABStF3aa7xq6okJF5UyqJ5o2zWHp8YdCUHlKuB8DmMYfy6wUi0xk9yiqgsyy4bodVkbHwqddAr7+VcNYr8JO9BA=="
+}
