@@ -1,0 +1,10 @@
+{
+  "uuid": "0c21791a-0233-41ce-b123-838536dfeda3",
+  "issue_uuid": "cddfb1de-9591-4a39-b70e-d0ad482508ff",
+  "author": "y4rr",
+  "content": "Re-audit of fix 9bdea4fe0 by the critic: the sorted-neighbour count divisor matches LIVE torch 2.11.0+cu130 across a 3000-trial random sweep including all quirk-active patterns (where naive per-index diverges). NOT overfit to the [0,1,0] pin. New regression tests at ferrotorch-nn/tests/divergence_1618_sgbf_sorted_neighbor_generalization.rs (commit c892da334): sgbf_quirk_index_divided_by_sorted_neighbor_count pins idx=[2,0,2,1,1,1] where torch divides index 2 (own count 2) by counts[sorted[2]]=counts[1]=3 -> grad 0.6667; this test FAILS on the pre-fix per-index code (b3d0fc61a gives 1.0) and PASSES on the fix. Also confirmed scale_grad_by_freq affects ONLY grad_weight, not grad_psw (sgbf on/off give identical grad_psw). Fix verified correct; #1618 can close.",
+  "created_at": "2026-05-28T14:37:43.513209369Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAgxl7s2kWepUScFsiz/3SJztNCCrM0JxMItilvHRRYGMV0oEdLhs3BN4hcrwYKVksytBmgiHSwCwOkQpG5CNPDg=="
+}
