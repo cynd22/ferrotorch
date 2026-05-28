@@ -1,0 +1,10 @@
+{
+  "uuid": "d6ab0bb0-f837-4e65-ab70-e3bd8ab1d5b8",
+  "display_id": 1625,
+  "title": "Divergence: ferrotorch-nn::functional_pad_{1,2}d_signed PANICS (subtract overflow) on replicate negative-pad crop-to-zero where torch returns clean value (padding.rs:391,427)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-28T17:24:26.317019788Z",
+  "updated_at": "2026-05-28T17:24:26.317019788Z"
+}
