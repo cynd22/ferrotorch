@@ -1,0 +1,10 @@
+{
+  "uuid": "c19f49b7-987b-4078-a596-7319ef13f74c",
+  "issue_uuid": "cb5c4878-214a-4b23-a09a-0110007297a1",
+  "author": "y4rr",
+  "content": "Closed as WONTFIX (fundamental limit, user-sanctioned via #1614 decision). The +-1 ULP f32 L2-norm residual vs torch is PROVEN impossible to eliminate portably (acto-critic swept the full deterministic-model family; torch contracts FMA value-dependently in the scalar remainder; 97.8% FMA-tail is the ceiling, residual two-sided). The #[ignore]'d test divergence_critic_1614_l2_residual_unpinned.rs (646a4a5fb) stays as PERMANENT documentation. Elimination would require FFI into torch/aten's exact norm — disproportionate for a measure-zero renorm-boundary effect (norm_with_dim passes at rtol=1e-4).",
+  "created_at": "2026-05-28T14:10:15.678030321Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAPmm/3jnDr5+CTl803OlLOvL3NRfDw/rBtGxySl/OZXi2+b7atQ0y7IUhLhU0y4pnXXvxnAUpvm9qubX6qYqxAQ=="
+}
