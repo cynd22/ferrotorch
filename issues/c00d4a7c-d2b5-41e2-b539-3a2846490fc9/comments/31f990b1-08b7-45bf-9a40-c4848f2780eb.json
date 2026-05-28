@@ -1,0 +1,10 @@
+{
+  "uuid": "31f990b1-08b7-45bf-9a40-c4848f2780eb",
+  "issue_uuid": "c00d4a7c-d2b5-41e2-b539-3a2846490fc9",
+  "author": "y4rr",
+  "content": "Plan: commit the deterministic audit artifacts. (1) Replace the FLAKY linearity oracle (fixtures_pad_grid_indep_gen.py + divergence_negpad_indep_reaudit.rs, deleted) with a DETERMINISTIC cold-fork + additive-shift gather-consistency oracle (fixtures_pad_grid_det_gen.py) driven by divergence_negpad_det_reaudit.rs. The forward grid passes reproducibly (all 4 modes value/shape/panic/accept/reject/dev6_accepted = 0; circular dev6_carveout = 4060 stable, 0 diffs across runs). (2) The backward gate + focused divergence_1631_*.rs pin the real DEFINED-case divergence: circular over-crop BACKWARD panics (R-CODE-2) where torch grad is [0,4]/[0,4,4,4]. No src/ touched (discriminator writes tests only).",
+  "created_at": "2026-05-28T21:15:24.719195860Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAGqyQPh35504UwXnxMLlCrpZBD9QwO/XQfY+cT9UjsDq7JXABB0Ol4fo+EFSyIyUNPpAFBx2RNlnNQO8hRHEKCQ=="
+}
