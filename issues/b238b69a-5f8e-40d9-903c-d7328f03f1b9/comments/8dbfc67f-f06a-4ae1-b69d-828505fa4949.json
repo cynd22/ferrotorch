@@ -1,0 +1,10 @@
+{
+  "uuid": "8dbfc67f-f06a-4ae1-b69d-828505fa4949",
+  "issue_uuid": "b238b69a-5f8e-40d9-903c-d7328f03f1b9",
+  "author": "y4rr",
+  "content": "SPILLOVER from acto-builder #1614 (NOT introduced by #1614; the file is unmodified by my build).\n\n`cargo clippy -p ferrotorch-core --all-targets --all-features -- -D warnings` fails on the pre-existing test file `ferrotorch-core/tests/divergence_linalg_1583_torch_edge_crosscheck.rs` with 4x `clippy::unnecessary_to_owned` (`to_vec`) at lines 51, 74, 100, 108. This is rust-1.95.0 lint drift on a linalg K-FAC crosscheck test last committed in 9f53573bc (chore: cargo fmt normalization). Outside the #1614 manifest (norm/embedding L2 precision); not touched by my build. Filed per S8 / R-VERIFY-2. Fix is a one-line-per-site drop of `.to_vec()` or a per-item `#[allow]`; dispatch a separate acto-fixer.",
+  "created_at": "2026-05-28T10:41:32.665506847Z",
+  "kind": "note",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA9H0joR/jD2DOtNSpKaBSMuwC2JJs70MvcCuLX8kOg0r0kOjGfurbKWfXHI281y3UyfABbmcUXeVOqP8Toz8nDA=="
+}
