@@ -1,0 +1,10 @@
+{
+  "uuid": "0584f6ea-5052-4100-9d1c-6956f9c19271",
+  "display_id": 1608,
+  "title": "ferrotorch-nn ConvTranspose{1,2,3}d missing dilation (production from_parts + forward are dilation=1 only; functional::conv_transpose{1,2,3}d has no dilation param)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-28T08:28:27.859138475Z",
+  "updated_at": "2026-05-28T08:28:27.859138475Z"
+}
