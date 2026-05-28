@@ -1,0 +1,10 @@
+{
+  "uuid": "a3546473-6ac5-4d68-aec1-4893a161d86f",
+  "issue_uuid": "e8097427-f0be-4bf3-b4f1-80525b9c84c7",
+  "author": "y4rr",
+  "content": "Closed: README pickle opcode count corrected 28->39 (commit 9c1230a20). Orchestrator independently verified: ferrotorch-serialize/src/pytorch_import.rs defines exactly 39 pickle opcode constants (APPEND, APPENDS, BINBYTES, BINFLOAT, BINGET, BININT/1/2, BINPERSID, BINPUT, BINSTRING, BINUNICODE, BUILD, EMPTY_DICT/LIST/TUPLE, FRAME, GLOBAL, LONG_BINGET/BINPUT, MARK, MEMOIZE, NEWFALSE/TRUE, NEWOBJ, OP_NONE, PROTO, REDUCE, SETITEM/S, SHORT_BINBYTES/BINSTRING/BINUNICODE, STACK_GLOBAL, STOP, TUPLE/1/2/3). README line 32 now reads 'pure-Rust pickle parser (39 opcodes)'. Doc-only, no code change.",
+  "created_at": "2026-05-28T23:06:59.554858447Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAsqe4Tle2uiyMBpHOJGy0MV4A02pqG5ojxYohJZYZOPOLTET2mgSBwQRn/394MzAP88X4pYLd65rqqzIPFc7nAw=="
+}
