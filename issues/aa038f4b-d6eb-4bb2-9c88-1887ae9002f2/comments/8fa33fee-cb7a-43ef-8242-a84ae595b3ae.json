@@ -1,0 +1,10 @@
+{
+  "uuid": "8fa33fee-cb7a-43ef-8242-a84ae595b3ae",
+  "issue_uuid": "aa038f4b-d6eb-4bb2-9c88-1887ae9002f2",
+  "author": "y4rr",
+  "content": "Session auto-ended (stale after 1308 minutes). No handoff notes provided.",
+  "created_at": "2026-05-27T23:29:03.484407665Z",
+  "kind": "handoff",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAbvnEQ2b5zkP8+yb5Ll9vejPtW6Yt0NKLVvYeJRDM8QgFmaXYTuASqsfnk7sc7w2fkDHs0QfRSstBgeBRI6AUCA=="
+}

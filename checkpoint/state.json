@@ -3,41 +3,9 @@
   "next_comment_id": 1,
   "display_id_map": {},
   "locks": {
-    "1": {
-      "agent_id": "y4rr",
-      "claimed_at": "2026-05-27T07:14:03.602528706Z"
-    },
-    "1374": {
-      "agent_id": "y4rr",
-      "claimed_at": "2026-05-27T06:45:09.748253011Z"
-    },
     "1542": {
       "agent_id": "y4rr",
-      "claimed_at": "2026-05-26T19:28:05.473103666Z"
-    },
-    "1545": {
-      "agent_id": "y4rr",
-      "claimed_at": "2026-05-26T19:31:08.359444628Z"
-    },
-    "1550": {
-      "agent_id": "y4rr",
-      "claimed_at": "2026-05-27T02:25:35.496830908Z"
-    },
-    "1575": {
-      "agent_id": "y4rr",
-      "claimed_at": "2026-05-27T11:59:21.077905816Z"
-    },
-    "1583": {
-      "agent_id": "y4rr",
-      "claimed_at": "2026-05-27T17:53:42.620315114Z"
-    },
-    "1592": {
-      "agent_id": "y4rr",
-      "claimed_at": "2026-05-27T20:27:55.767604363Z"
-    },
-    "1594": {
-      "agent_id": "y4rr",
-      "claimed_at": "2026-05-27T21:31:05.613279420Z"
+      "claimed_at": "2026-05-28T03:32:33.466966222Z"
     },
     "1597": {
       "agent_id": "y4rr",
@@ -46,8 +14,8 @@
   },
   "issues": {},
   "watermark": {
-    "timestamp": "2026-05-27T22:13:31.815651484Z",
+    "timestamp": "2026-05-28T03:32:33.466966222Z",
     "agent_id": "y4rr",
-    "agent_seq": 2327
+    "agent_seq": 2337
   }
 }
