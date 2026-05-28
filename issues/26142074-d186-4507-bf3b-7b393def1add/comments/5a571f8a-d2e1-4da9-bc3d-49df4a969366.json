@@ -1,0 +1,10 @@
+{
+  "uuid": "5a571f8a-d2e1-4da9-bc3d-49df4a969366",
+  "issue_uuid": "26142074-d186-4507-bf3b-7b393def1add",
+  "author": "y4rr",
+  "content": "SPILLOVER from acto-builder #1614 (NOT introduced by my build).\n\n`cargo test -p ferrotorch-core` fails ONE test: `conformance_surface_coverage::every_public_item_has_a_conformance_reference_or_tracking_issue` — uncovered=1: `ferrotorch_core::sparse::SparseGrad <T>::is_sparse`. Root cause: the working tree has a PRE-EXISTING uncommitted edit to `ferrotorch-core/tests/conformance/_surface.json` (visible in git status at session start) that added the `is_sparse` method to the inventory WITHOUT a corresponding conformance test reference or `_surface_exclusions.toml` entry. The `is_sparse` method exists in committed `sparse.rs` (HEAD); only the surface-inventory line is new (working-tree only). Outside the #1614 manifest (which forbids touching `_surface.json`). Fix: author a conformance test referencing `SparseGrad::is_sparse`, OR add an exclusion with a tracking issue, OR revert the stray `_surface.json` line. Dispatch a separate acto-fixer.\n\nNB: my new `pub fn ferrotorch_core::simd_reduce::l2_norm_f32_torch` is NOT yet in `_surface.json` (the inventory is stale), so the gate does not flag it; it is covered by 11 `#[cfg(test)]` unit tests in `simd_reduce.rs` against the live-torch oracle. A surface-inventory regen + conformance reference for it should follow (track here or under #1614's umbrella).",
+  "created_at": "2026-05-28T10:42:02.211865966Z",
+  "kind": "note",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAxcNr6ucuyZa2TRyj0Lj/jtpvGboE6ZdXIA4MrMgsxkImU2QY/TLPoMT05NXLO8BHOhYY972dnTmOxxcjgVpuAA=="
+}
