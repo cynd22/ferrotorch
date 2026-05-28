@@ -1,0 +1,10 @@
+{
+  "uuid": "cbe9bd25-3711-4142-904a-1f133ae629d2",
+  "issue_uuid": "24800e06-9781-4c20-bdbb-e2632abf53af",
+  "author": "y4rr",
+  "content": "Failing tests at ferrotorch-nn/tests/divergence_1629_circular_overcrop_wrap_propagation.rs (3 tests, #[ignore]'d, run --ignored): divergence_circular_overcrop_propagation_112_w_neg1_2_h_0_1 / _122_w_neg1_2_h_1_1 / _114_w_neg1_4_h_0_1. All FAIL with ferro raising 'Circular padding crops the center below the wrap width ... R-DEV-6'. INDEPENDENT grid harness ferrotorch-nn/tests/divergence_negpad_indep_reaudit.rs (NOT #[ignore]'d) with linearity+membership garbage oracle (fixtures_pad_grid_indep_gen.py) counts 441 such circular reject_mismatches; constant/reflect/replicate 0 across all counters. This REOPENS the negative-pad CODE chain (#1611/#1620/#1621/#1623/#1624/#1625/#1626/#1627/#1628) — the over-crop class is NOT wholly torch-garbage; ~441 of it is a defined torch propagation result. Generator must fix circular_slicecopy_block wrap semantics (live-read, not snapshot).",
+  "created_at": "2026-05-28T19:51:01.917633005Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAfT7SPjABQYeHeory0a1j+/3eWL/jxX5V+WMIjL2LKRmnz2gRtuwhGshhq9VlmLccwP0sqzjVt6pLoMVBnIdrAA=="
+}
