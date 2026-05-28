@@ -1,0 +1,10 @@
+{
+  "uuid": "af6aeabb-6a38-47ce-85d9-0808174d4c93",
+  "issue_uuid": "aa038f4b-d6eb-4bb2-9c88-1887ae9002f2",
+  "author": "y4rr",
+  "content": "Closed after acto-fixer fix (e64fd7cc8) + acto-critic re-audit (c74f285d0, NO DIVERGENCE FOUND). gpu_dispatch::compile_dfa_for_string hex-walk extended from 3 to 4 transitions (hex1->hex2->hex3->hex4->body, num_states 8->9) so the GPU DFA requires exactly 4 hex digits in \\uXXXX, matching the CPU oracle (state.rs:1819-1826, JSON spec). Re-audit verified byte-for-byte GPU==CPU-oracle live on RTX 3090 across position-sensitivity, truncated prefixes, hex case, surrogate pairs, multi-escape, and regression of other escapes; discrimination proven against pre-fix code. Both divergence_1597_gpu_uescape_hex_count.rs (3 tests, un-ignored) and divergence_1596_gpu_string_escape_oracle.rs (7 tests, was RED) now GREEN; full ferrotorch-grammar --features cuda suite 0 failed.",
+  "created_at": "2026-05-28T04:36:45.715052836Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAED/qLG++cPzBMsIzjWt0iHi5fFpn/3eZ15TSk79FnHIkOOJFTDKfslihGzejaKb2SwvyfwE6SuYXvnzyiqE+AQ=="
+}
