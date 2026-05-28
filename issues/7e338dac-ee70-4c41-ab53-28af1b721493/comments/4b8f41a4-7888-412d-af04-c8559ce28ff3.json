@@ -1,0 +1,10 @@
+{
+  "uuid": "4b8f41a4-7888-412d-af04-c8559ce28ff3",
+  "issue_uuid": "7e338dac-ee70-4c41-ab53-28af1b721493",
+  "author": "y4rr",
+  "content": "Plan (acto-builder): close last two runner arms. Part A pad negative-arm: rewire the pad arm in tools/parity-sweep/runner/src/main.rs to call ferrotorch_nn::padding::functional_pad_{1,2,3}d_signed with isize amounts (decode the possibly-negative pad list exactly as torch F.pad(x, pad, mode, value)), removing the 'reject negative' early-return so the 32 NEGATIVE (crop) samples RUN to 0-skip/0-failed. Part B dropout: classify samples — (1) training=false -> identity, wire (output==input); (2) p==0 -> identity, wire; (3) p==1.0+training -> torch returns all-zeros, wire via ferrotorch_core::creation::zeros_like (cannot call production dropout which validates p<1, REQ-12); (4) 0<p<1+training=true -> genuinely stochastic Bernoulli mask, NOT byte-comparable to torch RNG -> legitimate Ok(None) skip with precise reason. No production .rs edits. Manifest: runner/src/main.rs, oracle.py (only if needed), parity_audit.json, .design/ferrotorch-nn/{padding,dropout}.md.",
+  "created_at": "2026-05-28T23:10:39.921297984Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAi9Wa2lCCn0kmQw9Uc92pAbh4dt9bS5IxGS8EGZHPslOxaApOvFLqiCXT/lMjRn+TcGXhOmO2XCHUNPPPcgZ1Ag=="
+}
