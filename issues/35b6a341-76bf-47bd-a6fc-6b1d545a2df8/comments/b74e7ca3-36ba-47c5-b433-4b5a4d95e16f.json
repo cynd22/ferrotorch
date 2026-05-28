@@ -1,0 +1,10 @@
+{
+  "uuid": "b74e7ca3-36ba-47c5-b433-4b5a4d95e16f",
+  "issue_uuid": "35b6a341-76bf-47bd-a6fc-6b1d545a2df8",
+  "author": "y4rr",
+  "content": "Reproduction (compile error E0432, captured live): a tests/ file with 'use ferrotorch_nn::StringPadding;' fails to compile with 'error[E0432]: unresolved import ferrotorch_nn::StringPadding ... no StringPadding in the root'. Workaround used by the two new discriminator test files (ferrotorch-nn/tests/divergence_1602_conv_same_dilated_grouped.rs and divergence_1602_conv2d_same_perdim_split.rs): import via the module path 'ferrotorch_nn::conv::StringPadding'. Fix: add StringPadding to the lib.rs:213 'pub use conv::{...}' list.",
+  "created_at": "2026-05-28T07:41:06.167901001Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAPMqk8OjnvHqxvML9wYTomjWCLTwCAaXK8jlb8ARv1ZrKgJq9pB6YOWBMNjeyRMspaFwhRwYsVvEcA1g/+vRBDg=="
+}
