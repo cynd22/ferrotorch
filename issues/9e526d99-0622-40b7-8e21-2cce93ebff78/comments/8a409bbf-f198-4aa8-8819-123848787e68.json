@@ -1,0 +1,10 @@
+{
+  "uuid": "8a409bbf-f198-4aa8-8819-123848787e68",
+  "issue_uuid": "9e526d99-0622-40b7-8e21-2cce93ebff78",
+  "author": "y4rr",
+  "content": "Resolved: embedding/embedding_bag max_norm renorm L2 decision now uses native f32 (9587ff1bb) + torch width-8 reduction match (3c422f8fd, 97.8% byte-exact vs old 79.5%), fixing the f64-vs-f32 wrong-renorm-decision boundary. acto-critic confirmed the #1612 boundary tests pass un-ignored. Remaining +-1 ULP residual (torch value-dependent FMA, proven non-portable) documented under #1617 (wontfix, user-sanctioned via #1614).",
+  "created_at": "2026-05-28T14:09:48.191604755Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAKgrILIA1NtqBbxYyFcq0C+Il5gZXcFNUypoXNiMPresvwS0/9jfKJr9FleL5apmbOY/NXcqsaOXgE5bId7juDQ=="
+}
