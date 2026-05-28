@@ -1,0 +1,10 @@
+{
+  "uuid": "2d159a19-9ff5-4000-a309-d2efac03b698",
+  "issue_uuid": "47d6dc47-4b39-47c7-b6e7-78ab1900fc3d",
+  "author": "y4rr",
+  "content": "Re-audit (commit 7d0f05455): the #1611 signed-constant negative-pad path is CLEAN — constant mode: 0 accept/value/shape mismatch, 0 panic across the full 1-D grid (sizes 1..6) + 2-D per-axis sample vs live torch 2.11.0+cu130. The negative-pad chain's remaining work is in reflect/replicate (tracked #1625 #1626), not constant.",
+  "created_at": "2026-05-28T17:27:06.229394557Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAs8+C9SyG813PTvr8lh3ZKq8NIM0z0XoW7/yy2dH8eDc+Nr5Rvnd8qsF9hGUMkZMfVVWC+zih1+228rZI0FdfAA=="
+}
