@@ -1,0 +1,10 @@
+{
+  "uuid": "33ed2034-3198-4035-930d-90c872c198fd",
+  "issue_uuid": "1e76842f-937a-4ae1-a9e1-40d56336fe0d",
+  "author": "y4rr",
+  "content": "ACToR re-audit of 7acfe4bf5 (discriminator): wrote 6 LIVE-torch-2.11 oracle tests targeting Conv1d's hardest silent-bug surfaces — groups=2 with DISTINCT per-group weight magnitudes (cross-group-leak detector; group1 ~100x group0), dilation=2 COMBINED WITH padding=1 (dilated taps reaching the pad boundary), and dense-path stride=2 regression. All forward + grad_input + grad_weight + grad_bias match torch to rtol 1e-4. Tests at ferrotorch-nn/tests/divergence_1600_1601_conv1d_conv3d_groups_dilation.rs and divergence_1600_1601_conv_dense_and_stride_dilation.rs. NO DIVERGENCE FOUND — per-group channel routing is correct.",
+  "created_at": "2026-05-28T07:07:40.751009766Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABATftLJPImdJYPqZAmk9HLYQg/Ljr+lVv8Yv7KM+bia1hYEdkEttRmkm0FEBt0NShDypHzCw6goNraSAOPoKKKCA=="
+}
