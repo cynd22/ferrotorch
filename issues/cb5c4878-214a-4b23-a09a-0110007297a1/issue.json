@@ -7,5 +7,8 @@
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-28T10:59:05.625552838Z",
-  "updated_at": "2026-05-28T13:43:09.202691251Z"
+  "updated_at": "2026-05-28T13:43:12.254168159Z",
+  "labels": [
+    "wontfix"
+  ]
 }
