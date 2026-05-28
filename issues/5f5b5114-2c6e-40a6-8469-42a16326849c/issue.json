@@ -1,0 +1,10 @@
+{
+  "uuid": "5f5b5114-2c6e-40a6-8469-42a16326849c",
+  "display_id": 1605,
+  "title": "ferrotorch-core einsum_differentiable panics ('% 0' at einsum.rs:1310) on empty (size-0) batch dim — blocks nn.functional.bilinear empty-batch samples; torch F.bilinear handles [0,in]",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-28T06:25:19.083323903Z",
+  "updated_at": "2026-05-28T06:25:19.083323903Z"
+}
