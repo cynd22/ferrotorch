@@ -1,0 +1,10 @@
+{
+  "uuid": "57d61fd1-50fc-4887-a42c-040bcea93aa0",
+  "issue_uuid": "01e43f9d-1e99-401e-bcfa-d9ec34e9ae8e",
+  "author": "y4rr",
+  "content": "Closed: ConvTranspose1d/2d/3d unbatched (C,*spatial) input SHIPPED (commit c5f9f102e) + acto-critic re-audit (79198ed32, NO DIVERGENCE). Autograd-aware unsqueeze/recurse/squeeze: rank D+1 input -> rank D+1 output; backward grad has the unbatched shape. Critic verified CT1d/2d/3d unbatched forward+backward vs live torch 2.11. No regression to batched path.",
+  "created_at": "2026-05-28T09:51:19.986518913Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAgmsRtFpR+P0A0sEYd/527FTZiFvmLARofkwJF/LGvolaIbhqIor3ak+0uAHN1jpeWDrVwtsEdoGW/pMTO2jJDg=="
+}
