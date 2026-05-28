@@ -1,0 +1,10 @@
+{
+  "uuid": "37185f80-afce-4d96-b61f-e0e7eb8fc2f7",
+  "issue_uuid": "5c2624f3-d860-44b0-a544-c41aa31ec1c4",
+  "author": "y4rr",
+  "content": "Closed per user decision (ship + document limit). f32 L2-norm reduction primitive l2_norm_f32_torch (commit 3c422f8fd) replicates torch's width-8 Vectorized<float> NormTwoOps accumulate + FMA-tail + horizontal tree-reduce, raising byte-exact parity vs live torch 2.11 from 79.5% (old scalar f64 powf) to 97.8% (independently re-measured by acto-critic: 8607/8800), and fixing the #1614 boundary row (torch 0x4201970d). Consumed by grad_fns/reduction.rs norm_with_dim (p=2 f32) + embedding.rs renorm_weight_rows_in_place (L2). FUNDAMENTAL LIMIT (acto-critic confirmed via full deterministic-model-family sweep — FMA-tail 97.8% is the best portable model): torch's compiled binary contracts FMA VALUE-DEPENDENTLY in the scalar remainder, residual is two-sided +-1 ULP, so no single deterministic portable model reaches 100% byte-exactness. norm_with_dim p=2 parity sweep passes at rtol=1e-4 (the +-1 ULP is well within tolerance); the only observable effect is the discrete embedding-renorm decision at the exact 1-ULP boundary (measure-zero — op_db sweep 80/80). Residual pinned under #1617.",
+  "created_at": "2026-05-28T13:42:31.667127032Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA42EixVHjV8HzM5igq5ADG8xZVJW7gfm7aoY5ihBpSdbvuMAg4Yg4XKfDZIy5lkF+vCd+UJln67SscFXMogkJAQ=="
+}
