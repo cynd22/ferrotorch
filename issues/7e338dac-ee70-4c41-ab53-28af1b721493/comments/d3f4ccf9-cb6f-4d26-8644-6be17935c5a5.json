@@ -1,0 +1,10 @@
+{
+  "uuid": "d3f4ccf9-cb6f-4d26-8644-6be17935c5a5",
+  "issue_uuid": "7e338dac-ee70-4c41-ab53-28af1b721493",
+  "author": "y4rr",
+  "content": "Result (acto-builder, commit adb4118c0): conv_transpose + embedding_bag runner arms extended to 0-skip.\n\nPer-op --seeds 8 (grep -c 'passed (0 skipped, 0 failed)'):\n  conv_transpose1d: 48/80 (32 skip) -> 80/80 (0 skip, 0 fail)   grep=1\n  conv_transpose2d: 48/96 (48 skip) -> 96/96 (0 skip, 0 fail)   grep=1\n  conv_transpose3d: 48/80 (32 skip) -> 64/80 (0 skip, 16 FAIL)  grep=0\n  embedding_bag:   296/392 (96 skip) -> 392/392 (0 skip, 0 fail) grep=1\n  208 skips eliminated.\n\nconv_transpose1d/2d + embedding_bag are clean. conv_transpose3d reaches 0-skip but the now-running dilated samples (output_padding=1 + dilation=(2,3,2)) SURFACE a real PRODUCTION divergence in conv_transpose3d_forward_group (ferrotorch=bias-alone vs torch=-94.2 at flat idx 279) — filed as blocker #1619. NOT re-hidden behind a skip (R-DEFER-8). Production fix needed in ferrotorch-nn/src/conv.rs, OUTSIDE this test-infra manifest.\n\nGauntlet: build OK; clippy -D warnings PASS; cargo fmt --all --check PASS.\noracle.py untouched (op_db drives both ops directly — no decode change needed).\n\n#1441 NOT closed: remaining scope = pad negative-arm (after #1611), dropout #1452, AND now #1619 (conv_transpose3d dilated production fix before its arm reaches 0-failed).",
+  "created_at": "2026-05-28T15:33:45.399969517Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABARYAhHLhv+iFfPxDIy+8LXPV76KiI5q9cXX+x5OQ7yU7Mq2/GjfYsBoAVzIY9yu+7gquoxiUmFKXpxf9NQK/gDQ=="
+}
