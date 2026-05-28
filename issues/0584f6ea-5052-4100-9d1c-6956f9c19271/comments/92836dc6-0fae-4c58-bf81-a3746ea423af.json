@@ -1,0 +1,10 @@
+{
+  "uuid": "92836dc6-0fae-4c58-bf81-a3746ea423af",
+  "issue_uuid": "0584f6ea-5052-4100-9d1c-6956f9c19271",
+  "author": "y4rr",
+  "content": "Result: ConvTranspose1d/2d/3d dilation>1 SHIPPED in commit c5f9f102e. Dilation threads through the internal stride-1 conv: internal_pad=dilation*(k-1)-padding, eff_k=dilation*(k-1)+1, dilated im2col taps (ConvUtils.h:255). Output (in-1)*stride-2*pad+dilation*(k-1)+output_padding+1. Live torch 2.11 oracle: CT1d dilation=2 fwd=[4.6,5.4,10.4,...], grad_w match; CT2d dilation=2; CT3d dilation=2; combo groups=2+dilation=2+stride=2+pad=1+op=1 forward+all grads match. NOT closing — awaiting acto-critic re-audit.",
+  "created_at": "2026-05-28T09:40:24.674940081Z",
+  "kind": "note",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAaKgMYGTGcok3lmPyaIirYDPWtvqgPK7xvy9UxaSFkG5F0537T1SbLQRNmBpSvTFbobujSv4AbdtpTKnjlp3iBA=="
+}
