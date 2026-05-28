@@ -1,0 +1,10 @@
+{
+  "uuid": "05de5056-6f6a-43df-b6c0-46a160ac4de3",
+  "issue_uuid": "cd5346ed-c977-4de4-9199-1d966d83d906",
+  "author": "y4rr",
+  "content": "ACToR re-audit of 7acfe4bf5 (discriminator): hammered Conv3d's hardest case — the 5-D col2im row-stride bookkeeping the builder flagged. Wrote LIVE-torch-2.11 oracle tests for groups=2 with ASYMMETRIC kernel (1,2,3) + ASYMMETRIC dilation (1,2,1) over a non-cubic 3x5x4 volume (so a D/H/W axis swap changes BOTH output shape and values), groups=2 with NON-UNIFORM stride (1,2,1) AND NON-UNIFORM dilation (2,1,1) on DIFFERENT axes + distinct per-group weights (group1 ~1000x group0; leak/stride-dilation-conflation detector), and a dense asymmetric-kernel (2,1,2) regression. All forward + grad_input(200-elem) + grad_weight + grad_bias match torch to rtol 1e-4. Tests at ferrotorch-nn/tests/divergence_1600_1601_conv1d_conv3d_groups_dilation.rs and divergence_1600_1601_conv_dense_and_stride_dilation.rs. NO DIVERGENCE FOUND — per-group channel-gradient routing and stride/dilation bookkeeping are correct; #1600/#1601 can close.",
+  "created_at": "2026-05-28T07:07:50.652403157Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA7Czohk28RyCnIkwIlyqiDxPOiNCsa5Bh1AyPt/rgGHcggvC2b04aJ11nfcU45Vaa0Qvpj5GzwHF+b9be8q3RDg=="
+}
