@@ -1,0 +1,10 @@
+{
+  "uuid": "91814511-4f6c-48b1-b5f2-2a3f4e0c5275",
+  "issue_uuid": "4a34ffe8-3b21-4044-b073-79256b334628",
+  "author": "y4rr",
+  "content": "Result: SHIPPED in commit adc619d83 (ferrotorch-nn/src/conv.rs + .design/ferrotorch-nn/conv.md). Each Conv{1,2,3}d::forward now accepts unbatched rank-(D+1) input: when input.ndim()==num_spatial_dims+1 it unsqueeze(0)s a batch dim, recurses, then squeeze(0)s it back so the output is rank D+1 — mirroring batchify + output.squeeze(0) (Convolution.cpp:816-831, 990-1047). unsqueeze/squeeze are the autograd-aware ferrotorch_core::grad_fns::shape ops so grads flow to the unbatched shape. Verified vs live torch 2.11: conv1d/2d/3d unbatched forward returns rank D+1 with exact values, and backward grad shape == unbatched input ((C,L)/(C,H,W)/(C,D,H,W)) with exact grad values; unbatched+'same' also composes (rank stays 3, spatial preserved). Gauntlet: 1281 lib tests pass (0 failed, +19 new), clippy lib -D warnings PASS, fmt PASS for manifest files. NOT closing — pending acto-critic re-audit per dispatch.",
+  "created_at": "2026-05-28T07:31:43.496646800Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAM1ZlBdUDFUBBqK09jdPKkZUDH6TzYXIa+sdkLi4+b8q4/6FRiXEK0GqAt8H1jLkDqmUG+Xu8DfGhR/zJ7BEKBg=="
+}
