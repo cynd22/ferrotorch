@@ -1,0 +1,10 @@
+{
+  "uuid": "209567bb-6cfc-4e49-9741-f1f7935f8083",
+  "issue_uuid": "5934b5ed-3f10-4deb-9236-3ee779768174",
+  "author": "y4rr",
+  "content": "Failing tests at ferrotorch-nn/tests/divergence_1628_circular_2d_crossaxis_netzero.rs: divergence_circular_2d_crossaxis_netzero_111 ([1,1,1] pads[-2,1,-1,1] -> torch [1,1,0]), _123_w_empties ([1,2,3] pads[-3,0,-2,2] -> torch [1,2,0]), _123_right ([1,2,3] pads[0,-3,2,-2] -> torch [1,2,0]) all fail with 'wrap would read out of bounds'; regression_circular_2d_single_axis_netzero_accepts passes (pins the cross-axis nature). Exhaustive grid harness: ferrotorch-nn/tests/divergence_negpad_chain_close.rs::definitive_negpad_grid_all_modes flags 3052 circular reject-mismatches (dev6_carveout=2779 tolerated). Generator: ferrotorch-nn/tests/fixtures_pad_grid_gen.py (live torch oracle, R-CHAR-3).",
+  "created_at": "2026-05-28T18:20:18.289527345Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAJutj9xsoxC0Xf0HxJBq2Prz18UvOMNfKe2q6TyT1IQcL3wAcdA+8p6CgXFh82wfxk8NVzpBmG2ygYvBL2uwNAw=="
+}
