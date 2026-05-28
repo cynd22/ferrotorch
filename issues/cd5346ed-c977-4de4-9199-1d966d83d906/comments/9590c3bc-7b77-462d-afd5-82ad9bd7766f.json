@@ -1,0 +1,10 @@
+{
+  "uuid": "9590c3bc-7b77-462d-afd5-82ad9bd7766f",
+  "issue_uuid": "cd5346ed-c977-4de4-9199-1d966d83d906",
+  "author": "y4rr",
+  "content": "Closed: Conv3d groups+dilation SHIPPED (commit 7acfe4bf5) + acto-critic re-audit (10417b61b, NO DIVERGENCE). Conv3d now supports groups>1 and dilation>1 in forward+backward (new im2col_3d_dilated/col2im_3d_dilated helpers). Critic hit the hardest case live vs torch: groups=2 + asymmetric kernel (1,2,3) + asymmetric dilation + non-cubic 3x5x4 + non-uniform stride + distinct per-group weights (group1 ~1000x group0) — all 72 fwd / 200 grad_input / 24 grad_weight values matched (a D/H/W axis swap changes the output shape; a group leak diverges ~1000x). Dense regression path intact. Error cases Err (no panic). NOTE: runner conv3d arm follow-up extension needed to exercise grouped/dilated samples.",
+  "created_at": "2026-05-28T07:10:07.725275641Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAnPHiR5xy3YkO04npn6dbRbW/HmpPMni5ThwHhmkaQLaKHp4VhkvCKLiX8hdCdWKWhObOi3gFG3yFQfWXNOglAA=="
+}
