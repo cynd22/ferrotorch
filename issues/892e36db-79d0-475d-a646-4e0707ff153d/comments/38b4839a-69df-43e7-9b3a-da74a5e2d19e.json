@@ -1,0 +1,10 @@
+{
+  "uuid": "38b4839a-69df-43e7-9b3a-da74a5e2d19e",
+  "issue_uuid": "892e36db-79d0-475d-a646-4e0707ff153d",
+  "author": "y4rr",
+  "content": "Result: SHIPPED in commit adc619d83 (ferrotorch-nn/src/conv.rs + .design/ferrotorch-nn/conv.md). pub enum StringPadding{Same,Valid} + same_pad_lr + Conv{1,2,3}d::with_string_padding + the string_padding forward branch. 'valid'==padding0; 'same' asymmetric pre-pad (left=total/2,right=total-left,total=dilation*(k-1)) via autograd-aware functional_pad_{1,2,3}d then padding=0 conv. Asymmetric split verified against live torch 2.11: conv1d k=4 'same' out [20,30,40,50,32,17] and grad_x [3,6,10,10,10,9] both exact (a symmetric split would diverge). stride>1 'same' returns Err with the exact upstream message 'padding=\"same\" is not supported for strided convolutions'. Gauntlet: 1281 lib tests pass (0 failed, +19 new), clippy lib -D warnings PASS, fmt PASS for conv.rs/conv.md; parity conv1d/2d/3d 0-failed (skips are the separate #1441 runner-arm gap). NOT closing — pending acto-critic re-audit per dispatch.",
+  "created_at": "2026-05-28T07:31:33.863371355Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAvwelrEtVZDEk3ga+BwlReLERr6XLaZCSg6982IO3BpwztMtu2f/HCYv2UFx92HHxqCjJzUNVdbsacqTkksJgDg=="
+}
