@@ -1,0 +1,10 @@
+{
+  "uuid": "707b6740-5604-41b3-8790-73c4879f9d93",
+  "issue_uuid": "cb5c4878-214a-4b23-a09a-0110007297a1",
+  "author": "y4rr",
+  "content": "Failing tests at ferrotorch-core/tests/divergence_critic_1614_l2_residual_unpinned.rs: divergence_residual_old_1612_b4_norm_100 (b4, torch 0x42c80000 vs model 0x42c80001), divergence_residual_len4_one_ulp_high (torch 0x42387237 vs model 0x42387238), divergence_residual_len4_one_ulp_low (torch 0x41d12550 vs model 0x41d1254f). All three FAIL against the real compiled l2_norm_f32_torch, verified by cargo test -p ferrotorch-core --test divergence_critic_1614_l2_residual_unpinned (0 passed; 3 failed). Element values pinned via f32::from_bits so there is zero literal-rounding ambiguity. Marked #[ignore] under this tracking issue.",
+  "created_at": "2026-05-28T10:59:26.243792361Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAjBN00DELvKZzpMiIePOkjT+nLWCYvnn1gs3MCY20tgYMVPnTc7qaq2sheCZiP5v4I8BmXEopBFutdceiv1sFCg=="
+}
