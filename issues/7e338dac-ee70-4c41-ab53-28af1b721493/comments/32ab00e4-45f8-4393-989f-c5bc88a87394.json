@@ -1,0 +1,10 @@
+{
+  "uuid": "32ab00e4-45f8-4393-989f-c5bc88a87394",
+  "issue_uuid": "7e338dac-ee70-4c41-ab53-28af1b721493",
+  "author": "y4rr",
+  "content": "ACToR re-audit of 3dd7d2cca (conv/bilinear 0-skip): VERDICT CLEAN. Re-ran all 4 sweeps from a fresh release build of HEAD — conv1d 80/80, conv2d 240/240, conv3d 160/160, bilinear 128/128 (0 skipped, 0 failed) reproduced exactly. 0-skip is GENUINE: verified dispatch_conv + the bilinear arm have ZERO Ok(None) paths left (every op_db sample -> Ok(Some) real comparison or Err surfaced); the sweep loop checks shape THEN element values at atol=1e-5/rtol=1e-4. Grouped+dilated decode verified independently: op_db conv2d i=2 (groups=2 AND dilation=(4,4) AND stride=(3,2) AND asym padding=(2,1)) matches live torch to ~6 sig figs (output absMAX ~20.7, so a mis-decode diverges O(1) >> envelope); a groups=1 mis-decode of i=2 ERRORS on channel mismatch rather than fake-passing. 'same'+dilation=3 (i=12) preserves input spatial 5x5 (not pad=0); unbatched i=3 routes the rank-(D+1) path; 3-D bilinear i=3 N-D flatten matches torch. New host regression test at ferrotorch-nn/tests/divergence_1441_conv_bilinear_0skip_decode.rs (commit c89bc6884) pins these 4 adversarial op_db geometries to live-torch refs (the pre-existing #1441 arms test covered only symmetric synthetic cases). LATENT NOTE (not a divergence on current op_db): parse_dim2/3 fall back to dilation/stride=1 on an unparseable tuple via unwrap_or rather than erroring — harmless for the current sample set (all dilations parse cleanly) but a malformed future sample could silently mis-run instead of surfacing.",
+  "created_at": "2026-05-28T08:22:08.094668121Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAdXM9UIEQ5sEK8caUcrQ9QsjMiRrnGcdKJi+4TD5vL5lzDUeXV1cfW0d2W6e2WsQAH38w3Ybqc9/AauEOY8NRCQ=="
+}
