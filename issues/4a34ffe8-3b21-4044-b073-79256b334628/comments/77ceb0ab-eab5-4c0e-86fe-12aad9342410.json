@@ -1,0 +1,10 @@
+{
+  "uuid": "77ceb0ab-eab5-4c0e-86fe-12aad9342410",
+  "issue_uuid": "4a34ffe8-3b21-4044-b073-79256b334628",
+  "author": "y4rr",
+  "content": "ACToR discriminator re-audit of adc619d83: the unbatched (C,*spatial) handling is consistent with the builder's own unit tests (conv1d (C,L) rank-2, conv2d (C,H,W) rank-3, conv3d (C,D,H,W) rank-4 fwd + grad shapes/values vs torch, plus unbatched+'same' composition staying rank D+1). The audit re-derived the dilated/grouped 'same' oracle values vs LIVE torch 2.11.0 independently (see #1602 observation) and the unbatched path composes correctly with 'same'. No additional unbatched divergence found beyond the crate-root StringPadding export gap tracked in #1606 (which is shared with #1602, not specific to unbatched). #1604 unbatched feature itself: CLEAN.",
+  "created_at": "2026-05-28T07:41:24.080482592Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA3s7znMAMv8J+D2PGlwxZJE6iiuQqntsGHZV7BR0FUf3amtn9hOjee8WLTU9Kwg853gPjSPwxmsayaCKlYq8mBg=="
+}
