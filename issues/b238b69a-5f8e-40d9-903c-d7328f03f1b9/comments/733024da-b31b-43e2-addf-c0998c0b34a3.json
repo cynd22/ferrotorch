@@ -1,0 +1,10 @@
+{
+  "uuid": "733024da-b31b-43e2-addf-c0998c0b34a3",
+  "issue_uuid": "b238b69a-5f8e-40d9-903c-d7328f03f1b9",
+  "author": "y4rr",
+  "content": "PLAN: fix rust-1.95 clippy --all-targets drift in ferrotorch-core test code. The named divergence_linalg_1583_*.rs files had 6 unnecessary_to_owned(to_vec) sites — borrow the &[f64] from data().unwrap() directly into assert_close. --all-targets surfaced sibling rust-1.95 drift in other ferrotorch-core test code (test files + two src/ #[cfg(test)] modules) that also block the mandatory clippy gauntlet; fixing all so the gauntlet is green. No production-path code changed.",
+  "created_at": "2026-05-28T14:01:04.951027607Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA3RMZ9dirCV+DDUiA8uE7BUOtUqgGLyhcQ7M6AJ9i4W40KTZCaXno2LxKtrs80MVd0Jn9qB2Xl7TCs6jY0Pv6Cw=="
+}
