@@ -1,0 +1,10 @@
+{
+  "uuid": "4eb98c7f-f811-4dba-8b2f-855c1f32a9d7",
+  "issue_uuid": "5f5b5114-2c6e-40a6-8469-42a16326849c",
+  "author": "y4rr",
+  "content": "ACToR discriminator re-audit of f7ed52a09 (#1441): CONFIRMED real production crash. Host test ferrotorch-nn/tests/divergence_1441_conv_linear_bilinear_arms.rs::divergence_1441_bilinear_zero_batch_panics_1605 drives the production Bilinear::forward_pair on zero-batch [0,3]x[0,2] (op_db bilinear samples i=1,5,9,13) and reproduces: thread panicked at ferrotorch-core/src/einsum.rs:1310:25 'attempt to calculate the remainder with a divisor of zero'. torch F.bilinear(zeros(0,3),zeros(0,2),W,b) returns clean shape [0,4]. Root cause: decode_multi at einsum.rs:1310 does 'result[i] = remainder % sizes[i]' with sizes[i]=0 batch. R-CODE-2 violation (panic in production). Test #[ignore]'d pending fix; remove the ignore once landed.",
+  "created_at": "2026-05-28T06:45:52.671463597Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAQN/ziAZ9eriBIAv5C3odVCrAQKROm9XPMen2dvjff2UIt7aP5hrjFmfViYBLjXXHqgTpl/iiSQGHJ5/EvVDNDw=="
+}
