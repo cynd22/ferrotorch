@@ -1,0 +1,10 @@
+{
+  "uuid": "e6e6610b-0a9e-4504-a538-8e5754e38d57",
+  "display_id": 1633,
+  "title": "Divergence: JIT tracer rejects AddScaledBackward — trace(sub) fails (vs torch aten::sub)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-28T22:20:16.088662943Z",
+  "updated_at": "2026-05-28T22:20:16.088662943Z"
+}
