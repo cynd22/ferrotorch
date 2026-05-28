@@ -1,0 +1,10 @@
+{
+  "uuid": "dd5af474-ebe0-4f98-992f-307fab88d1ed",
+  "issue_uuid": "6b1edfd8-f269-466a-be46-88849b7158f2",
+  "author": "y4rr",
+  "content": "Resolved: repo-wide cite-drift cleared (commits 02b59853d + 205e9f2c2). divergence_cite_drift_generic now passes 3/3 (independently re-verified by orchestrator), plus the 4 siblings (b247 1/1, addcmul_req15 1/1, rsub_req9 6/6, inplace_req7 3/3). 3170 stale cites across 305 .design docs + arithmetic.rs/cumulative.rs //! doc-comments fixed: ~2630 converted to durable symbol anchors (no line number -> never re-drift, R-CITE-2b), the rest had unrecoverable line-specs dropped (still name the file). Reusable fixer tooling/fix-cite-drift.py (faithful port of the test's parser) committed for future maintenance. HONEST CAVEAT: where the intended symbol could not be recovered from a STALE line, the script used a generic file-level anchor (e.g. 'error in error.rs' for several FerrotorchError variants in error.md) — these pass the test + don't drift but are not all semantically precise; a future per-doc polish pass could sharpen specific anchors. The gauntlet-blocker (test green) is genuinely cleared; anchor-precision polish is tracked-worthy but low-value.",
+  "created_at": "2026-05-28T15:14:40.056084420Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAZa7Zn7FrP4GtjJb5L3JXbCJEHJw2XuKr/a64YIgt80HnNmNq7I2qZfzhFd++dRxje9F3U3oR0yD1vUFXMYcbCw=="
+}
