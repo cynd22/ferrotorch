@@ -3,11 +3,12 @@
   "display_id": 1631,
   "title": "Divergence: ferrotorch-nn::PadNdSignedModeBackward circular over-crop BACKWARD panics (index OOB) vs pytorch PadNd.cpp:148-187",
   "description": "The #1629 circular over-crop wrap-PROPAGATION FORWARD fix (commit 2dfd7cd83, circular_slicecopy_block holistic allocate-then-copy with LIVE wrap reads) is NOT mirrored in the BACKWARD. PadNdSignedModeBackward (ferrotorch-nn/src/padding.rs:2191-2237) still computes the grad source index with the OLD per-axis circular_axis_src map (padding.rs:1617-1636). For an over-cropped axis that map returns an index >= size, so the scatter grad_in[in_base + src_lin] += go[...] at padding.rs:2230 PANICS with 'index out of bounds' — an R-CODE-2 violation (public API must never panic).\n\nUpstream (live torch 2.11.0+cu130, R-CHAR-3):\n  x=[[[1,2]]]   F.pad(x,[-1,2,0,1],'circular') fwd=[1,2,3] all 2.0; sum().backward() -> x.grad=[[[0,4]]]\n  x=[[[1,2,3,4]]] F.pad(x,[-1,4,0,1],'circular') fwd=[1,2,7]; x.grad=[[[0,4,4,4]]]\nferrotorch FORWARD matches; ferrotorch BACKWARD panics (len 2 idx 2 / len 4 idx 4).\n\nForward and backward must use the same holistic gather. The FORWARD path of the negative-pad chain (#1611..#1629) is provably clean (deterministic additive-shift grid: circular value=0 shape=0 panic=0 accept_mm=0 reject_mm=0 dev6_accepted=0, dev6_carveout=4060 reproducible). This BACKWARD panic is the sole remaining divergence and BLOCKS closing the chain.",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-28T20:54:58.552821865Z",
-  "updated_at": "2026-05-28T20:55:01.014628058Z",
+  "updated_at": "2026-05-28T22:26:09.833822522Z",
+  "closed_at": "2026-05-28T22:26:09.833822522Z",
   "labels": [
     "blocker"
   ]
