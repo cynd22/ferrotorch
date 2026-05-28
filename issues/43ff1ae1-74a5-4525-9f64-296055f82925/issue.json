@@ -2,11 +2,12 @@
   "uuid": "43ff1ae1-74a5-4525-9f64-296055f82925",
   "display_id": 1610,
   "title": "ferrotorch-nn EmbeddingBag missing per_sample_weights kwarg (forward_bag takes no per-index weights; embedding.md parity-contract notes it NOT-IMPLEMENTED)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-28T08:28:54.903151979Z",
-  "updated_at": "2026-05-28T08:55:49.728914353Z",
+  "updated_at": "2026-05-28T14:38:56.724376608Z",
+  "closed_at": "2026-05-28T14:38:56.724376608Z",
   "labels": [
     "blocker"
   ],
