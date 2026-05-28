@@ -1,0 +1,10 @@
+{
+  "uuid": "5b990d39-bdff-483d-bf44-d23f403680e4",
+  "issue_uuid": "5934b5ed-3f10-4deb-9236-3ee779768174",
+  "author": "y4rr",
+  "content": "Closed: negative-pad feature verified byte-perfect vs live torch 2.11 (forward AND backward, all 4 modes constant/reflect/replicate/circular) by the final acto-critic grid re-audit (da58a9402: 79,256 defined cases, 0 grad-mismatch / 0 grad-panic, reproducible across 2 runs incl. non-uniform-seed VJP; forward deterministic fork+shift oracle 0/0/0/0). This issue's specific divergence is part of that now-clean chain (fixes span #1611/#1620/#1621/#1623/#1624/#1625/#1626/#1627/#1628/#1629/#1631 + doc #1622). The circular over-crop cases torch reads from new_empty uninitialized memory (no defined contract) are deterministically classified and correctly Err'd (R-DEV-6). Shipped in 0.6.0.",
+  "created_at": "2026-05-28T22:26:01.125494175Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA9vTFhcVM8LD4r5fmfM68x/zaV9BLi4DmeIYkIomVRhoDshv/Nbs2tpP8xS4TzC0fzuqvc8NmwD/9mZ7d/IYFAg=="
+}
