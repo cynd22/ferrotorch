@@ -1,0 +1,10 @@
+{
+  "uuid": "cc1483c9-faed-4a47-8569-9e65b09d0dbc",
+  "issue_uuid": "6b1edfd8-f269-466a-be46-88849b7158f2",
+  "author": "y4rr",
+  "content": "Clear all 3170 stale .design/**/*.md cites + 9+2 stale methods.rs cites in arithmetic.rs/cumulative.rs //! REQ tables. Approach: faithful Python port of the cite-drift test parser (tooling/fix-cite-drift.py) rewrites each stale file.rs:NNN cite to a durable symbol anchor (<symbol> in file.rs) per goal.md S3/R-CITE-2b, verifying the symbol exists in the target file; drops the line spec where no symbol recovers. Protected arithmetic.md REQ-table rows (audited by addcmul_req15/rsub_req9 sibling tests) had no stale cites and are left byte-identical; inplace.rs:248 no longer cited. Do NOT close #1592 — orchestrator confirms+closes.",
+  "created_at": "2026-05-28T15:09:43.744737089Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAG5neBnSIPLNXnknNjG8CCm+wn6D84rD7xJIXYbMYyiGyONVBHzMbKyAQiJhPMuAY0HzaDGeRW+hqmNveFkPWBg=="
+}
