@@ -1,0 +1,10 @@
+{
+  "uuid": "939eabfc-3d0d-434d-954e-326355a0bd8e",
+  "issue_uuid": "892e36db-79d0-475d-a646-4e0707ff153d",
+  "author": "y4rr",
+  "content": "Closed: conv 'same'/'valid' string padding SHIPPED for Conv1d/2d/3d (commit adc619d83) + acto-critic re-audit (441b4b924) confirmed the math matches torch — incl. even-kernel ASYMMETRIC 'same' split (left=total/2, right=total-left, total=dilation*(k-1); torch pads END more), dilated 'same', grouped 'same', per-dim mixed-parity, 'valid'=pad0, and stride>1 'same' Err (exact message). Forward+backward grad VALUES match torch. The sole critic finding (#1606, StringPadding not re-exported at crate root) is FIXED in 1f33ab0ce. ferrotorch-nn now 1702 passed/0 failed, clippy --all-targets clean. Runner-arm exercising of 'same'/'valid' samples is #1441 test-infra scope (S5).",
+  "created_at": "2026-05-28T07:52:45.588419764Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAu24aD8vS775sJXa9Vrp9GLUTKplQgiggFQs4zstPuK4t7q5VQnQFjx0f3+l55eJ9g/2tBpz9RKqhqsvfLIwVBg=="
+}
