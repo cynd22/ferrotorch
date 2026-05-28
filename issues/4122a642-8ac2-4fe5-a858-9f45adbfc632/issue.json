@@ -1,0 +1,12 @@
+{
+  "uuid": "4122a642-8ac2-4fe5-a858-9f45adbfc632",
+  "display_id": 1599,
+  "title": "Coverage gap: torch.linalg.vector_norm (REQ-23) has NO parity-sweep runner arm — #1344 runner-arm scope is INCOMPLETE",
+  "description": "Commit 381fad746 claims ALL torch-public grad_fns/linalg.rs ops now have runner arms (only dot/mv/mm_bt lack bare arms). FALSE: torch.linalg.vector_norm is a distinct torch-PUBLIC differentiable linalg op (REQ-23, pub fn vector_norm in ferrotorch-core/src/linalg.rs:1518 + vector_norm_differentiable in grad_fns/linalg.rs, backed by ferray_linalg::vector_norm, with an ord parameter and DISTINCT semantics from matrix_norm). The runner 'norm' arm (main.rs:3750) calls ferrotorch_core::linalg::matrix_norm and the oracle _norm_torch_call calls torch.linalg.matrix_norm — matrix_norm only. vector_norm has NO dispatch arm and NO oracle _CUSTOM_OPS adapter. Evidence: 'parity-sweep list-ops' shows linalg.vector_norm (torch exposes it); 'parity-sweep dispatch' has 'norm' but no vector_norm; 'parity-sweep sweep --op vector_norm' => 'oracle: unknown op: vector_norm' (0/0, 2 failed); 'sweep --op linalg.vector_norm' => 12/12 SKIPPED. NOTE: vector_norm is behaviorally CORRECT on spot inputs (ord=2->13.0, ord=1->19.0, ord=inf->12.0, 2D-flatten matches torch) — this is a COVERAGE gap, not a value divergence. The #1344 runner-arm scope cannot be closed as 'genuinely complete' until vector_norm is armed (custom oracle adapter + dispatch arm) or the coverage claim is corrected. Failing test: tools/parity-sweep/runner/tests/divergence_linalg_vector_norm_coverage.rs::vector_norm_has_a_runner_arm_or_oracle_adapter.",
+  "status": "open",
+  "priority": "high",
+  "parent_uuid": "48726be8-2375-41b8-9611-8e5b56a6b60b",
+  "created_by": "y4rr",
+  "created_at": "2026-05-28T05:44:53.177510997Z",
+  "updated_at": "2026-05-28T05:44:53.177510997Z"
+}
