@@ -1,0 +1,10 @@
+{
+  "uuid": "0f556820-7233-455c-86e8-2cc5d7305344",
+  "issue_uuid": "1939897c-620e-4473-bc34-0b035b487527",
+  "author": "y4rr",
+  "content": "Re-audit of commit 0358c166a vs live torch 2.11.0+cu130. VERIFIED CORRECT: (1) reflect index map reflect_axis_src == ReflectionPad.cpp:71-80 over a brute grid (sizes 2..6, all lo/hi) — 0 value mismatches; (2) circular index map circular_axis_src == PadNd.cpp:148-187 over the same grid — 0 value mismatches on every torch-evaluable input (c5a [-2,3]->[3,4,5,3,4,5], c5b, c5c, cm12, c2m1, c22, plus 2D mixes); (3) PadNdSignedModeBackward scatter-add reproduces torch grads exactly: reflect [-3,2]->[0,1,1,1], [-2,3]->[1,1,2,1], [3,-2]->[1,2,1,1]; circular [-2,3] on [1,5]->[0,0,2,2,2], [3,-2]->[2,2,2,0,0]; (4) replicate kept on crop-then-pad still matches ([-2,3]->[3,4,4,4,4], grad [0,0,1,4]); (5) positive-only reflect/replicate/circular + conv padding_mode unregressed. DIVERGENCE FOUND (tracking #1623): the reflect legality guard at padding.rs:1592 uses abs(pad)>=size, but torch's ReflectionPad.cpp:48-49 is signed (pad<input_w). This wrongly rejects valid negative pads with |pad|>=size (e.g. reflect [-3,2] on size 3 -> torch [2,1], ferrotorch Err). SEPARATELY, circular over-crop (lo<=-size) is unguarded and PANICS index-out-of-bounds in circular_axis_src (verified for [-3,2] on size 3) where torch's PadNd.cpp:140-142 signed check passes. #1621 should NOT close until #1623 is fixed.",
+  "created_at": "2026-05-28T16:38:46.572230351Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA05lR8R083uVpH3ASWaoLlVYEnxvcHt08My5LipXdU/GnoVxvxHP2rV5fWORS3vt8RBn2ag16NN+peJsY891FBQ=="
+}
