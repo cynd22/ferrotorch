@@ -2,11 +2,12 @@
   "uuid": "26142074-d186-4507-bf3b-7b393def1add",
   "display_id": 1616,
   "title": "Conformance surface: SparseGrad::is_sparse in _surface.json lacks a conformance test reference (pre-existing, uncommitted _surface.json edit)",
-  "status": "open",
+  "status": "closed",
   "priority": "low",
   "created_by": "y4rr",
   "created_at": "2026-05-28T10:41:34.390070472Z",
-  "updated_at": "2026-05-28T10:41:35.867963578Z",
+  "updated_at": "2026-05-28T14:08:33.384764546Z",
+  "closed_at": "2026-05-28T14:08:33.384764546Z",
   "labels": [
     "blocker"
   ]
