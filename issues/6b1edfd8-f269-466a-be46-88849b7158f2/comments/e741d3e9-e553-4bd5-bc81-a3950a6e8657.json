@@ -1,0 +1,10 @@
+{
+  "uuid": "e741d3e9-e553-4bd5-bc81-a3950a6e8657",
+  "issue_uuid": "6b1edfd8-f269-466a-be46-88849b7158f2",
+  "author": "y4rr",
+  "content": "Cleared all repo-wide cite-drift. Fixed 3170 stale .design/**/*.md cites (2630 durable symbol anchors '<symbol> in file.rs' + 540 line-drops + 129 bare-colon/paren drops) via tooling/fix-cite-drift.py (faithful Python port of the cite-drift test parser). Fixed 9 stale methods.rs cites in arithmetic.rs //! REQ table + 2 in cumulative.rs //! REQ table (symbol anchors). Deleted the self-inflicted DIVERGENCE-1269-GAP-C-PROBE block from arithmetic.md per the probe meta-test's own remediation note. Protected REQ-table rows audited by addcmul_req15/rsub_req9 sibling tests left byte-identical; inplace.rs:248 no longer cited. Commits 02b59853d + 205e9f2c2. VERIFICATION: divergence_cite_drift_generic 3/3, gap_c_probe 1/1, addcmul_req15 1/1, rsub_req9 6/6, inplace_req7 3/3, plus 16 design-doc divergence tests all green; cargo fmt -p ferrotorch-core clean. NOT closing — orchestrator confirms+closes.",
+  "created_at": "2026-05-28T15:12:29.339103196Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAAmLaqoY0+ioZjpwNKbetJBP7SSImlXbgyOcSoX/yrIjfkNC+Fn4BZk+GqkdpC867p/PKZMYJpe9zot0AtjFyBg=="
+}
