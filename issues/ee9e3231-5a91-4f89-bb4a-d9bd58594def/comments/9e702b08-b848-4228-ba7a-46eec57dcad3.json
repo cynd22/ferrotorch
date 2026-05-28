@@ -1,0 +1,10 @@
+{
+  "uuid": "9e702b08-b848-4228-ba7a-46eec57dcad3",
+  "issue_uuid": "ee9e3231-5a91-4f89-bb4a-d9bd58594def",
+  "author": "y4rr",
+  "content": "Re-audit of fix commit 51f103d35 (full accept/reject+value grid vs live torch 2.11.0+cu130, sizes 2..6, all lo/hi in -size-1..=size+1). CONFIRMED CLEAN: the reflect legality SIGNED fix is correct — reflect grid is byte-for-byte torch-matching (0 accept-mismatch, 0 value-mismatch, 0 panic), incl. reflect net-zero correctly Erring per ReflectionPad.cpp:59-60 (output_w>=1). The 5 un-ignored #1621 reflect tests are genuine passes. NOT CLEAN: the FIX 2 circular over-crop guard is incomplete — circular still diverges in 3 classes (86 accept-mismatch + 70 OOB panics). The commit's 'circular over-crop Errs instead of OOB panic' claim only covers lo<=-size||hi<=-size; mixed-sign over-crops like [-1,2] size2 still PANIC OOB at padding.rs:1667, AND torch's actual circular contract returns empty [..,0] for net-zero (not Err) and rejects positive pad>size (which ferrotorch wraps). Pinned under blocker #1624; the negative-pad chain (#1611/#1620/#1621/#1623) CANNOT fully close until #1624 is fixed.",
+  "created_at": "2026-05-28T16:58:13.864996871Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA5TwwvxW+ZTFuCNiakW4OuR0o1cfBGjc0N3F0hEWhUyO001wG5v3IzCuG/AIpkumylKboY1gtjHup2J+X0RVEDg=="
+}
