@@ -1,0 +1,10 @@
+{
+  "uuid": "c1d46565-3edf-4ee7-a871-a59fcadac3ea",
+  "issue_uuid": "c00d4a7c-d2b5-41e2-b539-3a2846490fc9",
+  "author": "y4rr",
+  "content": "Failing tests demonstrating the divergence:\n- ferrotorch-nn/tests/divergence_1630_circular_overcrop_backward_panic.rs (focused, 2 cases: divergence_circular_overcrop_backward_112_w_neg1_2_h_0_1 and _114_w_neg1_4_h_0_1)\n- ferrotorch-nn/tests/divergence_negpad_det_reaudit.rs::definitive_negpad_det_backward_sample_all_modes (grid backward gate; reports the 2 circular over-crop rows as R-CODE-2 PANIC)\n\nBoth catch_unwind the backward so they report a clean failed assertion (not a process abort). Root cause: padding.rs:2226 calls signed_mode_axis_src -> circular_axis_src which returns an out-of-range source index for over-cropped axes; the FORWARD uses circular_slicecopy_block instead. The fix is to make the backward mirror the holistic forward gather (or build the forward gather index map once and reuse it in backward).",
+  "created_at": "2026-05-28T20:55:34.585913658Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAQcVE6brxvQSHaGmhmMzsnN0wm7Bjj0qnxO1nj+HtocJj0SzuV9ZglzPghrh+R5OOeSVMxDHmKDQJoibFGFqsBw=="
+}
