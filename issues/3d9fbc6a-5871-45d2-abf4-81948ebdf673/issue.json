@@ -1,0 +1,10 @@
+{
+  "uuid": "3d9fbc6a-5871-45d2-abf4-81948ebdf673",
+  "display_id": 1627,
+  "title": "Divergence: circular pad mixed-sign over-crop accepts (empty) where torch errors (|pad|>size)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-28T17:50:34.075999996Z",
+  "updated_at": "2026-05-28T17:50:34.075999996Z"
+}
