@@ -1,0 +1,10 @@
+{
+  "uuid": "7df940de-b287-4a0d-998e-9fe936cdee30",
+  "issue_uuid": "0584f6ea-5052-4100-9d1c-6956f9c19271",
+  "author": "y4rr",
+  "content": "Plan: see #1607 — ConvTranspose dilation lands together with groups (#1607) + unbatched (#1609) in one cohesive conv.rs builder commit. dilation threads through the internal stride-1 convolution: internal_pad = dilation*(k-1) - padding, im2col_dilated kernel taps spaced by dilation; output formula (in-1)*stride - 2*pad + dilation*(k-1) + output_padding + 1 (conv.py:904-905). Forward+backward, all 3 ranks, live torch 2.11 oracle tests.",
+  "created_at": "2026-05-28T09:15:25.112044281Z",
+  "kind": "note",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABASbjYyxoop3HkVVSXJSGPhf+hnkkXLiAZI/MFjpolvENayPV6lBsG/x+mXzsp8XksO0ZDwpCNJ2/HDyjAIcFCBA=="
+}
