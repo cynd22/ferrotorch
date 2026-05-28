@@ -1,0 +1,10 @@
+{
+  "uuid": "4583e690-be12-4cdf-9fec-db8482b71d42",
+  "issue_uuid": "7e338dac-ee70-4c41-ab53-28af1b721493",
+  "author": "y4rr",
+  "content": "Plan (acto-builder, test-infra manifest): extend the conv_transpose1d/2d/3d + embedding_bag runner arms to 0-skip.\n\nABSTRACTION/WIRING:\n- dispatch_conv_transpose<D> rewritten to build ConvTranspose{1,2,3}d::new_full(.., dilation, groups, bias) + inject_conv_params (Parameter::set_data) + Module::forward — exercising the PRODUCTION per-group (#1607) + dilated (#1608) + rank-(D+1) unbatched (#1609) path. Removes the old functional::conv_transpose* (from_parts dense, groups=1/dilation=1) + runner-side batchify. Weight [in, out/groups, *k] (conv.py:161-166); out_channels = weight.shape[1]*groups.\n- embedding_bag arm: removed the per_sample_weights Ok(None) skip; feeds psw through forward_bag_weighted (#1610). 2-D fixed-bag samples flatten indices AND psw to 1-D with implicit per-row offsets, mirroring torch functional.py:2730-2738.\n\nTEST STRATEGY: per-op --seeds 8 sweep; conv tolerance rtol=1e-4/atol=1e-5; any non-decodable sample -> Err (surfaces), never hidden skip.\n\nORDER: runner arms -> parity_audit.json -> .design conv.md/embedding.md.\n\nManifest: tools/parity-sweep/runner/src/main.rs (conv_transpose + embedding_bag arms only), tools/parity-sweep/oracle.py (no-op — op_db drives both ops), tools/parity-sweep/parity_audit.json, .design/ferrotorch-nn/conv.md, .design/ferrotorch-nn/embedding.md.",
+  "created_at": "2026-05-28T15:32:57.519281770Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAv30la6UJqL8wQdLVDSsWZqX/1/3HFk7efhcin/3MLRl0na23Ei/D0eNaZV2t94+UiEpUgcl++UEP0rtPv3AlDA=="
+}
