@@ -1,0 +1,10 @@
+{
+  "uuid": "66883cab-ffff-4714-900f-de4f60459b56",
+  "issue_uuid": "90b57f60-0867-43eb-a2f4-74fa5a1f78aa",
+  "author": "y4rr",
+  "content": "RE-AUDIT of fix commit 08ab5a598: #1620 must NOT close. The crop-then-pad composition is NOT byte-identical to torch for reflect mode. Filed blocker #1621.\n\nThe 4 originally-pinned cases pass (reflect [-1,0], replicate [1,-1], circular [-1,0], reflect2d [-1,1,0,0]) because their positive pad fits within the post-crop dim. But reflect with a positive pad >= the post-crop dim diverges: torch reflects against the ORIGINAL window (legality checked vs original input_w, ReflectionPad.cpp:46-48), ferrotorch crops first and then errors.\n\nOracle delta (live torch 2.11.0+cu130), x=[[[1.,2.,3.,4.]]]:\n  reflect [-3,2]: torch [4,3,2]; ferrotorch Err \"Reflection padding (0,2) must be less than input size (1)\"\n  reflect [-2,3]: torch [3,4,3,2,1]; ferrotorch Err\nBackward: reflect [-3,2] grad torch [0,1,1,1]; ferrotorch errors.\n\nFailing tests: ferrotorch-nn/tests/divergence_1620_reflect_crop_then_pad_order.rs (commit 574a78cc3). #1620 + #1611 cannot close until #1621 is fixed.",
+  "created_at": "2026-05-28T16:10:24.033132601Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA4q4a9DprQQ0J53hEZKABaOQQtTtDSdD/5E7StPcjA4dZhUuwu6yIByFg3AIXqEdbWi8McrYQDYaoMGRePQmQBQ=="
+}
