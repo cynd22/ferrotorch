@@ -1,0 +1,10 @@
+{
+  "uuid": "9e3cc7db-95d5-4b3b-b99a-7c7ab380e1ef",
+  "issue_uuid": "6b8a0134-1129-4a2a-be25-d5a13da6e5b1",
+  "author": "y4rr",
+  "content": "Result: ConvTranspose1d/2d/3d groups>1 SHIPPED in commit c5f9f102e. Per-group forward+backward partition (input dim1 / weight dim0 / bias dim0, cat dim1) mirroring Convolution.cpp:1723-1729, transposed weight [in, out/groups, *k] (conv.py:164). new_full(.., dilation, groups, bias) added; new/from_parts stay dense (ABI-stable). Live torch 2.11 oracle tests pass forward+grad_x/grad_w/grad_b: CT1d groups=2 grad_w [4,2,2]=[15,15,15,15,40,40,40,40,65*4,90*4]; CT2d groups=2; CT3d groups=2; depthwise groups=3; in%groups error. 1730 nn tests pass, 0 failed. NOT closing — awaiting acto-critic re-audit (R-BUILD-4).",
+  "created_at": "2026-05-28T09:40:22.831978047Z",
+  "kind": "note",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAlp2VvG159KkxJNH5jTSmrVI+D157WAGSPge/DQPLx1lE4zj7wRK/0reAAU7DGIVSC3UuHZGNZvvXuiOmXSZLAg=="
+}
