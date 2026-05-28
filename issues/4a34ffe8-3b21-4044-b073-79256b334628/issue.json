@@ -1,0 +1,10 @@
+{
+  "uuid": "4a34ffe8-3b21-4044-b073-79256b334628",
+  "display_id": 1604,
+  "title": "ferrotorch-nn missing unbatched (rank D+1) input for nn.functional.conv1d/conv2d/conv3d (Conv*d::forward requires rank D+2 [B,C,...]; torch accepts unbatched [C,...] and adds an implicit batch dim)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-28T06:21:37.313059630Z",
+  "updated_at": "2026-05-28T06:21:37.313059630Z"
+}
