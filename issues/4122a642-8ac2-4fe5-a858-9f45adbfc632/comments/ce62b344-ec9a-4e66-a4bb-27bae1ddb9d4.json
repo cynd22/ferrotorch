@@ -1,0 +1,10 @@
+{
+  "uuid": "ce62b344-ec9a-4e66-a4bb-27bae1ddb9d4",
+  "issue_uuid": "4122a642-8ac2-4fe5-a858-9f45adbfc632",
+  "author": "y4rr",
+  "content": "Failing test at tools/parity-sweep/runner/tests/divergence_linalg_vector_norm_coverage.rs::vector_norm_has_a_runner_arm_or_oracle_adapter demonstrates the gap (oracle returns 'unknown op: vector_norm'). #[ignore]'d (CI-safe); run with --ignored to reproduce the FAIL. Committed in 3d6276c70.",
+  "created_at": "2026-05-28T05:47:52.781618685Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAIA6zGAYTUH3cWvepGIcByLznovh0j+sqB7ZtFLH+yRR/lt7SSNQoOnwwVt6sV6bF4bu/DRO1O0MSwifQmP2oAA=="
+}
