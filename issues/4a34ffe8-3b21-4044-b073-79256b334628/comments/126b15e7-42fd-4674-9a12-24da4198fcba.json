@@ -1,0 +1,10 @@
+{
+  "uuid": "126b15e7-42fd-4674-9a12-24da4198fcba",
+  "issue_uuid": "4a34ffe8-3b21-4044-b073-79256b334628",
+  "author": "y4rr",
+  "content": "Closed: conv unbatched (C,*spatial) input SHIPPED for Conv1d/2d/3d (commit adc619d83) + acto-critic re-audit (441b4b924, math clean). Forward now accepts rank D+1 (unsqueeze batch, convolve, squeeze) returning rank D+1; backward routes gradients to the unbatched input shape. Critic verified conv1d (C,L), conv2d (C,H,W), conv3d (C,D,H,W) forward VALUES + grad shape/values vs live torch 2.11, incl. unbatched+same+grouped combos. The #1606 export gap (shared with #1602) is fixed (1f33ab0ce); ferrotorch-nn 1702 passed/0 failed. Runner-arm exercising is #1441 scope.",
+  "created_at": "2026-05-28T07:52:48.566793996Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAgriAeDdx8QNzvayqrBSBd3RfbLfqZ9uCEJ9HctsMy/D+iIKlY4eZK4+LIl1EGcCiPLwA674gZ85XuJ3pw37VDQ=="
+}
