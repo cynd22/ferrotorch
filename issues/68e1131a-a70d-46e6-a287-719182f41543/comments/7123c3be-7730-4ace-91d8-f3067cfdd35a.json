@@ -1,0 +1,10 @@
+{
+  "uuid": "7123c3be-7730-4ace-91d8-f3067cfdd35a",
+  "issue_uuid": "68e1131a-a70d-46e6-a287-719182f41543",
+  "author": "y4rr",
+  "content": "acto-critic RE-AUDIT of fix 1a43ddeee: NO DIVERGENCE FOUND. Added 24 adversarial probes at ferrotorch-core/tests/divergence_fused_affine_beta0_reaudit.rs (expected values from LIVE torch 2.11.0+cu130, R-CHAR-3 — never copied from ferrotorch). All 24 PASS. Coverage across all 5 ops (addmm/addmv/addr/addbmm/baddbmm): (1) beta==0 AND alpha==0 with NaN self -> all-zeros (not NaN); (2) beta==0 self=+Inf/-Inf/mixed Inf+NaN -> alpha*product, self fully ignored; (3) beta!=0 regression (beta=0.5/1.0/2.0 finite self) -> beta*self+alpha*product unchanged; (4) EXACT-zero detection beta=1e-30 self=+Inf -> takes NORMAL path, Inf PROPAGATES (torch's exact '== 0' compare, BlasKernel.cpp:161 / LinearAlgebraKernel.cpp:55 / LinearAlgebra.cpp:1683 confirmed); (5) backward at beta==0 with NaN self requiring_grad -> self.grad all-zeros (not NaN), mat/vec grads correct, AND beta!=0 self.grad=beta*ones finite. Teeth verified: pre-fix forward (1a43ddeee~1) had unconditional beta*self+alpha*prod in all 5 forwards, so 0*NaN/0*Inf=NaN — every NaN/Inf/alpha0 probe would have failed pre-fix. Original 5 pinned tests in divergence_fused_affine_beta0_nan.rs still pass un-ignored. #1598 can close.",
+  "created_at": "2026-05-28T05:08:58.845476448Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA7Ri5vVdqNfEop8HDRFtIB9uDoAz/ITxIiWT6xBzeIL7HZk9Zwq6AMQZymLdh+f9oUPtZ5JUKqEKOebX1dzt5Dg=="
+}
