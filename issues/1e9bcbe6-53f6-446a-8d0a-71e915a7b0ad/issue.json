@@ -2,11 +2,12 @@
   "uuid": "1e9bcbe6-53f6-446a-8d0a-71e915a7b0ad",
   "display_id": 1603,
   "title": "ferrotorch-nn missing N-D (>=3-D) batched input for nn.functional.bilinear (Bilinear::forward_pair handles only 1-D/2-D; torch F.bilinear flattens arbitrary leading dims)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-28T06:21:17.188652640Z",
-  "updated_at": "2026-05-28T06:21:18.864354340Z",
+  "updated_at": "2026-05-28T08:00:00.957325484Z",
+  "closed_at": "2026-05-28T08:00:00.957325484Z",
   "labels": [
     "blocker"
   ]
