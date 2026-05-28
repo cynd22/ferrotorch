@@ -1,0 +1,11 @@
+{
+  "uuid": "cb5c4878-214a-4b23-a09a-0110007297a1",
+  "display_id": 1617,
+  "title": "Divergence: simd_reduce::l2_norm_f32_torch ~2.2% residual unpinned after #1441 re-row off norm==100.0 b4 row",
+  "description": "Re-audit of 3c422f8fd (#1614). Independently re-measured the primitive's byte-exact match vs live torch 2.11.0+cu130 over an 8800-row corpus emitted by the REAL compiled l2_norm_f32_torch and compared bit-for-bit: 8607/8800 = 97.81% (genuine bit-equality, not tolerance). Corroborates the builder's ~97%. The residual ~2.2% diverge from torch by exactly 1 ULP, TWO-SIDED (HIGH and LOW). Confirmed 100% is genuinely impossible portably: of the deterministic model family, lane+leftfold+FMA-tail is the BEST (97.8%); plain-tail 97.5%, FMA-in-main 93%, vec_reduce permute tree 84%, scalar/f64/pairwise <79%. torch's compiled scalar remainder contracts FMA value-dependently (b4 row needs plain-tail, #1614 row needs FMA-tail; mutually exclusive). PROBLEM: the #1614 builder re-rowed the #1441 regression guard OFF the old b4 row [-5.0920777,-9.034002,-99.06734,-8.838612] (torch f32 norm == EXACTLY 100.0, bits 0x42c80000) onto 151.10968 (which matches under BOTH tails). The b4 row is an ACTIVE residual: the model gives 0x42c80001 (1 ULP HIGH > max_norm=100.0), so a max_norm=100.0 renorm CLIPS a row torch leaves intact (the exact #1441/#1612 over-renorm bug). Pre-3c422f8fd the #1441 test on b4 was a NON-ignored divergence pin; re-rowing it green removed the coverage that would catch this residual. The simd_reduce known_residual_one_ulp_below_torch unit test only pins the MODEL'S wrong bits + asserts direction, so nothing in the suite fails when the model disagrees with torch. Failing test at ferrotorch-core/tests/divergence_critic_1614_l2_residual_unpinned.rs pins the residual against TORCH (3 rows, all FAIL).",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-28T10:59:05.625552838Z",
+  "updated_at": "2026-05-28T10:59:05.625552838Z"
+}
