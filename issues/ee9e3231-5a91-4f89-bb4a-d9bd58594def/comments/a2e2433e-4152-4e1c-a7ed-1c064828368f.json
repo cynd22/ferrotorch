@@ -1,0 +1,10 @@
+{
+  "uuid": "a2e2433e-4152-4e1c-a7ed-1c064828368f",
+  "issue_uuid": "ee9e3231-5a91-4f89-bb4a-d9bd58594def",
+  "author": "y4rr",
+  "content": "Re-audit confirms #1623's reflect SIGNED-legality fix is CLEAN for 1-D (0 mismatch full grid). But the 2-D reflect net-zero case was not covered by the 1-D-only regression guard: torch reflection_pad2d accepts net-zero (returns empty), ferrotorch's shared new_size<1 guard over-rejects. Tracked as #1626.",
+  "created_at": "2026-05-28T17:26:49.575638916Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAlcMtIR7Qp2JCVtaXrKa7F61aREK+9Y5yIfxbmTXTIJ8jsRpIwUD3fHHyKFh99piB+CqKghE+ZHvMqYlI7dw8AA=="
+}
