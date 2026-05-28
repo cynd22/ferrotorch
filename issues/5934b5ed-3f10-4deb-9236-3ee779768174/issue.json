@@ -1,0 +1,11 @@
+{
+  "uuid": "5934b5ed-3f10-4deb-9236-3ee779768174",
+  "display_id": 1628,
+  "title": "Divergence: ferrotorch-nn padding circular 2-D cross-axis net-zero diverges from pytorch PadNd.cpp:140-187",
+  "description": "ferrotorch-nn/src/padding.rs::circular_axis_new_size validates the wrap gather PER-AXIS (padding.rs:1731-1740, for j in 0..out_w). When one padded axis collapses the whole output to numel 0 (out_w==0) while ANOTHER axis's isolated circular wrap resolves an OOB source index, torch (_pad_circular_symint, aten/src/ATen/native/PadNd.cpp:148 new_empty + :158-187 slice copies that no-op over the empty extent) returns a well-defined empty tensor (e.g. [1,2,0]), but ferrotorch Errs 'wrap would read out of bounds'. The 0501b4ec5 fix handled single-axis out_w==0 but not the cross-axis interaction. Exhaustive grid (live torch 2.11.0+cu130): circular has 3052 reject-mismatches of this class; constant/reflect/replicate are 0/0/0/0; all backward adjoints clean.",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-28T18:19:23.827664313Z",
+  "updated_at": "2026-05-28T18:19:23.827664313Z"
+}
