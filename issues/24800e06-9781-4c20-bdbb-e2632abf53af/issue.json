@@ -1,0 +1,11 @@
+{
+  "uuid": "24800e06-9781-4c20-bdbb-e2632abf53af",
+  "display_id": 1629,
+  "title": "Divergence: ferrotorch-nn circular pad over-crop wrap-propagation wrongly R-DEV-6-rejected (defined torch result)",
+  "description": "ferrotorch-nn/src/padding.rs circular_slicecopy_block (commit fb19ca311) snapshots out/init BEFORE each wrap copy_ (padding.rs:1875-1876, :1899-1900). torch _pad_circular_symint (aten/src/ATen/native/PadNd.cpp:169-187) reads out LIVE during the wrap copies, so when an axis is over-cropped to a narrow center band the wraps PROPAGATE that band across the whole output deterministically. ferro's snapshot leaves those cells uninit, so the leftover-uninit check (padding.rs:1928-1934) fires a FALSE R-DEV-6 reject. 441 DEFINED circular grid points (verified LINEAR in input + bit-identical across 8 fresh processes) are wrongly Err'd. Smallest: in=[1,1,2]=[1,2] pads(W=-1,2;H=0,1) -> torch [1,2,3] all-2.0 (=input[..,1]); ferro Errs. constant/reflect/replicate clean 0/0/0/0. Backward clean on accepted cases.",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-28T19:50:36.857292175Z",
+  "updated_at": "2026-05-28T19:50:36.857292175Z"
+}
