@@ -1,0 +1,10 @@
+{
+  "uuid": "cd5346ed-c977-4de4-9199-1d966d83d906",
+  "display_id": 1601,
+  "title": "ferrotorch-nn missing groups/dilation for nn.functional.conv3d (Conv3d struct has no groups/dilation fields; production forward is dense-only)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-28T06:20:50.672374789Z",
+  "updated_at": "2026-05-28T06:20:50.672374789Z"
+}
