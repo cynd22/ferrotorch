@@ -1,0 +1,11 @@
+{
+  "uuid": "07067e0a-c5bd-4334-ac52-17553f1f577c",
+  "display_id": 1619,
+  "title": "ConvTranspose3d dilated forward divergence: output_padding+dilation drops contributions (conv_transpose3d sample 4/5)",
+  "description": "Surfaced by the #1441 conv_transpose3d runner-arm extension (now exercises the production ConvTranspose3d::new_full + Module::forward dilated path instead of the old dense from_parts + skip).\n\nop_db nn.functional.conv_transpose3d sample 4 (batched) / sample 5 (unbatched), ALL seeds:\n  input  [1,1,4,5,2]\n  weight [1,1,4,3,1]\n  bias   3.3095\n  kwargs stride=2, padding=1, output_padding=1, groups=1, dilation=(2,3,2)\n  output shape [1,1,12,14,2] (SHAPE matches torch; only VALUES diverge)\n\nFAIL: value mismatch at flat index 279 (d=9,h=13,w=1):\n  ferrotorch = 3.3094802  (== the bias alone -> ZERO scatter contribution)\n  torch      = -94.20793\n  diff       = 97.51741   (far beyond conv tolerance rtol=1e-4/atol=1e-5)\n\nDiagnosis: ferrotorch's conv_transpose3d_forward_group (ferrotorch-nn/src/conv.rs) computes ZERO input contribution at the high-index output region created by output_padding when dilation>1 -> only the bias survives there. The dilated transposed scatter does not write into the output_padding-extended trailing rows correctly for the 3-D helper. conv_transpose1d/2d reach 0-failed/0-skip on the SAME --seeds 8 sweep, so the bug is specific to the 3-D group helper's output_padding x dilation interaction.\n\nThis contradicts the REQ-6/#1608 'dilated forward SHIPPED + critic-verified' claim in .design/ferrotorch-nn/conv.md for the conv_transpose3d rank. PRODUCTION fix needed in ferrotorch-nn/src/conv.rs (conv_transpose3d_forward_group + matching backward); OUTSIDE the #1441 test-infra manifest (escalated for manifest expansion / separate acto-fixer dispatch).\n\nRefs #1441 #1608 #1609",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-28T15:25:58.645748897Z",
+  "updated_at": "2026-05-28T15:25:58.645748897Z"
+}
