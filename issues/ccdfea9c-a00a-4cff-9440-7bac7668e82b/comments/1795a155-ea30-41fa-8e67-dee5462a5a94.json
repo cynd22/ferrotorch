@@ -1,0 +1,10 @@
+{
+  "uuid": "1795a155-ea30-41fa-8e67-dee5462a5a94",
+  "issue_uuid": "ccdfea9c-a00a-4cff-9440-7bac7668e82b",
+  "author": "y4rr",
+  "content": "After #1621 (commit 0358c166a), ferrotorch-nn/src/padding.rs no longer composes reflect/circular negative pads as crop-then-pad — it uses a UNIFIED INDEX MAP gathering from the ORIGINAL input window (reflect_axis_src per PaddingKernel.cpp:63-80; circular_axis_src per PadNd.cpp:148-187). The following design-doc claims are now STALE and must be corrected by acto-doc-author (NO .rs edits):\n- REQ-2 (line ~43-49): 'ferrotorch composes crop-then-mode-pad to reproduce this byte-for-byte (#1620)' — FALSE for reflect/circular. Replicate still composes crop-then-pad correctly; keep that.\n- Architecture > 'Functional entrypoints' / signed-driver prose (line ~149-174): the 'compose crop-then-pad ... byte-identical to their native kernels' wording for reflect/circular is wrong. Reflect/circular now gather from the original window via signed_mode_axis_src + pad_nd_signed_reflect_circular + struct PadNdSignedModeBackward.\n- Parity contract bullet 'Negative pad' (line ~227-247): the 'negative side(s) are cropped, then the positive part is mode-padded — matching torch byte-for-byte' is correct ONLY for replicate; reflect/circular use the original-window gather. The examples reflect [-3,2]->[4,3,2], reflect [-2,3]->[3,4,3,2,1], circular [-2,3]->[3,4,5,3,4,5] should be added as the canonical cases.\n\nScope: doc-only (.design/ferrotorch-nn/padding.md). The code + 7 regression tests already pin the corrected behavior.",
+  "created_at": "2026-05-28T16:28:33.656161470Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAX1ei1+OwooZkfVkJeHQ/J9gHwLQJbP5Gq6kCzbl/oie7mUkarprX1D+kk0dwwCQnjLwCcU2bnHLo5yi4BakhDg=="
+}
