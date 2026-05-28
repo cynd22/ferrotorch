@@ -1,0 +1,10 @@
+{
+  "uuid": "5d413ec2-9988-4f94-b665-d43025cb7a05",
+  "issue_uuid": "48726be8-2375-41b8-9611-8e5b56a6b60b",
+  "author": "y4rr",
+  "content": "Result (acto-builder, FINAL linalg runner-arm batch): Commit 381fad746. Wired 7 runner arms (solve/qr/cholesky/inv/det/slogdet/cross) + removed obsolete addr beta==0 skip. All 8 ops verified at --seeds 8: solve 40/40, qr 40/40 (Q@R recon), cholesky 40/40 (L direct + L@Lᵀ recon), inv 40/40, det 40/40, slogdet 40/40 (sign+logabsdet concat), cross 32/32, addr 48/48 (0 skipped — was 40/48). All grep_count=1. cargo fmt --all --check PASS, clippy -D warnings PASS, no warnings. parity_audit.json: 32 ops verified. Coverage: ALL torch-public grad_fns/linalg.rs differentiable forwards now have runner arms. The only 3 *_differentiable without a bare-name arm are dot/mv/mm_bt — internal matmul sub-cases (dot/mv exercised transitively via the matmul arm; mm_bt is a crate-private fused A@B^T variant with no PyTorch counterpart). NO genuinely-wrong forward found (all 7 + addr match torch gauge-invariantly). Did NOT close #1344 (umbrella) — orchestrator to decide coverage completeness. Critic re-audit of the 4 manifest files recommended (R-BUILD-4).",
+  "created_at": "2026-05-28T05:27:02.623189057Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAC8/Tgji/Whb2w17nr6Cu/xCPVHpsRhKX0BPeALIPjaHWxfpP12y66vwqRiig2U2ytxsForzMdx8Wgz28M45LAg=="
+}
