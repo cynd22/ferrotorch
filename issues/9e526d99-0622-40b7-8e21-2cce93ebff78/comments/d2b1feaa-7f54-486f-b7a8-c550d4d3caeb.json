@@ -1,0 +1,10 @@
+{
+  "uuid": "d2b1feaa-7f54-486f-b7a8-c550d4d3caeb",
+  "issue_uuid": "9e526d99-0622-40b7-8e21-2cce93ebff78",
+  "author": "y4rr",
+  "content": "RE-AUDIT (ACToR critic, commit 9587ff1bb): the f32-accumulate change is CORRECT and closed the originally-pinned f64-vs-f32 boundary — both divergence_embedding_maxnorm_f32_norm_boundary_renorms_when_torch_does_not (tests/divergence_critic_1441_embedding_maxnorm_precision.rs) and the in-source test_max_norm_f32_vs_f64_norm_boundary_unchanged now PASS, and embedding --seeds 8 is 80/80 0-failed.\n\nHOWEVER the fix is INCOMPLETE for the DEFAULT norm_type==2.0: the L2 norm is still computed as Sum(v.abs().powf(2.0f32)) + powf(.,0.5f32), which is NOT bit-identical to torch's at::norm(2.0) vectorized path (v*v lane-sum + sqrt, ReduceOpsKernel.cpp:221-256). On ~2.7% of f32 rows ferrotorch's L2 norm is one ULP ABOVE torch's, flipping the renorm decision at the boundary (row unchanged in torch, scaled down by ~3.81e-6 in ferrotorch — 38x the sweep atol). Filed as blocker #1614 with failing test divergence_critic_1612_l2_summation_boundary.rs. #1612 should NOT close until #1614 is resolved (same code path, same observable class of divergence).",
+  "created_at": "2026-05-28T09:49:13.583744717Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA9FCjnPXIuw6ouLimbyoXH6bNEI+oNkFthJb57Thq8TgaaLl0yND5qbbnOyj7W2ztLwy3qRyRarSncJfmPYAXDQ=="
+}
