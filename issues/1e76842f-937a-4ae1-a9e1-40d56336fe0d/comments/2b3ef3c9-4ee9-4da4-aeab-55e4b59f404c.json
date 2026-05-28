@@ -1,0 +1,10 @@
+{
+  "uuid": "2b3ef3c9-4ee9-4da4-aeab-55e4b59f404c",
+  "issue_uuid": "1e76842f-937a-4ae1-a9e1-40d56336fe0d",
+  "author": "y4rr",
+  "content": "Plan: Add groups+dilation to Conv1d, mirroring Conv2d's im2col-based grouped/dilated CPU forward+backward in conv.rs.\n\nABSTRACTION:\n- Conv1d gains `dilation: usize` + `groups: usize` fields (matching torch `Conv1d(..., dilation=1, groups=1)` signature, conv.py:337-338, R-DEV-2). Weight shape becomes [out, in/groups, k] per conv.py:171.\n- New `pub fn new_full(in, out, k, stride, padding, dilation, groups, bias)` mirroring `Conv2d::new_full`; `new` refactored to delegate `new_full(.., 1, 1, bias)`. Validates in%groups==0 / out%groups==0 (conv.py:107-110 ValueError).\n\nWIRING (R-DEFER-1 production consumer): `Conv1d::new` (grandfathered pub API) delegates to `new_full` in production; `new` is itself called by ferrotorch-nn/src/lazy_conv.rs LazyConv1d::materialize. `from_parts` stays dense (functional.rs not in manifest, unchanged).\n\nFORWARD: per-group channel split (subtensor narrow dim1 -> Convolution.cpp:1723-1729) + dilated im2col via existing 2D im2col_dilated (H=1). eff_k=dilation*(k-1)+1, L_out=(L+2p-eff_k)/s+1 (ConvUtils.h:255-256).\n\nBACKWARD: Conv1dBackward gains dilation/groups, mirrors Conv2dBackward grouped grad_input/grad_weight/grad_bias.\n\nTESTS (R-CHAR-3, live torch 2.11 oracle): grouped conv1d groups=2 & groups=3 (depthwise), dilated conv1d dilation=2, forward+grad_x+grad_w+grad_b; plus in%groups!=0 error case.\n\nGAUNTLET: cargo test/clippy/fmt -p ferrotorch-nn.",
+  "created_at": "2026-05-28T06:38:37.823389869Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAOm3Pu6JL+cgXiQXRPkOiN5fxHlWUs6UvlT1QNWKN2wgI+kNuPnEOSZx5zc2jCM7HqfapvgUnkfEe+XdnV3VrAw=="
+}
