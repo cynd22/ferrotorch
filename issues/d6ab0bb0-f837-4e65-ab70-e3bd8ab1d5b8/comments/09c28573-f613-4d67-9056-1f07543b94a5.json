@@ -1,0 +1,10 @@
+{
+  "uuid": "09c28573-f613-4d67-9056-1f07543b94a5",
+  "issue_uuid": "d6ab0bb0-f837-4e65-ab70-e3bd8ab1d5b8",
+  "author": "y4rr",
+  "content": "Failing tests at ferrotorch-nn/tests/divergence_1624_replicate_negative_pad.rs demonstrate the divergence: divergence_replicate_1d_pad_left_crop_right_panics (torch [2,-2] size2 -> [1,1]; ferro panics), divergence_replicate_1d_deep_left_crop_pad_right_panics (torch [-2,1] -> [2.]; ferro panics), divergence_replicate_2d_w_overcrop_pad_panics (torch [-4,1,0,0] on 3x4 -> [1,3,1] [4,8,12]; ferro panics subtract-overflow at padding.rs:427). All 88 grid panics (66 1-D + 22 2-D) are cases where torch returns a finite reproducible value.",
+  "created_at": "2026-05-28T17:25:09.603384035Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAkuhyLfQwJVTmcYwa7cxySH9h9DpTm/lXrgbh7nj7dcCB7VZrBaXfkFkdKGY+ivg6UjniYqiZl9ihTcDEueXOBQ=="
+}
