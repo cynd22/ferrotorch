@@ -1,0 +1,10 @@
+{
+  "uuid": "9e526d99-0622-40b7-8e21-2cce93ebff78",
+  "display_id": 1612,
+  "title": "Divergence: ferrotorch-nn embedding/embedding_bag max_norm renorm decision uses f64 norm vs torch's f32 row.norm (Embedding.cpp:202-203)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-28T09:09:32.318519517Z",
+  "updated_at": "2026-05-28T09:09:32.318519517Z"
+}
