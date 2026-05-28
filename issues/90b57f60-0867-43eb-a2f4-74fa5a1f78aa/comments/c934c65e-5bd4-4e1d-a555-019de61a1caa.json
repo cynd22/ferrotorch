@@ -1,0 +1,10 @@
+{
+  "uuid": "c934c65e-5bd4-4e1d-a555-019de61a1caa",
+  "issue_uuid": "90b57f60-0867-43eb-a2f4-74fa5a1f78aa",
+  "author": "y4rr",
+  "content": "Failing tests at ferrotorch-nn/tests/divergence_1611_negative_pad_noncostant_crop.rs (4 tests, all FAIL on commit f512e20a3). The commit claimed reflect/replicate/circular REJECT negative pads 'matching torch's reflection_pad*/replication_pad* kernels' — FALSE vs live torch 2.11.0+cu130.\n\nOracle deltas (torch vs ferrotorch):\n- F.pad([[[1,2,3,4,5]]], [-1,0], mode='reflect'): torch -> shape [1,1,4] [2,3,4,5]; ferrotorch -> Err(InvalidArgument).\n- F.pad(.., [1,-1], mode='replicate'): torch -> [1,1,2,3,4] grad [2,1,1,1,0]; ferrotorch -> Err.\n- F.pad(.., [-1,0], mode='circular'): torch -> [2,3,4,5] grad [0,1,1,1,1]; ferrotorch -> Err.\n- F.pad(3x3, [-1,1,0,0], mode='reflect'): torch -> [[2,3,2],[5,6,5],[8,9,8]]; ferrotorch -> Err.\n\nThe constant-mode crop path (forward/backward/mixed-sign/over-crop/net-zero) and the positive-pad reroute verified CLEAN against the oracle; only the non-constant negative-pad rejection diverges. Root cause: functional_pad_nd_signed has 'if mode != Zeros && has_negative { return Err(InvalidArgument) }'.",
+  "created_at": "2026-05-28T15:41:49.768461822Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA8c/9tymV48b34nkAHMuDxH2AGjI02bAnyeQHkf2pGLts6KwvkBXz1ngR6f4jSL4LmxZcs/snD5jdD98yOoFvCA=="
+}
