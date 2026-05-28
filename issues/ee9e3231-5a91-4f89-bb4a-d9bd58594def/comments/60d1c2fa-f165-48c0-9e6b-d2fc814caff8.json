@@ -1,0 +1,10 @@
+{
+  "uuid": "60d1c2fa-f165-48c0-9e6b-d2fc814caff8",
+  "issue_uuid": "ee9e3231-5a91-4f89-bb4a-d9bd58594def",
+  "author": "y4rr",
+  "content": "Failing tests at ferrotorch-nn/tests/divergence_1621_reflect_signed_legality.rs (divergence_reflect_negpad_eq_size_legality, _mirror_legality, _negpad4_size4_legality, _eq_size_backward, _2d_negpad_w_legality) demonstrate the divergence. Root cause: pad_nd_signed_reflect_circular at ferrotorch-nn/src/padding.rs:1592 checks 'lo.abs() >= size || hi.abs() >= size'. Upstream aten/src/ATen/native/ReflectionPad.cpp:48-49 checks the SIGNED pad: 'pad_l < input_w && pad_r < input_w'. Because a negative pad is always < input_w, torch only rejects when a POSITIVE pad reaches >= size; ferrotorch additionally rejects valid negative (crop) pads with |pad| >= size. Live torch 2.11.0+cu130: F.pad([[1,2,3]], [-3,2], reflect) -> [[2,1]] (ferrotorch Err's). Grid-verified (sizes 2..6, all lo/hi) that the reflect/circular forward index maps and the PadNdSignedModeBackward scatter-add are otherwise CORRECT; only the abs() legality guard diverges. Fix: compare signed pad (lo < size && hi < size).",
+  "created_at": "2026-05-28T16:38:30.632373794Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABArvngIY8KNGpqNt45Yzt2qzjAHaTGvpr+o9kr480OZ+wYKGMdRSlaVMMRZEDxB5Ylwp8DBnoHP6f2pOZbupXlDA=="
+}
