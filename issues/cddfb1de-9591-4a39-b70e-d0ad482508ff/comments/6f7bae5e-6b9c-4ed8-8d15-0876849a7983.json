@@ -1,0 +1,10 @@
+{
+  "uuid": "6f7bae5e-6b9c-4ed8-8d15-0876849a7983",
+  "issue_uuid": "cddfb1de-9591-4a39-b70e-d0ad482508ff",
+  "author": "y4rr",
+  "content": "Failing test at ferrotorch-nn/tests/divergence_1610_embedding_bag_psw_reaudit.rs::divergence_psw_sgbf_count_uses_sorted_neighbor demonstrates the divergence. Verified failing: ferrotorch grad_W[1]=[3,3], torch=[1.5,1.5]. Marked #[ignore] pending generator fix (replicate torch's sorted-unique-iteration count indexing, EmbeddingBag.cpp:1522 sort + :1570 counts[indices_data[i]]).",
+  "created_at": "2026-05-28T14:17:54.132503220Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAP8rnEAqfUwzAyQeyjFtDB5R9GntLwJqObk9hTSOpErCCx6V3etI9JOG8UV/tyOa5//RpV29HsThzpNwlB1pAAg=="
+}
