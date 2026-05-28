@@ -2,11 +2,12 @@
   "uuid": "7c3e0496-0439-49c6-b64a-05798a9f388e",
   "display_id": 1626,
   "title": "Divergence: ferrotorch-nn reflect 2-D net-zero crop Errs (shared new_size<1 guard, padding.rs:1738) but torch 2-D reflect returns empty [..,0,..] (only 1-D reflect requires output>=1)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-28T17:24:45.259706588Z",
-  "updated_at": "2026-05-28T17:24:47.111557056Z",
+  "updated_at": "2026-05-28T22:25:37.510419059Z",
+  "closed_at": "2026-05-28T22:25:37.510419059Z",
   "labels": [
     "blocker"
   ]
