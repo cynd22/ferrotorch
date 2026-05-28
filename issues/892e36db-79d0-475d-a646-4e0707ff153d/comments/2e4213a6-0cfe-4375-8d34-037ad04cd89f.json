@@ -1,0 +1,10 @@
+{
+  "uuid": "2e4213a6-0cfe-4375-8d34-037ad04cd89f",
+  "issue_uuid": "892e36db-79d0-475d-a646-4e0707ff153d",
+  "author": "y4rr",
+  "content": "Plan: ship string padding 'same'/'valid' for Conv{1,2,3}d in ferrotorch-nn/src/conv.rs. Abstraction: pub enum StringPadding {Same, Valid} + fn same_pad_lr(kernel, dilation) computing the asymmetric (left=total/2, right=total-left, total=dilation*(k-1)) split per aten/src/ATen/native/Pool.h:91-107 + torch/nn/modules/conv.py:143-155. Wiring: a string_padding: Option<StringPadding> field + with_string_padding builder on each forward layer; the Module::forward consumes it, pre-padding asymmetrically via the autograd-aware crate::padding::functional_pad_{1,2,3}d (same #1443 path) then convolving with padding=0 (mirrors convolution_same -> constant_pad_nd(..,0), Convolution.cpp:1098-1108). 'valid'==padding 0. stride>1 'same' rejected at construction with the upstream ValueError (conv.py:117-120). Tests: live-torch-2.11 oracle forward+backward for odd AND even kernels (asymmetric split), 'valid', and the stride>1 error. Manifest: conv.rs + .design/ferrotorch-nn/conv.md.",
+  "created_at": "2026-05-28T07:30:33.855620037Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAwAw01L2M2+0FV72d4YPwsGqLjNbRNPiR1C5PBuU5+TvFaRxGTGtRGtZhuW7xSAHaYp0RT1woPfagbulkvkOZAg=="
+}
