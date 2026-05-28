@@ -1,0 +1,10 @@
+{
+  "uuid": "5e4d7382-2d25-483d-9bba-209570024584",
+  "issue_uuid": "48726be8-2375-41b8-9611-8e5b56a6b60b",
+  "author": "y4rr",
+  "content": "PLAN (acto-builder — fused-affine + shape subset of #1344)\n\nWiring parity-sweep runner arms in tools/parity-sweep/runner/src/main.rs dispatch_f32 for 10 NEW arms (addmm, addbmm, baddbmm, addmv, addr, kron, diagonal, diag, tril, triu) — trace/outer already had arms. Each routes through the matching grad_fns::linalg::*_differentiable wrapper (the SHIPPED production consumers — crate::linalg::* and crate::ops::tensor_ops::* grad-aware forwards — already exist via #1583; the runner is a TEST-side consumer).\n\nop_db arg conventions decoded:\n- addmm/addbmm/baddbmm/addmv/addr: args=[self,A,B] + kwargs={beta?,alpha?} (new beta_kwarg reader; ternary helper)\n- diagonal: unary + offset kwarg (2-D only)\n- diag/tril/triu: unary + diagonal as 2nd POSITIONAL arg (new diag_offset_arg reader)\n- kron: binary; trace: unary; outer: binary (existing)\n\nTolerance: addmm/baddbmm/addmv -> matmul-family rtol=1e-4 (faer-vs-MKL GEMM ULP); addbmm -> rtol=5e-4 (batch-sum compounds drift to ~2.3e-4); addr/kron/diagonal/diag/tril/triu exact at default tol_f32().\n\nManifest: runner main.rs + parity_audit.json (mark 12 verified) + .design/ferrotorch-core/grad_fns/linalg.md (REQ/AC + parity-status updates, symbol anchors). oracle.py only if needed (all 12 ops already in op_db -> no change).\n\nNOT closing #1344 (umbrella; this is a subset). Will report remaining unwired ops as follow-up scope.",
+  "created_at": "2026-05-28T04:17:28.502705285Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAxRxDcLVl8jD4Ke05wReTeohlRd0g/oGPHFtRdTnIGqBTcnEtRmT6YCbHf/YcTZ0Ra4ksXS+6pC8H6CpiDSECDw=="
+}
