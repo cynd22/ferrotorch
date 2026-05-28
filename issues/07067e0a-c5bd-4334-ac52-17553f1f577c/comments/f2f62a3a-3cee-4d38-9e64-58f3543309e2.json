@@ -1,0 +1,10 @@
+{
+  "uuid": "f2f62a3a-3cee-4d38-9e64-58f3543309e2",
+  "issue_uuid": "07067e0a-c5bd-4334-ac52-17553f1f577c",
+  "author": "y4rr",
+  "content": "ESCALATION (acto-builder): this divergence is in ferrotorch-nn/src/conv.rs (conv_transpose3d_forward_group dilated output_padding scatter), OUTSIDE the #1441 test-infra manifest. Surfaced by commit adb4118c0 which switched the conv_transpose3d runner arm from the dense from_parts+skip path to the production ConvTranspose3d::new_full + Module::forward path. Needs either a manifest expansion to ferrotorch-nn/src/conv.rs for an acto-builder/acto-fixer, or a standalone acto-fixer dispatch. Not worked in this builder dispatch (single-crate test-infra scope).",
+  "created_at": "2026-05-28T15:33:57.628262550Z",
+  "kind": "note",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAGRlCozBSjzeCh+zVaZcb6WMhsxx0vf2PCl5O8Npta31Ab7UrMPg65zGTKazSJ3aNSnpwjyEQraD2WoVF+/mWCA=="
+}
