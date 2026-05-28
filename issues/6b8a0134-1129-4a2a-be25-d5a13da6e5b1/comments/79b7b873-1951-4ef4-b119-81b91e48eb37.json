@@ -1,0 +1,10 @@
+{
+  "uuid": "79b7b873-1951-4ef4-b119-81b91e48eb37",
+  "issue_uuid": "6b8a0134-1129-4a2a-be25-d5a13da6e5b1",
+  "author": "y4rr",
+  "content": "Closed: ConvTranspose1d/2d/3d groups support SHIPPED (commit c5f9f102e) + acto-critic re-audit (79198ed32, NO DIVERGENCE). Per-group transposed conv with the correct transposed weight layout [in_channels, out_channels/groups, *kernel]. Critic re-derived all builder oracle literals from live torch 2.11 + added stronger detectors: CT2d groups=3 distinct-per-group weights (cross-group-leak / [in,out/g]<->[out,in/g] layout-mixup detector), depthwise, grad_weight returned in [in,out/g,*k] layout verified. forward+grad_x/grad_w/grad_b match. in%groups -> Err (no panic). Dense regression + #1560 output_padding boundary intact.",
+  "created_at": "2026-05-28T09:50:54.684125886Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAxAaQblgencIhKLYb/tLyc9gqBYKBdiPnwcQQyqkCqYcrAKsVTCrghT51n777JfWN/Kgj5RtJM9BC9UZ4ls7yCQ=="
+}
