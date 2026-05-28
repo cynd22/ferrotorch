@@ -1,0 +1,10 @@
+{
+  "uuid": "84a577d4-bc14-492c-b1de-7ca597885532",
+  "issue_uuid": "cb5c4878-214a-4b23-a09a-0110007297a1",
+  "author": "y4rr",
+  "content": "Documented FUNDAMENTAL LIMIT (not actionable) per user decision on #1614. The +-1 ULP residual in f32 L2-norm vs torch is PROVEN impossible to eliminate portably: torch's compiled binary contracts FMA value-dependently in the scalar remainder (acto-critic swept the full deterministic-model family; FMA-tail 97.8% is the portable ceiling, residual is two-sided). The #[ignore]'d test divergence_critic_1614_l2_residual_unpinned.rs (646a4a5fb) stays as PERMANENT DOCUMENTATION of the residual, NOT an actionable blocker — it can never pass without FFI into torch/aten's exact norm (rejected as disproportionate for a measure-zero renorm-boundary effect; norm_with_dim sweep passes at rtol=1e-4). Relabeling blocker->wontfix.",
+  "created_at": "2026-05-28T13:43:06.644017125Z",
+  "kind": "decision",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA68DMPPbn1P+rlyTFGBPDErS8Y71gEnAbixZd1L4b5sLMBTmqsm+oX4cpjR7+8Yq0ripTxwdu9Weo3Jb6O/UJAA=="
+}
