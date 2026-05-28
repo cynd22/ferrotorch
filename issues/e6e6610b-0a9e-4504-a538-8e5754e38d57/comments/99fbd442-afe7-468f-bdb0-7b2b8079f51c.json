@@ -1,0 +1,10 @@
+{
+  "uuid": "99fbd442-afe7-468f-bdb0-7b2b8079f51c",
+  "issue_uuid": "e6e6610b-0a9e-4504-a538-8e5754e38d57",
+  "author": "y4rr",
+  "content": "Discriminator re-audit (commit c1318c992) — NO DIVERGENCE FOUND. Verified all five claims:\n(a) scale==-1.0 -> IrOpKind::Sub, scale==1.0 -> IrOpKind::Add: correct, matches torch aten::sub/aten::add (BinaryOps.cpp:434-439 delegation is impl-internal). Exact f64 == is sound — add_scaled stores -1.0/1.0 as exact literals.\n(b) non-±1 scale fail-fasts: sub_scaled(a,b,2.0) saves scale -2.0 and returns Err(InvalidArgument), NOT a panic and NOT a silent bare Sub. The mapper keys on the exact -1.0 point, not the sign of the scale (a naive scale<0 -> Sub would have mis-routed; it does not). Same guard holds for rsub(a,b,2.0).\n(c) AddScaledBackward::scalar_args() returns vec![self.alpha] — the true forward scale, plumbed through grad_fn.scalar_args() at trace.rs:405 / graph_break.rs:344 (not hardcoded).\n(d) multi-op graphs trace end-to-end: mul(sub(a,b),c) -> {Sub, Mul}, no Add leak; rsub default alpha -> Sub.\n(e) no regression: full ferrotorch-jit suite 328+14+62+32+32+89+0+3+4+2 green, 0 failed; ferrotorch-core arithmetic 77 passed 0 failed.\nIndependent regression coverage added at ferrotorch-jit/tests/divergence_add_scaled_scale_recovery_jit_trace.rs (4 tests, all PASS).",
+  "created_at": "2026-05-28T23:03:39.765485704Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABASi+cT1A5lxlsjTXiRLjjd3x3ZnVeWPfshEoVFyUwMxZuEiPAFP/YeD9bfiX5j1BGxM20A0VKuOCd7ZUZoHN3CA=="
+}
