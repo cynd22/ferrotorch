@@ -1,0 +1,10 @@
+{
+  "uuid": "2f44392c-c67b-44e6-9bd4-23277d224c6e",
+  "issue_uuid": "26142074-d186-4507-bf3b-7b393def1add",
+  "author": "y4rr",
+  "content": "RESULT (commit d92b6f892, NOT closing — orchestrator confirms): conformance_surface_coverage::every_public_item_has_a_conformance_reference_or_tracking_issue now PASSES (1 passed; 0 failed).\n\nRoot cause: the regenerated _surface.json (committed in this commit, +2 lines) added SparseGrad <T>::is_sparse (and the parallel builder's simd_reduce::l2_norm_f32_torch) to the inventory; neither had a conformance reference. Verified is_sparse is NOT referenced in any tests/conformance_*.rs.\n\nFix (in _surface_exclusions.toml, matching the sibling SparseGrad #770 entries):\n- ferrotorch_core::sparse::SparseGrad <T>::is_sparse -> HONEST exclusion (not a false 'implicit coverage' claim): trivial predicate getter (always true), added by SparseAdam #1463 to mirror torch/optim/sparse_adam.py:88 p.grad.is_sparse; exercised by the sparse.rs #[cfg(test)] unit test (the surface gate only scans tests/conformance_*.rs so the src-side test is invisible); tracking_issue #770.\n- ferrotorch_core::simd_reduce::l2_norm_f32_torch -> exclusion (this was your NB follow-up): bit-exact-verified by simd_reduce.rs #[cfg(test)] oracle tests + divergence_critic_1614 probe; tracking_issue #1614. Added because the builder's mid-session inventory regen surfaced it as uncovered and it blocked the same gauntlet; flagging so the orchestrator knows it touches the #1614 builder's API.\n\ncargo test -p ferrotorch-core --lib: 1606 passed, 0 failed. fmt --all --check + clippy --all-targets: PASS.",
+  "created_at": "2026-05-28T14:06:20.665251628Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABApRfXe57ZAs8f4P6y72opxo6INE6FLZF+XxYL1jYl5jwB2wCzAlYBKJHcuREX/mEEuVQBVhAOc67y4pg72muSCg=="
+}
