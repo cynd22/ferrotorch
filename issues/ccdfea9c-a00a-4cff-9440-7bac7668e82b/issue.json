@@ -1,0 +1,10 @@
+{
+  "uuid": "ccdfea9c-a00a-4cff-9440-7bac7668e82b",
+  "display_id": 1622,
+  "title": "Doc stale: .design/ferrotorch-nn/padding.md REQ-2 claims reflect/circular crop-then-pad is 'byte-identical' to torch — now FALSE after #1621 fix",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-28T16:28:06.443758318Z",
+  "updated_at": "2026-05-28T16:28:06.443758318Z"
+}
