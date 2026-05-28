@@ -1,0 +1,10 @@
+{
+  "uuid": "af0506d1-0a0b-48a9-9a36-4433a1ea5b99",
+  "issue_uuid": "7e338dac-ee70-4c41-ab53-28af1b721493",
+  "author": "y4rr",
+  "content": "Re-audit of commit 8af6a065e (pad negative-arm + dropout deterministic wiring). PAD: re-ran nn.functional.pad --seeds 8 = 408/408 passed (0 skipped, 0 failed) GENUINE. Enumerated op_db first-registration (variant 'constant'): 51 samples/seed x 8 = 408. The 4 negative-crop samples/seed (i=4 (-1,-2,1,1), i=25 (-1,1,-2,1), i=29, i=50) = 32 total now RUN through functional_pad_{1,2,3}d_signed and are compared element-wise to the live torch oracle (assert_close rtol1e-5/atol1e-7); no negative sample is Ok(None)-skipped. Trustworthy. DROPOUT: re-ran = 120/152 passed (32 skipped, 0 failed) GENUINE. Enumerated 19 samples/seed: the 32 skips are EXACTLY the 0<p<1+training=True stochastic configs (p=0.5 train=T at i=2,8,14 + default-kwargs i=18 = 4/seed x 8); all deterministic configs (p=0 either mode, p=0.5 eval, p=1 train->zeros, p=1 eval->identity) are wired and compared to torch. No deterministic config is hidden as a skip. Trustworthy. CAVEAT: the dropout RNG doc-overclaim (functional.rs:20/269-273/349-352 'matches torch.manual_seed(s); F.dropout / closes #1452') is a real divergence filed as blocker #1634 -- but it is a production doc/RNG issue, NOT a defect in the #1441 runner arm (the runner correctly classifies stochastic samples as legitimate skips). #1441 STILL NEEDS: dropout2d/dropout3d arms (AC-12 open) and the 5 unwired pad ops (constant_pad_nd, reflection_pad{1,2}d, replication_pad{1,2}d; REQ-9 open).",
+  "created_at": "2026-05-28T23:31:44.717855934Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAxoD/u4xthvNWRIl8YlpImxiMyFWf9imLI8lYh3ZaNPO1W/Gpqvl2DuuB/RyWDH6wwnat2DoOeOeUI98J+xXaAw=="
+}
