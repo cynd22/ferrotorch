@@ -1,0 +1,10 @@
+{
+  "uuid": "e2c205e7-e90b-49f9-8cc0-269050781800",
+  "issue_uuid": "7e338dac-ee70-4c41-ab53-28af1b721493",
+  "author": "y4rr",
+  "content": "ACToR discriminator re-audit of commit f7ed52a09 (extended linear/bilinear/conv{1,2,3}d runner arms). VERDICT: arms are REAL, NOT stubs/atol-masked. Verified against committed code in a clean worktree (live working tree carries an unrelated non-compiling in-progress conv1d groups/dilation change to ferrotorch-nn/src/conv.rs — NOT part of this commit). Torch-oracle host tests in ferrotorch-nn/tests/divergence_1441_conv_linear_bilinear_arms.rs (R-CHAR-3, expected values = live torch 2.11.0 output): conv2d groups=2 PASS, conv2d dilation=2 PASS, linear 3-D PASS, bilinear 2-D PASS. The grouped conv2d genuinely matches torch (NOT a plausible-but-wrong partition): a deliberately mis-partitioned grouped conv diverges by max ~21.0 / mean ~4.6 absolute on a randn case — 6 orders of magnitude above the runner's atol=1e-5, which is therefore justified for FMA-order cancellation and cannot mask a partition bug. Re-ran all 5 sweeps --seeds 8: counts match commit exactly (linear 144/144, bilinear 64/128, conv1d 24/80, conv2d 112/240, conv3d 24/160, all 0-failed). Skip legitimacy: enumerated op_db samples for all 3 skip-bearing ops; every skip maps to a filed feature-gap blocker (bilinear 32 zero-batch->#1605 + 32 N-D->#1603; conv1d 56 = unbatched #1604 + groups/dilation #1600 + same #1602; conv3d 136 = same #1602 + dilation/groups #1601 + unbatched #1604). No lazy skips, no hidden divergence. The ONE real divergence is #1605 (einsum %0 panic), which the runner hides behind a skip guard but is a live production crash — pinned by the #[ignore]'d test above.",
+  "created_at": "2026-05-28T06:46:06.157889759Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAIXCLs881l+RP6FMnWfhXNdyqiHXjJ+e9lb9kLC13Hdrrvd0o0jml7PETzxr4W8Tx5dYJNbdAm+00Wg6p8JCqDQ=="
+}
