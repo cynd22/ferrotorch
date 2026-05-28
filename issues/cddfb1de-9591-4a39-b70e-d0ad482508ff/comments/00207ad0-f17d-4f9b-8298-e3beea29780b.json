@@ -1,0 +1,10 @@
+{
+  "uuid": "00207ad0-f17d-4f9b-8298-e3beea29780b",
+  "issue_uuid": "cddfb1de-9591-4a39-b70e-d0ad482508ff",
+  "author": "y4rr",
+  "content": "Fixed (9bdea4fe0) + acto-critic re-audit (c892da334, NO DIVERGENCE, generalizes). EmbeddingBagSumWeightedBackward now replicates torch's EmbeddingBag.cpp:1522 indices.sort() + :1569-1571 sorted-neighbor count division for scale_grad_by_freq (divisor keyed by the unique-step counter over the sorted array, stride i+=counts[sorted[i]]). Verified across varied unsorted-dup patterns + bag boundaries (3000 trials). Unweighted plain Embedding path confirmed genuinely correct (Embedding.cpp own-count, no sort). scale_grad_by_freq affects only grad_weight, not grad_psw. Test un-ignored.",
+  "created_at": "2026-05-28T14:39:07.577944654Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAdJbxJfkl01UM9D7Ib0V4hFFlGIOimr9ewPPQJwTftqZ4Wu0f6Q4MAN9Z9w6mFu8prfcVyTvnbS7gr62eGa8uAA=="
+}
