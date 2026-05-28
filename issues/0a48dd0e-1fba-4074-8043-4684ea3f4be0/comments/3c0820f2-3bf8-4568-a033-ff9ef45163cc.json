@@ -1,0 +1,10 @@
+{
+  "uuid": "3c0820f2-3bf8-4568-a033-ff9ef45163cc",
+  "issue_uuid": "0a48dd0e-1fba-4074-8043-4684ea3f4be0",
+  "author": "y4rr",
+  "content": "Spillover from acto-builder #1607/#1608/#1609 (commit c5f9f102e). `cargo clippy -p ferrotorch-nn --all-targets --all-features -- -D warnings` fails on 3 PRE-EXISTING, UNTOUCHED test files (not in the ConvTranspose builder manifest):\n- ferrotorch-nn/tests/divergence_1441_conv_bilinear_0skip_decode.rs:188,191 — clippy::identity_op on `(0..(1 * 4 * 5 * 5))` / `(0..(1 * 4 * 2 * 3))` (the leading `1 *` is a no-op)\n- ferrotorch-nn/tests/divergence_1603_bilinear_nd_grad_routing.rs:205 (+14 more) — clippy::excessive_precision on f32 literals like `21.908001`\n- ferrotorch-nn/tests/divergence_1603_bilinear_swap_invisible.rs — same excessive_precision class\nCommitted in c89bc6884 (#1441) / 42f89f07c (#1603), both before this session; unrelated to ConvTranspose (Conv2d::new_full + bilinear tests). The builder's conv.rs lib + its #[cfg(test)] module are clippy-clean (`cargo clippy -p ferrotorch-nn --lib -D warnings` PASS). Fix is mechanical (drop the `1 *` / truncate the f32 literals to the torch oracle value); needs a single-file acto-fixer per file since they're out of the ConvTranspose manifest (R-BUILD-2).",
+  "created_at": "2026-05-28T09:40:59.828800885Z",
+  "kind": "note",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABATu9B0M6RaQr1pr6FSfSpzbktDnVaS0WWV+U2XWPL69J5AlkXScCe1nF+oTttLZILubTOlMi6Hwvm8uD0Q4bgDQ=="
+}
