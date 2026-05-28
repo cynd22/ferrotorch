@@ -1,0 +1,10 @@
+{
+  "uuid": "ce465323-dffb-4995-9c15-c398eaeb1615",
+  "issue_uuid": "43ff1ae1-74a5-4525-9f64-296055f82925",
+  "author": "y4rr",
+  "content": "Closed: EmbeddingBag per_sample_weights SHIPPED (5e888d42f) + scale_grad_by_freq sorted-count fix (#1618, 9bdea4fe0) + acto-critic re-audit (c892da334, NO DIVERGENCE — 3000-trial random generalization sweep matches live torch 2.11). Forward (sum-mode per-sample row scaling) + backward (grad to BOTH weight and per_sample_weights) + mode!='sum' restriction error (byte-identical) + padding_idx/offsets/include_last_offset composition all match torch. Runner-arm feeding of the 96 psw op_db samples is the #1441 runner follow-up (S5 test-infra).",
+  "created_at": "2026-05-28T14:38:54.732760208Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAfhS/ArPjnXAtsVtoOIuIqz9rVsGpxmwRQSIwN2A8lM/k3OkYDM6bl2FcNBXMJv2fmkx0+RqoAiHE7fzRJnyfBA=="
+}
