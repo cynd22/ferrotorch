@@ -1,0 +1,10 @@
+{
+  "uuid": "476cc73e-ed15-4807-ba72-0e4304ab26bd",
+  "issue_uuid": "68e1131a-a70d-46e6-a287-719182f41543",
+  "author": "y4rr",
+  "content": "Closed after acto-fixer fix (1a43ddeee) + acto-critic re-audit (02b557ed4, NO DIVERGENCE, 24 probes). All 5 fused-affine forwards (addmm/addmv/addr/addbmm/baddbmm) in grad_fns/linalg.rs now drop the self term when beta==0 (out=alpha*product), matching torch nan-suppression (LinearAlgebraKernel.cpp:53-55,60; BlasKernel.cpp:161-162; Blas.cpp:77-79; LinearAlgebra.cpp:1442,1682-1684). Re-audit verified live vs torch 2.11: beta==0&alpha==0->zeros, Inf/NaN self ignored, beta=1e-30 takes normal path (exact ==0 check), beta!=0 unchanged, backward grad_self=beta*grad=0 (no NaN leak). cargo test -p ferrotorch-core 1593 passed 0 failed. Follow-up: removing the now-obsolete addr runner skip in parity-sweep main.rs (separate file).",
+  "created_at": "2026-05-28T05:11:37.531399401Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAgO+ZIpIyno6/pFZDa6A+FxokFU02GtuCscQnamOjaB9FndR46UqcUmVvP1EisDS1EQcjH0Z60Wj1wJ/d9NMYBw=="
+}
