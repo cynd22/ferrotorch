@@ -1,0 +1,10 @@
+{
+  "uuid": "23f1b9a8-47ad-4aaf-95fa-79d677feceb7",
+  "issue_uuid": "48726be8-2375-41b8-9611-8e5b56a6b60b",
+  "author": "y4rr",
+  "content": "Discrimination re-audit of 381fad746 (FINAL linalg runner arms). The 7 arms (solve/qr/cholesky/inv/det/slogdet/cross) are GENUINELY verified — gates are real and tight, NOT tautological. Evidence: (1) live sweeps reproduce 40/40 (solve/qr/cholesky/inv/det/slogdet), 32/32 (cross), 48/48 0-skipped (addr — skip guard genuinely DELETED, #1598 beta==0 self-drop confirmed). (2) New non-tautology harness tools/parity-sweep/runner/tests/divergence_linalg_final_gauge.rs (8 tests, all PASS) re-runs each arm's exact gate vs LIVE torch and proves a deliberately-WRONG result FAILS: perturbed solve/inv X, scaled det, non-reconstructing Q@R + R-upper-triangularity check, wrong cholesky L entry AND non-reconstructing L@Lᵀ, FLIPPED slogdet sign (negative-det odd-permutation sample, sign=-1 confirmed, exact compare), wrong cross component (1-D [3] and batched [2,3] dim handling), addr NaN-self-drop. rtol=1e-4 absorbs faer-vs-LAPACK ULP drift without masking these >=1e-2 perturbations. HOWEVER the COVERAGE claim is INCOMPLETE: torch.linalg.vector_norm (REQ-23) is a distinct torch-PUBLIC differentiable op (shipped pub fn vector_norm + backward) with NO runner arm / oracle adapter — the commit's 'only dot/mv/mm_bt lack arms' is wrong. Filed blocker #1599. The runner-arm scope is NOT yet genuinely complete; #1344 should not close until vector_norm is armed (or the claim corrected).",
+  "created_at": "2026-05-28T05:47:54.474049143Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA2ON7B6UGrwinnfe2AumcQcVfcvMBH6HFHLoxFDBJhwTP/5EGm8pa6l0qOxvRoUVeRd3gGSKLxacIGtLX128KBQ=="
+}
