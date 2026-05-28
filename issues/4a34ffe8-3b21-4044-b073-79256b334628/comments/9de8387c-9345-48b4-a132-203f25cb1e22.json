@@ -1,0 +1,10 @@
+{
+  "uuid": "9de8387c-9345-48b4-a132-203f25cb1e22",
+  "issue_uuid": "4a34ffe8-3b21-4044-b073-79256b334628",
+  "author": "y4rr",
+  "content": "Plan: ship unbatched input (rank D+1, (C,*spatial)) for Conv{1,2,3}d in ferrotorch-nn/src/conv.rs. At the top of each Module::forward, if input.ndim()==num_spatial_dims+1 (2 for Conv1d, 3 for Conv2d, 4 for Conv3d) unsqueeze(0) a batch dim, recurse on the batched path, then squeeze(0) the batch dim off the result so the output is rank D+1 — mirroring batchify + output.squeeze(0) at aten/src/ATen/native/Convolution.cpp:816-831, 990-1047. unsqueeze/squeeze are the autograd-aware ferrotorch_core::grad_fns::shape ops so gradients flow back to the unbatched input shape. Tests: live-torch-2.11 oracle forward (rank D+1 output) + backward (grad shape == unbatched input) for conv1d/2d/3d, plus an unbatched+'same' compose check. Manifest: conv.rs + .design/ferrotorch-nn/conv.md.",
+  "created_at": "2026-05-28T07:30:43.355327904Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAUbr2olVeBVrn+9HHbDkTL3lgsJLKmO35b8YURIkJ+kEQcz+ypvYVKJHxcZP0vXIyd+7hN4Hc6wkJ6t+fTvG/Cg=="
+}
