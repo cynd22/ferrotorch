@@ -1,0 +1,10 @@
+{
+  "uuid": "1c3b4ca4-5551-4080-9c68-8ecdbd7499a8",
+  "issue_uuid": "0a48dd0e-1fba-4074-8043-4684ea3f4be0",
+  "author": "y4rr",
+  "content": "Resolved: clippy excessive_precision/identity_op/doc_lazy_continuation/unnecessary_to_owned drift in the session's oracle test files cleaned via proper fixes + per-item allows (no oracle-value truncation) across ferrotorch-nn (4d7f24156) and ferrotorch-core (d92b6f892, incl. rust-1.95 toolchain drift). cargo clippy -p ferrotorch-{nn,core} --all-targets --all-features -- -D warnings now PASS.",
+  "created_at": "2026-05-28T14:10:01.690510593Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAZGUoNC4HucNfo7foWlAV7jbTeINdzMtoa8OlH5R3gKuVWcijZ1SwaAzb5bvXpL4dqLtohaMNtpsSis19QgZ/AQ=="
+}
