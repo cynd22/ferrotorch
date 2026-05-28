@@ -1,0 +1,11 @@
+{
+  "uuid": "535848df-06d2-4474-ab41-2b755656bf7c",
+  "display_id": 1624,
+  "title": "Divergence: ferrotorch-nn circular pad legality diverges from pytorch PadNd.cpp:142,144 — net-zero crop, positive over-wrap, mixed-sign OOB panic",
+  "description": "Re-audit of commit 51f103d35 (#1623, refs #1621 #1620 #1611). Brute-forced the full accept/reject+value grid (sizes 2..6, all lo/hi in -size-1..=size+1) vs LIVE torch 2.11.0+cu130 for reflect/circular/constant. REFLECT and CONSTANT are byte-for-byte clean (0 mismatch, 0 panic). CIRCULAR has 86 accept-mismatch + 70 OOB PANICs across three classes:\n\nCLASS A (31 cases) circular net-zero crop: torch returns empty [..,0] (PadNd.cpp:144-145 'out_shape >= 0' allows zero), ferrotorch's new_size<1 guard (padding.rs:1628, shared w/ reflect) Errs. e.g. circular [-4,0] size4 -> torch [1,0], ferrotorch Err. The #1611 constant signed path already returns [..,0] here; circular should match. (reflect CORRECTLY rejects net-zero per ReflectionPad.cpp:59-60 output_w>=1.)\n\nCLASS B (55 cases) circular positive over-wrap: torch rejects pad>size ('Padding value causes wrapping around more than once', PadNd.cpp:142), ferrotorch's all-non-negative path (functional_pad_nd_positive -> src_index_1d rem_euclid, padding.rs:642) has NO legality check and wraps repeatedly. e.g. circular [0,3] size2 -> torch RuntimeError, ferrotorch [1,2,1,2,1]. The #1623 guard lives in pad_nd_signed_reflect_circular which all-positive pads never reach.\n\nCLASS C (70 cases) circular mixed-sign over-crop: torch rejects, ferrotorch PANICs OOB at padding.rs:1667 (index out of bounds / usize::MAX index) — R-CODE-2 violation the #1623 guard only partially covered (it catches lo<=-size||hi<=-size but not e.g. [-1,2] size2). e.g. circular [-1,2] size2 -> torch RuntimeError, ferrotorch index-out-of-bounds PANIC.",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-28T16:53:30.620816129Z",
+  "updated_at": "2026-05-28T16:53:30.620816129Z"
+}
