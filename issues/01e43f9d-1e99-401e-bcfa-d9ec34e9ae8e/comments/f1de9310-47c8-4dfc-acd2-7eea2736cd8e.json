@@ -1,0 +1,10 @@
+{
+  "uuid": "f1de9310-47c8-4dfc-acd2-7eea2736cd8e",
+  "issue_uuid": "01e43f9d-1e99-401e-bcfa-d9ec34e9ae8e",
+  "author": "y4rr",
+  "content": "Critic re-audit of c5f9f102e (re-verified against live torch 2.11.0+cu130, R-CHAR-3): grouped + dilated + unbatched ConvTranspose1d/2d/3d forward + grad_input/grad_weight/grad_bias match torch with NO DIVERGENCE FOUND. Independently re-derived ALL 14 builder literals from the oracle (CT1d/2d/3d groups/depthwise/dilation/combo/unbatched) plus 3 stronger cases the builder did not test: CT2d groups=3 distinct-weights cross-group-leak detector, CT2d g2/d2/s2/p1/op1 ASYMMETRIC-kernel (3,2) combo, CT3d g2/d2/s2/p1/op1 WITH dilation=(2,2,2). grad_weight verified in torch's transposed [in,out/groups,*k] layout. Falsifiability, dilation=3 internal-pad, and in%groups!=0->Err(no panic) all confirmed. Dense regression (164 in-crate conv tests) green. New permanent coverage: ferrotorch-nn/tests/divergence_critic_1607_1608_1609_convtranspose_grouped_dilated.rs (commit 79198ed32).",
+  "created_at": "2026-05-28T09:48:51.489690383Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAqWMB7oX1Y2/NLVqhAt2A79BC0JOaEfKiiHAa9GutnB0IqSXYthe84TbFEWmFLk0xOId+Yx2HGAHd6JlWop94CA=="
+}
