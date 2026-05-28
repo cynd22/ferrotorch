@@ -2,11 +2,12 @@
   "uuid": "e8097427-f0be-4bf3-b4f1-80525b9c84c7",
   "display_id": 1632,
   "title": "README: correct pickle opcode count (28 -> 39)",
-  "status": "open",
+  "status": "closed",
   "priority": "low",
   "created_by": "y4rr",
   "created_at": "2026-05-28T21:02:37.743880809Z",
-  "updated_at": "2026-05-28T21:02:41.341563625Z",
+  "updated_at": "2026-05-28T23:07:01.354048733Z",
+  "closed_at": "2026-05-28T23:07:01.354048733Z",
   "labels": [
     "docs"
   ]
