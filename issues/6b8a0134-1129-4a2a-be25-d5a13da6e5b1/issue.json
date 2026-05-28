@@ -1,0 +1,10 @@
+{
+  "uuid": "6b8a0134-1129-4a2a-be25-d5a13da6e5b1",
+  "display_id": 1607,
+  "title": "ferrotorch-nn ConvTranspose{1,2,3}d missing groups (production from_parts + forward are groups=1 only; functional::conv_transpose{1,2,3}d has no groups param)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-28T08:28:07.299498848Z",
+  "updated_at": "2026-05-28T08:28:07.299498848Z"
+}
