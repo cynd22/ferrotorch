@@ -1,0 +1,10 @@
+{
+  "uuid": "7563a30f-7263-4754-b7d2-8fca934e199a",
+  "issue_uuid": "47d6dc47-4b39-47c7-b6e7-78ab1900fc3d",
+  "author": "y4rr",
+  "content": "Re-audit fallout (commit 0358c166a, vs live torch 2.11): the constant/Zeros signed-pad path (this issue's scope) is unaffected and remains correct. The reflect/circular negative-pad path added on top has a residual legality divergence (tracking #1623): reflect uses abs(pad)>=size vs torch's signed pad<input_w, and circular over-crop panics OOB. #1611 should NOT close until #1623 is resolved.",
+  "created_at": "2026-05-28T16:38:59.030401625Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAzpPHYgMoyubCiK9mfEyiJN0iIYaRiaj6gtNlORc8mLRdZMfKcFN0UE9VKwfFXDyiRjYWtAw9TK8UPOma+okhDg=="
+}
