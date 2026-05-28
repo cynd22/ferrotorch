@@ -3,11 +3,12 @@
   "display_id": 1598,
   "title": "Divergence: ferrotorch fused-affine forwards (addmm/addmv/addr/addbmm/baddbmm) propagate NaN/Inf self when beta==0; torch drops the self term",
   "description": "ferrotorch-core/src/grad_fns/linalg.rs computes `beta*self + alpha*product` literally in all five fused-affine forwards (addmm L4287, addmv L4477, addr L4605, baddbmm L4769, addbmm L4923). With beta==0.0f32 and a NaN/Inf in self, 0.0*NaN=NaN propagates to the output. PyTorch DROPS the self term entirely when beta==0 (nans/infs must not propagate): addr LinearAlgebraKernel.cpp:53-55,60; GEMM BlasKernel.cpp:161-162; addmm LinearAlgebra.cpp:1442; addbmm/baddbmm LinearAlgebra.cpp:1682-1684; addmv Blas.cpp:77-79,90. Confirmed vs live torch 2.11.0+cu130. Failing tests at ferrotorch-core/tests/divergence_fused_affine_beta0_nan.rs (5 #[ignore] tests, all produce NaN vs torch finite). The parity-sweep addr runner arm (commit e8350c48b) SKIPS op_db addr sample #4 (self=NaN,beta=0,alpha=0) via Ok(None), masking this divergence; the skip should be removed once fixed and the same nan-drop applied to all 5 ops.",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-28T04:33:58.019344555Z",
-  "updated_at": "2026-05-28T04:34:00.131134777Z",
+  "updated_at": "2026-05-28T05:11:59.630148693Z",
+  "closed_at": "2026-05-28T05:11:59.630148693Z",
   "labels": [
     "blocker"
   ]
