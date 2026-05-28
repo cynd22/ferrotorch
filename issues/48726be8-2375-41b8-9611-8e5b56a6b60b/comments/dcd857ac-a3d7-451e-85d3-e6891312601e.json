@@ -1,0 +1,10 @@
+{
+  "uuid": "dcd857ac-a3d7-451e-85d3-e6891312601e",
+  "issue_uuid": "48726be8-2375-41b8-9611-8e5b56a6b60b",
+  "author": "y4rr",
+  "content": "Plan (acto-builder, FINAL linalg runner-arm batch): Wire 7 remaining linalg ops (solve/qr/cholesky/inv/det/slogdet/cross) as gauge-invariant parity-sweep runner arms following the established decomposition-builder pattern (custom well-conditioned f32 samples in oracle.py _CUSTOM_OPS keyed by bare op names + dispatch_f32 arms calling the grad-aware crate::linalg forwards). Comparison strategy: solve/inv/det/cross/slogdet — unique outputs compared directly (slogdet = concat[sign, logabsdet]); qr — gauge-invariant reconstruction Q@R≈A (sign ambiguity); cholesky — L unique for SPD, compare L directly + verify L@Lᵀ≈A. det/inv/solve gain NEW bare-name custom-sample arms (the existing linalg.det/linalg.inv/linalg.solve op_db arms stay). Task B: remove the obsolete addr beta==0 NaN-drop skip guard (the #1598 bug is fixed in grad_fns/linalg.rs 1a43ddeee) so addr reaches 48/48. Manifest: runner main.rs + oracle.py + parity_audit.json + .design grad_fns/linalg.md only — no production .rs. tolerance: decomposition rtol=1e-4/atol=1e-6 envelope. Gauntlet: per-op --seeds 8 sweep tails + cargo fmt --check.",
+  "created_at": "2026-05-28T05:15:36.005866307Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAs0gaGjYTWdaBK3xwsOeqSAH2uLiev8r0ynFeXTE40TL5x7Jj1UtfFp4Bb9UVc5Zuj5UBzF2HFPtnB5AVWX0SCQ=="
+}
