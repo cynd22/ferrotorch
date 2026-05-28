@@ -1,0 +1,10 @@
+{
+  "uuid": "e21aa442-e0fd-4985-a7d3-c45f6ac528b2",
+  "issue_uuid": "26142074-d186-4507-bf3b-7b393def1add",
+  "author": "y4rr",
+  "content": "PLAN: SparseGrad::is_sparse (added by SparseAdam #1463) is in the regenerated _surface.json inventory but has no conformance reference. Match the sibling SparseGrad methods (apply_sgd/coalesce/indices/new/nnz/slab_*/values) which are all _surface_exclusions.toml entries under #770. is_sparse is NOT referenced in any conformance_*.rs (verified), so an honest exclusion (not a false 'implicit coverage' claim) is the right fix: trivial getter mirroring torch/optim/sparse_adam.py:88, exercised by sparse.rs #[cfg(test)] unit test, tracking #770.",
+  "created_at": "2026-05-28T14:01:14.651331982Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA633nfYgwa8v8k/jdL8lBTzIXY9Xrq3Q2KHPyid6OmnaIv0FBXWt/tyml+OzW0zNGtxRmyk6/oJrFwcsK2U+FBg=="
+}
