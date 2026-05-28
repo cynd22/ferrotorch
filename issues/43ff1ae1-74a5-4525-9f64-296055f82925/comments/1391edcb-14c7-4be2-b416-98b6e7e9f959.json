@@ -1,0 +1,10 @@
+{
+  "uuid": "1391edcb-14c7-4be2-b416-98b6e7e9f959",
+  "issue_uuid": "43ff1ae1-74a5-4525-9f64-296055f82925",
+  "author": "y4rr",
+  "content": "Critic re-audit of the EmbeddingBag per_sample_weights path (fix 9bdea4fe0 closed the sgbf sub-issue #1618): grad_weight, grad_psw, and forward all match live torch 2.11.0+cu130 across cross-bag, include_last_offset, varied-psw, and quirk-active sgbf patterns. The sibling plain-Embedding scale_grad_by_freq path (Embedding.cpp:155-161, per-index OWN count, NO sort) was verified directly and independently of psw at ferrotorch-nn/tests/divergence_1618_plain_embedding_sgbf_own_count.rs (commit c892da334) including an order-invariance check that would catch a stray sorted-neighbour quirk — it is correct as the fixer claimed. No divergence found; #1610 can close pending the documented 96-skip per_sample_weights runner-arm gap (separate, baseline-tracked).",
+  "created_at": "2026-05-28T14:37:52.669701483Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA/tXV3GRKtb5fruWX6qotlqKGbE4yMja16pNuZO8iAigcPiaQDUxee20aZvr+uigc1PYSig4ecTiuApG1UHJSBg=="
+}
