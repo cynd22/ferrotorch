@@ -1,0 +1,10 @@
+{
+  "uuid": "7d648e1b-8df6-4a53-8293-68dcfb687f2e",
+  "issue_uuid": "535848df-06d2-4474-ab41-2b755656bf7c",
+  "author": "y4rr",
+  "content": "FINAL re-audit of commit 7d0f05455 (circular legality). The CIRCULAR audit target itself is CLEAN: full 1-D grid (sizes 1..6, all lo/hi in -(size+2)..(size+2)) + 2-D per-axis sample vs LIVE torch 2.11.0+cu130 with catch_unwind => circular: 0 value-mismatch, 0 shape-mismatch, 0 PANIC. The 63 (1-D) + 35 (2-D) circular accept-mismatches are all cases where torch ACCEPTS but returns UNINITIALIZED garbage from new_empty (values ~4.67e-310, pointer-dependent, non-reproducible) — exactly the R-DEV-6 cases the commit deliberately Errs on. Net-zero->empty[..,0], over-wrap(pad>size)->Err, net<0->Err, mixed-sign over-crop->Err all match torch's defined behavior. constant: also CLEAN (0/0/0). HOWEVER the exhaustive 4-mode sweep surfaced TWO orthogonal release-blockers the chain never touched: replicate negative-pad crop-to-zero PANICS (subtract overflow) where torch returns a clean value (#1625), and 2-D reflect net-zero crop Errs where torch's reflection_pad2d returns empty (#1626). The negative-pad CHAIN cannot fully close until #1625 and #1626 are fixed.",
+  "created_at": "2026-05-28T17:26:47.769048044Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAQOdmDdS0bw0jM9yzvUmvK002cVbR1FBm9IFeSNEriBIvM63wrgP2fDAESJ86uhM4RsIN6B8hOdZGBq0fYC+3Dg=="
+}
