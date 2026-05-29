@@ -1,0 +1,10 @@
+{
+  "uuid": "2f588d3c-6c33-4c63-87e4-13eb0bf6df10",
+  "issue_uuid": "337080fd-c8b8-4a58-bda7-fc1dc1f8f184",
+  "author": "y4rr",
+  "content": "Failing tests at ferrotorch-gpu/tests/divergence_cdist_compute_mode.rs::divergence_cdist_p2_default_compute_mode_large_rows_{gpu,cpu} demonstrate the divergence. Fixture x[i,j]=10000.0+i*0.1 shape [26,4] (r1=26>25): torch.cdist(x,x,p=2) DEFAULT compute_mode (Distance.cpp:105 -> _euclidean_dist mm-expansion) yields self-distance diag[3,3]=8.0 (live torch 2.11.0+cu130); ferrotorch cdist (direct sqrt-sum-sq, no compute_mode) yields 0.0. Both CPU loop (tensor_ops.rs:583) and GPU kernel (gpu_cdist_f32) diverge. ferrotorch matches only torch mode 2 (donot_use_mm_for_euclid_dist), not the user-facing default mode 0.",
+  "created_at": "2026-05-29T04:15:44.902561949Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABARK01btPqpOlZwlmzf6o/E3rLzyf33T3FIV2UEnCOJ4p34uDBKmhYTMXLr4+LmFetTVDv21B1GUbqYqEG7NI1AA=="
+}
