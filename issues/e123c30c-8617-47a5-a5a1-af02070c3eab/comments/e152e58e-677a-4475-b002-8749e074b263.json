@@ -1,0 +1,10 @@
+{
+  "uuid": "e152e58e-677a-4475-b002-8749e074b263",
+  "issue_uuid": "e123c30c-8617-47a5-a5a1-af02070c3eab",
+  "author": "y4rr",
+  "content": "Failing tests at ferrotorch-gpu/tests/divergence_storage_offset_gpu_ops_reaudit.rs: entr_narrowed_offset_view_gpu_matches_torch, i0_..., ndtr_..., exp_..., triu_narrowed_offset_view_gpu_matches_torch (5 failing, un-#[ignore]d). entr_offset0_contiguous_cuda_still_correct PASSES (common-case guard). Run: RUSTFLAGS=\"-C link-arg=-fuse-ld=lld\" LD_LIBRARY_PATH=\"$HOME/.local/lib:$LD_LIBRARY_PATH\" cargo test -p ferrotorch-gpu --features cuda --test divergence_storage_offset_gpu_ops_reaudit. Result: 1 passed; 5 failed. e.g. entr[0] got -0, torch -3.295837; triu[0] got 1, torch 4.",
+  "created_at": "2026-05-29T10:24:26.926107783Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAK+H3UPwGKtCRSk1o2CGeH0v4hs2qrA5B4S0Sn1jOZ/R3t+WJjrXzRrHBH26WZsoE5aZy3siq6xgcxUSNg8wlCw=="
+}
