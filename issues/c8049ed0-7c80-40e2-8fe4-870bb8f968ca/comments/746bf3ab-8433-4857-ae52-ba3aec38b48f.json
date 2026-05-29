@@ -1,0 +1,10 @@
+{
+  "uuid": "746bf3ab-8433-4857-ae52-ba3aec38b48f",
+  "issue_uuid": "c8049ed0-7c80-40e2-8fe4-870bb8f968ca",
+  "author": "y4rr",
+  "content": "Fixed in 6d2e6080e + critic-clean re-audit 83045195f. Core .contiguous() at compare_float/where_cond_bt/masked_select + kernel launch_cmp/launch_where validate+launch on LOGICAL len (not raw pooled CudaSlice len, which rounds to 256). Exact-len multi-size matrix (6/100/257/1000) clean, no tail under-launch. Completeness re-sweep clean for compare/where/masked_select. Surfaced masked_fill (#1661) as distinct follow-up. gpu 397 + core 1655 green.",
+  "created_at": "2026-05-29T11:25:52.378903417Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAvcYKdaL7ZuYbvpgbPyc1VyZWmHBtul0tfIus2T/lSiZk8KU1ZfBkNe8+QKL6ZLRFzCKv63YnJQyuEAiB94baAA=="
+}
