@@ -1,0 +1,10 @@
+{
+  "uuid": "ffba604d-e9da-43d7-ba05-0017d913f387",
+  "issue_uuid": "272b9826-cd7d-48b2-855f-a49a2c5cec92",
+  "author": "y4rr",
+  "content": "Result (commit b2793d6a9): dim-aware gather/scatter/scatter_value/scatter_add GPU family LANDED + VERIFIED live RTX3090. Kernels VERIFIED, none needed fixing — all 8 launchers (4 ops x f32/f64) produce torch-exact output. The only red was a wrong torch-traceable EXPECTED constant in my own test (scatter_value dim0), corrected. Gauntlet: gpu --lib 391 passed; new divergence_scatter_gather_gpu 15 passed (incl scatter_add DUPLICATE-INDEX atomic idx=[0,2,0,2,0] src=[10..50] on [1,2,3] -> [91,2,63] for f32 AND f64); core --lib 1655 passed; clippy -D warnings clean (gpu+core); fmt clean on manifest files. REQ moves: NEW scatter_gather.md REQ-1..4 SHIPPED (impl scatter_gather_kernels.rs; consumer CudaBackendImpl::*_dim_{f32,f64} <- ops/indexing.rs is_cuda arms); indexing.md AC-6 NOT-STARTED->SHIPPED + new REQ-9 SHIPPED. NOT closing #1545 (umbrella: ops/search unique/unique_consecutive GPU, ops/scatter, fft f16/bf16 #1536 remain). Handing back for acto-critic re-audit of the 9 touched files.",
+  "created_at": "2026-05-29T08:59:22.661668279Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA4vJAlvo4gjIIhs1RadEL3OrTsuTQeUd0UaDSMY4XQJSnzXpI7DCvTouZL3ANyLCRZ5RFLxJTt1Xxyee3BW0WCg=="
+}
