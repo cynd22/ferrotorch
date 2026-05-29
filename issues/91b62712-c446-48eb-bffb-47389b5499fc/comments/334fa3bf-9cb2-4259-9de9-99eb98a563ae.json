@@ -1,0 +1,10 @@
+{
+  "uuid": "334fa3bf-9cb2-4259-9de9-99eb98a563ae",
+  "issue_uuid": "91b62712-c446-48eb-bffb-47389b5499fc",
+  "author": "y4rr",
+  "content": "Critic re-audit (cdd4953db) PASS: 10 probes vs live torch.linalg.eig all green, incl. 8x8 non-symmetric eigenvector-layout pin (Av=lambda v <1e-7), companion x^4+1 complex roots, symmetric real-spectrum (imag <1e-9, no promotion garbage), defective matrix (graceful), n=0/1 boundaries, and gpu_real_to_complex f32/f64 byte-exact at odd len=1031. Audit artifact eig_divergence_probes_1687.rs landed on main. GPU general-eig now matches torch; #1685 complex-transpose consumer is live and correct.",
+  "created_at": "2026-05-29T23:29:11.587806036Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAC+ZpYeBYbEDypS94O/+5vnBKz96qgePTB18B/A2TbgO/MDp1LESjP09/BzhNujOxNttmF/+Vqw3LdrUHPolMAw=="
+}
