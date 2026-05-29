@@ -1,0 +1,10 @@
+{
+  "uuid": "6446acdb-2ebb-4f78-8773-b0382454417d",
+  "issue_uuid": "8cb5ea1a-204c-4646-9ea2-00c8461833d3",
+  "author": "y4rr",
+  "content": "Result (acto-builder, second half SHIPPED — NOT closing per dispatch): commit 05f8a7a00. apply_token_mask_to_gpu phantom killed. Real consumer chain: ferrotorch_cubecl::quant::apply_token_mask_to_gpu <- apply_grammar_mask_gpu (gpu_gguf.rs) <- LlamaGpuInferencer::generate_masked (gpu_gguf.rs, drives the on-device mask kernel once per generated token under an active grammar). Live RTX 3090: allowed==orig bit-exact, disallowed==f32::MIN bit-exact, forbidden max-logit token (1000.0) never wins masked greedy argmax (picks allowed 't'). Gauntlet green: build clean; new test 4/4 on GPU; lib 80/80 no regression; clippy -D warnings clean (lib scope); fmt clean on staged files. REQ-8 NOT-WIRED -> SHIPPED in design doc. Leaving #1350 OPEN for acto-critic re-audit of both halves (dequant bridge + this wire). Spillover: divergence_hqq_q4_axis1_1172_{live_oracle,consumer_wiring}.rs fail clippy --all-targets (excessive_precision, pre-existing, not mine); divergence_gpu_gguf_bridge_reaudit.rs has a pre-existing fmt nit (reverted my incidental fmt touch, left it pinned).",
+  "created_at": "2026-05-29T14:06:41.751822597Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA1N2ygczT6oXlHib9NYEl6CXjiiZ4XVuKi5IOhTjbWkrl/1HWg1B9FcoQVXu+GR7ceC4wSXoMqtEnmhpd13ATDw=="
+}
