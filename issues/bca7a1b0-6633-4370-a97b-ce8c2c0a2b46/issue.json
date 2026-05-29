@@ -1,0 +1,10 @@
+{
+  "uuid": "bca7a1b0-6633-4370-a97b-ce8c2c0a2b46",
+  "display_id": 1683,
+  "title": "On-device GPU rand: Philox kernel subsequence layout diverges from torch.cuda curand (byte-parity follow-up, #1682)",
+  "status": "open",
+  "priority": "medium",
+  "created_by": "y4rr",
+  "created_at": "2026-05-29T22:25:24.829088192Z",
+  "updated_at": "2026-05-29T22:25:24.829088192Z"
+}
