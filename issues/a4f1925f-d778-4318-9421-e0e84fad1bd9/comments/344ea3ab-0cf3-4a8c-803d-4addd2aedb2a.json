@@ -1,0 +1,10 @@
+{
+  "uuid": "344ea3ab-0cf3-4a8c-803d-4addd2aedb2a",
+  "issue_uuid": "a4f1925f-d778-4318-9421-e0e84fad1bd9",
+  "author": "y4rr",
+  "content": "Re-audit of 7cbb0a27d: CPU histc now SKIPS out-of-range + NaN (not clamp), matching torch SummaryOps.cu:92 and ferrotorch's GPU path. Confirmed CPU==GPU==torch on RTX 3090: histc([-1,5,0.5],2,0,2)=[1,0], NaN skipped, boundary value==min->bin0 & value==max->last bin (histc([0,2,1],2,0,2)=[1,2]). New passing tests at ferrotorch-core/tests/divergence_histc_meshgrid_reaudit_1650_1652.rs + divergence_histc_meshgrid_gpu_reaudit_1650_1652.rs (commit 6cc89b810). No residual divergence.",
+  "created_at": "2026-05-29T06:47:36.263481099Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA/v2U8eY3ET+mVSsRj8wMS3xHGpWbDvRWkpBzT19MMzEYkqHMS/KCTocAnO8ic2RlGH/CqKE4wmM27IJ6RkegDQ=="
+}
