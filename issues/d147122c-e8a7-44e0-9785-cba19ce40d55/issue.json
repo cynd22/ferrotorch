@@ -2,11 +2,12 @@
   "uuid": "d147122c-e8a7-44e0-9785-cba19ce40d55",
   "display_id": 1642,
   "title": "Divergence: ferrotorch hermite_polynomial_h/_he CPU=+inf vs GPU/torch=NaN at exactly n=128 (f32, == getHermitianLimit, guard does not fire)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-29T02:14:07.180806736Z",
-  "updated_at": "2026-05-29T02:14:08.638367116Z",
+  "updated_at": "2026-05-29T02:33:47.785835396Z",
+  "closed_at": "2026-05-29T02:33:47.785835396Z",
   "labels": [
     "blocker"
   ]
