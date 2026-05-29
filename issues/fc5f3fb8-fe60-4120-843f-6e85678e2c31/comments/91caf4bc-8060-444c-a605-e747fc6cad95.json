@@ -1,0 +1,10 @@
+{
+  "uuid": "91caf4bc-8060-444c-a605-e747fc6cad95",
+  "issue_uuid": "fc5f3fb8-fe60-4120-843f-6e85678e2c31",
+  "author": "y4rr",
+  "content": "Re-audit CLEAN (fix 7c8b87118). getHermitianLimit guard retained AND the native-T overflow handles the below-limit window: hermite_h n=64 (below f32 limit 128) torch=NaN now matches CPU==GPU. The 6 divergence_special_f32_native_overflow.rs tests now PASS un-#[ignore]'d (regression coverage); divergence_special_hermite_limit.rs 6 GPU tests PASS incl. CPU/GPU NaN==NaN agreement + f64 1e-12 normal-domain. New cross-family coverage (cheb_v/w, laguerre f32-overflow + finite, shifted-cheb) in commit 59d593d4c all green. Below-limit f32 overflow no longer narrows f64-finite to +inf.",
+  "created_at": "2026-05-29T02:32:31.269417070Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA0e70jwpfWAh86bV+XSkdbf42hhl9Wx1r1Sq3fCP8R208r0N1rCOZeK+gwH3AI/LmEvnufsJAn8ub15vxh0BABw=="
+}
