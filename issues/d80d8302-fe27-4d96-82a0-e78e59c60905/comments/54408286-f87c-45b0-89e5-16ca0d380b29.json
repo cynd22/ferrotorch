@@ -1,0 +1,10 @@
+{
+  "uuid": "54408286-f87c-45b0-89e5-16ca0d380b29",
+  "issue_uuid": "d80d8302-fe27-4d96-82a0-e78e59c60905",
+  "author": "y4rr",
+  "content": "Failing tests at ferrotorch-nn/tests/divergence_dropout_seed_extended_and_feature_1634.rs (commit 17f6744b0): dropout2d_seed42_per_channel_matches_torch, dropout1d_..., dropout3d_..., dropout2d_reproducible_under_manual_seed. Dropout1d/2d/3d draw the channel mask from dropout.rs::xorshift_seed() (SystemTime+thread id) with xorshift_next(..)>=self.p, ignoring manual_seed. Live torch 2.11 F.dropout2d(ones(1,8,1,1),0.5) under manual_seed(42) -> per-channel [2,2,2,2,0,2,0,0] (shares plain-dropout MT19937 flat [N,C] stream, Dropout.cpp:30-41,73-74); ferrotorch returns a non-reproducible mask. Fix: route through ferrotorch_core::rng Generator with keep iff u<(1-p), one next_uniform_f64 per channel in flat [N,C] order — same fix class as #1634.",
+  "created_at": "2026-05-29T00:19:57.012902110Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAX9Xg0VFushOcXL/Zn9jqdIQDYp+vZUWnVq/XDeD/ZuQpO5kJ90HfeeK2LHgXWzMrELzrzqo9NFske1aGRCH/Ag=="
+}
