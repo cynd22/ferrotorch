@@ -1,0 +1,10 @@
+{
+  "uuid": "a4f1925f-d778-4318-9421-e0e84fad1bd9",
+  "display_id": 1650,
+  "title": "CPU histc clamps out-of-range values into boundary bins; torch.histc skips them (divergence)",
+  "status": "open",
+  "priority": "medium",
+  "created_by": "y4rr",
+  "created_at": "2026-05-29T05:11:55.318182471Z",
+  "updated_at": "2026-05-29T05:11:55.318182471Z"
+}
