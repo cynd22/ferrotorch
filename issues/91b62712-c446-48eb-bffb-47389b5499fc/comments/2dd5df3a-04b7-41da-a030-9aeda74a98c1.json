@@ -1,0 +1,10 @@
+{
+  "uuid": "2dd5df3a-04b7-41da-a030-9aeda74a98c1",
+  "issue_uuid": "91b62712-c446-48eb-bffb-47389b5499fc",
+  "author": "y4rr",
+  "content": "Failing test at ferrotorch-gpu/tests/eig_complex_transpose_e2e.rs:eig_f64_dev_rotation_2x2_satisfies_av_eq_lv (and 2x3x3 variants) demonstrates divergence. With LIVE torch 2.11.0+cu130 / RTX 3090: torch.linalg.eig([[0,-1],[1,0]]) returns eigvals {+i,-i} with A v = lambda v exactly; ferrotorch gpu_eig_f64_dev / gpu_eig_f32_dev (cusolver.rs:4992/5143) AND the host-bounce gpu_eig_f64/f32 (cusolver.rs:2923/3136) all return Err(Solver(CusolverError(CUSOLVER_STATUS_INVALID_VALUE))) from cusolverDnXgeev (cusolver.rs:5092/3067) BEFORE the #1685 complex-transpose repack (cusolver.rs:5132) is reached. So the entire GPU general-eig path is non-functional and the #1685 transpose kernel's real consumer never executes. The #1685 transpose kernel itself is verified correct in isolation (builder test + boundary probes n=1,2,7,64 both dtypes pass). This Xgeev INVALID_VALUE is a separate, pre-existing divergence upstream of #1685's scope.",
+  "created_at": "2026-05-29T23:06:11.497162047Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABApaAoMf/dv+S2yuOAfiWa8l/N5GkdhyeZKX7EBzy1AcPFklPDBG+8klMsaxQ4Hw80yFziqIbggxb+YIvyB72rBw=="
+}
