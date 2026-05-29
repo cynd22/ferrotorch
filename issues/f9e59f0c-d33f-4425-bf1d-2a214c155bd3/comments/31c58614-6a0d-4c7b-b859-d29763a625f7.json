@@ -1,0 +1,10 @@
+{
+  "uuid": "31c58614-6a0d-4c7b-b859-d29763a625f7",
+  "issue_uuid": "f9e59f0c-d33f-4425-bf1d-2a214c155bd3",
+  "author": "y4rr",
+  "content": "Fixed in 3e6bc2303/b9de9a651/405574244 + critic-clean df93c75f2. (FLAW 1) resolver no longer false-accepts bare-basename cross-crate siblings — disambiguates by the design-doc's own crate (load-bearing proof: ferrotorch-mps lib.rs corruption flags only the mps doc). (FLAW 2) bare-ident coverage closed: parser extended to bare single-identifier anchors, non-declaring usage-refs correctly classed Prose (20/20 + 3 maximal-risk sampled genuine, 0 masked drift), keyword-led declaration drift + nonexistent-file typos hard-gated. STALE=0, bare-ident fully gated.",
+  "created_at": "2026-05-29T15:48:20.397936174Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABACE0QS56BXgLgS1qbuJDMRQt0idDX5AvHtPFOmUJafJJiqdlVGeFtfJKwMBmxC3Gz2Ovin6UCg1PqdkrdSpoEDw=="
+}
