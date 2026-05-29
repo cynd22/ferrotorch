@@ -1,0 +1,10 @@
+{
+  "uuid": "4f2b6c12-1187-434c-a039-35a2d70ed2aa",
+  "issue_uuid": "a4f1925f-d778-4318-9421-e0e84fad1bd9",
+  "author": "y4rr",
+  "content": "Spotted during the #1545 histc GPU port. The CPU path ferrotorch-core/src/ops/search.rs::histc does:\n  let clamped = f.clamp(min_val, max_val - 1e-30);\n  let idx = ((clamped - min_val) / bin_width) as usize;\ni.e. it CLAMPS values below min into bin 0 and above max into bin bins-1, COUNTING them. torch.histc (aten/src/ATen/native/cuda/SummaryOps.cu:92 guard 'if (bVal >= minvalue && bVal <= maxvalue)') SKIPS out-of-range values entirely (and NaN). The existing CPU test test_histc_clamps pins the WRONG (clamp) behavior.\n\nThe new GPU path (gpu_histc_f32/f64, #1545) matches TORCH (skip), so GPU and CPU now DIVERGE for inputs with out-of-range values. They agree for in-range data.\n\nSingle-file fix (CPU only, ferrotorch-core/src/ops/search.rs): replace the clamp with the torch [min,max] guard + skip; update test_histc_clamps to test_histc_skips_out_of_range with torch-correct expected counts. Out of #1545 builder manifest -> separate acto-fixer dispatch.",
+  "created_at": "2026-05-29T05:12:17.655981882Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAP3m0OQXv0W40dJY3zkpcddum2PfGc7+hWzmBkewGqnb/XsSTL45LM813WDQ9oVQimaeOsUTm4koplsW7FFBsAQ=="
+}
