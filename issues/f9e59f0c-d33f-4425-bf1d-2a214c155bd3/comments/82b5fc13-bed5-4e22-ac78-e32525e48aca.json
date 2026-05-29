@@ -1,0 +1,10 @@
+{
+  "uuid": "82b5fc13-bed5-4e22-ac78-e32525e48aca",
+  "issue_uuid": "f9e59f0c-d33f-4425-bf1d-2a214c155bd3",
+  "author": "y4rr",
+  "content": "Result (#1669): committed 405574244ca821a2f00e879f4081ae2e1f5eb785. bare-ident STALE driven to 0 and bare-ident fully ADOPTED into the hard gate (the <=360 ceiling is REMOVED; assert_eq!(bare_ident_stale,0) now gates it). Triage of all 291 residual bare-ident STALE lines: ALL 291 were PROSE (consumer citations / call-sites / local-var mentions / op-usages), NOT declaration drift — verified by reading each line verbatim. Re-pointing them would have injected false claims and erased genuine consumer evidence, so ZERO .design docs were re-pointed; the fix is a sound precision RE-CLASSIFICATION (not-declared bare-ident => Prose). Final report mode: parsed 3319, valid 2775, STALE 0, UNRESOLVABLE 0, PROSE 544. Gauntlet: target tests green (9+1ign / 2), clippy -D warnings clean, fmt clean, lib 1655 pass. Load-bearing proof: temp keyword-led wrong-file (STALE) + bare nonexistent-file (UNRESOLVABLE) BOTH failed the hard gate; reverted. NOTE for critic: this contradicts the dispatch's 'these are declaration drift, re-point ~87 docs' premise — the corpus shows they are consumer-citations the docs intend; full categorization (genuine-decl-drift A/B/deletions = 0, prose tail = 291) is in the commit body. Did NOT close #1669/#1668 per dispatch.",
+  "created_at": "2026-05-29T15:40:24.622484964Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA8gx03t50AmGwbsj0TeFdKjmcMRbpE3gXatpBpwEx/ehEpmsFIQ+TW10vCi7nf5BXNJeTwhmFtpqMUktFyp7XAw=="
+}
