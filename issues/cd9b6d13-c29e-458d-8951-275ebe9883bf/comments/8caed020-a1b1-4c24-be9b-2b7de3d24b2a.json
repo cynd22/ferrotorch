@@ -1,0 +1,10 @@
+{
+  "uuid": "8caed020-a1b1-4c24-be9b-2b7de3d24b2a",
+  "issue_uuid": "cd9b6d13-c29e-458d-8951-275ebe9883bf",
+  "author": "y4rr",
+  "content": "Failing test at ferrotorch-gpu/tests/divergence_scatter_add_segments_gpu_reaudit.rs::scatter_add_segments_gpu_f32_narrowed_offset_view_matches_torch demonstrates the divergence on RTX 3090 (torch 2.11.0+cu130). 10 passed / 1 failed: GPU returns [6,8,3,4], torch + ferrotorch-CPU return [10,12,5,6]. Left un-#[ignore]d (release-blocker). The transposed-view sibling test passes because transpose is non-contiguous-by-strides; only the storage_offset-only case is dropped.",
+  "created_at": "2026-05-29T10:11:41.391368919Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA1dWX9YRwZLkm7YdxWDzW674cgPrldtk9JVD0XxTvkadpwVlRqcSIwK73JYKKbHpezHdZI3B5LL3ynfmLahDUDw=="
+}
