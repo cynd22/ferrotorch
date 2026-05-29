@@ -2,11 +2,12 @@
   "uuid": "fc5f3fb8-fe60-4120-843f-6e85678e2c31",
   "display_id": 1641,
   "title": "Divergence: ferrotorch hermite_polynomial_h/_he diverge from pytorch Math.h:3068/:3109 getHermitianLimit (n>128 f32: torch NaN, ferro CPU inf, GPU NaN) AND GPU(f32-reg) != CPU(f64-narrow)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-29T02:00:40.583781673Z",
-  "updated_at": "2026-05-29T02:00:42.566061802Z",
+  "updated_at": "2026-05-29T02:33:36.099784060Z",
+  "closed_at": "2026-05-29T02:33:36.099784060Z",
   "labels": [
     "blocker"
   ]
