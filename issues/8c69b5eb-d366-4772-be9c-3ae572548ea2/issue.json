@@ -1,0 +1,10 @@
+{
+  "uuid": "8c69b5eb-d366-4772-be9c-3ae572548ea2",
+  "display_id": 1677,
+  "title": "GPU mean wastes an H2D upload + mul kernel scaling sum by 1/n — use scale_f32 (no upload)",
+  "status": "open",
+  "priority": "medium",
+  "created_by": "y4rr",
+  "created_at": "2026-05-29T17:30:10.803743335Z",
+  "updated_at": "2026-05-29T17:30:10.803743335Z"
+}
