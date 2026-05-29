@@ -1,0 +1,11 @@
+{
+  "uuid": "385da2b2-6ba5-4fc2-a7a6-3f1b19fb071a",
+  "display_id": 1685,
+  "title": "GPU complex transpose (cusolver eig) dead on hardware: %tid JIT-death (f32+f64) + f64 byte-stride bug",
+  "description": "Steps to reproduce:\n1. \n\nExpected: \nActual: \n\nFound via systematic ptxas -arch=sm_86 sweep of all 309 hand-written PTX consts in ferrotorch-gpu (motivated by #1684). TWO bugs in gpu_transpose_complex_f32/f64 (kernels.rs), the GPU eigenvector col-major to row-major repack consumed by cusolver.rs linalg.eig (lines 5132/5264):\n\n1) TRANSPOSE_COMPLEX_F32_PTX declared .reg .u32 %tid, shadowing the builtin special register %tid, so mov.u32 %tid,%tid.x = illegal video selector -> CUDA_ERROR_INVALID_PTX. Unlike philox (CPU-fallback), this fn returns Err(PtxCompileFailed) with NO fallback, so GPU complex-eig HARD-ERRORED every call. Same class as #1684/#1671/#1673. Fix: %tid->%ltid (f32 verified on-device, n=5).\n\n2) gpu_transpose_complex_f64 reuses the f32 PTX via get_f64_ptx textual retyping, but byte-offset math shl.b32 %in_off,%in_idx,3 (x8=2 f32) and add %p_in_im,%p_in_re,4 (imag +4) are NOT in the converter rule set, so f64 keeps f32 strides -> misaligned 16-byte f64 access -> CUDA_ERROR_MISALIGNED_ADDRESS. Masked until the %tid fix made it compile. Fix: dedicated TRANSPOSE_COMPLEX_F64_PTX with shl 4 (x16) + imag offset 8.\n\nSweep otherwise CLEAN: 309/309 PTX modules valid on sm_86.",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-29T22:52:35.891487159Z",
+  "updated_at": "2026-05-29T22:52:35.891487159Z"
+}
