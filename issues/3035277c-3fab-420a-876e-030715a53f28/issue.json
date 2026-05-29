@@ -1,0 +1,10 @@
+{
+  "uuid": "3035277c-3fab-420a-876e-030715a53f28",
+  "display_id": 1667,
+  "title": "Divergence: ferrotorch_llama::generate_masked (gpu_gguf.rs:514) lacks is_complete() guard — over-long max_new_tokens errors instead of stopping at grammar completion",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-29T14:09:53.776389765Z",
+  "updated_at": "2026-05-29T14:09:53.776389765Z"
+}
