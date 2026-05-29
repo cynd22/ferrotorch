@@ -1,0 +1,10 @@
+{
+  "uuid": "6e631da0-14a2-42d7-b072-94ef53ef0001",
+  "display_id": 1684,
+  "title": "On-device GPU rand [1000,1000] ~2x slower than CPU-gen+upload (5706us vs 2995us) — redundant alloc_zeros memset + per-call module-cache/mutex overhead in gpu_philox_uniform (#1682 perf follow-up)",
+  "status": "open",
+  "priority": "medium",
+  "created_by": "y4rr",
+  "created_at": "2026-05-29T22:25:38.144977128Z",
+  "updated_at": "2026-05-29T22:25:38.144977128Z"
+}
