@@ -1,0 +1,10 @@
+{
+  "uuid": "19cae960-0cb0-4303-8f16-e8cb5cf0c115",
+  "issue_uuid": "fb4624c4-4697-45e7-9c0e-190b514960a1",
+  "author": "y4rr",
+  "content": "Re-audit of commit 5b30b427d (discriminator): PLAIN F.dropout / Dropout module verified BYTE-REPRODUCIBLE vs live torch 2.11.0+cu130 BEYOND the builder's seed0/1,p0.5,N10 spot-check. New regression tests (ferrotorch-nn/tests/divergence_dropout_seed_extended_and_feature_1634.rs, commit 17f6744b0, 7 PASS): seeds 0/1/42/123 x p 0.1/0.5/0.75/0.9, non-round N=7, 2-D [2,5] flat draw order (== flat ones(10) mask, confirming one next_uniform_f64/element in linear order matching cpu_serial_kernel), eval+p=0 identity edges. KEY seed42 p0.75 N10 -> [4,4,4,4,0,0,0,0,4,4] matches exactly. The plain-dropout arm of #1634 CAN CLOSE. SPILLOVER REMAINS (filed as blockers #1635 feature Dropout1d/2d/3d, #1636 Alpha/FeatureAlpha): those still use system-time xorshift + keep-on(u>=p), the same bug class #1634 fixed for plain dropout.",
+  "created_at": "2026-05-29T00:20:09.894997400Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAo49xCr9CkLRMBh1uvnZRemVfkP16Eupd5525Tdv8RS8RBdjPQmXVfzkqBpKDrsDr3KX1a8FYOqZ+RSUfNvxGBQ=="
+}
