@@ -2,11 +2,12 @@
   "uuid": "04fdd2d6-90e5-4272-a55d-7400be5c5449",
   "display_id": 1655,
   "title": "Divergence: ferrotorch-core::ops::indexing {gather,scatter,scatter_add,scatter_value} CUDA fast path ignores strides on non-contiguous (transposed) input — diverges from torch (indexing.rs:175/333/480/620)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-29T09:05:46.847824550Z",
-  "updated_at": "2026-05-29T09:05:48.418557943Z",
+  "updated_at": "2026-05-29T09:21:55.836259468Z",
+  "closed_at": "2026-05-29T09:21:55.836259468Z",
   "labels": [
     "blocker"
   ]
