@@ -1,0 +1,10 @@
+{
+  "uuid": "30ce08df-1aff-47f9-bed2-ce43409b971b",
+  "issue_uuid": "04fdd2d6-90e5-4272-a55d-7400be5c5449",
+  "author": "y4rr",
+  "content": "Failing tests at ferrotorch-gpu/tests/divergence_scatter_gather_gpu_reaudit.rs::{divergence_gather_transposed_cuda_input_f32, divergence_scatter_transposed_cuda_self_f32, divergence_scatter_add_transposed_cuda_nonzero_self_f32}. Mechanism: the CUDA branch is guarded only by input.is_cuda(), not is_contiguous(); it passes input.gpu_handle() (raw physical buffer, strides/offset ignored) plus factor(input.shape(), dim) on the LOGICAL permuted shape into the PTX launchers (scatter_gather_kernels.rs assumes C-contiguous [outer,axis,inner]). CPU path honors strides via data_vec() (tensor.rs:723) so CPU==torch, GPU!=torch. Verified live RTX 3090 torch 2.11.0+cu130: gather GPU [1,2,4,3,5,6] vs torch [1,4,5,2,3,6]; scatter GPU [50,40,30,60,0,0] vs torch [10,40,30,20,0,0]; scatter_add nonzero-self GPU [4,2,3,11,10,12] vs torch [4,4,2,12,8,12]. NB a zeros-self fixture masks the scatter_add divergence (the builder's nice cases used zeros). Fix: .contiguous()-materialize input (and src) before dispatch, or honor strides in the kernels. 8 regression guards in the same file (smaller-index, multi-axis 3D, large-scale atomic f32/f64, scatter-vs-scatter_value, self-preservation, bf16/f16 reject) PASS.",
+  "created_at": "2026-05-29T09:06:09.047104402Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAWoxyZ09x/NQBFwZdgARzcTxGANDCplIBAcruJNw91iqMzAZ1ozZ9FqbREm6RgOu6owHeTMxW/WyQeNm+J3X/Ag=="
+}
