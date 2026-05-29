@@ -1,0 +1,10 @@
+{
+  "uuid": "d1de7532-db77-4b53-9596-204c05c47b72",
+  "issue_uuid": "c8049ed0-7c80-40e2-8fe4-870bb8f968ca",
+  "author": "y4rr",
+  "content": "Failing tests at ferrotorch-gpu/tests/divergence_storage_offset_class_completeness.rs (compare_gt/where_cond_bt/masked_select) demonstrate three GPU dispatch sites that read raw gpu_handle() without .contiguous(): bool_tensor.rs:521 (compare_float backing gt/lt/ge/le/eq_t/ne), ops/indexing.rs:862 (where_cond_bt), ops/indexing.rs:926 (masked_select). On a row-narrowed CUDA view (storage_offset=2, is_contiguous()=true, base buffer len 8 vs numel 6) all three return Err(InvalidArgument buffer/numel mismatch) instead of torch's logical-view result. Same root cause as #1658. GENERATOR MUST FIX.",
+  "created_at": "2026-05-29T10:55:53.842525387Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABALSUGgRdBAeMuopQYYSngVitB3hdvblbmuaaVlURs9J8F4Pk6Mp5WNucthm3iEf9DEXEJBQyAokzfQ7ni/GCdDg=="
+}
