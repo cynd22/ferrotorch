@@ -1,0 +1,10 @@
+{
+  "uuid": "91b62712-c446-48eb-bffb-47389b5499fc",
+  "display_id": 1687,
+  "title": "Divergence: ferrotorch-gpu gpu_eig_f32/f64(_dev) returns CUSOLVER_STATUS_INVALID_VALUE — torch.linalg.eig parity unreachable; #1685 complex-transpose consumer never runs",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-29T23:05:11.145510090Z",
+  "updated_at": "2026-05-29T23:05:11.145510090Z"
+}
