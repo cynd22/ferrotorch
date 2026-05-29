@@ -1,0 +1,10 @@
+{
+  "uuid": "e8dc99d1-1128-4a8f-9c2c-9aa1def777c6",
+  "issue_uuid": "75ef56b5-e24d-4857-8f2a-bd557f4cc78b",
+  "author": "y4rr",
+  "content": "Closed: batched N-D triu/tril SHIPPED forward (67057b8f6) + backward (#1646, 0dcdc4266), both acto-critic-verified live RTX 3090 (NO DIVERGENCE, 3b820f315). Guard ndim!=2 -> <2; mask applied per trailing [M,N] matrix batched over leading dims on CPU+GPU. Forward byte-exact vs torch incl. non-square trailing [2,3,5]/[2,5,3], 3-D+4-D, k-extent, f32+f64; backward (TriangularBackward full-shape) matches torch with non-uniform ramp grad (batch stride + per-matrix k correct), 2-D unregressed. Mirrors TriangularOps.cpp:25,31 + .cu:120 + derivatives.yaml:1805,1809.",
+  "created_at": "2026-05-29T03:40:57.796710068Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAKovMtMQmdea18dHimduQ4i8uFnpOvHw+6ae/vUADnr262uZB9SGRpTA8FOec8+Ao+K6mg7ibfrvZAr4FPaqPCQ=="
+}
