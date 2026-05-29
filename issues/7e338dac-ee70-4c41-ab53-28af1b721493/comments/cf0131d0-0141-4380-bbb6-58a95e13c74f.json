@@ -1,0 +1,10 @@
+{
+  "uuid": "cf0131d0-0141-4380-bbb6-58a95e13c74f",
+  "issue_uuid": "7e338dac-ee70-4c41-ab53-28af1b721493",
+  "author": "y4rr",
+  "content": "Closed: ferrotorch-nn LAYERS parity-sweep runner arms are now COMPLETE across the title's op families, verified by acto-critic re-audits at each step. linear 144/144, bilinear 128/128, conv1d 80/80, conv2d 240/240, conv3d 160/160, conv_transpose1d 80/80, conv_transpose2d 96/96, conv_transpose3d 80/80, pad 408/408 (incl. negative-crop), embedding 80/80, embedding_bag 392/392 — all 0-skip 0-failed. dropout 120/152, dropout2d/3d 80/104 — 0-failed with the only skips being genuinely-stochastic 0<p<1+train configs (seed-sync byte-match is architecturally unavailable: the op_db oracle consumes RNG during sample_inputs before the dropout mask draw; tracked under #1452). En route this umbrella surfaced+fixed real production features: conv1d/3d + ConvTranspose groups/dilation/unbatched (#1600/1601/1607/1608/1609), 'same'/'valid' padding (#1602), bilinear N-D (#1603), EmbeddingBag per_sample_weights+scale_grad_by_freq (#1610/1618), negative-crop pad across all 4 modes (#1611->#1631), einsum empty-tensor (#1605), conv_transpose3d dilated underflow (#1619), and seed-reproducible dropout via byte-exact MT19937 (#1634/1635/1636). The remaining Dropout1d/2d/3d GPU FORWARD kernel (REQ-14) is GPU-kernel work, not a runner arm — belongs to GPU-coverage umbrella #1545.",
+  "created_at": "2026-05-29T01:16:55.668623105Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAsFynLrGpk7ikovcn03Qkvmb+fJvom87NjERbZBk+cXQbURe5Pg3sTXoOyTtBsiVnJKCN0eCKaQGeaSHlRJS/Cw=="
+}
