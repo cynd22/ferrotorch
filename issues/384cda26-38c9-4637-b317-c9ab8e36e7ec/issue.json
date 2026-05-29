@@ -3,11 +3,12 @@
   "display_id": 1656,
   "title": "Divergence: ferrotorch-gpu::gpu_unique_consecutive_f{32,64} collapses consecutive NaNs (run-flag setp.ne ordered) — diverges from CPU + torch",
   "description": "Commit 87eb6597f (#1545 sub #1535). The on-device unique_consecutive run-flag kernels use 'setp.ne.f32/f64 %p_ne, %cur, %prev' (ferrotorch-gpu/src/search.rs:1540 f32, :1604 f64; re-derived in COMPACT at :1661, :1723) and a comment claiming 'NaN != anything -> true, its own run'. On the RTX 3090 (sm_52 PTX via ptxas, torch 2.11.0+cu130) setp.ne is ORDERED not-equal: it returns FALSE for NaN operands. Consequence: for input [nan, nan, 1.0] the GPU flags only idx 0 as a run-start (idx1: nan!=nan ordered-false; idx2: 1.0!=nan ordered-false), so incl=[1,1,1], out_len=1 — collapsing BOTH the second NaN and the following finite 1.0 into the first run. torch (and the ferrotorch CPU PartialEq path data[i]==data[i-1]) make each NaN its own run: [nan,nan,1] -> values [nan,nan,1], counts [1,1,1], inverse [0,1,2]. GPU returns 1 output; torch/CPU return 3. Same divergence for [1,nan,nan,1] (GPU 1 vs torch 4). Fix needs the UNORDERED not-equal predicate (setp.neu) so NaN!=NaN is true, matching CPU. Roll f64 and all non-NaN unique_consecutive edges (empty/single/alt/block-boundary-2050/counts/inverse) verified CLEAN on hardware.",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-29T09:43:35.740543061Z",
-  "updated_at": "2026-05-29T09:43:37.345064976Z",
+  "updated_at": "2026-05-29T09:55:05.033396421Z",
+  "closed_at": "2026-05-29T09:55:05.033396421Z",
   "labels": [
     "blocker"
   ]
