@@ -1,0 +1,10 @@
+{
+  "uuid": "739835a5-4063-4480-8576-50cc5d05afe9",
+  "issue_uuid": "3035277c-3fab-420a-876e-030715a53f28",
+  "author": "y4rr",
+  "content": "Plan: (1) extract pub fn masked_decode_loop(next_logits: impl FnMut(&[u32])->FerrotorchResult<Vec<f32>>, grammar: Option<&mut JsonSchemaProcessor>, prompt, max_new_tokens, device_ordinal) in gpu_gguf.rs carrying the loop: at top, if grammar active && proc.is_complete() -> break (the load-bearing completion guard); else get logits via next_logits(current_ids); if grammar -> mask=compute_mask, apply_grammar_mask_gpu, argmax, step_token; push. (2) generate_masked becomes a thin wrapper delegating to masked_decode_loop(|ids| self.forward_from_ids(ids), grammar, prompt, max_new_tokens, self.device.ordinal()). (3) re-export masked_decode_loop in lib.rs (cuda-gated). (4) rewrite the 2 reaudit tests to drive the REAL masked_decode_loop with an injected synthetic-logits closure (forbidden token gets max raw logit); assert it returns [t,r,u,e] with no error and stops at completion length, and every emitted token is grammar-allowed. (5) note the guard in REQ-8 of the design doc. Load-bearing proof: removing the is_complete break fails the reaudit tests.",
+  "created_at": "2026-05-29T14:18:25.313889181Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAdnHENwTZHFqhuYXuE4NJhzNBNEexbTmjFi0Uv9Er5zL44aEsal4yzRCLE6VJn/EHR4G2URZTMBTyZrx++R3UDw=="
+}
