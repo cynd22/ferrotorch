@@ -1,0 +1,10 @@
+{
+  "uuid": "d688dea0-ab3b-43b9-92e0-b3d4020964fe",
+  "display_id": 1653,
+  "title": "Wire parity-sweep runner arms for torch.special transcendentals (entr/ndtr/ndtri + i0-family + zeta/airy/bessel-k as they land under #1651)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-29T05:42:18.134561518Z",
+  "updated_at": "2026-05-29T05:42:18.134561518Z"
+}
