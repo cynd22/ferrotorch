@@ -1,0 +1,10 @@
+{
+  "uuid": "2f944871-75a4-4195-be32-e98b324e75d3",
+  "issue_uuid": "89e3c61d-54b3-4d4a-b41e-724bfd986f5f",
+  "author": "y4rr",
+  "content": "Resolved: per-item allows for the recurring oracle-test clippy lints (needless_range_loop in divergence_topk_nan_inf_extra.rs, excessive_precision in divergence_entr_ndtr_ndtri_f32_edges.rs) + cargo fmt --all normalization of the histc/topk/entr critic test files (commit 0fa02f944). cargo clippy -p ferrotorch-gpu --all-targets --features cuda -- -D warnings + cargo fmt --all --check both CLEAN.",
+  "created_at": "2026-05-29T06:05:50.286742226Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAQlK8DLNSICqdkNGszwfBLvePUxxVJkk5+2cWa4OFBVvdteTls9sItzk7k4faoQA02k7Q43KuT6dePAqvgG98AQ=="
+}
