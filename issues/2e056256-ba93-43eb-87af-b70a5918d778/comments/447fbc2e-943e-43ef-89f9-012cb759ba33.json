@@ -1,0 +1,10 @@
+{
+  "uuid": "447fbc2e-943e-43ef-89f9-012cb759ba33",
+  "issue_uuid": "2e056256-ba93-43eb-87af-b70a5918d778",
+  "author": "y4rr",
+  "content": "FIXED (A: histc default range, B: meshgrid xy), left open for acto-critic re-audit. (A) histc: when min==max the range is inferred from data aminmax before the device branch (so CPU+GPU agree); all-equal data widens to [v-1,v+1] (SummaryOps.cu:328-336). histc([1,2,3,4,5],4,0,0) -> [1,1,1,2]; histc([3,3,3],4,0,0) -> [0,0,3,0] (was Err InvalidArgument min(0) must be < max(0)). (B) meshgrid: added pub enum MeshIndexing{Ij,Xy} + pub fn meshgrid_indexing(tensors, indexing); meshgrid(tensors) now delegates to Ij (default preserved). Xy swaps first two inputs + first two output grids (TensorShape.cpp:4433-4438,4470-4472). meshgrid_indexing([1,2,3],[4,5],Xy) -> shape [2,3], grid0=[1,2,3,1,2,3], grid1=[4,4,4,5,5,5]. All 3 pinned tests (divergence_histc_default_minmax_infers_data_range, _all_equal_widens_range, divergence_meshgrid_xy_indexing_unsupported) un-ignored + pass. Production consumer: meshgrid delegates to meshgrid_indexing; both re-exported in lib.rs.",
+  "created_at": "2026-05-29T06:42:05.583303082Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAoO32+pQieTtpX8yUNUwMZO4uCtuSkIMaFT5W2ZNgYxx0/RU/sSq2l6ZroQkQ9VNG+YJY4iR7aAg2fliDFnROBw=="
+}
