@@ -1,0 +1,10 @@
+{
+  "uuid": "6d42cd3a-59ee-4670-9cad-5076c0ce1d2a",
+  "issue_uuid": "0d6586aa-90a4-413e-a9e9-8cb66411d30a",
+  "author": "y4rr",
+  "content": "Fixed: added bench_gpu() to ferrotorch_bench (synchronizes GpuBackend around the timed loop, matching torch.cuda.synchronize). GPU timings now reflect real execution (matmul[4096] 15.2ms vs the bogus 10us launch-only reading), directly comparable to PyTorch. RESULTS.md rewritten as pure framework-vs-framework comparison tables.",
+  "created_at": "2026-05-29T17:24:32.008600397Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAZwW+Au1NBvIY76R6gh6CZxTWxxub0M+Xs3MpN5oT/zGmLkrSlMERGL4UK8Q26D9cGoc+BM6BRoJEMhs0yNreCw=="
+}
