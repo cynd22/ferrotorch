@@ -1,0 +1,10 @@
+{
+  "uuid": "4af96924-5862-4cfc-aa9c-a7e5729167db",
+  "issue_uuid": "a941f841-6dd9-49e0-a6ea-c5bd18bde321",
+  "author": "y4rr",
+  "content": "Failing tests at ferrotorch-core/tests/divergence_unique_cpu_nan_reaudit.rs: reaudit_f32_all_nan, reaudit_f64_all_nan, reaudit_f32_single_nan. Root cause: ops/search.rs:217-229 seeds unique_vals with data[indices[0]] + counts=[0], then re-iterates ALL indices including the first. When indices[0] is NaN, the first iteration sees NaN != NaN == true and opens a SECOND NaN entry, so all-NaN input [nan,nan,nan] returns 4 entries (first with count 0) vs torch 3; [nan] returns 2 vs torch 1. [nan,1,nan,2] passes only because sorted indices[0] is finite (1.0). torch.unique([nan,nan,nan]) -> vals 3 NaN, inverse [0,1,2], counts [1,1,1] (Unique.cpp:124-130 IsUnique<false>, equal_nan disabled). Fix is generator-side: do not double-process the seed (e.g. seed counts=[1] and iterate indices[1..], or remove the pre-seed).",
+  "created_at": "2026-05-29T12:57:58.487392117Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA3dDENEd/jU75BAR90uWUkssrS2RfImburZJ2W4XdtJfjsJJG1rJ3ZOmGnyOKAvGv37WAZF5vEp161wQo+clTAg=="
+}
