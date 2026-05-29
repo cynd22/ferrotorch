@@ -1,0 +1,10 @@
+{
+  "uuid": "27ed3e4f-b711-4114-b167-976ec71ab383",
+  "display_id": 1651,
+  "title": "Translate missing torch.special ops: entr/ndtr/ndtri/i0-family/zeta/airy/bessel-k (CPU+GPU)",
+  "status": "open",
+  "priority": "medium",
+  "created_by": "y4rr",
+  "created_at": "2026-05-29T05:15:34.631495864Z",
+  "updated_at": "2026-05-29T05:15:34.631495864Z"
+}
