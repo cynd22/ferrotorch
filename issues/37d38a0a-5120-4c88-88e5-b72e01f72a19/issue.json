@@ -2,11 +2,12 @@
   "uuid": "37d38a0a-5120-4c88-88e5-b72e01f72a19",
   "display_id": 1640,
   "title": "Pre-existing cite-drift: divergence_cite_drift_generic_audit_gaps probe pins arithmetic.rs:1565 to struct RsqrtBackward but HEAD has doc-comment there (line drift, unrelated to #1545)",
-  "status": "open",
+  "status": "closed",
   "priority": "medium",
   "created_by": "y4rr",
   "created_at": "2026-05-29T01:47:44.841459417Z",
-  "updated_at": "2026-05-29T01:47:46.244714878Z",
+  "updated_at": "2026-05-29T03:43:27.166128573Z",
+  "closed_at": "2026-05-29T03:43:27.166128573Z",
   "labels": [
     "blocker"
   ]
