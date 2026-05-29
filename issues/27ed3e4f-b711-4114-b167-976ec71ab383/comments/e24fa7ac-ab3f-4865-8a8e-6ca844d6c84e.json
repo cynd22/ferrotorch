@@ -1,0 +1,10 @@
+{
+  "uuid": "e24fa7ac-ab3f-4865-8a8e-6ca844d6c84e",
+  "issue_uuid": "27ed3e4f-b711-4114-b167-976ec71ab383",
+  "author": "y4rr",
+  "content": "[action] #1651 torch.special NEW family CPU-COMPLETE + all critic-clean (entr/ndtr/ndtri/i0/i0e/i1/i1e/spherical_bessel_j0/k0/k1/+scaled/zeta/airy_ai). GPU shipped: entr,ndtr,ndtri,i0,i0e,i1,i1e,spherical_bessel_j0. GPU honest-deferred (NotImplementedOnCuda, hard data-dependent PTX/no libdevice f64): k0/k1/scaled, zeta, airy_ai. Commits b9f39fe70(B1-3) 1b7be948d(B4-7) c9b9ffe6c(B10-12) 45375f66b(B8-9), all critic-verified. #1653=runner arms for special family (S5). Also closed this turn: histc/meshgrid #1650/#1652, topk #1648, diag/cdist, etc. main ~45 commits ahead of origin NEEDS PUSH (incl macOS CI fix). cargo fmt --all + clippy --all-targets CLEAN; cite-drift 3/3 green. OPEN: #1651 GPU-tail(K/zeta/airy kernels - bonus/perf), #1653 special runner arms; #1545 remaining ops/search unique/unique_consecutive GPU + ops/indexing float-index GPU + ops/scatter + fft f16/bf16 #1536; #1350 cubecl bridge; #1542 master; #1643 low. LOOP builder->critic->fixer, GPU verify LIVE RTX3090. PRECISION: ferrotorch>torch ACCEPTED. agents commit to main now (no recent side-branches). PTX must be ASCII.",
+  "created_at": "2026-05-29T07:01:40.727077666Z",
+  "kind": "note",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABASIM3E5UvaliYNagRuDz9vb8+0mwFc4RTl2tYQHn8oIlhETxtJk+PHrFL8d6NG9Z9RxYtsktM1qMbTTLVva7/DQ=="
+}
