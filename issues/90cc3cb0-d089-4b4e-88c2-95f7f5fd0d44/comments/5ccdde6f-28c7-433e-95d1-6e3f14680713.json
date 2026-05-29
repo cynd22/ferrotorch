@@ -1,0 +1,10 @@
+{
+  "uuid": "5ccdde6f-28c7-433e-95d1-6e3f14680713",
+  "issue_uuid": "90cc3cb0-d089-4b4e-88c2-95f7f5fd0d44",
+  "author": "y4rr",
+  "content": "Fixed 762f2a4d5 + critic-clean f3cb37298. Added gpu_matmul_f32_nt/f64_nt (cuBLAS transa=OP_T A@B^T, mirrors proven bf16_nt); linear_fused now matmuls input@weight^T directly instead of launching transpose_2d(weight) every forward (2->1 launch/Linear, no transpose buffer). Correctness: F.linear parity with/without bias vs torch + independent f64 truth (asymmetric non-square), backward correct, f64 to 1e-12. GPU MLP forward B=32: 1094->165us (now FASTER than torch 201us).",
+  "created_at": "2026-05-29T18:18:53.636205338Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAFQVrE/iW5pQ5Al1UpU3Ow2chxcqSqsX5Fa0Z42r0Xyl1O9MD+ZFZ971x0JPGk2rwVhGVs/epk+KKKHrqx8+cDg=="
+}
