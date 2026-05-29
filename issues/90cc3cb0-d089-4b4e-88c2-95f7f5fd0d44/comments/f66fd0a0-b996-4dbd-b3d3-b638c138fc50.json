@@ -1,0 +1,10 @@
+{
+  "uuid": "f66fd0a0-b996-4dbd-b3d3-b638c138fc50",
+  "issue_uuid": "90cc3cb0-d089-4b4e-88c2-95f7f5fd0d44",
+  "author": "y4rr",
+  "content": "Result: shipped gpu_matmul_f32_nt / gpu_matmul_f64_nt (cuBLAS S/DGEMM transb=OP_T, C = A @ B^T) + rewired linear_fused GPU path to drop the per-forward transpose_2d(weight). Commit 762f2a4d5.\n\nLaunch-count: per f32 Linear forward 2 launches + 1 [k,n] alloc -> 1 cuBLAS launch + 0 alloc; 2-layer MLP forward 4->2 launches, 2->0 transpose allocs.\n\nCorrectness (live RTX 3090): nt vs OLD transpose+matmul on non-square 32x784->256, 32x256->10/64, 17x33->5: f32 max|Δ|<=1e-3, f64<=1e-9. nt vs torch F.linear named-bits bit-exact. 2-layer MLP+bias vs f64 CPU ref within f32 floor.\n\nGauntlet GREEN: ferrotorch-gpu --lib 399/0, ferrotorch-core --lib(gpu) 1655/0, ferrotorch-nn --features cuda linear 72/72 incl backward grad-check, new test 4/4, conformance_gpu_blas_family 4/4, clippy -D warnings clean, ASCII-PTX guard 7/7 (no new PTX), fmt clean on manifest. Parity smoke: matmul 120/120 (count 1), mm 24/24 (count 1).\n\nf16/autocast ReducedPrecision keeps explicit-transpose path; bf16 (llama) untouched; is_cuda preserved. REQ-1 evidence extended (impl + linear_fused non-test consumer). NOT closing #1679 — handing to acto-critic re-audit.",
+  "created_at": "2026-05-29T18:09:57.246940041Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAP4bSCsIt8VNux8HMWTSFzCucil8BYMpNM55+qKEHWNmUlUhQP14BCSoJLutPI4BtHfLpqh3eWY1OoCaAmhi2Bg=="
+}
