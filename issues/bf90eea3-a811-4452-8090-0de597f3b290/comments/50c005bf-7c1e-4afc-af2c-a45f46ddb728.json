@@ -1,0 +1,10 @@
+{
+  "uuid": "50c005bf-7c1e-4afc-af2c-a45f46ddb728",
+  "issue_uuid": "bf90eea3-a811-4452-8090-0de597f3b290",
+  "author": "y4rr",
+  "content": "TriangularBackward batched-grad fix landed in 0dcdc4266 (refs #1646, left OPEN for re-audit).\n\nROOT CAUSE: #1644 batched the triu/tril FORWARD (N-D last-2-dims) but TriangularBackward still stored rows: shape[0], cols: shape[1], allocated vec![zero; rows*cols], returned grad shape vec![rows, cols]. Batched [2,3,5] input -> grad shape [2,3] (6 elems), wrong shape AND values.\n\nFIX (single file, ferrotorch-core/src/grad_fns/linalg.rs, +30 -22): TriangularBackward now stores in_shape: Vec<usize> (built from a.shape().to_vec()); backward masks the upstream grad per trailing matrix (rows=in_shape[ndim-2], cols=in_shape[ndim-1]) batched over leading dims, returning grad of full input shape. Mirrors derivatives.yaml:1809 grad.triu_symint / :1805 grad.tril_symint. 2-D collapses to batch==1, identical to prior behaviour.\n\nTESTS: divergence_triangular_batched_autograd.rs both tests un-ignored (#[ignore] -> #[test]) and PASS — grad shape [2,3,5], per-matrix mask of ones, matching LIVE torch. 2-D FD regression (tril/triu_public_forward_is_grad_aware_and_matches_fd) unchanged and passing.\n\nGAUNTLET: cargo test -p ferrotorch-core 0 failed; ferrotorch-gpu divergence target 2 passed; clippy -D warnings PASS; fmt (edited files) PASS. Parity smoke: triu 40/64 (24 skipped, 0 failed), tril 40/64 (24 skipped, 0 failed) — 0 FAILED both (the 24 skips are the FORWARD runner-arm batched-input skips, a pre-existing #1344 residual unaffected by this backward fix).",
+  "created_at": "2026-05-29T03:34:45.195984836Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAkohMQeRpWI5C2fNp5c8ioWK2VHD0XJCczUdyJ2dhf6aWUZdXALlXcmnCRJCluz981KXATNu7VDDsm0Wvql4pDg=="
+}
