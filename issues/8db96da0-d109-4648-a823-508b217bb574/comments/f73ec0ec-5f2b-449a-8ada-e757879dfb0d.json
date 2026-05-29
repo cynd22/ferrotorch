@@ -1,0 +1,10 @@
+{
+  "uuid": "f73ec0ec-5f2b-449a-8ada-e757879dfb0d",
+  "issue_uuid": "8db96da0-d109-4648-a823-508b217bb574",
+  "author": "y4rr",
+  "content": "Failing tests at ferrotorch-gpu/tests/divergence_topk_nan_ordering.rs:divergence_topk_f32_largest_nan_is_top and :divergence_topk_f64_largest_nan_is_top demonstrate the divergence. Input [3,NaN,1,5,NaN,2], k=4, largest=True. Live torch 2.11.0+cu130 CUDA returns values [NaN,NaN,5.0,3.0] (NaN orders as the maximum). ferrotorch-gpu/src/search.rs topk_ptx! kernel uses ORDERED setp.gt/lt/eq (false for NaN) so NaN never outranks/is-eligible -> it selects finite extrema [5.0,3.0,2.0,1.0] and returns 5.0 where torch returns NaN. Wrong VALUES, not a tie-index difference. Same class of bug in CPU path ops/search.rs via partial_cmp().unwrap_or(Equal). Commit 732341941 (refs #1545/#1535).",
+  "created_at": "2026-05-29T04:37:00.244957608Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAAiSdPuCAt3zdS+c/d6+mcOvFZKFu53FuuSKkP34+iZRJ8E01+hWe+SdSDigR8Yw9wSDE9jQRHN2yGkzjkonOCg=="
+}
