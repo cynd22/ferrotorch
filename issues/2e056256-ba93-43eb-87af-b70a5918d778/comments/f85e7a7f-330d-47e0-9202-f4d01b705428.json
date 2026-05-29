@@ -1,0 +1,10 @@
+{
+  "uuid": "f85e7a7f-330d-47e0-9202-f4d01b705428",
+  "issue_uuid": "2e056256-ba93-43eb-87af-b70a5918d778",
+  "author": "y4rr",
+  "content": "Failing tests at ferrotorch-core/tests/divergence_histc_default_range_meshgrid_xy.rs: divergence_histc_default_minmax_infers_data_range, divergence_histc_default_minmax_all_equal_widens_range, divergence_meshgrid_xy_indexing_unsupported. All 3 FAIL (run with --ignored): histc returns InvalidArgument{min(0) must be < max(0)} where torch returns [1,1,1,2] / [0,0,3,0]; meshgrid yields 'ij' shape [3,2] where torch 'xy' is shape [2,3] grid0=[1,2,3,1,2,3]. Verified vs live torch 2.11.0+cu130.",
+  "created_at": "2026-05-29T05:18:11.442442689Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAcVlYPchSGc499/eDnHUitezgJZHV68ZdyTSxdCFzYoQpqkMXHF/bCTU+wqlm3TSctr8blQUSGu/desZsZO7+AA=="
+}
