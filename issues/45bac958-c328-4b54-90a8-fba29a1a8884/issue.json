@@ -1,0 +1,10 @@
+{
+  "uuid": "45bac958-c328-4b54-90a8-fba29a1a8884",
+  "display_id": 1637,
+  "title": "Pre-existing clippy: group_norm.rs:2485-2488 useless_vec blocks 'cargo clippy -p ferrotorch-gpu --all-targets -- -D warnings'",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-29T01:35:44.841966993Z",
+  "updated_at": "2026-05-29T01:35:44.841966993Z"
+}
