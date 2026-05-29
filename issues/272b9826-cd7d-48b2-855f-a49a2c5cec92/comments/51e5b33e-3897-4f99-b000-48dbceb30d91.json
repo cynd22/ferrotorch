@@ -1,0 +1,10 @@
+{
+  "uuid": "51e5b33e-3897-4f99-b000-48dbceb30d91",
+  "issue_uuid": "272b9826-cd7d-48b2-855f-a49a2c5cec92",
+  "author": "y4rr",
+  "content": "New torch.special design doc authored (ref #1533): .design/ferrotorch-core/special_bessel.md (354 lines, 12 REQ rows, all NOT-STARTED) covering the missing Cephes special-fn family entirely absent from ferrotorch-core/ferrotorch-gpu (0 production hits verified).\n\nOps + upstream cites:\n- entr  (cuda/Math.cuh:463-480)\n- ndtr  (UnaryOps.cpp:715-718, composite over shipped erf)\n- ndtri (cuda/Math.cuh:48-173, Cephes polevl rational)\n- i0/i0e/i1/i1e (Math.h:101-135,1500-1544 + cuda/Math.cuh:484-745, chbevl Chebyshev)\n- zeta  (cuda/Math.cuh:299-383, Hurwitz)\n- airy_ai (cuda/Math.cuh:1280-1459)\n- spherical_bessel_j0 (cuda/Math.cuh:3039-3052)\n- modified_bessel_k0/k1 + scaled (cuda/Math.cuh:2501-2817)\n\nBuild batches (tractability order):\n- Batch 1: entr + ndtr + ndtri (ndtr reuses shipped erf; ndtri lands polevl helper)\n- Batch 2: i0/i0e/i1/i1e (share chbevl + i*e_A/B coeff sets; f32-vs-f64 shorter coeffs)\n- Batch 3: zeta / airy_ai / spherical_bessel_j0 / modified_bessel_k0+k1 (+scaled); airy/zeta may split per R-BUILD-5\n\nTracking blocker for all impl work: #1651 (medium/feature). Nothing SHIPPED yet. CPU first, then GPU kernels mirroring the existing on-device polynomial-kernel pattern.",
+  "created_at": "2026-05-29T05:18:17.841622339Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA9AAwKNwOZx4WtqIcaM0/BGmEMkM/auGdxw+CwTrM8WMYnlDrQ2cCRdOhFgA7Ro2psieu92/SwJD48vbTrOHzBA=="
+}
