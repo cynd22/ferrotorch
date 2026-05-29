@@ -1,0 +1,10 @@
+{
+  "uuid": "fafda193-29f9-41cd-975a-6d030ce06156",
+  "issue_uuid": "33375649-aed5-488b-a5dd-b8e94d9dee6b",
+  "author": "y4rr",
+  "content": "Result (--kind result): SHIPPED. Commit 2cd03a52b.\n\nGPU unique lowers fully on-device for f32/f64 via bitonic sort-by-key (NaN/pad-aware comparator) + the established run-flag/gpu_cumsum/compaction pipeline (reused unchanged from unique_consecutive). Values stay GPU-resident; only integer index/run metadata read back. NO host round trip of values (not the forbidden CPU-fallback).\n\nGauntlet: ferrotorch-gpu --lib 399 passed; divergence_unique_gpu 18 passed (basic/sorted/reverse/all-same/all-distinct/single/neg+pos; non-pow2 5,7,100,1000; NaN; inf+nan; f32+f64; is_cuda; GPU==CPU; bf16/f16 reject); ferrotorch-core --lib 1655 passed; clippy clean; the 8 touched files fmt-clean.\n\nParity smoke: search.rs route parity_ops=[] (no unique runner arm, same as topk/histc/meshgrid/unique_consecutive) -> test-infra gap per S5, not a REQ blocker; live torch-oracle test is the verification.\n\nKEY R-CHAR-3 FINDING: torch.unique does NOT collapse NaN (each distinct, sorted last) — task assumption was wrong; verified live torch 2.11.0+cu130.\n\nREQ moves: search.md(gpu) REQ-21/22/23 SHIPPED; search.md(core) REQ-3 updated with CUDA path.\n\nSPILLOVER (filed separately, NOT fixed): CPU ops::search::unique mishandles NaN (sort_by unwrap_or(Equal) leaves NaN mid-array + bogus counts[0]=0) — diverges from torch. GPU path is correct.\n\nDid NOT close #1545 (acto-critic re-audits next).",
+  "created_at": "2026-05-29T12:46:26.413046103Z",
+  "kind": "note",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA0+HvLbx2rXr5y3hF3l1OsDlE03qXEW3SESr/YtEARRDP32kz4aK7oj+UTxlubawqTtaYxGsmburyDoNIBjHRDg=="
+}
