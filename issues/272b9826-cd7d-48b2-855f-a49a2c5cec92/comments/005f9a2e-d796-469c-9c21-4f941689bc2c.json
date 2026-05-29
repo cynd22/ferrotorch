@@ -1,0 +1,10 @@
+{
+  "uuid": "005f9a2e-d796-469c-9c21-4f941689bc2c",
+  "issue_uuid": "272b9826-cd7d-48b2-855f-a49a2c5cec92",
+  "author": "y4rr",
+  "content": "topk arm: NaN/inf ordering (largest+smallest, f32+f64, CPU+GPU) verified clean vs live torch 2.11 — see #1648 and ferrotorch-gpu/tests/divergence_topk_nan_inf_extra.rs (commit 15f00e214). topk portion of #1545 trustworthy for NaN/inf inputs.",
+  "created_at": "2026-05-29T04:51:06.889125376Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAf0hgJdCgAXf5UIE5xrncywBCfOmf7yt0utSyDFxen8MNzc1PXazpvNsBSX4MnHVsYkL/Vvzl7eNEM5RtGY7EDA=="
+}
