@@ -1,0 +1,10 @@
+{
+  "uuid": "97419014-e7da-4549-84df-08fefd184f8e",
+  "display_id": 1643,
+  "title": "Generic cite-drift walker doesn't catch *Backward line-number cite mismatches (gap-A probe premise eliminated by S3 anchors)",
+  "status": "open",
+  "priority": "low",
+  "created_by": "y4rr",
+  "created_at": "2026-05-29T02:52:22.440850060Z",
+  "updated_at": "2026-05-29T02:52:22.440850060Z"
+}
