@@ -1,0 +1,10 @@
+{
+  "uuid": "09ebe02a-8bf9-4831-9572-ff6bef7e635d",
+  "issue_uuid": "e123c30c-8617-47a5-a5a1-af02070c3eab",
+  "author": "y4rr",
+  "content": "Fixed in b91c819 (.contiguous() normalization at ~40 GPU dispatch sites via shared helpers special_gpu_simple/special_gpu_binary/poly/exp_inner/log/clamp/activations/reductions/cumulative/search/masked) + critic re-audit. Backward-through-contiguous verified. Re-audit found 3 missed members -> #1660 (fixed). gpu 397 + core 1655 green.",
+  "created_at": "2026-05-29T11:25:40.772967625Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAN32J1X0ocatHos528sGqZV0t2QUOp9IoElrjVzczeOp3ypoBxPxsC3JnWh7QUUo5P5kDpqWFdTd5N7uPKuIlDw=="
+}
