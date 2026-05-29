@@ -1,0 +1,10 @@
+{
+  "uuid": "a4e760b8-6da7-4f8a-9549-66f832aaa0f0",
+  "issue_uuid": "b3d621b3-a43c-4ee8-ae31-49cd67f675b5",
+  "author": "y4rr",
+  "content": "MANIFEST EXPANSION REQUEST (acto-builder, #1675): the fused-kernel build adds two trait slots to ferrotorch-core/src/gpu_dispatch.rs (in manifest), shifting subsequent lines by +30. This tips ONE design-doc cite in .design/ferrotorch-core/gpu_dispatch.md (NOT in the declared manifest) from substantive to non-substantive: line 142 cites `gpu_dispatch.rs:4278-4280` (an AC-5 checklist anchor that on HEAD pointed at sparse_matmul_24_f32 params) which now lands on a comment block. The cross-cutting walker guard divergence_cite_drift_generic::all_design_docs_cites_resolve_at_head (green on HEAD) fails on this single cite.\n\nRequested: authorize touching .design/ferrotorch-core/gpu_dispatch.md to bump cite 142 from `gpu_dispatch.rs:4278-4280` to `gpu_dispatch.rs:4308-4310` (+30, the exact line shift; new range is the same sparse_matmul_24_f32 params block). This is a mechanical line-shift repair caused by a manifest file's edit, not a scope widening of the feature.\n\nApplying the one-line cite fix now to keep the walker guard green; flagging here for explicit reauthorization + critic re-audit.",
+  "created_at": "2026-05-29T17:08:58.882238071Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA9T/q1OgGjbhQa4Pz6SwTuMrv8EH9togBLkrCrWCpWYsRtjhwCOX7vZK1V0iQvqL18qmpozUKD9e80qvtIHm9BA=="
+}
