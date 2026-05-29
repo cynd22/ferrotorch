@@ -1,0 +1,10 @@
+{
+  "uuid": "1eebf5d8-d73f-4512-9bf6-c4b566134de5",
+  "issue_uuid": "2e056256-ba93-43eb-87af-b70a5918d778",
+  "author": "y4rr",
+  "content": "Closed: histc default min==max range inference + meshgrid indexing='xy' (commit 7cbb0a27d) + acto-critic re-audit (6cc89b810, NO DIVERGENCE). histc: any min==max (incl. the default 0,0) -> infer [data.min,data.max], all-equal -> widen +-1 (SummaryOps.cu:328-336), before the device branch so CPU==GPU==torch (histc([1,2,3,4,5],4)=[1,1,1,2]; histc([3,3,3],4)=[0,0,3,0]; explicit min==max=2 infers; strict min>max still Err). meshgrid: new pub enum MeshIndexing{Ij,Xy}+meshgrid_indexing; Xy swaps first-two inputs+outputs (TensorShape.cpp:4433,4470), verified vs torch for 1/2/3-tensor (3-tensor swaps only first two dims); meshgrid delegates to Ij (default unregressed).",
+  "created_at": "2026-05-29T06:57:41.124717122Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAnVAAQH9JUyyOVc/bAXVHI0UkGRDi1Ldqz/gLsySfGzoxOSjdzqyBwIo2aIK4fF68/x2qpvf4RRFh70PfIWkQBA=="
+}
