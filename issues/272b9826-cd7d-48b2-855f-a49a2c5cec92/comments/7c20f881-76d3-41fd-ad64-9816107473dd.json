@@ -1,0 +1,10 @@
+{
+  "uuid": "7c20f881-76d3-41fd-ad64-9816107473dd",
+  "issue_uuid": "272b9826-cd7d-48b2-855f-a49a2c5cec92",
+  "author": "y4rr",
+  "content": "Re-audit of b854b7398 special.rs GPU kernels: VERIFIED genuinely on-GPU (kernels JIT-launch on RTX 3090; results stay is_cuda; no CPU round-trip in dispatch). GPU f64 path confirmed real f64 (legendre P_25(0.123) matches torch to 1e-12; an f32 path would miss by ~1e-7). GPU f64 matches LIVE torch (not just CPU) on normal domain to 1e-12 for legendre/hermite. Divergence found for hermite getHermitianLimit (n>128) — filed #1641 as blocker. Chebyshev T/U/V/W + shifted, laguerre, legendre clean on normal domain and |x|==1.",
+  "created_at": "2026-05-29T02:01:10.622283549Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAQ6ThhkoskyLgOEYaUuKONfcaadg9hY22VyokmeUCav+Nbdr8qw1cvdbu3HqwiKGoukm3dyII8oFGa0Nwull4BQ=="
+}
