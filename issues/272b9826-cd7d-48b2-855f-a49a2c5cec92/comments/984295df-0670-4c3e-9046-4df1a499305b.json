@@ -1,0 +1,10 @@
+{
+  "uuid": "984295df-0670-4c3e-9046-4df1a499305b",
+  "issue_uuid": "272b9826-cd7d-48b2-855f-a49a2c5cec92",
+  "author": "y4rr",
+  "content": "Discriminator re-audit of a439c4f53 (triu/tril GPU). CLEAN parts (positive coverage committed in ferrotorch-gpu/tests/divergence_triangular_batched_kextent.rs, all PASS live RTX 3090): k-beyond-extent both directions (3x5/4x4 f32+f64, |k|>=extent -> all-zero or full-copy, byte-exact vs torch 2.11), both rectangular orientations (3x5 and 5x3), result is_cuda() with no CPU round-trip. DIVERGENCE found: batched N-D input rejected (see #1644).",
+  "created_at": "2026-05-29T02:56:21.554879337Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAb0lm9SQVSAN17DW8DW35gQ/ORwz4Ml12zkq5T2keHf7iJMQaQAQ9/kmhVhSdAb975wiKGcG/XudEeW+RWF/0CQ=="
+}
