@@ -1,0 +1,10 @@
+{
+  "uuid": "8e0afa6a-77d1-4c42-ac92-dce509c28b1d",
+  "issue_uuid": "272b9826-cd7d-48b2-855f-a49a2c5cec92",
+  "author": "y4rr",
+  "content": "Plan (acto-builder, refs #1535): GPU port of histc + meshgrid (both confirmed CPU pub fn in ops/search.rs:256,298). unique/unique_consecutive confirmed CPU-existing too but DEFERRED this batch (sort+dedup+dynamic output sizing is a heavier kernel family) -> remain open #1545 ops.\n\nAbstraction: two new GpuBackend trait slots histc_1d(input, bins, min, max)->value handle (same dtype), and meshgrid_grid(input_i, dim, view_shape, full_shape)->value handle per axis. PTX kernels gpu_histc_f32/_f64 (atomic-add histogram mirroring aten SummaryOps.cu getBin) and gpu_meshgrid_f32/_f64 (pure index broadcast mirroring aten TensorShape.cpp meshgrid view+expand). Wiring: ferrotorch-gpu/src/search.rs (kernels) + lib.rs (reexport) + gpu_dispatch.rs (trait slots) + backend_impl.rs (dispatch) + ops/search.rs (GPU branch, on-device). Tests: GPU-gated, assert is_cuda + value-match vs CPU + vs live torch. Design doc .design/ferrotorch-gpu/search.md REQ-11..18.\n\nhistc bin semantics: bin=(int)((v-min)*nbins/(max-min)), bin==nbins -> nbins-1 (last bin inclusive both ends), skip v outside [min,max] (aten SummaryOps.cu:41-48,92). meshgrid indexing='ij' (CPU contract, no xy swap).",
+  "created_at": "2026-05-29T04:59:47.876547370Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAeHumi07f38uNLO+BdX1PQhRFxD7kgo0b1tkPnE6d0iDSTNPTvIuG1Cj18lCpPpS2uYWyLnMBprrLu6MD1RD/AA=="
+}
