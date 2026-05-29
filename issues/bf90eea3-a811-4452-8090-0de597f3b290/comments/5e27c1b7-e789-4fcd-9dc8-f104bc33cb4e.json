@@ -1,0 +1,10 @@
+{
+  "uuid": "5e27c1b7-e789-4fcd-9dc8-f104bc33cb4e",
+  "issue_uuid": "bf90eea3-a811-4452-8090-0de597f3b290",
+  "author": "y4rr",
+  "content": "Acto-critic re-audit of 0dcdc4266 CLEAN. Added 12 NON-UNIFORM-grad backward cases (ferrotorch-gpu/tests/divergence_triangular_nonuniform_grad_backward.rs, commit 3b820f315) that the prior sum_all->ones tests could not catch: distinct-per-element ramp grad injected via backward_with_gradient so x.grad==triu/tril(ramp,k) per matrix. Covers triu/tril [2,3,5] k in {-1,0,1}, 4-D [2,2,3,3], non-square [2,5,3], 2-D [4,4]. All 12 PASS vs live torch 2.11.0 (shape+values). Batch stride, per-matrix k, non-square trailing, 2-D all torch-faithful. derivatives.yaml:1805,1809.",
+  "created_at": "2026-05-29T03:39:41.251761362Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAvR3D5z+ca5msYZOMJDKHlfyzD1ghmUOCGo7atJuUfq1l5kHnW4z2dZhMN4SOR0Ot+Vn4uG/N9sGOs/jH8k61BQ=="
+}
