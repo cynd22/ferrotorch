@@ -1,0 +1,10 @@
+{
+  "uuid": "eab77c86-e4a7-45bf-926e-37f8fd9ee90a",
+  "issue_uuid": "27ed3e4f-b711-4114-b167-976ec71ab383",
+  "author": "y4rr",
+  "content": "Result: batch 3b SHIPPED in 45375f66b. zeta + airy_ai CPU f32+f64 end-to-end (Cephes ports, cuda/Math.cuh:299-383 / :1280-1459), re-exported as ferrotorch_core::{zeta,airy_ai} (S5 consumer). REQ-B8/B9 -> SHIPPED. 9 new live-torch-2.11 tests (zeta(2,1)=pi^2/6, near-1+ x=1.0001=10000.577, full q<=0 ladder; airy_ai(0)=0.35502805, all regions, +/-inf=NaN). Gauntlet: core 1650 lib green, gpu cuda green, clippy core+gpu clean, fmt clean. CPU-only; CUDA->NotImplementedOnCuda (data-dependent loops, no host round trip). NOT closing #1651: runner-arm wiring for the torch.special family (AC-B14) + K-family GPU f32 remain open under it.",
+  "created_at": "2026-05-29T06:56:39.888293434Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAxSuQzOF7B39FQPtr1nuDtkqxz7VGnKokXHKNM8DwOB72Kyia7WnstLp3HWf1/BtmdYvqEbiMee8BienCqFiEAw=="
+}
