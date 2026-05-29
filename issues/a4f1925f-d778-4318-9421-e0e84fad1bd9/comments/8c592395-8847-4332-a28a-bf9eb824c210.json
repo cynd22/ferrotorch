@@ -1,0 +1,10 @@
+{
+  "uuid": "8c592395-8847-4332-a28a-bf9eb824c210",
+  "issue_uuid": "a4f1925f-d778-4318-9421-e0e84fad1bd9",
+  "author": "y4rr",
+  "content": "Closed: CPU histc now SKIPS out-of-range (was clamp) matching torch + the GPU path (commit 7cbb0a27d) + acto-critic re-audit (6cc89b810, NO DIVERGENCE). Verified CPU==GPU==torch: histc([-1,5,0.5],2,0,2)=[1,0] (oob skipped), NaN skipped, value==min->bin0 / ==max->last bin. SummaryOps.cu:92.",
+  "created_at": "2026-05-29T06:57:28.746609492Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA0iuYyWsZp762CCicaQVAuaL2708R6NXFywixfE1Hk0HB0zhvFXkMLRxhihVyIFF7QNXSdzI7fTO7jvl8BCDdDw=="
+}
