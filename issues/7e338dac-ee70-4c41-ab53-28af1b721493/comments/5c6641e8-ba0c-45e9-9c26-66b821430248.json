@@ -1,0 +1,10 @@
+{
+  "uuid": "5c6641e8-ba0c-45e9-9c26-66b821430248",
+  "issue_uuid": "7e338dac-ee70-4c41-ab53-28af1b721493",
+  "author": "y4rr",
+  "content": "Re-audit of 963ed82e3 (acto-critic): dropout2d/dropout3d runner arms confirmed REAL. Reproduced dropout2d 80/104 (24 skip, 0 fail), dropout3d 80/104, dropout 120/152 (no regression). op_db enumeration shows the 24 skips/op are EXACTLY the 0<p<1+training stochastic samples (i=2,8,12 x8 seeds); nothing else hidden as skip. Value gate is non-tautological: torch p=1+train output is all-zeros while input is non-zero (out!=input), and identity paths return non-zero input==out, so the zeros-vs-identity expectations cross-check — a constant/swapped return fails one side. Seed-sync confirmed architecturally unavailable: oracle.py:1315 manual_seed(seed) then :1317 sample_inputs() consumes opaque RNG building the input BEFORE :1332 mask draw; dispatch arm (call site :8095) never receives torch expected, so neither seed-sync nor in-arm torch-comparison is wireable. Skips legitimate. NO DIVERGENCE.",
+  "created_at": "2026-05-29T01:16:17.125763947Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAgBshYk2YWL8SRoCkkFLOS7t+sBxGux1szMuwO4VihrYsCRyJuyjTpPcB2OykPM0FHW0TySGu2xQUJJ+Cpru2Bw=="
+}
