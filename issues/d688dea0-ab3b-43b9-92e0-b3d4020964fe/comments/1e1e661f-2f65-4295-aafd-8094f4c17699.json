@@ -1,0 +1,10 @@
+{
+  "uuid": "1e1e661f-2f65-4295-aafd-8094f4c17699",
+  "issue_uuid": "d688dea0-ab3b-43b9-92e0-b3d4020964fe",
+  "author": "y4rr",
+  "content": "Result (impl side; NOT closing — acto-critic re-audits next): commit 5883671d95272f0a6ffa75346abdf452ef055053.\n\nWired all 14 torch.special transcendental runner arms in tools/parity-sweep/runner/src/main.rs (13 unary + special.zeta binary) + added the 14 op-name strings to dispatch_ops(). New coverage test tools/parity-sweep/runner/tests/divergence_special_family_coverage.rs (2 tests, both pass).\n\nGauntlet: build PASS, cargo test -p parity-sweep-runner PASS (0 failed), clippy -D warnings PASS clean, fmt clean.\n\nParity smoke (seeds 8), grep-count of 'passed (0 skipped, 0 failed)':\n- 13/14 ops: grep_count=1, all 16/16..72/72 passed (special.entr, special.ndtr, special.ndtri, i0, special.i0e, special.i1, special.i1e, special.spherical_bessel_j0, special.modified_bessel_k0, special.modified_bessel_k1, special.scaled_modified_bessel_k0, special.scaled_modified_bessel_k1, special.zeta).\n- special.airy_ai: grep_count=0 — DISPATCHES correctly (no 'unknown op'; arm works) but surfaces a GENUINE value divergence ferrotorch=-0.006113018 vs torch=-0.0061132023 (diff=1.84e-7) at index 4, oscillatory region, exceeding the transcendental default envelope. This is a ferrotorch-core airy_ai precision divergence (production code OUTSIDE the #1653 manifest), NOT a runner-arm defect. SPILLOVER — needs a new blocker; not fixed/masked here per the 'dispatch as-is so divergence surfaces' directive.",
+  "created_at": "2026-05-29T07:32:54.796769328Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAr/TnyHI/qLD8RBnUJ10v7YZVU3vAoJ7HJE2ejPMfAs0O1XLSz4nhPCoSVna+KMGodv5hXnIo9HeCj5EzlJbvAw=="
+}
