@@ -1,0 +1,10 @@
+{
+  "uuid": "afd78480-a47b-44c0-bacf-f3907ff4f6ca",
+  "issue_uuid": "e797f75a-5fe1-4b66-aefc-57de35cce0de",
+  "author": "y4rr",
+  "content": "Failing tests pinned at ferrotorch-core/tests/divergence_masked_invalid_equal_gpu.rs: divergence_1659_masked_invalid_gpu_pooled_buffer_numel_mismatch (f32), divergence_1659_masked_invalid_f64_gpu_pooled_buffer_numel_mismatch, divergence_1659_masked_equal_gpu_pooled_buffer_numel_mismatch. All three FAIL today on live RTX 3090 with: ShapeMismatch { message: 'MaskedTensor::new: mask length 256 != data numel 6' }. Trigger verified by reading source: a non-contiguous CUDA view (transpose [2,3]->[3,2], offset 0 — INDEPENDENT of storage_offset) routes through masked.rs:493/536 data.contiguous() -> methods.rs:1599 strided_copy_f32 -> kernels.rs:15982 alloc_zeros_f32(6) which rounds the cudarc CudaSlice up to ROUND_ELEMENTS=256 (pool.rs:114). launch_predicate (masked_kernels.rs:902) / launch_predicate_scalar (:946) read input.len() off the RAW 256-element CudaSlice (CudaBuffer::inner()), alloc a 256-byte u8 mask, wrap_slice_bool records len=256, transfer::gpu_to_cpu truncates to 256, and the buggy decode predicate_mask_gpu (masked.rs:555-561) returns Vec<bool> of len 256 -> MaskedTensor::new (masked.rs:78) rejects. Fix direction: truncate decoded mask to numel in predicate_mask_gpu, OR pass the LOGICAL handle len (input.len() on the GpuBufferHandle == 6, as masked_fill_dt already does at backend_impl.rs:8054) into the launchers. Tests left UN-#[ignore]'d (hard-error block).",
+  "created_at": "2026-05-29T11:52:22.731691943Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABACKB8KeAZmBPAMg480lwxrVVULCKIwMSdQq+JQ05r22qo92OF5eZxN6RiXV2tVBznXoa0yX1yhIhH9GxEz5iUAw=="
+}
