@@ -1,0 +1,10 @@
+{
+  "uuid": "33fa85a7-cb61-48f2-84e3-d2ed972f048f",
+  "issue_uuid": "bf90eea3-a811-4452-8090-0de597f3b290",
+  "author": "y4rr",
+  "content": "Closed: TriangularBackward now batches over leading dims (0dcdc4266) + acto-critic re-audit (3b820f315, NO DIVERGENCE). Struct stores in_shape (was rows/cols); backward applies triu/tril mask to upstream grad per trailing matrix returning full input shape, mirroring derivatives.yaml:1805,1809 (grad.tril/triu_symint(k)). Critic verified non-uniform-grad batched backward CPU==torch (shape+values, k in {-1,0,1}, square+non-square trailing, 2-D+4-D), 2-D FD regression intact.",
+  "created_at": "2026-05-29T03:41:09.446202485Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAWvIuiRERkaUgTRFhEl3mpzBjrajCM1AYJ6wYPpw2u/gTf60NJd5gT7hhLO+kggwYo1JkocTaA5pTFeC5OLQvAw=="
+}
