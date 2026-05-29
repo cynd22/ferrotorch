@@ -1,0 +1,10 @@
+{
+  "uuid": "126d4ba7-4f99-4232-b4f9-0269ef30b056",
+  "issue_uuid": "063c6188-3476-49a4-8d48-c4974701556a",
+  "author": "y4rr",
+  "content": "Fixed 22c844cb3 + critic-clean 1c495178a. CPU sum_dim/mean_dim rewritten from per-element coords-Vec-alloc + div/mod decomposition (1M heap allocs for [1000,1000]) to hoisted coords + precomputed out_strides + odometer increment. sum dim=0 10,118->1,112us (9x); mean dim=1 9,424->1,513us (6x). Correctness verified vs torch across 2D/3D/4D x all dims x keepdim (20-row matrix bit-exact) + odometer-order + mean-divisor. Remaining gap to numpy (80us) is SIMD vectorization.",
+  "created_at": "2026-05-29T17:46:37.580982621Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAV9TqdvR1lW4LkOtRKEnixKnArBrucP7H/sWHl66ac4lA9mKUNYjbRRScrKckyZnh8CHMy160p11W1et7UT4EAQ=="
+}
