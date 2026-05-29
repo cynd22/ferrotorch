@@ -1,0 +1,10 @@
+{
+  "uuid": "6a23ab91-1279-4aac-99d6-0dada8271c25",
+  "display_id": 1639,
+  "title": "Pre-existing clippy useless_vec in ferrotorch-gpu/src/group_norm.rs tests (rust-1.95.0 drift)",
+  "status": "open",
+  "priority": "medium",
+  "created_by": "y4rr",
+  "created_at": "2026-05-29T01:43:05.967996551Z",
+  "updated_at": "2026-05-29T01:43:05.967996551Z"
+}
