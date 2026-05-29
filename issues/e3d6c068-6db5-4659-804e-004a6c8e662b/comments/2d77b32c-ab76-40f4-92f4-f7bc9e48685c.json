@@ -1,0 +1,10 @@
+{
+  "uuid": "2d77b32c-ab76-40f4-92f4-f7bc9e48685c",
+  "issue_uuid": "e3d6c068-6db5-4659-804e-004a6c8e662b",
+  "author": "y4rr",
+  "content": "Fixed in a930863f0 (left OPEN for acto-critic re-audit per dispatch). NaN search value now resolves to index == len(boundaries) on BOTH right=False/True, matching live torch 2.11.0+cu130.\n\nCPU (ops/search.rs searchsorted): partition_point predicate changed to the upstream negated form — left `!(*b >= *v)` (Bucketization.cu:33), right `!(*b > *v)` (Bucketization.cu:51). `*b < *v`/`*b <= *v` are false for NaN (stop at 0); the negated-GE/GT form is true for NaN (advance to len). Finite operands unchanged.\n\nGPU PTX (search.rs F32+F64): replaced setp.lt/setp.le (ordered, false for NaN -> never advance) with setp.ge/setp.gt + not.pred, so advance = (right & !(bv>v)) | (!right & !(bv>=v)). For NaN the ordered ge/gt are false -> negation true -> advance to len.\n\nLive RTX 3090 (the 3 un-ignored divergence tests, #[ignore] removed -> permanent regression coverage):\n  searchsorted([1,3,5,7],[NaN,2.0], right=False) -> [4,1]  (f32)\n  searchsorted([1,3,5,7],[NaN,2.0], right=True)  -> [4,1]  (f32)\n  searchsorted([1,3,5,7],[NaN], right=False/True) -> [4]/[4]  (f64)\n\nGauntlet: ferrotorch-core lib 1609 passed/0 failed; ops::search 16/0; GPU divergence_searchsorted_nan 3/0; full GPU --features cuda all suites 0 failed (test_gpu_searchsorted 5/5 finite unregressed); clippy core+gpu PASS; rustfmt PASS. Reference: pytorch Bucketization.cu:33,51.",
+  "created_at": "2026-05-29T03:36:38.159330700Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA4qE0lQXMWMOHSbytgvj2liTQ92WuF0ATCie3FCxxeAFJRQKgAza9qKvexPHIPZRQkrWOMNvuhNIo51Et4cvzCA=="
+}
