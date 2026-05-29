@@ -1,0 +1,10 @@
+{
+  "uuid": "f4e65670-bee9-40d6-a6bc-b87a104a9e73",
+  "issue_uuid": "bca7a1b0-6633-4370-a97b-ce8c2c0a2b46",
+  "author": "y4rr",
+  "content": "RE-MEASURED against the LIVE kernel (was previously measured against the dead CPU fallback, so the prior basis was invalid). Divergence CONFIRMED real. seed 42, GPU: ferrotorch rand [0.61295986, 0.4685865, 0.0732317, 0.3408615, ...] vs torch.cuda [0.61296, 0.010059, 0.398414, 0.040308, ...]. First value matches EXACTLY (Philox 4x32-10 core + seed derivation are torch-curand-compatible); ferrotorch randn[1]=0.19401878 == torch randn[0]=0.194019, confirming the core matches but the value->output-position mapping differs. Subsequent values diverge: ferrotorch lays out value = thread gid with counter=gid/4, sub=gid%4; torch curand uses a different per-thread subsequence/offset layout. Full byte-parity would require matching curand's exact thread->counter->subsequence mapping. Stays OPEN as a stretch goal — distribution correctness + reproducibility + on-device + speed are all met; only torch-GPU byte-parity is outstanding.",
+  "created_at": "2026-05-29T22:44:27.118966965Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAhBV075OWgQ6LIoV2S5ZoNjUg3Bjc45+QrQE8ecF9Cz1V7vvJQuZBierNwxCVHBTV5ioDaheuCCtwvPdM5rncCQ=="
+}
