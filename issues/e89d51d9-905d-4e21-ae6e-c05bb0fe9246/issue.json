@@ -2,11 +2,12 @@
   "uuid": "e89d51d9-905d-4e21-ae6e-c05bb0fe9246",
   "display_id": 1661,
   "title": "Divergence: masked_fill drops storage_offset on row-narrowed CUDA input (ferrotorch-core indexing.rs:418/1047 -> masked_fill_dt/launch_masked_fill raw-len check)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-29T11:22:31.485009902Z",
-  "updated_at": "2026-05-29T11:22:33.080010916Z",
+  "updated_at": "2026-05-29T11:46:39.579400349Z",
+  "closed_at": "2026-05-29T11:46:39.579400349Z",
   "labels": [
     "blocker"
   ]
