@@ -1,0 +1,10 @@
+{
+  "uuid": "f26a0dd2-9953-4b46-9a65-b773c8a1841a",
+  "issue_uuid": "890d5fb6-5bb2-42af-aa10-147e38c05c2e",
+  "author": "y4rr",
+  "content": "Failing test at ferrotorch-core/tests/divergence_unique_cpu_nan.rs (divergence_cpu_unique_nan_sorts_to_end, divergence_cpu_unique_nan_three_tail) demonstrates the divergence. ROOT CAUSE: search.rs:201-205 sorts the index permutation with partial_cmp().unwrap_or(Equal) -> NaN compares Equal and never sorts to the end; then the dedup loop (search.rs:216-225) uses 'val != *unique_vals.last()' where NaN != anything is true, opening spurious unique entries mid-array. OBSERVED for input [nan,1,nan,2]: ferrotorch CPU returns vals [NaN,NaN,1.0,NaN,2.0] (5 entries, NaNs scattered). torch 2.11.0+cu130 returns vals [1,2,nan,nan] inv [2,0,3,1] counts [1,1,1,1] (NaNs sorted to END, each distinct). The GPU path (gpu_unique_f32 bitonic setp.neu comparator) is CORRECT; this is CPU-only. Tests left UN-#[ignore]d (release-blocker).",
+  "created_at": "2026-05-29T12:51:43.713130771Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABABdrUxqf+rq/y7JO+Gl24DoqgaOYQcl/UgquRPP7Op+iFx+YcDpopUVo/8mwos1oTZBymPqw/JaRLgpn41zbVDA=="
+}
