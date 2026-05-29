@@ -1,0 +1,10 @@
+{
+  "uuid": "b5672061-5139-418c-943d-8a148efdf43a",
+  "issue_uuid": "a7c2b36c-850e-41f0-8ab5-b066fdae76d2",
+  "author": "y4rr",
+  "content": "Fixed in b70d757565 + critic-clean re-audit 388c22987. zeta broadcast/mixed-device CUDA now returns NotImplementedOnCuda cleanly (was leaking GpuTensorNotAccessible via dead binary_map path); false 'falls through to CPU binary_map' docs corrected. 3 pinned tests pass; all-CPU broadcast verified unaffected (early-return precedes reject guard) + new regression guard divergence_zeta_cpu_broadcast_regression.rs. core 1655 + gpu 385 green.",
+  "created_at": "2026-05-29T08:32:28.923603842Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAqgQQ/rOD5zdb0BpIbDoQSXA1MuBlR4L3qjQ7cj0+ZuTO1J1MHPV4BC8GfgYYe0HN6kl8sNszUnntnmH7kpTPAQ=="
+}
