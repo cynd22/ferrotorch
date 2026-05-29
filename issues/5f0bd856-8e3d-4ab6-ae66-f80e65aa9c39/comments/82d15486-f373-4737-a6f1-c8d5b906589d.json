@@ -1,0 +1,10 @@
+{
+  "uuid": "82d15486-f373-4737-a6f1-c8d5b906589d",
+  "issue_uuid": "5f0bd856-8e3d-4ab6-ae66-f80e65aa9c39",
+  "author": "y4rr",
+  "content": "Shipped in 21fbf0efd. Integration test ptx_compile_guard.rs walks every *_PTX static const in src/ (312 found), reconstructs the string literal, and JIT-compiles each on the live GPU via module_cache::get_or_compile_owned (the production driver path). Fails loudly with const name + entry + driver error on any INVALID_PTX. NEGATIVE-TESTED: reintroducing the %tid shadow in PHILOX_UNIFORM_PTX makes it fail with the exact const + INVALID_PTX; revert restores green. Would have caught #1684 + #1685(f32) at commit time. Documented limitation: static consts only — not runtime get_f64_ptx variants (#1685 f64-stride, guarded by per-dtype kernel tests) nor silent-fallback-of-a-compiling-kernel (needs per-entry-point exercise). Clippy+fmt clean.",
+  "created_at": "2026-05-29T23:56:08.493063944Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA9HBX2t4F5tEuTOT9wdmn4peokk3iuaZdQZ2S79XDTj05WdXET4se5i50W0ln/JvAFwk7NAgMrBKKvq6lYL+NAg=="
+}
