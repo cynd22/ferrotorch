@@ -1,0 +1,10 @@
+{
+  "uuid": "3ad0beb4-e56a-4550-a48b-a546db80e6a3",
+  "issue_uuid": "7e338dac-ee70-4c41-ab53-28af1b721493",
+  "author": "y4rr",
+  "content": "Plan (acto-builder, dropout2d/dropout3d runner arms): Wire the last two #1441 arms in tools/parity-sweep/runner/src/main.rs mirroring the plain nn.functional.dropout arm (8af6a065e). Abstraction: no new pub API — pure test-infra wiring through the existing production Dropout2d/Dropout3d modules. Wiring points: (1) new combined match arm 'nn.functional.dropout2d | nn.functional.dropout3d' in dispatch_f32; (2) both op names added to the dispatch coverage list; (3) parity_audit.json verified entries; (4) .design/ferrotorch-nn/dropout.md REQ-14/AC-11/AC-12/parity-contract updates. Path chosen: (b) — seed-sync is NOT achievable in this sweep architecture (oracle seeds torch then consumes opaque RNG draws in sample_inputs BEFORE F.dropout2d draws its mask; sweep loop passes no seed to dispatch and the arm never sees torch's expected tensor, so neither seed-sync nor an in-arm per-channel invariant check is wireable). Deterministic mask-invariant configs (training=false / p==0 -> module identity short-circuit; p==1 -> exact zeros_like / identity since ctor rejects p>=1) are byte-comparable and wired to EXACT value parity. 0<p<1+training -> documented Ok(None) stochastic skip (#1452), identical to the plain dropout arm. No production .rs touched. Order: arm -> coverage-list -> audit -> design doc -> gauntlet.",
+  "created_at": "2026-05-29T01:00:19.516744349Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA+Ban0zWVIyTETh3g3lkKM7jK8WVt+74x7Q4c4N2xEWpkh+DJT3nzacdvtjrrOoJmhXpjengBw3nex+pusFNRCw=="
+}
