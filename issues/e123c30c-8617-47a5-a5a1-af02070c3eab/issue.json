@@ -3,11 +3,12 @@
   "display_id": 1658,
   "title": "Divergence: special/transcendental/structured GPU ops drop storage_offset (raw gpu_handle, NOT covered by #1657 contiguous fix)",
   "description": "RE-AUDIT of #1657 (commit c72fd36e2) found the #1657 fix is localised to contiguous_t and only helps GPU ops that call .contiguous() before gpu_handle(). A LARGE CLASS of already-shipped GPU ops read input.gpu_handle() DIRECTLY (base buffer, element 0) with NO .contiguous() and NO offset/stride kernel arg, so they DROP storage_offset on a row-narrowed CUDA view (is_contiguous()==true, storage_offset!=0 — the exact #1657 trap).\n\nPINNED by ferrotorch-gpu/tests/divergence_storage_offset_gpu_ops_reaudit.rs (5 failing, un-#[ignore]d):\n  entr_narrowed_offset_view_gpu_matches_torch       (special.rs::special_gpu_simple:2544)\n  i0_narrowed_offset_view_gpu_matches_torch         (special.rs::special_gpu_simple:2544)\n  ndtr_narrowed_offset_view_gpu_matches_torch       (special.rs::special_gpu_simple:2544)\n  exp_narrowed_offset_view_gpu_matches_torch        (grad_fns/transcendental.rs::exp_inner:161)\n  triu_narrowed_offset_view_gpu_matches_torch       (ops/tensor_ops.rs::triu:89)\n\nFixture: full=arange(1,9).reshape(4,2) CUDA; view=full.narrow(0,1,3)=[[3,4],[5,6],[7,8]] offset 2.\ntorch.special.entr(view)[0]= -3.295837; ferrotorch GPU returns -0 (entr of element 0). triu reads matrix from row 0 (returns 1 where torch returns 4).\n\nSurveyed RAW-gpu_handle sites also affected (not all pinned, same root cause): reduction sum/mean/prod/min/max/sum_axis (grad_fns/reduction.rs:144+), activation relu/sigmoid/tanh/silu (grad_fns/activation.rs:736+), cumulative cumsum/cumprod/cummax/cummin/logcumsumexp (ops/cumulative.rs:88+), tril/diag/cdist (ops/tensor_ops.rs:172,251,558), search searchsorted/unique_consecutive/histc/meshgrid/topk (ops/search.rs:57,227,366,505,604), masked mul/min/max/isfinite/ne_scalar (masked.rs:242+), special i0e/i1/i1e/zeta/chebyshev (special.rs:2505,2606,2634), log/clamp (transcendental.rs:263,558).\n\nThe generator must either (a) call .contiguous() before gpu_handle() in each dispatch (now correct post-#1657), or (b) thread storage_offset into the kernel ABIs. Separate from #1657 which IS correctly fixed at the contiguous() layer for scatter/gather.",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-29T10:23:59.221460632Z",
-  "updated_at": "2026-05-29T10:24:00.774918919Z",
+  "updated_at": "2026-05-29T11:25:42.304133274Z",
+  "closed_at": "2026-05-29T11:25:42.304133274Z",
   "labels": [
     "blocker"
   ]
