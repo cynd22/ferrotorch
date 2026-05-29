@@ -1,0 +1,10 @@
+{
+  "uuid": "1d615039-b16e-4f79-9523-cac474e4e771",
+  "issue_uuid": "937e8c26-eecd-4b54-912d-b7a3ed067313",
+  "author": "y4rr",
+  "content": "Closed: AlphaDropout/FeatureAlphaDropout now route masks through the byte-exact MT19937 Generator + use torch's exact alpha constant (commit 8b876ad34) + acto-critic re-audit (736647a18, NO DIVERGENCE). Was: system-time xorshift + keep-on(u>=p) + recomputed -SELU_LAMBDA*SELU_ALPHA affine. Now: MT19937 draw (AlphaDropout per-element via empty_like; FeatureAlphaDropout per-channel via make_feature_noise), keep iff u<(1-p), affine a=1/sqrt((alpha^2*p+1)*(1-p)), kept=a*x+alpha*a*p, dropped=-alpha*a+alpha*a*p with torch's hardcoded alpha=1.7580993408473766 (Dropout.cpp:74-79). Critic verified keep/drop SET + magnitudes byte-match torch across p in {0.1,0.3,0.75}. Shipped on main 0.6.0 line.",
+  "created_at": "2026-05-29T00:51:36.286726682Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA4koaiNnAvcb7eG7C1rj2j0KMeOfHWcpMgylMI2rNRQJnrnQNLhwA0mKsc6BUdzgAdr9kO+04c1rFEBF+VaTZAw=="
+}
