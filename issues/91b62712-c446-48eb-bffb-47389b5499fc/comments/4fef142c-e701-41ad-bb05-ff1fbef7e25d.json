@@ -1,0 +1,10 @@
+{
+  "uuid": "4fef142c-e701-41ad-bb05-ff1fbef7e25d",
+  "issue_uuid": "91b62712-c446-48eb-bffb-47389b5499fc",
+  "author": "y4rr",
+  "content": "Plan: GPU non-symmetric eig INVALID_VALUE root-caused to cusolverDnXgeev homogeneous-datatype contract (verified vs torch CUDASolver.cpp:1865-1897 c10::complex<float> specialization = all CUDA_C_32F + complex A buffer; torch linalg_eig dispatches on complex eigvec dtype so always all-complex path).\n\nAbstraction: add gpu_real_to_complex_f32/f64 interleave kernels in kernels.rs (out[2i]=real[i], out[2i+1]=0), ptxas sm_86 validated, %ltid naming discipline, dedicated f64 PTX with 8-byte strides.\n\nWiring: all 4 eig fns in cusolver.rs (gpu_eig_f32/f64, _dev) promote real col-major A to complex col-major via the new kernel; dt_a -> CUDA_C_32F/64F, compute_type -> CUDA_C_32F/64F; pass complex A (len 2*n*n) to bufferSize+Xgeev; SAFETY comments corrected. Production consumers already at backend_impl.rs:5312/5324.\n\nTests: un-#[ignore] eig_complex_transpose_e2e.rs; assert eigenvalues as a set vs LIVE torch.linalg.eig + A v = lambda v residual. Verify both host-bounce and _dev variants.\n\nDesign doc: refresh REQ-7 evidence in .design/ferrotorch-gpu/cusolver.md.\n\nGauntlet: cargo test -p ferrotorch-gpu --features cuda --lib (399 green) + eigh + transpose_complex_kernel no-regression; clippy -D warnings; fmt --check.",
+  "created_at": "2026-05-29T23:13:46.302017329Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA3r9rxYODQ1JKXKCfMq+jSbJoyeksq7tYoodNqdB5uq9v6+riQk9jxfL024ZM0F4r4owrpTBJwrcEB0AULXWZCA=="
+}
