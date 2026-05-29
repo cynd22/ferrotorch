@@ -1,0 +1,10 @@
+{
+  "uuid": "e797f75a-5fe1-4b66-aefc-57de35cce0de",
+  "display_id": 1659,
+  "title": "masked_invalid/masked_equal GPU predicate decodes full mask-buffer byte length instead of numel",
+  "status": "open",
+  "priority": "medium",
+  "created_by": "y4rr",
+  "created_at": "2026-05-29T10:49:04.331262337Z",
+  "updated_at": "2026-05-29T10:49:04.331262337Z"
+}
