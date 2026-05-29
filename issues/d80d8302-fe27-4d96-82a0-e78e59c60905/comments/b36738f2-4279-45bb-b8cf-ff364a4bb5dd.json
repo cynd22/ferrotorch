@@ -1,0 +1,10 @@
+{
+  "uuid": "b36738f2-4279-45bb-b8cf-ff364a4bb5dd",
+  "issue_uuid": "d80d8302-fe27-4d96-82a0-e78e59c60905",
+  "author": "y4rr",
+  "content": "Acto-critic re-audit of 8b876ad34: CLEAN. Independently re-derived live torch 2.11.0+cu130 reference values (/tmp/dropout_oracle.py) and confirmed Dropout1d/2d/3d byte-match under manual_seed. Verified the KEY draw-order risk on REAL multi-dim inputs (N>1,C>1,spatial>1, arange so every element distinct): F.dropout2d(arange[2,4,3,3],0.5,seed42) -> channels 0-3 keep (scaled x2), ch4 DROP, ch5 keep, ch6/7 DROP — one Bernoulli per flat [N,C] channel (N-major), broadcast over each 3x3 slice. Confirmed make_feature_noise draws via at::bernoulli_distribution<double> (random64) regardless of f32 noise dtype (DistributionTemplates.h:388-399), so next_uniform_f64() is the correct stream. Existing tests/divergence_dropout_multidim_feature_alpha_1635_1636.rs (9 tests) PASS; my supplement tests/divergence_dropout_reaudit_8b876ad34.rs adds Dropout3d[1,2,2,2,2] + seed-42 determinism (regression-guards the removed system-time xorshift) — all PASS. No draw-order or transpose residual. Recommend close pending orchestrator approval.",
+  "created_at": "2026-05-29T00:50:27.557615123Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAk8iT+tMTFomTWnmQvZD3HfbgFa2OhP7yu9Tm053bWMRjwyiY4vJw6oFmsZRV/Y5M970FZpuRE9TcFhJZGdZ8Aw=="
+}
