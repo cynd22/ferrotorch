@@ -1,0 +1,10 @@
+{
+  "uuid": "5f080ee5-78e4-403b-aefe-cc611e58881d",
+  "display_id": 1673,
+  "title": "Divergence: ferrotorch_gpu::kernels::gpu_gelu_backward_tanh JIT-fails (CUDA_ERROR_INVALID_PTX) — non-ASCII chars in GELU_BACKWARD_TANH_PTX (kernels.rs:2116)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-29T16:26:09.402637586Z",
+  "updated_at": "2026-05-29T16:26:09.402637586Z"
+}
