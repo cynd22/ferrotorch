@@ -1,0 +1,10 @@
+{
+  "uuid": "2add7e75-f47a-4ef7-81f8-9dbf8b006554",
+  "issue_uuid": "2d078468-ff72-43cc-8e6f-9911def6f098",
+  "author": "y4rr",
+  "content": "Closed (sub of #1545): masked.rs constructors masked_invalid/masked_equal SHIPPED on GPU (isfinite_mask + ne_scalar_mask PTX kernels, f32+f64, 0dbcb4a5a) + acto-critic-verified live on RTX 3090 — predicate runs on-device (data stays is_cuda), isfinite matches torch.isfinite for NaN/+-inf/subnormal, ne_scalar NaN case correct on both widths (setp.neu), masked_equal/masked_invalid polarity matches numpy. (masked_fill/select/scatter/where/sum/mean/min/max were already on GPU.)",
+  "created_at": "2026-05-29T02:34:00.892396740Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAhwbQya5Yg0JZlaSLfSnf3FVJi0/9OVPqDZ2scwN8b7enWv9K5lZhEgZuD/QhmaQ9DEy3FfGcrpvMmCbsXU0hAA=="
+}
