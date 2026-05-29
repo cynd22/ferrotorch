@@ -1,0 +1,10 @@
+{
+  "uuid": "9c9fc041-5618-4145-96dd-9af90dd916d1",
+  "issue_uuid": "37d38a0a-5120-4c88-88e5-b72e01f72a19",
+  "author": "y4rr",
+  "content": "Resolved (duplicate of #1638/#1643): same arithmetic.rs:1565 RsqrtBackward gap-A probe drift. Obsolete probe retired in 2e941dd6c (premise eliminated by #1633 S3 anchors); walker-hardening tracked under #1643. cite-drift tests green.",
+  "created_at": "2026-05-29T03:43:25.884549759Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAAVkBvYLCm73Mha2gdaz0xjm/Y1EjbvEK+/4F3n95DgK2sHscmGruzWhjOtx8f/ajJlGxKW9WdiP2+Ug3n1JeBw=="
+}
