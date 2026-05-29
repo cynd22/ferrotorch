@@ -1,0 +1,10 @@
+{
+  "uuid": "063c6188-3476-49a4-8d48-c4974701556a",
+  "display_id": 1678,
+  "title": "CPU axis reduction (sum_dim/mean_dim) ~125x slower than numpy (10ms vs 80us) — likely pathological access pattern",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-29T17:37:44.357738719Z",
+  "updated_at": "2026-05-29T17:37:44.357738719Z"
+}
