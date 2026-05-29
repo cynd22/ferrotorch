@@ -1,0 +1,10 @@
+{
+  "uuid": "ec8670e4-0c8f-4b32-b78a-4e2b56e0487c",
+  "issue_uuid": "f9e59f0c-d33f-4425-bf1d-2a214c155bd3",
+  "author": "y4rr",
+  "content": "Plan (#1669): RE-RAN report mode. Triaged all 291 bare-ident STALE anchors. FINDING that overturns the dispatch premise: ALL 291 are PROSE references — consumer citations / call-sites / local-var mentions / op-usage — NOT declaration anchors whose target moved. Examples: `gpu_matmul_f32 in backend_impl.rs` = \"backend's CudaBackendImpl calls gpu_matmul_f32\" (consumer); `cast_i32_to_f32 in backend_impl.rs` = \"Non-test consumer\"; `argmax_f32 in backend_impl.rs dispatches...` = the method BODY is in backend_impl.rs (re-pointing to gpu_gguf.rs would be FALSE); `detach in checkpoint.rs` = a detach() call-site; `class_dirs in folder.rs` = a local var. Re-pointing these to declaration files would inject FALSE claims into docs (the cited file is the correct consumer/call-site the doc intends). Therefore: do NOT re-point. SOUND precision rule: bare-ident <id> in <file> is a declaration ANCHOR only when <id> is declared in a candidate of that basename (Valid); file-exists-but-not-declared => PROSE (consumer/call-site reference); file-nonexistent => UNRESOLVABLE (gated, load-bearing for all kinds). This drives bare-ident STALE to 0 by correct reclassification, adopts bare-ident into the gate at the sound boundary (Valid pass / Unresolvable fail), removes the <=360 ceiling, and corrupts ZERO docs. Keyword-led STALE stays gated (those ARE declaration claims). MANIFEST narrows to just the test file (no .design edits needed — re-pointing would be wrong).",
+  "created_at": "2026-05-29T15:35:33.905537827Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAKDPBwM1w7G9ek0tz/BWt+Fba8T4Wu4sW+v2SznKVAFj/wYi3xrbxzjfxLNLVztNYH2OjyGoWx1QiBF4FaSkFCg=="
+}
