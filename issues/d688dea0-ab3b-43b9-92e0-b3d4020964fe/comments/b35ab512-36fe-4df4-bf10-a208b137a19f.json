@@ -1,0 +1,10 @@
+{
+  "uuid": "b35ab512-36fe-4df4-bf10-a208b137a19f",
+  "issue_uuid": "d688dea0-ab3b-43b9-92e0-b3d4020964fe",
+  "author": "y4rr",
+  "content": "Plan: add 14 torch.special transcendental runner arms to tools/parity-sweep/runner/src/main.rs.\n\nAbstraction: no new pub API; this wires existing SHIPPED ferrotorch_core::special fns into the parity-sweep dispatch.\n\nWiring points:\n1. dispatch_f32 match arms (near unary transcendental cluster ~line 1847): 13 unary arms (special.entr, special.ndtr, special.ndtri, i0, special.i0e, special.i1, special.i1e, special.airy_ai, special.spherical_bessel_j0, special.modified_bessel_k0, special.modified_bessel_k1, special.scaled_modified_bessel_k0, special.scaled_modified_bessel_k1) via unary() helper -> ferrotorch_core::special::<fn>; 1 binary arm (special.zeta) via binary() helper (verified op_db zeta sample is (input_tensor, other_tensor), both go to args[0]/args[1], ferrotorch zeta broadcasts via binary_map).\n2. dispatch_ops() &'static list (~line 6985 unary cluster): add the 14 op-name strings.\n\nTest strategy: new tools/parity-sweep/runner/tests/divergence_special_family_coverage.rs mirroring divergence_linalg_vector_norm_coverage.rs — asserts each op dispatches via the live oracle without 'unknown op'.\n\nOrder: arms -> dispatch_ops list -> coverage test -> gauntlet (build, test, clippy, fmt, live sweep on special.entr/i0/special.ndtr/special.zeta).\n\nop_db names verified present in live torch. Manifest: main.rs (edit), coverage test (new). No ferrotorch-core production change.",
+  "created_at": "2026-05-29T07:26:55.781553355Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAqY/sed4vNXphUrvOC4J6pqJ3o5mMk+aoDuVLv4SPc1SQ90+c3jNwh+ZBG8z1nvI5wvhZADvOQo9PgSN9B+skDQ=="
+}
