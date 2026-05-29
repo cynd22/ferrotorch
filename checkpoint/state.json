@@ -34,12 +34,16 @@
     "1652": {
       "agent_id": "y4rr",
       "claimed_at": "2026-05-29T05:17:49.174715571Z"
+    },
+    "1653": {
+      "agent_id": "y4rr",
+      "claimed_at": "2026-05-29T05:42:21.852728249Z"
     }
   },
   "issues": {},
   "watermark": {
-    "timestamp": "2026-05-29T05:17:49.174715571Z",
+    "timestamp": "2026-05-29T05:42:21.852728249Z",
     "agent_id": "y4rr",
-    "agent_seq": 2449
+    "agent_seq": 2450
   }
 }
