@@ -1,0 +1,10 @@
+{
+  "uuid": "1ae30090-8124-49ac-974d-977b5845710b",
+  "display_id": 1638,
+  "title": "Pre-existing test fail: divergence_cite_drift_generic_audit_gaps (arithmetic.rs:1565 line-pin drift, RsqrtBackward moved) blocks 'cargo test -p ferrotorch-core'",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-29T01:35:57.360640601Z",
+  "updated_at": "2026-05-29T01:35:57.360640601Z"
+}
