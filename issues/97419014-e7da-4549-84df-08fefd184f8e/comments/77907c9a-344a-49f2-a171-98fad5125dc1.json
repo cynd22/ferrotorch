@@ -1,0 +1,10 @@
+{
+  "uuid": "77907c9a-344a-49f2-a171-98fad5125dc1",
+  "issue_uuid": "97419014-e7da-4549-84df-08fefd184f8e",
+  "author": "y4rr",
+  "content": "S3 symbol-anchor validation added to the generic cite-drift walker (00305f86a) + 9 stale line cites fixed to code-grounded anchors (71a37916e) + critic-clean re-audit (fa1f35dc3). all_design_docs_cites_resolve_at_head GREEN on main; new all_design_docs_s3_struct_anchors_resolve_at_head validates 28 *Backward struct anchors resolve; #1269 gap-A obsolete probe converted to positive probe proving corrupted anchors are caught. Bounded scope (cross-span struct anchors); broader single-span anchor validation noted as future epic, not a divergence.",
+  "created_at": "2026-05-29T13:29:30.244826634Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA+n1OpmNqtVLJn6QmUDCOl8rjCa7oSQe3kvzZlzfxPZZ0BX9arfN+ZYdfWgdHL9YODY/q2EpM4sWntg1LhjEwCg=="
+}
