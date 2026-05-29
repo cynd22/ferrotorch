@@ -1,0 +1,10 @@
+{
+  "uuid": "90cc3cb0-d089-4b4e-88c2-95f7f5fd0d44",
+  "display_id": 1679,
+  "title": "GPU linear_fused transposes the constant weight via a separate kernel every forward — use cuBLAS transpose-B matmul (matmul_f32_nt) to drop a launch+transpose per Linear (GPU MLP 5x gap)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-29T17:54:39.950561035Z",
+  "updated_at": "2026-05-29T17:54:39.950561035Z"
+}
