@@ -1,0 +1,10 @@
+{
+  "uuid": "fd69d5e8-050e-48e4-a220-e5c161417e00",
+  "issue_uuid": "27ed3e4f-b711-4114-b167-976ec71ab383",
+  "author": "y4rr",
+  "content": "Plan: batch 3a — spherical_bessel_j0 + modified_bessel_k0/scaled_k0 + modified_bessel_k1/scaled_k1, CPU f32+f64 + GPU f32 for spherical_bessel_j0. Defer K-family GPU f32 + zeta + airy_ai to batch 3b (R-BUILD-5). Upstream cuda/Math.cuh:2501-2657,2659-2817,3039-3052.",
+  "created_at": "2026-05-29T06:26:38.596972012Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAWhdDsxbHz/6j2Mj9UPZnqker4dWz934RiJSLSb3al+A75+FIfG3Nz7mdyC++7adK9Q1L59KDtmiJO3cHTAsFAw=="
+}
