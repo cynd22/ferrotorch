@@ -1,0 +1,10 @@
+{
+  "uuid": "a93dcfba-cf6b-4493-bfd9-0dfda8eef83b",
+  "issue_uuid": "fc5f3fb8-fe60-4120-843f-6e85678e2c31",
+  "author": "y4rr",
+  "content": "RE-AUDIT of c8e4dc49a: the getHermitianLimit guard for n>limit is correct and verified live (CPU==GPU==torch==NaN for n=129/200 f32, n=513 f64; below-limit n=12 f32 CPU=645404.6==GPU==torch). All 6 ferrotorch-gpu/tests/divergence_special_hermite_limit.rs tests PASS on RTX 3090.\n\nHOWEVER the commit's claim 'below the limit unchanged' is FALSE for f32. torch f32 hermite_polynomial_h(0.05, n) is already NaN at n=64 and n=127 (the native-f32 recurrence overflows well below the n=128 limit), but ferrotorch CPU returns +inf/-inf there (f64-then-narrow). torch=NaN vs ferro=inf for n in [~62,128] f32 — guard inactive in that window. GPU f32 returns NaN (matches torch) at n=64. This is the same shared elementwise_f64 root cause now scoped on #1642 (commit d379db239). #1641's getHermitianLimit work is correct as far as it goes, but the f32 below-limit overflow window remains divergent on the CPU path.",
+  "created_at": "2026-05-29T02:19:45.674580369Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAPrV5Fb8378iWIc2442hjhvEuoWuhcTUn5dwdIYuxbuJ6wZkqzmaqiZEwNyCeirU/Xaw4IrspZtMrUF8Ee/F+Cg=="
+}
