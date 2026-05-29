@@ -1,0 +1,11 @@
+{
+  "uuid": "ab87c9cf-d6c7-4abd-9566-eb59a382a900",
+  "display_id": 1689,
+  "title": "Backlog item 3: CPU axis reduction (sum_dim/mean_dim) ~700x slower than torch — vectorize the contiguous accumulate",
+  "description": "Current state: \n\nDesired state: \n\nReason: \n\nRESULTS.md CPU: sum dim=0 [1000,1000] 10,118us vs torch 14us; mean dim=1 10,480us vs torch 11us. #1678 already replaced per-element div/mod with an odometer in grad_fns/reduction.rs sum_dim/mean_dim forward, but it is still per-element scalar (inner loop over ndim to compute the accum slot + branchy odometer) — no SIMD, ~10ms. Fix: decompose the single-dim reduction as [outer, axis, inner] (outer=prod(shape[..dim]), axis=shape[dim], inner=prod(shape[dim+1..])) over the contiguous buffer. inner>1 (e.g. reduce dim 0): inner loop accum[o*inner+i] += in[(o*axis+a)*inner+i] has independent lanes → autovectorizes (this is the dim=0 case). inner==1 (reduce last dim): horizontal sum of a contiguous slice — use an 8-lane accumulator like simd_reduce::l2_norm_f32_torch (add sum_f32_torch/sum_f64). Keep the odometer as the non-contiguous fallback. Must preserve reduction parity (conformance reduction tests; tolerance ~1e-5 f32 / 1e-10 f64). Same treatment for mean_dim (sum then scale). Verify vs torch + bench.",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-29T23:59:03.431108585Z",
+  "updated_at": "2026-05-29T23:59:03.431108585Z"
+}
