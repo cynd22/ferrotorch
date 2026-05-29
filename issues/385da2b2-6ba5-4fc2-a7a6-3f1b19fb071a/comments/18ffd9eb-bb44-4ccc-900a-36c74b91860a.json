@@ -1,0 +1,10 @@
+{
+  "uuid": "18ffd9eb-bb44-4ccc-900a-36c74b91860a",
+  "issue_uuid": "385da2b2-6ba5-4fc2-a7a6-3f1b19fb071a",
+  "author": "y4rr",
+  "content": "Critic re-audit (7847f12c4) verdict: transpose KERNEL is correct. Decoded index math out[r*n+c]=in_flat[c*n+r] matches the proven host-bounce permutation in gpu_eig_f32 (cusolver.rs:3119-3128) exactly; re/im pairs kept together; f64 16-byte strides verified (n=1,2,7,64); 399 gpu lib tests green; get_f64_ptx's other consumers (layernorm/rmsnorm f64) untouched. The #1685 deliverable (resurrect the dead transpose kernel) is COMPLETE. The critic also found that the kernel's sole consumer — GPU general-eig — fails UPSTREAM at cusolverDnXgeev with CUSOLVER_STATUS_INVALID_VALUE before the transpose is reached; filed as the separate #1687 (the transpose fix is correct but currently dead-in-practice until #1687 is resolved).",
+  "created_at": "2026-05-29T23:09:03.539094038Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAdbsCu+PLOD8RENT0wCbUgIQkbBZeign96hlkJVYxPo42iwBiC7HtNU77cjb8u58SHFuJ/lepXD3Eg4MjsMpUBw=="
+}
