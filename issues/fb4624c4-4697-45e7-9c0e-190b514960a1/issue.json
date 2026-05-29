@@ -3,11 +3,12 @@
   "display_id": 1634,
   "title": "Divergence: ferrotorch-nn functional::dropout doc-comment overclaims torch-seed reproducibility (mask not Philox/seed-matched)",
   "description": "ferrotorch-nn/src/functional.rs:20 (REQ-3 SHIPPED row), :269-273, :349-352 claim functional::dropout 'matches torch.manual_seed(s); F.dropout(...)' and 'closes #1452'. The mask is drawn from ferrotorch_core::rng MT19937 via with_thread_rng/next_uniform_f64; PyTorch CPU dropout consumes its RNG stream differently (bernoulli mask gen, Philox on CUDA), so the per-element mask is NOT byte-reproducible against torch under a shared seed. Empirically (live torch 2.11.0+cu130 vs ferrotorch): manual_seed(0); F.dropout(ones(10),0.5,True): torch=[0,0,2,0,0,0,2,2,0,2] ferro=[2,2,0,2,2,2,0,0,2,0]; seed1 also diverges. STATISTICAL behavior IS correct (elements in {0,1/(1-p)}, correct 1.3333 scale, Bernoulli(p)) -- only the seed-reproducibility/byte-parity claim is false. Failing test pins it. The parity-sweep dropout arm correctly classifies these 0<p<1+training samples as legitimate skips; the issue is purely the SHIPPED/closes-#1452 doc claim that the code does not meet.",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-28T23:30:29.588219084Z",
-  "updated_at": "2026-05-28T23:30:31.236881702Z",
+  "updated_at": "2026-05-29T00:21:13.094538394Z",
+  "closed_at": "2026-05-29T00:21:13.094538394Z",
   "labels": [
     "blocker"
   ]
