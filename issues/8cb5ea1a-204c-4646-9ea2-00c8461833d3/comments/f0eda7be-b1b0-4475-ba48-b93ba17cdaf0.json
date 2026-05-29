@@ -1,0 +1,10 @@
+{
+  "uuid": "f0eda7be-b1b0-4475-ba48-b93ba17cdaf0",
+  "issue_uuid": "8cb5ea1a-204c-4646-9ea2-00c8461833d3",
+  "author": "y4rr",
+  "content": "Result: committed 2a0fcd379. Added `pub fn GgufFile::data(&self) -> &[u8]` (ferrotorch-serialize gguf.rs) — the one authorized out-of-manifest piece — and committed the prior builder's verified WIP bridge as one coherent unit (8 files, +672). Field verified exactly `data`; no GgufTensorInfo accessor needed (offset already pub). Gauntlet on live RTX 3090: build cuda clean; 3 bridge divergence tests pass (Q4_0/Q8_0 bit-exact vs host reference at bf16, JIT ran on 3090); serialize --lib 162 pass; llama cuda --lib NO REGRESSION 80 pass; clippy both crates -D warnings clean; fmt clean. gguf.md REQ-13 NOT-STARTED→SHIPPED (S3 anchor, consumer cited). Host-bounce + ComputeClient-context limitations + apply_token_mask phantom (NOT-WIRED, zero prod call sites) already documented in gpu_gguf_loader.md REQ-6/7/8. NOT closing #1350/#1542 — acto-critic re-audits all 8 touched files next.",
+  "created_at": "2026-05-29T13:47:52.041132911Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAXwK3ddeQv32yv+PQCGs2B1wpcSi4jKMcynEcZZnsWeVBWcYDppT4czHRNWxk8O5wiTtbljE3BhiiqUkNgOuOBg=="
+}
