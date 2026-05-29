@@ -1,0 +1,10 @@
+{
+  "uuid": "b3d621b3-a43c-4ee8-ae31-49cd67f675b5",
+  "display_id": 1675,
+  "title": "GPU sub ~2x slower than add (12.8us vs 5.8us) — no vec4 path / routes through neg+add",
+  "status": "open",
+  "priority": "medium",
+  "created_by": "y4rr",
+  "created_at": "2026-05-29T16:46:39.011314985Z",
+  "updated_at": "2026-05-29T16:46:39.011314985Z"
+}
