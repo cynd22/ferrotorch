@@ -1,0 +1,10 @@
+{
+  "uuid": "dfd388f9-99a6-4b31-a077-ae5d1fe14263",
+  "issue_uuid": "b3d621b3-a43c-4ee8-ae31-49cd67f675b5",
+  "author": "y4rr",
+  "content": "Result (acto-builder): committed 66be142e9. Fused single-launch add_scaled GPU kernel (out[i]=fma(alpha,b[i],a[i])) shipped end-to-end: PTX (scalar + vec4) + launchers in kernels.rs, GpuBackend::add_scaled_f32/f64 trait slots, CudaBackendImpl impl, and the add_scaled forward fused branch (non-test production consumer, R-DEFER-1).\n\nGPU sub now ~add speed: measured ~3.0x faster ([1000,1000] f32 RTX 3090, 280us->94us per iter). Correctness: sub bit-exact a-b (f32 vec4+tail, f64); add_scaled bit-exact vs host correctly-rounded mul_add across alpha {-1,1,2.5,0,-0.5}; NaN/inf alpha + broadcast fall back to scale-then-add and match torch.\n\nGauntlet all green: gpu lib 399/0, core arithmetic 77/0, new test 6/0, ASCII PTX guard 7/0, clippy -D warnings clean, fmt clean. Parity smoke grep_count=1 each: [add]88/88 [sub]88/88 [rsub]88/88.\n\nNOT closing per dispatch instruction (acto-critic re-audits). Open item: manifest-expansion request above for the +30 cite repair in gpu_dispatch.md:142.",
+  "created_at": "2026-05-29T17:11:15.586445783Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAPtP3GQ2ZHMmNx6eTg4e15WCI558mmha7afsekmxnxyfeoCIMAttVjoSt2JZfmb32Zkq6WbQIB3wnsuJZTh4LAA=="
+}
