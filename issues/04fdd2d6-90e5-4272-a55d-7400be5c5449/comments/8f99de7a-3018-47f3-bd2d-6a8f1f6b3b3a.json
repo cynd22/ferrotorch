@@ -1,0 +1,10 @@
+{
+  "uuid": "8f99de7a-3018-47f3-bd2d-6a8f1f6b3b3a",
+  "issue_uuid": "04fdd2d6-90e5-4272-a55d-7400be5c5449",
+  "author": "y4rr",
+  "content": "Fixed in 02fcd71a1 + critic-clean re-audit 386561008. CUDA gather/scatter/scatter_value/scatter_add now .contiguous()-materialize input/src on-device (via strided_copy, no host round trip — R-CODE-4 preserved) before kernel dispatch, so non-contiguous inputs (transposed, narrowed w/ storage_offset, 3D-permuted) match torch + CPU. Negative control: reverting indexing.rs fails all 6 strided tests. The original 3rd pinned test was ill-posed (scatter-overwrite duplicate-idx = nondeterministic on CUDA per torch) — corrected to a unique-index well-posed case + separate dup-idx test asserting GPU==torch-CUDA. gpu 391 + core 1655 green.",
+  "created_at": "2026-05-29T09:21:54.119439923Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAtsRWPdunZGH2iRSdYY1M/XoyrQ0vY1idsETStvppahUD706MX/CO6zeBPv/03PNhunJjO1GgIMIQDRrHyxrYDg=="
+}
