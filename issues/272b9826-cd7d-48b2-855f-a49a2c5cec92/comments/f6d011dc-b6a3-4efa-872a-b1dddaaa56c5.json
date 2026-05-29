@@ -1,0 +1,10 @@
+{
+  "uuid": "f6d011dc-b6a3-4efa-872a-b1dddaaa56c5",
+  "issue_uuid": "272b9826-cd7d-48b2-855f-a49a2c5cec92",
+  "author": "y4rr",
+  "content": "Umbrella COMPLETE — all ferrotorch-core CPU-only GPU gaps closed via builder->critic->fixer loop, live-verified RTX 3090. #1533 special: all orthogonal-poly + bessel-I/K + entr/ndtr/ndtri/spherical/zeta/airy GPU f32 (CPU f64). #1534 masked: invalid/equal predicates + masked_fill + masked_scatter (incl GPU mask + broadcast) on-device. #1536 fft f16/bf16: ferrotorch rejects = torch parity (verified clean, 8731f1153). #1535 ops: gather/scatter/scatter_value/scatter_add (dim-aware), scatter_add_segments, roll f64, unique_consecutive, unique (bitonic sort+dedup), triu/tril/diag/cdist/searchsorted/histc/meshgrid/topk all GPU-resident. Along the way fixed a storage_offset class bug (#1657/#1658/#1660) across ~40 ops + masked-family (#1659/#1661/#1662/#1663) + unique NaN (#1664/#1665/#1666). where_cond host-bool + cond/scan remain CPU by design (torch parity via where_cond_bt). All critic-clean.",
+  "created_at": "2026-05-29T13:04:56.191955057Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABATJCgKLjnJ3A0Kq1W0SFM2Jqc8Exg51iJvXL0+T/n3lkjC8TRxJY9NntEZ4IVa6N+UkN2V/o6sylMvo+KujThBA=="
+}
