@@ -3,11 +3,12 @@
   "display_id": 1669,
   "title": "Divergence: #1668 single-span anchor validator — resolver soundness hole (bare-basename cross-crate false-accept) + bare-lowercase coverage gap (~2/3 of anchors unvalidated)",
   "description": "Adversarial re-audit of commit 3dfb173b6 (ferrotorch-core/tests/divergence_cite_drift_generic.rs). TWO real flaws masked by the green 1070/1070 report.\n\nFINDING 1 — RESOLVER SOUNDNESS HOLE (false-accept that masks drift).\nresolve_symbol_anchor_files (divergence_cite_drift_generic.rs:1526-1562) resolves a bare basename to ALL same-basename files across EVERY crate; validate_symbol_anchor (:1639-1645) accepts if the symbol is declared in ANY candidate. So an anchor 'mod tests in lib.rs' is Valid because ferrotorch-mps/src/lib.rs declares 'mod tests' — even though the intended ferrotorch-rl/src/lib.rs does NOT. Drift in any anchor naming a multi-crate basename (lib.rs x201/28-in-index, mod.rs x90, error.rs x41, ...) is undetectable. Failing test: ferrotorch-core/tests/divergence_single_span_anchor_resolver.rs::divergence_bare_basename_resolver_false_accepts_cross_crate_sibling.\n\nFINDING 2 — FALSE-NEGATIVE COVERAGE GAP. parse_decl (:1347-1353) drops the bare '<lowercase_sym> in <file>.rs' form. Non-upstream backtick spans of that shape number ~3879; only 1070 are parsed. The excluded ~2700 are OVERWHELMINGLY genuine anchors (abs, accuracy_score, addcmul_t, add_f32 all resolve to real decls) that now rot unvalidated. #1668 closes ~1070/2623 unique ~= 41% of the hole. Failing test: divergence_bare_lowercase_anchors_are_genuine_and_unvalidated (8/10 sampled bare anchors are genuine declarations).\n\nLoad-bearing (NOT tautological): confirmed all_design_docs_single_span_anchors_resolve_at_head catches symbol-corruption AND file-corruption for unique-basename anchors, and word-boundary (pack_padded != pack_padded_sequence) holds. The soundness hole is precisely that file-corruption to a MULTI-crate basename is NOT caught.",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-29T14:53:38.485639485Z",
-  "updated_at": "2026-05-29T14:53:40.220773415Z",
+  "updated_at": "2026-05-29T15:48:22.160743210Z",
+  "closed_at": "2026-05-29T15:48:22.160743210Z",
   "labels": [
     "blocker"
   ]
