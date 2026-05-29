@@ -1,0 +1,10 @@
+{
+  "uuid": "890d5fb6-5bb2-42af-aa10-147e38c05c2e",
+  "display_id": 1665,
+  "title": "Divergence: ferrotorch_core::ops::search::unique (CPU path) mishandles NaN vs pytorch aten/.../Unique.cpp",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-29T12:51:22.140665848Z",
+  "updated_at": "2026-05-29T12:51:22.140665848Z"
+}
