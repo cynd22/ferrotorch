@@ -2,11 +2,12 @@
   "uuid": "f34f7d34-b1df-4677-afde-d8f87b210cc9",
   "display_id": 1681,
   "title": "CPU Conv2d im2col is single-threaded — parallelize the batch loop (rayon) like fast_add (~12x gap vs torch cuDNN)",
-  "status": "open",
+  "status": "closed",
   "priority": "medium",
   "created_by": "y4rr",
   "created_at": "2026-05-29T18:43:24.265480285Z",
-  "updated_at": "2026-05-29T18:43:25.903042203Z",
+  "updated_at": "2026-05-29T18:46:26.078767366Z",
+  "closed_at": "2026-05-29T18:46:26.078767366Z",
   "labels": [
     "blocker"
   ]
