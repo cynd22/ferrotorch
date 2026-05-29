@@ -2,11 +2,12 @@
   "uuid": "d80d8302-fe27-4d96-82a0-e78e59c60905",
   "display_id": 1635,
   "title": "Divergence: ferrotorch_nn Dropout1d/2d/3d feature dropout uses system-time xorshift + keep-on(u>=p), not seeded MT19937 (spillover from #1634)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-29T00:18:39.172964264Z",
-  "updated_at": "2026-05-29T00:18:40.897542699Z",
+  "updated_at": "2026-05-29T00:51:25.507142114Z",
+  "closed_at": "2026-05-29T00:51:25.507142114Z",
   "labels": [
     "blocker"
   ]
