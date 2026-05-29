@@ -1,0 +1,10 @@
+{
+  "uuid": "985562a5-860a-4e19-8d93-8722938f04a2",
+  "issue_uuid": "272b9826-cd7d-48b2-855f-a49a2c5cec92",
+  "author": "y4rr",
+  "content": "Result (acto-builder, commit b854b7398, ref #1533): GPU PTX kernels SHIPPED for the orthogonal-polynomial families. Ported to on-device (RTX 3090, LIVE): chebyshev_polynomial_{t,u,v,w} + shifted_chebyshev_polynomial_{t,u,v,w}, hermite_polynomial_h, hermite_polynomial_he, laguerre_polynomial_l, legendre_polynomial_p — f32 AND f64 (20 op×dtype paths via 10 PTX entries). Each ferrotorch_core::special pub fn now dispatches CUDA f32/f64 tensors to GpuBackend; result stays is_cuda() (no CPU round trip) and matches the CPU recurrence (8 kernel tests + 6 e2e dispatch tests pass live; legendre f64 to 1e-12). bf16/f16 CUDA still NotImplementedOnCuda. Gauntlet: gpu --all-targets clippy / core lib clippy / fmt / full gpu test suite (37 ok) all PASS. Math mirrors the ferrotorch CPU recurrence (not torch CUDA edge-case shortcuts) so CPU==GPU; that ferrotorch-CPU-vs-torch edge-case gap is a pre-existing CPU divergence (spillover, not fixed here). Spillover filed: #1639 (group_norm test useless_vec, fixed inline to unblock gauntlet), #1640 (pre-existing arithmetic.rs:1565 cite-drift probe, NOT mine). Remaining special-family CPU-only ops for #1545 follow-up: bessel (i0/i1/k0/k1 + scaled), modified-bessel, scaled-modified-bessel, airy_ai, spherical_bessel_j0, entr — none ported here.",
+  "created_at": "2026-05-29T01:50:26.350290690Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA9BNqwLxbrnPUcGY4LSBciG0holJOf5WNc2doTvdTqsrXbpsmrLcqvJW/f4cTjkf2sCe44TQRA69lJsy0GEKrAw=="
+}
