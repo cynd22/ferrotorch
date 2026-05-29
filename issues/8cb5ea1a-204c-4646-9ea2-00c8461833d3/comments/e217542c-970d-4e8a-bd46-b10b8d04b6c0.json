@@ -1,0 +1,10 @@
+{
+  "uuid": "e217542c-970d-4e8a-bd46-b10b8d04b6c0",
+  "issue_uuid": "8cb5ea1a-204c-4646-9ea2-00c8461833d3",
+  "author": "y4rr",
+  "content": "Plan (acto-builder, #1350 second half — apply_token_mask wire): Add pub fn apply_grammar_mask_gpu(logits,&allow_mask,ordinal) in ferrotorch-llama/src/gpu_gguf.rs (co-located with cubecl_cuda_client) — the real production consumer of ferrotorch_cubecl::quant::apply_token_mask_to_gpu (validates len, opens cubecl CudaRuntime client, dispatches kernel_apply_token_mask on-device, read_one back). Drive it from a new pub fn LlamaGpuInferencer::generate_masked (greedy GPU loop forward_from_ids -> compute_mask -> apply_grammar_mask_gpu -> argmax -> step_token). Re-export cuda-gated in lib.rs. Flip design REQ-8 NOT-WIRED -> SHIPPED. New live-GPU test divergence_apply_token_mask_gpu.rs. Manifest: gpu_gguf.rs, lib.rs, design doc, new test (generation.rs no-op — grammar attached to the GPU entry point, not GenerationConfig).",
+  "created_at": "2026-05-29T14:06:08.387637893Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA98MO9cJhJEI2QilLks2qx0Irp2y5LWxrx0hztmwL34Y6+dh/47jM68ebkGhP/cAbXm+FZIbo+/645Ky9WRrNAA=="
+}
