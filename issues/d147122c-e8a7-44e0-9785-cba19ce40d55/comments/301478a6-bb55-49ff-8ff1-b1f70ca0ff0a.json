@@ -1,0 +1,10 @@
+{
+  "uuid": "301478a6-bb55-49ff-8ff1-b1f70ca0ff0a",
+  "issue_uuid": "d147122c-e8a7-44e0-9785-cba19ce40d55",
+  "author": "y4rr",
+  "content": "Surfaced while fixing #1641 (commit c8e4dc49a). NOT the getHermitianLimit gap — that guard fires at n>limit and is now correct (CPU==GPU==torch NaN for n>=129 f32 / n>=513 f64).\n\nAt EXACTLY n == limit (128 for f32; 512 f64 happens to overflow to NaN naturally so f64 is clean), torch runs the recurrence (n>128 false) and in f32 the recurrence overflows to NaN. ferrotorch CPU computes the recurrence in f64 (finite 2.1165923770821026e+126) then narrows to f32 -> +inf. GPU f32-register recurrence overflows to NaN (matches torch). So:\n  hermite_polynomial_h(0.05, 128) f32: CPU=+inf, GPU=NaN, torch=NaN.\n\nRoot cause: the CPU path's f64-compute-then-narrow strategy turns an f32-overflowing value into +inf rather than NaN, whereas torch evaluates the recurrence in the tensor dtype. This is a narrowing-precision divergence, a different class from the high-n guard. Likely affects other polynomial families wherever the f64 intermediate is finite but exceeds f32 max (legendre/laguerre/chebyshev at high n).\n\nLive values verified on RTX 3090. Not fixed in c8e4dc49a (R-FIX-1: one divergence per dispatch). Needs a critic-authored failing #[ignore]'d test + fixer/builder dispatch.",
+  "created_at": "2026-05-29T02:14:30.572749988Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABACAXLSH1v9oLz59ofT6zVPp6Y9AovjqMAfh48AH2m3W6TYvYDW7t6kdU7ZBpHhMGctWHfxC5bvZ5w7KQuKKX0Dw=="
+}
