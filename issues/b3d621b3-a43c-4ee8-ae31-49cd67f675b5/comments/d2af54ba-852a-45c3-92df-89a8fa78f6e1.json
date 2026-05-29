@@ -1,0 +1,10 @@
+{
+  "uuid": "d2af54ba-852a-45c3-92df-89a8fa78f6e1",
+  "issue_uuid": "b3d621b3-a43c-4ee8-ae31-49cd67f675b5",
+  "author": "y4rr",
+  "content": "Fixed 66be142e9 + critic-clean 9e5131a1f. Fused add_scaled GPU FMA kernel (out=a+alpha*b, scalar+vec4, f32+f64) — sub/sub_scaled/rsub now single-launch instead of scale+add (2 launches). GPU sub bit-exact a-b; add_scaled matches torch across alphas incl alpha=0-with-inf/nan + vec4 lanes; ~3x faster (280->94us scale+add vs fused). ASCII-PTX guard green.",
+  "created_at": "2026-05-29T17:18:29.722536185Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAa8zr3dnfBXtuapN5FdMl0dbken2OPRACowahAIPKPvX5wXRzAjG5hBoXaUTI0yx+a4bsOpuS4g/Y5YrJKQcrCw=="
+}
