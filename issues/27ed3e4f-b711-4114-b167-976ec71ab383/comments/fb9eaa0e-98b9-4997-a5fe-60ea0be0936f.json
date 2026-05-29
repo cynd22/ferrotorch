@@ -1,0 +1,10 @@
+{
+  "uuid": "fb9eaa0e-98b9-4997-a5fe-60ea0be0936f",
+  "issue_uuid": "27ed3e4f-b711-4114-b167-976ec71ab383",
+  "author": "y4rr",
+  "content": "Result: batch 3a SHIPPED in c9b9ffe6c. REQ-B10/B11/B12 -> SHIPPED (spherical_bessel_j0 CPU f32/f64 + GPU f32 live on RTX 3090; modified_bessel_k0/scaled_k0/k1/scaled_k1 CPU f32/f64, GPU f32 deferred to 3b). CPU-vs-torch f64 <=1e-12 across grid+edges. 85 core + 18 gpu special tests pass. clippy/fmt clean. Batch 3b (zeta + airy_ai CPU+GPU, K-family GPU f32) remains NOT-STARTED under #1651 per R-BUILD-5. #1651 NOT closed.",
+  "created_at": "2026-05-29T06:27:32.167945892Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAcmhaVwA9bYvc1Z84Wx9XIriA+9bSWThn4eJ7XEwyOn80H5vBqfBoxIj5sTjrn8yUXMlNPSZoWWgI0ZB0mOqgDA=="
+}
