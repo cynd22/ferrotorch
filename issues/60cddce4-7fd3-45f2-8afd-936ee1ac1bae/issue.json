@@ -1,0 +1,10 @@
+{
+  "uuid": "60cddce4-7fd3-45f2-8afd-936ee1ac1bae",
+  "display_id": 1680,
+  "title": "RNN/GRU/LSTM sequence forward re-transposes constant weights every timestep (2*seq_len redundant transposes) — hoist out of the per-step loop",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-29T18:22:36.963259598Z",
+  "updated_at": "2026-05-29T18:22:36.963259598Z"
+}
