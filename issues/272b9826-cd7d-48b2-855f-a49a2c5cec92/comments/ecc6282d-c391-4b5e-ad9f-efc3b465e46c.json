@@ -1,0 +1,10 @@
+{
+  "uuid": "ecc6282d-c391-4b5e-ad9f-efc3b465e46c",
+  "issue_uuid": "272b9826-cd7d-48b2-855f-a49a2c5cec92",
+  "author": "y4rr",
+  "content": "Plan (acto-builder, GPU searchsorted/bucketize): Implementing the binary-search GPU kernel batch.\n\nABSTRACTION:\n- NEW ferrotorch-gpu/src/search.rs: gpu_searchsorted_f32/_f64 PTX kernels. ABI (vals_ptr, bounds_ptr, out_ptr, n_vals, n_bounds, right) -> CudaSlice<i64>. Per-thread lower_bound (right=false) / upper_bound (right=true) over the full 1-D boundary array. Mirrors aten/src/ATen/native/cuda/Bucketization.cu lower_bound/upper_bound (is_1d_boundaries=true => start_bd=0).\n- gpu_dispatch.rs: GpuBackend::searchsorted_1d(values, boundaries, right) -> i64 GpuBufferHandle (default Err; CUDA overrides).\n- backend_impl.rs: CudaBackendImpl::searchsorted_1d dispatch on dtype F32/F64.\n\nWIRING (non-test consumer, R-DEFER-1):\n- ops/search.rs searchsorted(): when boundaries.is_cuda() && values.is_cuda() && f32/f64, dispatch through backend, read back ONLY the i64 result via gpu_to_cpu, decode to Vec<usize>. Inputs never leave the device (no R-CODE-4 round trip). bucketize() inherits via its delegation to searchsorted().\n\nTESTS: GPU-gated, live, assert is_cuda() on the device buffer + value-match vs CPU partition_point oracle, incl. right=true/false boundary/tie cases (value exactly on a boundary).\n\nDESIGN: new .design/ferrotorch-gpu/search.md (REQ table, SYMBOL ANCHORS) + route in translate-routes.toml; ops/search.md REQ-1/REQ-2 AC-8 moves NOT-STARTED->SHIPPED for f32/f64 GPU.\n\nparity_ops=[] for this route family; parity smoke loop has no arm (TEST-INFRA gap per goal.md S5).",
+  "created_at": "2026-05-29T02:55:59.212994347Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAgA0Fa27P7aXuzjKyc6ItcCgFtIzUv8d4+9IS4ARmQQsNO1KLRbWzxO1cFyB6d9dvo/LHcRUi2bw6Wfk4QrE3BA=="
+}
