@@ -1,0 +1,10 @@
+{
+  "uuid": "35f1251b-6989-4575-80ad-431cf94424f2",
+  "issue_uuid": "60cddce4-7fd3-45f2-8afd-936ee1ac1bae",
+  "author": "y4rr",
+  "content": "Fixed 323af7657 + critic-clean 30b3707a9. RNN/GRU/LSTM sequence forward hoists the constant weight transpose+contiguous out of the per-timestep loop (was re-transposing AND mm_differentiable re-materializing a contiguous copy every step). LSTM forward [128->256,seq=32,B=16] 27.5ms->13.1ms (2.1x). Autograd verified: weight_ih/hh + bias + input + h0/c0 grads match torch across GRU/LSTM/RNN(tanh/relu), num_layers=2, with/without state, seq_len 1/8/16 (negative control confirms a last-timestep-only bug would be caught). 1333 nn tests green.",
+  "created_at": "2026-05-29T18:41:13.750976083Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAvEfBWofomeZG0Jrhp+eKDgBqQS04Vhpy6ZLuQkvuOqSBNL7F7t9lAp1aqQDV5kbQw58DhF6ME+RgMbOG2NkfAA=="
+}
