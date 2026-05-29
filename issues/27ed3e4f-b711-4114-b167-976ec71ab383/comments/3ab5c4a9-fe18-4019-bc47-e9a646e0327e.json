@@ -1,0 +1,10 @@
+{
+  "uuid": "3ab5c4a9-fe18-4019-bc47-e9a646e0327e",
+  "issue_uuid": "27ed3e4f-b711-4114-b167-976ec71ab383",
+  "author": "y4rr",
+  "content": "Plan (acto-builder, batch 1 of #1651 — entr/ndtr/ndtri CPU+GPU):\n\nUPSTREAM (read this session):\n- aten/src/ATen/native/cuda/Math.cuh:463-480 (entr_string: NaN->NaN, x>0 -> -x*ln x, x==0 -> 0, else -inf)\n- aten/src/ATen/native/UnaryOps.cpp:715-718 (calc_ndtr: (1+erf(x*M_SQRT1_2))*0.5)\n- aten/src/ATen/native/cuda/Math.cuh:30-39 (polevl, reverse-order, len=len(A)) + :48-173 (ndtri Cephes 3-region rational)\n- torch/special/__init__.py:67,624,649 (entr/ndtr/ndtri user signatures, *, out=None)\n\nABSTRACTION:\n- CPU: private entr_scalar/ndtr_scalar/ndtri_scalar<T:Float> in special.rs; polevl<T> reverse-order helper (Cephes len convention). ndtri ports the full 3-region Cephes rational (P0/Q0 central, P1/Q1 + P2/Q2 tails) with the code-flag sign flip — NOT sqrt(2)*erfinv. ndtr composes over the shipped erf_scalar.\n- pub fn entr/ndtr/ndtri via unary_map; re-export at lib.rs (S5 boundary consumer).\n- GPU: ENTR_F32/F64 + NDTRI_F32/F64 PTX kernels in ferrotorch-gpu/src/special.rs (ndtr GPU composes the erf-based formula in PTX); GpuBackend::{entr_f32/f64,ndtr_f32/f64,ndtri_f32/f64}; CudaBackendImpl wires them; the CUDA branch of each pub fn dispatches on-device (no host round trip). bf16/f16 -> NotImplementedOnCuda.\n\nREQ MOVES: special_bessel.md REQ-B1/B2/B3 NOT-STARTED -> SHIPPED.\n\nTESTS: oracle-derived from live torch 2.11 (entr/ndtr/ndtri edge+interior CPU; GPU is_cuda+value-match). Does NOT close #1651 (umbrella; batches 2,3 remain).",
+  "created_at": "2026-05-29T05:21:31.128059606Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAK1avSTWl/sfxVoue67b3F21ncGreQXMRXLbeg4FapUCdPuw7whIAs2Xf0/0cPojYebPmNh3S2IMf9GEe5gHgAg=="
+}
