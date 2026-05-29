@@ -1,0 +1,10 @@
+{
+  "uuid": "d47399f2-66f6-4629-bdc5-0754c7093e28",
+  "issue_uuid": "5378be45-3d5e-4019-94b5-6f061d0ca774",
+  "author": "y4rr",
+  "content": "Master closeout COMPLETE — all child blockers resolved via builder->critic->fixer with live RTX 3090 verification. #1350 (cubecl->llama GPU dequant bridge + apply_token_mask grammar-masking consumer) was the final item, both halves shipped + critic-clean. Zero open issues.",
+  "created_at": "2026-05-29T14:27:14.777819853Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA+AvZgGbXBlrz4prBq4trnF2dFut3ab3vb+onWSU9v9hbp4/5OsmtIcSz8ROq16uIGX3F6879jIWgteezI9pgAA=="
+}
