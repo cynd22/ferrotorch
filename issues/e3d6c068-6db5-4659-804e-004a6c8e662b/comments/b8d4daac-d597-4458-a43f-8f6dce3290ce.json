@@ -1,0 +1,10 @@
+{
+  "uuid": "b8d4daac-d597-4458-a43f-8f6dce3290ce",
+  "issue_uuid": "e3d6c068-6db5-4659-804e-004a6c8e662b",
+  "author": "y4rr",
+  "content": "Closed: searchsorted/bucketize NaN-value semantics fixed (a930863f0) + acto-critic re-audit (cdecf5d9f, NO DIVERGENCE). CPU predicate <-> !(b>=v)/!(b>v) + GPU PTX setp.ge/gt+not.pred so a NaN value advances to index=len matching torch (Bucketization.cu:33,51) instead of stopping at 0. Critic verified NaN->len (f32+f64, both flags), +-inf, NaN-in-boundaries all match torch, and the finite ties/duplicates/out-of-range cases are byte-unregressed by the predicate flip. On-device, int64 result. Part of #1545 search-family GPU work.",
+  "created_at": "2026-05-29T03:41:21.021902885Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAuVXbzVPk0RPMQKvdhLrEiuGnKZ65ARLp06epvrLeIxyS1D1HRCQhDVmJbjtmtoOHP/CF6bkCMG0RwNutBfUBBg=="
+}
