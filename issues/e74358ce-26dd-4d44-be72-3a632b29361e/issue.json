@@ -2,11 +2,12 @@
   "uuid": "e74358ce-26dd-4d44-be72-3a632b29361e",
   "display_id": 1663,
   "title": "Divergence: ferrotorch_core::grad_fns::indexing::masked_scatter rejects a broadcast CUDA mask (broadcast_bool_tensor NotImplementedOnCuda); torch broadcasts on-device",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-29T12:07:04.055150090Z",
-  "updated_at": "2026-05-29T12:07:05.784225975Z",
+  "updated_at": "2026-05-29T12:25:27.303150476Z",
+  "closed_at": "2026-05-29T12:25:27.303150476Z",
   "labels": [
     "blocker"
   ]
