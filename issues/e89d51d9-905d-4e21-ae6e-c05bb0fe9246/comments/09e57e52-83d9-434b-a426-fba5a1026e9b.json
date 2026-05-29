@@ -1,0 +1,10 @@
+{
+  "uuid": "09e57e52-83d9-434b-a426-fba5a1026e9b",
+  "issue_uuid": "e89d51d9-905d-4e21-ae6e-c05bb0fe9246",
+  "author": "y4rr",
+  "content": "Failing test pins the divergence: ferrotorch-gpu/tests/divergence_masked_fill_storage_offset_gpu.rs::masked_fill_narrowed_offset_view_gpu_matches_torch. A [4,2] CUDA tensor narrowed to rows 1..4 (logical [3,2], storage_offset 2, is_contiguous()==true) fed to Tensor::masked_fill(mask,-1.0) returns Err(InvalidArgument 'masked_fill: input numel 8 != mask numel 6') because masked_fill_bt (indexing.rs:1047) and masked_fill (indexing.rs:418) read input.gpu_handle()? WITHOUT .contiguous() normalisation; masked_fill_dt (backend_impl.rs:8044) and launch_masked_fill (masked_kernels.rs:483) then reject the base-buffer len 8 vs mask len 6. Live torch 2.11.0+cu130 (RTX 3090): view.masked_fill(mask,-1.0).flatten() = [3,4,-1,-1,-1,-1]. Same #1658 class, distinct dispatch from #1660 (compare/where/masked_select). FIX = .contiguous() at the two masked_fill GPU dispatch sites (NOT this discriminator's job).",
+  "created_at": "2026-05-29T11:22:52.097472341Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAPMPLEDpqEApryiA/6seLCVuepfVIx0ksiONTNQeakOxojCAZOGYO+P1MMx3lm1P/EeARQk/H50pEdG/lG9VCDw=="
+}
