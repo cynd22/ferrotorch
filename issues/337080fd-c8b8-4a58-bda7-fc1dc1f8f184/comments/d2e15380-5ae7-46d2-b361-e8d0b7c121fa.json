@@ -1,0 +1,10 @@
+{
+  "uuid": "d2e15380-5ae7-46d2-b361-e8d0b7c121fa",
+  "issue_uuid": "337080fd-c8b8-4a58-bda7-fc1dc1f8f184",
+  "author": "y4rr",
+  "content": "Resolved (ferrotorch MORE PRECISE, accepted per precision contract — NOT a fix-to-match). torch.cdist p=2 DEFAULT compute_mode uses the matmul expansion sqrt(x^2+y^2-2xy) for r1/r2>25 (Distance.cpp:105,138) purely for BLAS speed; it suffers catastrophic cancellation (true self-distance 0 -> torch returns ~8.0 at magnitude 1e4). ferrotorch's direct sqrt(sum(a-b)^2) reduction (== torch mode-2 donot_use_mm_for_euclid_dist) returns the correct 0.0 — strictly more accurate. Per goal.md (more-precise-than-torch is acceptable) + user ruling 2026-05-29, we do NOT degrade ferrotorch to imitate torch's wart (R-DEV-7). Reclassified the critic's divergence pin into a passing regression guard (commit on main) asserting the precise ~0 on CPU+GPU. diag/diagflat/cdist GPU (f56ea9666) otherwise critic-clean.",
+  "created_at": "2026-05-29T04:19:46.234764375Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAeYmIQjYA8SH5WMbEIl9CCPgQ7tGo68huNlA7YX2Suid76jVuT8+N2TbCH7RmaqdyJsYR689tXdRo511X5GwDDA=="
+}
