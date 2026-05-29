@@ -1,0 +1,10 @@
+{
+  "uuid": "eaf81e85-3bc7-4442-bb5b-36705c9dad5b",
+  "issue_uuid": "e797f75a-5fe1-4b66-aefc-57de35cce0de",
+  "author": "y4rr",
+  "content": "Found by #1658 builder. masked_invalid/masked_equal GPU path: predicate_mask_gpu decodes the FULL mask-buffer byte length instead of truncating to numel — e.g. 'mask length 256 != data numel 6' on a 6-element CUDA input. Independent of storage_offset (fails on offset-0 too); predates the #1658 work (masked.rs @ 0dbcb4a5a). Fix: truncate decoded mask to numel in predicate_mask_gpu. Single-file (ferrotorch-core/src/masked.rs).",
+  "created_at": "2026-05-29T10:49:12.517108949Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA6K8nvt2z3Ddr/8lkG9grxqoyFWglP8sxWXTHkGUeIxTWaOKVPv8HjTjQPcdpxH15EVJJBoTwg5/aXElh7UbBCQ=="
+}
