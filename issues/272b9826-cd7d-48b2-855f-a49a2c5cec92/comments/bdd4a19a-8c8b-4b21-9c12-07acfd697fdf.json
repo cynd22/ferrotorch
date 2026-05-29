@@ -1,0 +1,10 @@
+{
+  "uuid": "bdd4a19a-8c8b-4b21-9c12-07acfd697fdf",
+  "issue_uuid": "272b9826-cd7d-48b2-855f-a49a2c5cec92",
+  "author": "y4rr",
+  "content": "Result (sub #1535, scatter_add_segments GPU): LANDED in 7f6fbef88. GPU kernel for ops::scatter::scatter_add_segments (segmented row scatter-add, GNN message passing) — was NotImplementedOnCuda, now f32 AND f64 on CUDA; bf16/f16 reject.\n\nNew atomic PTX scatter_add_segments_ptx! (atom.global.add.f{32,64}, sm_60+) one-thread-per-(e,d), zero-init [dim_size,D] output, flat seg*D+col addressing. Wired GpuBackend trait slots -> CudaBackendImpl -> ops::scatter::scatter_add_segments is_cuda() branch (contiguous-on-device src, host &[i64] index uploaded once to resident i64, result GPU-resident).\n\nLIVE RTX 3090: tests/divergence_scatter_add_segments_gpu.rs 7/7 green vs torch.zeros(N,D).index_add_(0,index,src) oracle — incl duplicate-segment ATOMIC (100 rows D=3 all 1.0 -> [[100,100,100],[0,0,0]] exact, not last-write-wins) f32+f64, and empty-row-stays-exactly-0. gpu --lib 397 green (3 new in-module unit tests); core --lib 1655 green (CPU scatter 7/7 unregressed). clippy -D warnings clean; touched files fmt-clean. parity_ops=[] (torch_scatter not in torch.ops).\n\nREQ moves: scatter_gather.md REQ-5 NOT-STARTED->SHIPPED; ops/scatter.md REQ-5/AC-8 GPU NOT-STARTED->SHIPPED (both with impl + non-test consumer cited). #1545 left OPEN (umbrella). acto-critic re-audit pending. Remaining under #1545: ops/search unique_consecutive done, ops/indexing float-index GPU, fft f16/bf16 #1536.",
+  "created_at": "2026-05-29T10:06:04.728358082Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAqxvAm5aDNq7SyGXLpr3WzLPfI7OaKZaqQwZoBqPjIfN6nlLL85J8hzQPaw/CYSE92RYaNoAt9uOdPXwtg6S+CQ=="
+}
