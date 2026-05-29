@@ -1,0 +1,10 @@
+{
+  "uuid": "3162fcc3-84e0-4f54-9b2e-2373ce689d1b",
+  "issue_uuid": "3035277c-3fab-420a-876e-030715a53f28",
+  "author": "y4rr",
+  "content": "Failing tests (live RTX 3090) at ferrotorch-llama/tests/divergence_apply_token_mask_gpu_reaudit.rs: (1) generate_masked_stops_at_grammar_completion_not_error — drives the documented inner loop (compute_mask -> apply_grammar_mask_gpu[GPU] -> argmax_f32 -> step_token) over {\"type\":\"boolean\"} with max_new_tokens=8; after emitting t/r/u/e the 5th step's all-deny mask -> argmax index 0 -> step_token(0) returns StepError::AlreadyComplete, which generate_masked wraps into InvalidArgument. Expected: stop at completion, return [t,r,u,e]. (2) post_completion_all_deny_argmax_is_a_forbidden_token — the all-deny argmax selects forbidden token id 0 (space), violating the builder's 'forbidden token never emitted' claim. Root cause: gpu_gguf.rs:514 'for _ in 0..max_new_tokens' has no 'if proc.is_complete() { break }' guard. Generator must fix the loop, not the tests.",
+  "created_at": "2026-05-29T14:10:15.178167602Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAP5ZF9G8A8wzKoPW7k/Se4dxnundBRVnrG6ODIVrMahUr9/IGEII6LfN/f2hpW438qkt6VPlVMVScrdc8PKe5CA=="
+}
