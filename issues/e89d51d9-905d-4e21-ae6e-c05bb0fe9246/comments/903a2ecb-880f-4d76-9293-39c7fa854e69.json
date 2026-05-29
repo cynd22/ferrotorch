@@ -1,0 +1,10 @@
+{
+  "uuid": "903a2ecb-880f-4d76-9293-39c7fa854e69",
+  "issue_uuid": "e89d51d9-905d-4e21-ae6e-c05bb0fe9246",
+  "author": "y4rr",
+  "content": "Fixed in 8be4e4b63 + critic-clean re-audit cb0183e5. masked_fill two-layer fix (core .contiguous() in masked_fill_bt/masked_fill + launch_masked_fill logical-len threaded from masked_fill_dt). Narrowed-offset f32+f64 match torch; normal masked_fill multi-size (5/100/257/300/1000) no tail under-launch; is_cuda preserved. masked_scatter verified SAFE (forward CPU data_vec path, backward exact-len buffer). gpu 397 + core 1655 green. (Separate pre-existing #1662 found: masked_scatter forward rejects GPU-resident mask.)",
+  "created_at": "2026-05-29T11:46:37.961173437Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAOU+mCjGdBxabdfj+wBArktMxJhkrGcXOp1BTwYgB3vu0nM4zzCAJdbTnQl4KijHB+rRbvLAffl0Q5ZYsxpDRDQ=="
+}
