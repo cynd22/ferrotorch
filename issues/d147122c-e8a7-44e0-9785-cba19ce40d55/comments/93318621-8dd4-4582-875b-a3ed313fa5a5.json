@@ -1,0 +1,10 @@
+{
+  "uuid": "93318621-8dd4-4582-875b-a3ed313fa5a5",
+  "issue_uuid": "d147122c-e8a7-44e0-9785-cba19ce40d55",
+  "author": "y4rr",
+  "content": "Closed: CPU polynomial recurrence now runs in native T (7c8b87118, elementwise_f64->elementwise_native) + acto-critic re-audit (59d593d4c, NO DIVERGENCE). Root cause was a single shared f64-then-narrow helper: torch evaluates *_forward<T> in the native scalar type, so f32 overflows to NaN while ferrotorch's f64-narrow gave +inf. Fix makes all 8 polynomial families (chebyshev t/u/v/w +shifted, hermite h/he, laguerre, legendre) overflow to NaN in f32 matching torch + the GPU kernels. Critic verified CPU==GPU==torch f32-overflow (cheb_v/w, laguerre), finite large-n guard, normal-domain f64 1e-12, non-polynomial fns (erf/gamma/digamma) unregressed. Resolves the #1641 below-limit gap too.",
+  "created_at": "2026-05-29T02:33:46.425208033Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAUUrm0T7+V/j6GfmXvYzt+Z3hffcr23dzn0K/UJ9CQD6zVKPwlfX9CkI2iRYuvq4gyi3GVb7jA44xRtOG9YmaAQ=="
+}
