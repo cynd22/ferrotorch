@@ -1,0 +1,10 @@
+{
+  "uuid": "1dc367c4-8133-41a3-9c6f-19faf4daac77",
+  "issue_uuid": "d147122c-e8a7-44e0-9785-cba19ce40d55",
+  "author": "y4rr",
+  "content": "BLAST RADIUS scoped (critic re-audit of c8e4dc49a). The divergence is NOT 'exactly n=128 hermite' — it is the SHARED elementwise_f64 f64-narrow pattern (ferrotorch-core/src/special.rs:1218) hit by EVERY f32 polynomial family. torch runs each *_forward<T> recurrence in native scalar type (Math.h: 'T p,q,r;'); for f32 it overflows to inf->NaN. ferrotorch always computes in f64 and narrows -> +inf.\n\nLive torch 2.11 CPU vs ferrotorch CPU (all f32, all torch=NaN, ferro=inf/-inf):\n  hermite_polynomial_h  n=64 / n=127 / n=128  x=0.05\n  hermite_polynomial_he n=128                 x=0.05\n  legendre_polynomial_p n=80                  x=2.0\n  chebyshev_polynomial_t n=100                x=1.5\n  chebyshev_polynomial_u n=100                x=1.5\nlaguerre_l f64 / legendre_p f64 MATCH torch (f64 is the native dtype there, no narrowing).\n\nGPU f32 path verified matching torch live on RTX 3090 (native-f32 registers -> NaN for all of the above). So the divergence is CPU-ONLY and the fix is SINGLE: run the CPU recurrence in native T for f32 tensors (not f64-then-narrow). One elementwise_f64 fix covers all families.\n\n6 pinned #[ignore]'d failing tests (6/6 FAIL under c8e4dc49a) at ferrotorch-core/tests/divergence_special_f32_native_overflow.rs (commit d379db239).",
+  "created_at": "2026-05-29T02:19:44.007166104Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAkwbRtMMTQzzauA6LPM3v55mCCcGhkP239a+ok3UY0GeIxuBF4BXxgrk1xUppaOgPXuDLtMrBsjQCO9Vhx2iaCg=="
+}
