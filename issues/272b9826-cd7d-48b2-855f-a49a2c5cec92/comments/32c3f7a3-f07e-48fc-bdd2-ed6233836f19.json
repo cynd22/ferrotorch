@@ -1,0 +1,10 @@
+{
+  "uuid": "32c3f7a3-f07e-48fc-bdd2-ed6233836f19",
+  "issue_uuid": "272b9826-cd7d-48b2-855f-a49a2c5cec92",
+  "author": "y4rr",
+  "content": "[action] GPU build-out for #1545 (user: build to zero). Done+critic-clean: special orthogonal-polys (#1533), masked_invalid/equal (#1534), searchsorted/bucketize (2f4102d22, needs critic). triu/tril GPU 2-D byte-exact (a439c4f53) but #1644 OPEN: batched N-D triu/tril rejected (ndim!=2 guard, CPU+GPU) — torch batches last-2-dims; needs fixer. Retired obsolete cite-probe (#1643/2e941dd6c). REMAINING #1545: ops/search (unique/histc/meshgrid/topk), ops/tensor_ops (diag/diagflat/cdist), ops/indexing float-variants, ops/scatter; fft f16/bf16 (#1536); special bessel/airy/ndtr/zeta. THEN #1350 cubecl bridge, #1542 master. main ~14 commits ahead of origin (needs push). LOOP: builder->critic->fixer, GPU verify LIVE on RTX3090 (is_cuda + vs torch), no stub. Agents make side branches — FF main to consolidate.",
+  "created_at": "2026-05-29T03:06:12.062236446Z",
+  "kind": "note",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA94LGg9f3rPZWDaMqHWsq7xMDO1HMgTIkb/1TdANU5J7Y+xNnDopWxlHAxv7TaRLSqjzu5TxPWQJ0hcT/28rYAQ=="
+}
