@@ -1,0 +1,10 @@
+{
+  "uuid": "2d2e94c6-c0a8-482d-830f-662180a468f5",
+  "issue_uuid": "fc5f3fb8-fe60-4120-843f-6e85678e2c31",
+  "author": "y4rr",
+  "content": "Failing tests at ferrotorch-gpu/tests/divergence_special_hermite_limit.rs: divergence_hermite_h_gpu_cpu_disagree_above_limit (GPU=NaN, CPU=inf for hermite_polynomial_h(0.05,200) f32 — commit b854b7398 claims bit-identical GPU/CPU), divergence_hermite_h_cpu_vs_torch_above_limit and divergence_hermite_he_cpu_vs_torch_above_limit (torch returns NaN per Math.h:3044-3052 getHermitianLimit; ferrotorch CPU returns inf). All three verified FAILING live on RTX 3090. Root cause: neither ferrotorch backend implements getHermitianLimit (n>128 f32 / n>512 f64), AND CPU computes recurrence in f64 then narrows (overflow->inf) while GPU iterates in f32 registers (overflow->NaN).",
+  "created_at": "2026-05-29T02:01:09.064881762Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAS5G3CsyiufBtwfTQKQSKoJ30GsqhpKjsu4WMcMCteZcxHbHyWRmm5/KvNvX9iHF+4j5oZ4HMCJ0DZgbGApTODg=="
+}
