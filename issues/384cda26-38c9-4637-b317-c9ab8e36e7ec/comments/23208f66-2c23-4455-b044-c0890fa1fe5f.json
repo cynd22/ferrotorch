@@ -1,0 +1,10 @@
+{
+  "uuid": "23208f66-2c23-4455-b044-c0890fa1fe5f",
+  "issue_uuid": "384cda26-38c9-4637-b317-c9ab8e36e7ec",
+  "author": "y4rr",
+  "content": "Failing tests at ferrotorch-gpu/tests/divergence_roll_unique_consecutive_gpu_reaudit.rs::unique_consecutive_f32_consecutive_nan_each_own_run and ::unique_consecutive_f64_nan_sandwich_no_collapse demonstrate the divergence (left=1 GPU output vs right=3/4 torch outputs). Left UN-ignored as a release blocker. The 6 sibling tests (roll f64 wrap edges, empty, single, alternating, f32/f64 2050-elem block-boundary scan with counts+inverse) PASS — confirming the bug is isolated to the NaN run-flag predicate, not the prefix-sum/compaction pipeline.",
+  "created_at": "2026-05-29T09:43:55.185148927Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAfQdTpDSkAkvxLREXadslrZHP/3fWyqoExAL7kkYvkZApJzQGNZsqU8hy44tTH2QZw8tm/xcUzkwoxGSTuIW6DA=="
+}
