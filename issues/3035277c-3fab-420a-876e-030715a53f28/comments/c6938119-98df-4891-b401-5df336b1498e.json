@@ -1,0 +1,10 @@
+{
+  "uuid": "c6938119-98df-4891-b401-5df336b1498e",
+  "issue_uuid": "3035277c-3fab-420a-876e-030715a53f28",
+  "author": "y4rr",
+  "content": "Fixed in a33700239 + critic-clean re-audit 2c7ef9442. generate_masked refactored into injectable production helper masked_decode_loop with is_complete() completion guard at loop top. Grammar advances per step, stops at completion (no post-completion all-deny forbidden-index-0 emission, no AlreadyComplete error), no-grammar path pure-greedy, edges (max=0, already-complete, prompt-only) no panic. Guard verified load-bearing (removing it fails the tests). Tests drive real production symbol ferrotorch_llama::masked_decode_loop. gpu kernel runs live on 3090; llama lib 80 green.",
+  "created_at": "2026-05-29T14:26:37.025949451Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAj2Y9MLKDB2rqEHnVOaSfHQwGAFwo5FSvdmKp1c0Q3c8AX1TcG+cJj0/4qDMdbzFK9rpq0nsFO6rKU8hluxTeAg=="
+}
