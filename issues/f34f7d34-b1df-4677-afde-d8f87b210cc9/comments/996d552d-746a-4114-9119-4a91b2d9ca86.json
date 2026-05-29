@@ -1,0 +1,10 @@
+{
+  "uuid": "996d552d-746a-4114-9119-4a91b2d9ca86",
+  "issue_uuid": "f34f7d34-b1df-4677-afde-d8f87b210cc9",
+  "author": "y4rr",
+  "content": "WON'T FIX (measured regression). Parallelizing im2col over the batch with rayon REGRESSED the measured Conv2d [32,3,32,32] forward 1136us -> 1846us: rayon task-spawn overhead exceeds the benefit for small per-batch work, and im2col is not the dominant cost. Reverted. The Conv2d gap vs torch (~12x) is algorithmic — torch uses cuDNN (Winograd/FFT/MKL-DNN), not im2col+matmul; closing it needs an algorithmic conv kernel, not loop parallelization. Honest classification: optimization project, not a fixable per-call inefficiency.",
+  "created_at": "2026-05-29T18:46:25.350670290Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAr19RSVJJo7CVR6qd8JfTOC3rcQW3BnK5Gg6LZCCpSSfnaSifOPUMlHN9lPx+GS2U5HySifZXLyvMthMZ281jCA=="
+}
