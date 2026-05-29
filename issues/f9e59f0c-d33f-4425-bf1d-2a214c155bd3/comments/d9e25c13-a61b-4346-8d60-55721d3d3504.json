@@ -1,0 +1,10 @@
+{
+  "uuid": "d9e25c13-a61b-4346-8d60-55721d3d3504",
+  "issue_uuid": "f9e59f0c-d33f-4425-bf1d-2a214c155bd3",
+  "author": "y4rr",
+  "content": "Result (commit 3e6bc2303, NOT closing — acto-critic re-audits): Both #1668 pins un-ignored and GREEN. FLAW 1 fixed via crate-disambiguation (doc .design/<crate>/... binds bare basename to <crate>/src/; cross-crate fallback only when doc-crate lacks the basename). Load-bearing: corrupting mod tests in ferrotorch-mps/src/lib.rs flags ONLY .design/ferrotorch-mps/lib.md (1 candidate), green under old any-candidate rule, RED now (reverted). 0 regressions on the 1070 prior-valid keyword-led anchors. FLAW 2 fixed via DeclKind::BareIdent matcher+validator (incl. pub use re-export path for lib.rs facades). Report mode: parsed 1070->3319 (~3.1x coverage), valid 1070->2765. ESCALATION: the bare-ident form surfaces 525 STALE + 29 UNRESOLVABLE — a FLOOD that is NOT genuine drift: ~208 STALE are ident==file-stem prose (laplace in laplace.rs), ~22 UNRESOLVABLE target examples//tests/ the src-only index can't reach, rest mostly prose with a small genuine-stale tail. Per flood guidance I staged the bare-ident kind OUT of the HARD gate (kept fully parsed+validated+pin-proven) rather than rewrite hundreds of docs or ship red-on-main. FOLLOW-UP CAMPAIGN needed: (a) tighten bare-ident precision to suppress prose, (b) extend src-index to examples/+tests/, (c) fix the genuine-stale tail, then adopt BareIdent into the hard gate. Gauntlet: both test targets green; clippy clean on both (pre-existing excessive_precision in divergence_airy_ai_*.rs untouched, R-VERIFY-2); fmt clean; lib 1655 passed. No design docs modified (manifest item 3) — entire stale residual is the escalated bare-ident form.",
+  "created_at": "2026-05-29T15:07:03.970678700Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAaq6UTG9mGfGKeU9lcfibA38Rcd8kOGMENiBwKGlsuuw0RD9jQ+wsGtQJgZvnx3mvOKp3ywiMW3NRIeMMvzFQDQ=="
+}
