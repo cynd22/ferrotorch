@@ -1,0 +1,10 @@
+{
+  "uuid": "4abb144d-c98a-413b-8a48-88d784f1c9d0",
+  "issue_uuid": "272b9826-cd7d-48b2-855f-a49a2c5cec92",
+  "author": "y4rr",
+  "content": "GPU-kernel progress: special orthogonal-polynomial families (chebyshev t/u/v/w +shifted, hermite h/he, laguerre, legendre; f32+f64) SHIPPED on GPU + acto-critic-verified live on RTX 3090 (b854b7398) — genuinely on-device, matches CPU+torch at 1e-12 (f64) on the normal domain. masked_invalid/masked_equal GPU predicate kernels SHIPPED + critic-verified (0dbcb4a5a, f427bc9f3) — isfinite/ne-scalar masks on-device, NaN cases correct f32+f64. OUTSTANDING: #1641 (hermite high-n getHermitianLimit NaN guard missing — CPU=+inf vs torch/GPU=NaN); remaining CPU-only families bessel/airy/ndtr/zeta + ops/* + fft f16/bf16.",
+  "created_at": "2026-05-29T02:02:24.393177005Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAzt9KaJrST2WNX6JTEMMk5b5ivFhJKCrcjy29kcX3HBPqj8bEjPl74ZO7nvG9vjQ2hH4lHJBZYvcRKnX9a530Dw=="
+}
