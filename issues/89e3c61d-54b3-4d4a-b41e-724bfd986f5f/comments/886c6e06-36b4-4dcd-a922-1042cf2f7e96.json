@@ -1,0 +1,10 @@
+{
+  "uuid": "886c6e06-36b4-4dcd-a922-1042cf2f7e96",
+  "issue_uuid": "89e3c61d-54b3-4d4a-b41e-724bfd986f5f",
+  "author": "y4rr",
+  "content": "Surfaced (not caused) by the #1545 histc/meshgrid GPU build. The file is byte-identical to HEAD (commit 15f00e214); the failures are from clippy/rustfmt 1.95.0 being stricter than the toolchain at that commit.\n\nclippy -D warnings (cargo clippy -p ferrotorch-gpu --all-targets --features cuda):\n  divergence_topk_nan_inf_extra.rs:76:17  error: the loop variable slot is used to index i   (needless_range_loop)\n  divergence_topk_nan_inf_extra.rs:136:17 error: the loop variable slot is used to index i6  (needless_range_loop)\nfmt (cargo fmt --all --check):\n  divergence_topk_nan_inf_extra.rs:217 fmt drift\n\nSingle-file test fix: rewrite the two for slot in A..B index loops as enumerate(), and rustfmt line 217. Out of #1545 builder manifest -> separate acto-fixer dispatch. Not fixed in the #1545 commit (R-BUILD-2 manifest discipline).",
+  "created_at": "2026-05-29T05:11:46.588575855Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAbUHAcNAtmcKWZlZARQSACsyLnKK/ICfmmyYF5pdDWfkw/ioEeRDGwj7o4feQwQneA2b3kcvnand7te92Pqk5Cg=="
+}
