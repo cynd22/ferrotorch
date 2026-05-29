@@ -2,11 +2,12 @@
   "uuid": "937e8c26-eecd-4b54-912d-b7a3ed067313",
   "display_id": 1636,
   "title": "Divergence: ferrotorch_nn AlphaDropout/FeatureAlphaDropout use system-time xorshift (non-reproducible, wrong drop set vs torch MT19937 stream); affine math should mirror Dropout.cpp:76-79 (spillover from #1634)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-29T00:18:58.223848355Z",
-  "updated_at": "2026-05-29T00:18:59.949024065Z",
+  "updated_at": "2026-05-29T00:51:37.710075634Z",
+  "closed_at": "2026-05-29T00:51:37.710075634Z",
   "labels": [
     "blocker"
   ]
