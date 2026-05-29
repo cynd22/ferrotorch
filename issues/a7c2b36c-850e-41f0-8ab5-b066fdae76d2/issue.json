@@ -1,0 +1,10 @@
+{
+  "uuid": "a7c2b36c-850e-41f0-8ab5-b066fdae76d2",
+  "display_id": 1654,
+  "title": "Divergence: ferrotorch_core::special::zeta broadcast/mixed-device CUDA leaks GpuTensorNotAccessible instead of staying on-device (torch) or NotImplementedOnCuda",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-29T08:23:32.422507519Z",
+  "updated_at": "2026-05-29T08:23:32.422507519Z"
+}
