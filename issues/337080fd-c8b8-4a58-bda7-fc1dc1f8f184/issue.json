@@ -1,0 +1,10 @@
+{
+  "uuid": "337080fd-c8b8-4a58-bda7-fc1dc1f8f184",
+  "display_id": 1647,
+  "title": "Divergence: ferrotorch_core::cdist (p=2) ignores torch default compute_mode mm-expansion for r1/r2 > 25 (Distance.cpp:105)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-29T04:14:45.255167690Z",
+  "updated_at": "2026-05-29T04:14:45.255167690Z"
+}
