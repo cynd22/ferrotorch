@@ -1,0 +1,10 @@
+{
+  "uuid": "7a4034d8-d72c-4fa3-a4fe-34e83c40ef08",
+  "issue_uuid": "75ef56b5-e24d-4857-8f2a-bd557f4cc78b",
+  "author": "y4rr",
+  "content": "Discriminator re-audit of 67057b8f6 (commit 42d34608c). FORWARD path verified CLEAN: triu/tril batched N-D forward is CPU==GPU==LIVE torch 2.11.0+cu130 byte-for-byte across non-square trailing [2,3,5] and [2,5,3] (k in -1,0,1), f64 batched [2,3,5], k-beyond-extent on batched input, and 1-D rejection on the GPU path (new test file ferrotorch-gpu/tests/divergence_triangular_batched_nonsquare.rs, 7 tests PASS). The square-only builder tests ([2,2,3,3],[2,3,3]) could not exercise row-reset/batch-stride arithmetic; the non-square cases do, and they pass. 2-D regression + GPU unit tests + CPU batched tests all green. SEPARATE divergence found in the autograd BACKWARD (not the forward this issue covers): TriangularBackward returns grad shape [rows0,cols1] not input shape for N-D grad-tracking inputs — filed as blocker #1646 with failing tests.",
+  "created_at": "2026-05-29T03:29:17.749558698Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAqCooPY7R2g1hZPOhOjYEscAuAXMelPvSKWk1GZxzXyHTat7GyWosZEjKY6gn5sCNPFXYPR7k2CCH2FLdbzyhBw=="
+}
