@@ -1,0 +1,10 @@
+{
+  "uuid": "cb477694-04eb-47aa-8fe0-9223fea5564d",
+  "issue_uuid": "88de5d3d-e9a7-4622-ac50-c01ac03019fb",
+  "author": "y4rr",
+  "content": "Fixed 572e7f352 + critic-clean 1496beab6. GPU full-reductions (sum/mean/min/max/prod f32+f64+masked) pass-2 now recurses on-device instead of host-readback; sum_all 1257->447us, data stays GPU-resident (R-CODE-4). Multi-level recursion correct across block regimes incl. 1024-cap, NaN/inf edges, planted extremes.",
+  "created_at": "2026-05-29T16:37:44.116426500Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAQQu877mmLlPj+UsqYzPMb+3AcvED3YzSz4nH8LQq/WOIbMNqeBhTN+660rXm86FU36kAekhzcl9wnCLAh5EPAg=="
+}
