@@ -1,0 +1,10 @@
+{
+  "uuid": "2323bfe6-c070-4d06-a11a-27440a454322",
+  "issue_uuid": "cd9b6d13-c29e-458d-8951-275ebe9883bf",
+  "author": "y4rr",
+  "content": "Fix landed in c72fd36e2 (main), single-file Option A in ferrotorch-core/src/methods.rs contiguous_t. is_contiguous() left unchanged (mirrors PyTorch strides-only semantics, c10::TensorImpl::is_contiguous); the clone() fast-path now ALSO requires storage_offset()==0, so an offset!=0 view materialises through the existing strided_copy GPU path (honours src_offset, on-device, no host round trip). Pinned test scatter_add_segments_gpu_f32_narrowed_offset_view_matches_torch PASSES (11 passed/0 failed). No-regression: #1655 reaudit 15/0 (gather_narrowed_storage_offset_cuda_f32 ok), scatter_gather_gpu 15/0, scatter_add_segments_gpu 7/0, ferrotorch-gpu cuda lib 397/0, ferrotorch-core lib 1655/0. clippy + fmt clean. NOT closing per dispatch — awaiting acto-critic re-audit (high-blast-radius fix).",
+  "created_at": "2026-05-29T10:16:55.662460280Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAsAjxnERzyyaCfOfPt0qGsEtl2eiwS7W0fGapHstoWvQRsmso3YDHdw0kHe1zZH8VZbDqVf/F4TYmH3Mq+c76Aw=="
+}
