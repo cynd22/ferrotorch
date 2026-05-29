@@ -1,0 +1,10 @@
+{
+  "uuid": "1a1f5b48-6104-43dc-8caa-6345c85593e7",
+  "issue_uuid": "272b9826-cd7d-48b2-855f-a49a2c5cec92",
+  "author": "y4rr",
+  "content": "SCOPE CLARIFICATION (builder escalation, verified): bessel i0/i0e/i1/i1e, modified-bessel k0/k1, airy_ai, spherical_bessel_j0, entr, ndtr/ndtri, zeta DO NOT EXIST in ferrotorch — neither CPU nor GPU (grep: 0 production hits in ferrotorch-core/ferrotorch-gpu). The prior poly-family builder (b854b7398) wrongly listed them as 'remaining CPU-only' — conflating 'has CPU, needs GPU' with 'never translated'. These are NEW torch.special op translations, NOT in #1545's 'CPU-only PATHS needing GPU implementations' scope. If desired they'd be a separate translate-new-ops effort (entr cleanest, then ndtr, ndtri, i0-family chbevl, zeta/airy). #1545's TRUE remaining GPU-port scope (ops that have a CPU path but no GPU kernel): ops/search unique/unique_consecutive/histc/meshgrid; ops/indexing float-index gather/scatter; ops/scatter scatter_add_segments; fft f16/bf16 (#1536).",
+  "created_at": "2026-05-29T04:56:49.269314419Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA7dUW4fx+ToQAXDq96cheFmQazZ1iapA6+0PMnNJTWT9d6SwiWzDd2qtTYRu0C5LSL9fvE6URSnMWY7JI9cSmBg=="
+}
