@@ -2,11 +2,12 @@
   "uuid": "89e3c61d-54b3-4d4a-b41e-724bfd986f5f",
   "display_id": 1649,
   "title": "Pre-existing clippy+fmt failure in ferrotorch-gpu/tests/divergence_topk_nan_inf_extra.rs (toolchain 1.95.0)",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-29T05:11:23.496047375Z",
-  "updated_at": "2026-05-29T05:11:24.967602886Z",
+  "updated_at": "2026-05-29T06:05:51.994474161Z",
+  "closed_at": "2026-05-29T06:05:51.994474161Z",
   "labels": [
     "blocker"
   ]
