@@ -1,0 +1,10 @@
+{
+  "uuid": "e1f237e7-f6e3-4e97-9cdd-e0dcbf98ec5f",
+  "issue_uuid": "8cb5ea1a-204c-4646-9ea2-00c8461833d3",
+  "author": "y4rr",
+  "content": "Plan: complete the cubecl→llama GPU dequant bridge by adding the one authorized out-of-manifest piece — `pub fn GgufFile::data(&self) -> &[u8]` in ferrotorch-serialize/src/gguf.rs (field verified as exactly `data`; GgufTensorInfo.offset already pub so no extra accessor needed). Then commit the prior builder's verified WIP (gpu_gguf.rs bridge+loader, Cargo.toml deps, lib.rs re-exports, gpu_gguf_loader.md design doc, 3 live-GPU divergence tests, Cargo.lock) as one coherent unit. Add gguf.md REQ-13 (S3 symbol anchor) documenting the accessor + its gpu_gguf.rs consumer. Edit order: accessor → REQ tables → gauntlet → stage 8 manifest files by name (excluding pre-existing parity-sweep/runs + jit drift). Not closing #1350/#1542 — acto-critic re-audits.",
+  "created_at": "2026-05-29T13:46:47.550281505Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA52851LV+341/ZFL4orzfS/xi/Bv3N5czXoIYB5U0EsLN8cwDlONoOTP2TNLtHMTy9Flu9FOiyii39r59Xv07Ag=="
+}
