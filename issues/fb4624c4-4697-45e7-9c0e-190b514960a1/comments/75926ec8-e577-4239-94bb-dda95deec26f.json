@@ -1,0 +1,10 @@
+{
+  "uuid": "75926ec8-e577-4239-94bb-dda95deec26f",
+  "issue_uuid": "fb4624c4-4697-45e7-9c0e-190b514960a1",
+  "author": "y4rr",
+  "content": "Closed: plain F.dropout / Dropout layer now byte-reproducible vs torch CPU (commit 5b30b427d) + acto-critic re-audit (17f6744b0, plain arm CLEAN). Root cause: CPU dropout drew its mask from a system-time xorshift64 and compared u<p (wrong engine + wrong threshold/direction). Fix: route the CPU training mask through ferrotorch_core::rng::Generator (the byte-exact torch-CPU MT19937, proven for torch.rand) with torch's exact consumption — one next_uniform_f64() per element in flat/linear order, keep iff u < (1-p), survivors scaled 1/(1-p) (aten Dropout.cpp:74 + DistributionTemplates.h cpu_serial_kernel + TransformationHelper.h bernoulli). Critic verified byte-match across seeds {0,1,42,123} x p {0.1,0.5,0.75,0.9} x sizes incl. non-round + 2-D draw order (seed42,p=0.75 -> [4,4,4,4,0,0,0,0,4,4] == torch; 2-D [[2,2,2,2,0],[2,0,0,2,2]] == torch); eval/p=0 identity unregressed. ferray-random has Philox 4x32-10 for the CUDA path (follow-up; sweep is CPU). Per-channel variants (Dropout1d/2d/3d #1635, Alpha/FeatureAlphaDropout #1636) carry the same pre-existing bug class — separate blockers filed.",
+  "created_at": "2026-05-29T00:21:11.166929135Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA19VoHd/yFwCK8hcfEWeMpFV1854/LYKgnoLWU3y4StQ7fIjPDk/qIp4mnuYaSk0eqVBfCyR6WX5o3E7fd/vvDQ=="
+}
