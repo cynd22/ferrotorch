@@ -1,0 +1,10 @@
+{
+  "uuid": "592198e0-eaf3-48d9-9e28-f22aa3b2e970",
+  "issue_uuid": "8cb5ea1a-204c-4646-9ea2-00c8461833d3",
+  "author": "y4rr",
+  "content": "BOTH halves COMPLETE + critic-clean. (1) cubecl GPU dequant bridge: dequantize_q* -> Handle(f32) -> host-bounce -> cudarc CudaSlice<u16>(bf16), LlamaGpuInferencer::from_gguf_gpu_dequant; all 6 ggml quant formats bit-exact vs host reference on RTX 3090 (2a0fcd379, re-audit 6ff77440e). (2) apply_token_mask_to_gpu wire: apply_grammar_mask_gpu + masked_decode_loop (generate_masked wrapper) — genuine on-GPU grammar-constrained logit masking, forbidden tokens never emitted, completion guard, grammar advances per step (05f8a7a0/a33700239, re-audits 5875f7161/2c7ef9442). Documented limitations: host-bounce + ComputeClient context duplication (cubecl/cudarc separate contexts, no pointer handoff).",
+  "created_at": "2026-05-29T14:26:59.669524308Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA62RVcadfApVDmNPG8O3Ua1YIoEVm/y5MIYYP5Op9VUOEffhxGehWnguB9lPOXXd0oUjqDYGcJqpTgoN6ZEWbAw=="
+}
