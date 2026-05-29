@@ -1,0 +1,10 @@
+{
+  "uuid": "86fea9b5-8b3c-4131-94b9-8b2af00e7173",
+  "issue_uuid": "5f080ee5-78e4-403b-aefe-cc611e58881d",
+  "author": "y4rr",
+  "content": "Same bug CLASS as #1671 but a DIFFERENT kernel with NO scalar fallback, so it is a hard error not a silent slowdown. GELU_BACKWARD_TANH_PTX (ferrotorch-gpu/src/kernels.rs:2116-2206) contains non-ASCII chars inside PTX // comment lines: U+03C0 'pi' (line 2164,2189), U+00B3 superscript-3 'x cubed' (line 2164), U+00B2 superscript-2 (lines 2180,2185,2189,2194). On the WSL CUDA JIT (live RTX 3090) ferrotorch_gpu::kernels::gpu_gelu_backward_tanh returns Err(PtxCompileFailed{kernel:gelu_backward_tanh_kernel, CUDA_ERROR_INVALID_PTX}); the op is fully broken on GPU. Upstream PyTorch (gelu tanh-approx backward, aten ActivationGeluKernel) produces a correct finite gradient. Failing test: ferrotorch-gpu/tests/divergence_add_vec4_correctness_and_ascii_ptx.rs::all_ptx_literals_are_pure_ascii (un-ignored = release-blocker). Fix: replace pi->pi, x cubed->x^3, ^2 with ASCII in those comment lines. Probe confirmed live: gpu_gelu_backward_tanh ERR PtxCompileFailed. The vec4 add/sub paths (the #1671 subject) are CLEAN: bit-exact vs host f32 ref across n=16..1_000_000, tail sizes, sub, f64.",
+  "created_at": "2026-05-29T16:26:34.183669313Z",
+  "kind": "blocker",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAUiZJ0aAyld2orAxHtYcFfg3rZctQfIilMHmkbeYKJh+wCE4qLJCjwwcquRNN1b0/xK6vpZm3+6hKCMY7XmAwCg=="
+}
