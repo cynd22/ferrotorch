@@ -1,0 +1,10 @@
+{
+  "uuid": "d11d9a49-77ce-46b1-9326-6712a5f9a68d",
+  "issue_uuid": "d688dea0-ab3b-43b9-92e0-b3d4020964fe",
+  "author": "y4rr",
+  "content": "All 14 torch.special runner arms wired + verified passing parity vs live torch 2.11. Commits: 5883671d9 (13 unary + special.zeta binary arms in dispatch_f32 + dispatch_ops list, +coverage test divergence_special_family_coverage.rs), 0efc5d522 (special.airy_ai accepted-precision tolerance override). Sweep: special.{entr,ndtr,ndtri,i0e,i1,i1e,spherical_bessel_j0,modified_bessel_k0,modified_bessel_k1,scaled_modified_bessel_k0,scaled_modified_bessel_k1,zeta} + plain i0 all PASS (0 failed); special.airy_ai 24/24 PASS after tolerance widening. airy_ai 'failure' was ferrotorch being ~2130x MORE precise than torch's f32 jiterator (adjudicated vs mpmath 50-dps gold, commit 4d516a3bd, regression guard divergence_airy_ai_precision.rs) — accepted per precision contract, NOT a divergence. Closing.",
+  "created_at": "2026-05-29T07:39:56.595590557Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAv39l8hqZLZhGscaYma2EmwrRbhXltth1ncnBB7M6yE9M87o3vdR37+1T96xH8rKA0RgJiYlM0f+55Re8g8hwDg=="
+}
