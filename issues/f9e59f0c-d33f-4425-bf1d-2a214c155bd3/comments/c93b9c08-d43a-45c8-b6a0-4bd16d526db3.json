@@ -1,0 +1,10 @@
+{
+  "uuid": "c93b9c08-d43a-45c8-b6a0-4bd16d526db3",
+  "issue_uuid": "f9e59f0c-d33f-4425-bf1d-2a214c155bd3",
+  "author": "y4rr",
+  "content": "Failing tests committed on main at 83b50fc65: ferrotorch-core/tests/divergence_single_span_anchor_resolver.rs::divergence_bare_basename_resolver_false_accepts_cross_crate_sibling (soundness hole) and ::divergence_bare_lowercase_anchors_are_genuine_and_unvalidated (coverage gap). Both #[ignore]d, run with --ignored to reproduce the failure.",
+  "created_at": "2026-05-29T14:54:29.483064409Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAlPK+IPb/aDJsNuYZLcmOwjw1r8PqMX3JTSYGnEdRSwHq7hESEvbkxhBEHPlse2btmZB2egXAfC99Iuj6DcSVBg=="
+}
