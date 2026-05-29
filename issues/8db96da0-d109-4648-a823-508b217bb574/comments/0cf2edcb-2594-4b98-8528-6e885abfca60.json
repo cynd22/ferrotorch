@@ -1,0 +1,10 @@
+{
+  "uuid": "0cf2edcb-2594-4b98-8528-6e885abfca60",
+  "issue_uuid": "8db96da0-d109-4648-a823-508b217bb574",
+  "author": "y4rr",
+  "content": "Re-audit of topk NaN-ordering fix (61eee6ff3) CLEAN vs live torch 2.11.0+cu130 (RTX 3090). 7 new GPU tests at ferrotorch-gpu/tests/divergence_topk_nan_inf_extra.rs (commit 15f00e214) + 3 existing un-ignored tests all PASS: NaN>+inf (largest), all-NaN, single-NaN, -inf-first/NaN-last (smallest), pure-inf unregressed, f64 parity. CPU lib path matches (test_topk_largest_nan_is_top / _smallest_nan_is_last). Upstream comparator GTOp/LTOp handleNaN at SortingCommon.cuh:46-60 confirmed. NaN-slot tie-index left unpinned (sortKeyValueInplace stable=false). NO DIVERGENCE.",
+  "created_at": "2026-05-29T04:51:05.386663043Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAIlRKr3JyFkyXFC0xS1UdrMydhsDI7G2MAf8jfM149P20RUCweHDY0C+0zuLGQPvj48mrO1f2xuqaviS80b9zAw=="
+}
