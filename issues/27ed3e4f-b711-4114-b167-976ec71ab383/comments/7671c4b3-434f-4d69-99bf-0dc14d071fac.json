@@ -1,0 +1,10 @@
+{
+  "uuid": "7671c4b3-434f-4d69-99bf-0dc14d071fac",
+  "issue_uuid": "27ed3e4f-b711-4114-b167-976ec71ab383",
+  "author": "y4rr",
+  "content": "[action] GPU #1545 + NEW torch.special translation #1651 (user: bessel/airy/ndtr/zeta/entr SHOULD exist, use design->builder->critic). CLOSED this turn: #1533 #1534 #1641 #1642 #1644 #1645 #1646 #1647(ferrotorch-more-precise-accepted) #1648 #1637 #1638 #1640, GH#25. SHIPPED+critic-clean GPU: special-polys, masked, searchsorted/bucketize, triu/tril(fwd+bwd batched), diag/diagflat/cdist, topk(+NaN), histc/meshgrid(f4703e140). special_bessel.md design authored (12 REQs, #1651). entr/ndtr/ndtri CPU+GPU SHIPPED (b9f39fe70, batch1, needs critic). main ~35 commits ahead of origin NEEDS PUSH (incl macOS CI a5c39748f). OPEN impl work: batch1 critic; #1651 batch2 i0/i0e/i1/i1e + batch3 zeta/airy/spherical_bessel/k0/k1 (special_bessel.md REQ-B4..B12); #1650 CPU histc clamp->skip; #1652 histc default min==max range + meshgrid xy indexing; #1649 topk-test clippy; ops/search unique/unique_consecutive GPU; ops/indexing float-index GPU; ops/scatter; fft f16/bf16 #1536; #1653 special runner arms. THEN #1350 cubecl bridge, #1542 master, #1643 low. bessel/airy/k0/k1 do NOT exist in ferrotorch (new translations, not #1545 GPU-port). PRECISION: ferrotorch>torch precision ACCEPTED. GPU verify LIVE. FF main if side-branch.",
+  "created_at": "2026-05-29T05:43:43.606646235Z",
+  "kind": "note",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAzGEFCh9ZJg4egse+7ecVNiu+5rSNDpLCmtf67UZzJ0kDoStJOhMy2ceT2jNCtAA7Tbz4Mq5Ha1Izh2xwak33Dw=="
+}
