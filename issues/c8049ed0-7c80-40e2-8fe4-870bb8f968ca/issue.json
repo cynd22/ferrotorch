@@ -1,0 +1,10 @@
+{
+  "uuid": "c8049ed0-7c80-40e2-8fe4-870bb8f968ca",
+  "display_id": 1660,
+  "title": "Divergence: GPU comparison/where_cond_bt/masked_select drop storage_offset on narrowed CUDA views (missed members of #1658 class)",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-29T10:52:40.188635634Z",
+  "updated_at": "2026-05-29T10:52:40.188635634Z"
+}
