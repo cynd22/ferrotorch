@@ -1,0 +1,10 @@
+{
+  "uuid": "b8791ec0-ecff-4b88-9970-fca13024380f",
+  "issue_uuid": "272b9826-cd7d-48b2-855f-a49a2c5cec92",
+  "author": "y4rr",
+  "content": "Plan (acto-builder, ref #1533): ship GPU PTX kernels for the orthogonal-polynomial special families that were CPU-only (NotImplementedOnCuda on CUDA). Manifest: ferrotorch-gpu/src/special.rs (NEW, 10 PTX entries: chebyshev f32/f64 covering T/U/V/W+shifted via (seed_a,seed_b,shift); hermite_h, hermite_he, laguerre, legendre f32/f64), ferrotorch-gpu/src/lib.rs (re-export), ferrotorch-core/src/gpu_dispatch.rs (10 GpuBackend trait methods), ferrotorch-gpu/src/backend_impl.rs (CudaBackendImpl overrides), ferrotorch-core/src/special.rs (CUDA dispatch branch in each pub fn; replaces the require_cpu_poly reject), .design/ferrotorch-gpu/special.md (NEW), .design/ferrotorch-core/special.md + module REQ table (REQ-9..12 GPU SHIPPED), tooling/translate-routes.toml (route for the new gpu file), ferrotorch-gpu/tests/test_gpu_special_polynomials.rs (NEW e2e). Math mirrors the ferrotorch CPU recurrences (not torch CUDA edge-case shortcuts) so CPU==GPU; that ferrotorch-CPU-vs-torch edge-case gap is filed separately. Tests assert is_cuda() + value-match vs CPU path, run LIVE on RTX 3090.",
+  "created_at": "2026-05-29T01:43:31.001843539Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAbr017fDr3aDlOwjG3ixhv8ZUPId6/mQsakuT+zFGB1ZOWxq1fwREB1vIUoemoh5/ITElyD/tYWtnmr7wz2FPBA=="
+}
