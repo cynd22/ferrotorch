@@ -1,0 +1,10 @@
+{
+  "uuid": "ec4e1093-a2eb-4ac2-ba39-ea7f1437ca4e",
+  "issue_uuid": "bf90eea3-a811-4452-8090-0de597f3b290",
+  "author": "y4rr",
+  "content": "Failing tests at /home/doll/ferrotorch/ferrotorch-gpu/tests/divergence_triangular_batched_autograd.rs::divergence_triu_batched_3d_backward_shape_and_values and ::divergence_tril_batched_3d_backward_shape_and_values demonstrate the divergence. Root cause: commit 67057b8f6 fixed the FORWARD of triu/tril to batch over the last two dims (ndim>=2), but the autograd backward TriangularBackward (ferrotorch-core/src/grad_fns/linalg.rs:5337-5365) and its construction sites triu_differentiable/tril_differentiable (linalg.rs:5410-5411, 5435-5436) still capture rows=shape[0], cols=shape[1] and return a 2-D vec![rows,cols] gradient. For a [2,3,5] grad-tracking input the backward yields grad shape [2,3] (6 elems) instead of torch's [2,3,5] (30 elems, per-matrix triangular mask). LIVE torch 2.11.0+cu130: torch.triu(arange(30,f64).reshape(2,3,5),0).sum().backward() -> x.grad.shape==[2,3,5]. Forward path of #1644 is otherwise clean (CPU==GPU==torch verified incl. non-square [2,3,5]/[2,5,3], f64, k-extent, 1-D reject).",
+  "created_at": "2026-05-29T03:28:29.005100428Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAo62qXM8Smgcf41IthmNc9QgXjxJS/wV+cK/uSz5+uDT1977CsgHhaxFyIzkzyePKtK25Z41yVDAAIq+IC8W+CA=="
+}
