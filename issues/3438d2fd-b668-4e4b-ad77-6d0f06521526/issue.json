@@ -1,0 +1,11 @@
+{
+  "uuid": "3438d2fd-b668-4e4b-ad77-6d0f06521526",
+  "display_id": 1662,
+  "title": "Divergence: masked_scatter forward rejects a GPU-resident mask (GpuTensorNotAccessible) — torch accepts it",
+  "description": "ferrotorch_core::grad_fns::indexing::masked_scatter (indexing.rs:3620) calls mask_b.data()? on the broadcast mask. BoolTensor::data() (bool_tensor.rs:188-190) -> try_as_slice() Errs GpuTensorNotAccessible for a CUDA-resident bool tensor. So Tensor::masked_scatter_t with a GPU-resident mask ALWAYS errors, for any input (offset-0 or narrowed). Live torch 2.11.0+cu130 (RTX 3090): torch.tensor([1,2,3,4],device=cuda).masked_scatter(torch.tensor([F,T,T,F],device=cuda), torch.tensor([-1,-2],device=cuda)) -> [1,-1,-2,4]. ferrotorch errors. With a CPU mask + GPU input it works (host data_vec path honours layout, incl. narrowed storage_offset). Pre-existing, independent of #1661 (this is the masked_scatter host-only-mask forward, not the launch_scatter raw-len spillover). Design doc masked_kernels.md REQ-4 claims GPU masked_scatter_* kernels matching the where family, but the forward never wires a GPU mask to them. Failing test (ignored): ferrotorch-gpu/tests/divergence_masked_fill_reaudit.rs::masked_scatter_forward_gpu_mask_rejected_divergence.",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-29T11:43:04.921217449Z",
+  "updated_at": "2026-05-29T11:43:04.921217449Z"
+}
