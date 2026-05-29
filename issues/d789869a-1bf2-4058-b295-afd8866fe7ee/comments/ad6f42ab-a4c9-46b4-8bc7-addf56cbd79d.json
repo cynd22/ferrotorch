@@ -1,0 +1,10 @@
+{
+  "uuid": "ad6f42ab-a4c9-46b4-8bc7-addf56cbd79d",
+  "issue_uuid": "d789869a-1bf2-4058-b295-afd8866fe7ee",
+  "author": "y4rr",
+  "content": "Plan: add single-span S3 symbol-anchor parser+resolver+validator to divergence_cite_drift_generic.rs. Forms: <kw> <id>, pub fn Type::method, bare Type::method, impl [Trait for] Type — all inside ONE backtick span joined by literal ' in ' then a .rs path. Resolver indexes every */src/**/*.rs basename->paths once; bare basename -> all candidates, prefixed path -> suffix match (fallback to all). Anchor VALID iff symbol declared in >=1 candidate of that basename. Upstream paths (/home/doll/pytorch/, aten/, torch/, c10/) excluded. Order: parser+resolver+validator code -> report-mode (#[ignore]) -> precision unit test -> hard test all_design_docs_single_span_anchors_resolve_at_head. Report mode first to size cleanup.",
+  "created_at": "2026-05-29T14:48:03.444220661Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAD0xKHOonxxv3lbp4Z+WeVRYHs05l+nqnGsC8YXceOIcUeZ62YSB/0EKrUtRXNb5L+TEYg2gB2Yuz6i+UU9SMAw=="
+}
