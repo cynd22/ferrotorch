@@ -1,0 +1,10 @@
+{
+  "uuid": "90b4cab2-f3a5-4b32-ac6e-e0fb8e37da93",
+  "issue_uuid": "cd9b6d13-c29e-458d-8951-275ebe9883bf",
+  "author": "y4rr",
+  "content": "Fixed in c72fd36e2 (contiguous_t fast-path requires storage_offset==0) + critic-clean. scatter_add_segments narrowed-offset CUDA now correct. NOTE: exposed broader class #1658 (other ops bypassing contiguous), since fixed.",
+  "created_at": "2026-05-29T11:25:27.824735416Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA6rc4B1nt7EVVktA37Mgs4TwgIDAogfhS2mnmsttk5imeAzKLuiSO14PBA7KDzUy2SOyDzjWfB3vDIs/VVMpHAQ=="
+}
