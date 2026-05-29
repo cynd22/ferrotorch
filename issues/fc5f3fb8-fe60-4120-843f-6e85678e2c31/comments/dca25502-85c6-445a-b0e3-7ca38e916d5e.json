@@ -1,0 +1,10 @@
+{
+  "uuid": "dca25502-85c6-445a-b0e3-7ca38e916d5e",
+  "issue_uuid": "fc5f3fb8-fe60-4120-843f-6e85678e2c31",
+  "author": "y4rr",
+  "content": "Fix landed in c8e4dc49a (NOT closing — left open for acto-critic re-audit per dispatch).\n\ngetHermitianLimit guard replicated in BOTH backends.\nEXACT limits from Math.h:3044-3052: f32 -> 128, f64 -> 512, else -> 1024. Guard is n>limit (matches torch).\n\nLive RTX 3090, x=0.05:\n  hermite_polynomial_h n=200 f32: CPU +inf -> NaN ; GPU NaN ; torch NaN -> CPU==GPU==torch.\n  hermite_polynomial_h n=200 f64: CPU 4.56e216 -> NaN ; GPU 4.56e216 -> NaN ; torch NaN.\n  Below limit unchanged: n=12 f32 CPU 645404.6 == GPU 645404.7 == torch.\n\nCPU: ferrotorch-core/src/special.rs private hermitian_limit::<T>() + nan_like; CPU fallthrough of hermite_polynomial_h/_he returns NaN tensor when n>limit.\nGPU: HERMITE_H_F32/F64 + HERMITE_HE_F32/F64 PTX gain setp.gt.u32 %over,%n_r,<128|512>; @%over bra STORE_NAN (quiet NaN 0f7FC00000 / 0d7FF8000000000000).\n\n3 previously-#[ignore]'d tests now PASS live (converted to permanent #[test]):\n  divergence_hermite_h_cpu_vs_torch_above_limit ... ok\n  divergence_hermite_he_cpu_vs_torch_above_limit ... ok\n  divergence_hermite_h_gpu_cpu_disagree_above_limit ... ok\n\nGauntlet: core lib 1606 passed/0 failed; gpu --features cuda all PASS incl divergence_special_hermite_limit 6/0; clippy core+gpu PASS; fmt PASS.\n\nSPILLOVER (separate divergence, NOT fixed here): at exactly n=128 f32 (==limit, guard does not fire) CPU=+inf vs GPU=NaN vs torch=NaN — a f64-compute-then-narrow overflow giving +inf vs torch's f32-recurrence NaN. Distinct from the getHermitianLimit gap; filing as its own blocker.",
+  "created_at": "2026-05-29T02:13:58.475487607Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABASUqLgMZnT8DN4p6dxqBxDUfVt7W7ytbaie6mSnKxZ2BevnmhBt1v7GqBCzc326zG1i6FnCi7cFx0/g/n2duEAg=="
+}
