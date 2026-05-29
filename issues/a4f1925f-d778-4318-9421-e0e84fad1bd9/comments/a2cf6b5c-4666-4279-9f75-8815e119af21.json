@@ -1,0 +1,10 @@
+{
+  "uuid": "a2cf6b5c-4666-4279-9f75-8815e119af21",
+  "issue_uuid": "a4f1925f-d778-4318-9421-e0e84fad1bd9",
+  "author": "y4rr",
+  "content": "FIXED (CPU histc skip), left open for acto-critic re-audit. ferrotorch-core/src/ops/search.rs::histc CPU path now SKIPS out-of-range and NaN values instead of clamping, matching torch 'if (bVal >= minvalue && bVal <= maxvalue)' (aten/src/ATen/native/cuda/SummaryOps.cu:92) and ferrotorch's own GPU path. Before: clamp(min, max-1e-30) then floor -> counted oob in boundary bins. After: 'if !(f >= min && f <= max) { continue }'. test_histc_clamps rewritten to test_histc_skips_out_of_range: histc([-1,5,0.5],2,0,2) now [1,0] (was [2,1]); added test_histc_skips_nan. GPU consumer-path test gpu_histc_f32_skips_oob_and_nan_like_torch passes on RTX 3090. CPU+GPU now agree.",
+  "created_at": "2026-05-29T06:41:59.277194585Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAEF92+yW7JKPGX/2Rd+wK8emuD3M9m5UjXg3xD+B7+Rsz0aCc/EVj9B3ycbavin3HIPSDkW7tupLCoM3P7DJtDA=="
+}
