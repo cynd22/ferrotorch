@@ -1,0 +1,10 @@
+{
+  "uuid": "f2ec3c54-50a6-4cc9-b3fb-b1143ad58d82",
+  "issue_uuid": "f9e59f0c-d33f-4425-bf1d-2a214c155bd3",
+  "author": "y4rr",
+  "content": "Plan: (1) FLAW 1 resolver soundness — add doc_crate_src_dir() mapping .design/<crate>/... -> <crate>/src/, and make resolve_symbol_anchor_files bind a bare basename PREFERENTIALLY to the doc-crate's same-basename file (fall back to cross-crate only when the doc-crate lacks the basename). (2) FLAW 2 coverage — add DeclKind::BareIdent: parse_decl now matches a bare single snake_case ident (exactly one token before ' in ', lowercase/_-leading, rejects keywords-as-prose/multi-word/uppercase-leading); anchor_symbol_declared validates it via fn/struct/enum/trait/mod/const/static/type/macro_rules! OR a pub use re-export (line_has_path_segment). (3) Un-ignore both pins; rewrite to assert the FIXED properties (cross-crate masking gone; genuine bare anchors validate, incl. lib.rs facade re-exports). Order: resolver -> parser -> validator -> precision cases -> pins -> report-mode remeasure. Report mode shows parsed 1070->3319; the bare-ident form surfaces 525 STALE + 29 UNRESOLVABLE — a FLOOD dominated by prose-shaped spans (ident==file-stem, ~208) and examples/-tests/-targeted anchors (~22) the src-only index can't resolve, NOT genuine drift. Per flood guidance, keep the bare-ident kind STAGED OUT of the hard gate (keyword-led kinds stay enforced, 0 regressions under crate-disambiguation) and ESCALATE the bare-ident cleanup as a follow-up campaign.",
+  "created_at": "2026-05-29T15:06:19.224266364Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA7z3WjTyYPrrQZL1aXOrXnWP4lWy0n2EXKo8n8rSG2lKflkmurDuDMum33BFMEsts/29oUHWFJZPdcod8Ima2Dg=="
+}
