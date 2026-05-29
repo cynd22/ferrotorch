@@ -1,0 +1,10 @@
+{
+  "uuid": "743677ad-d7ee-4b08-991a-4e414052ade3",
+  "issue_uuid": "97419014-e7da-4549-84df-08fefd184f8e",
+  "author": "y4rr",
+  "content": "RE-AUDIT of the #1643 S3 struct-anchor walker (00305f86a + 71a37916e). Adding an independent discriminator precision+coverage probe (divergence_disc_s3_precision_probe.rs): a black-box reference predicate re-derived from the documented parse_struct_anchors contract, asserted against the 4 real corpus false-positive hazard lines (tensor.md:203, transformer.md:271, rnn.md:265, indexing.md:197) plus corpus-wide coverage. Proves precision (no false positive) and the >=10 anchor floor independent of the builder's own in-suite test.",
+  "created_at": "2026-05-29T13:28:36.849127509Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA3+LsTQFRnMtx4mhZPxKomXAeIRa6g7fyG/Aguplvw5JtMlNtqBytH51n6BbWC6YajLOLRDIYv06vFh+Rw8KTAQ=="
+}
