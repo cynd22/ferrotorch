@@ -2,11 +2,12 @@
   "uuid": "bfa3ac1e-bbc8-4e82-a2f8-c5e285755af7",
   "display_id": 1671,
   "title": "GPU add/sub ~270x slower than mul/div (1812us vs 6.7us) — additive vec4 fast-path recompiles/falls back per call",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-29T15:56:38.230278764Z",
-  "updated_at": "2026-05-29T15:56:39.793849490Z",
+  "updated_at": "2026-05-29T16:37:29.931721632Z",
+  "closed_at": "2026-05-29T16:37:29.931721632Z",
   "labels": [
     "blocker"
   ]
