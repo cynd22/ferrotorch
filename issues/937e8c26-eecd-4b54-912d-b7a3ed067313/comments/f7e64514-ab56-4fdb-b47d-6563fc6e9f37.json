@@ -1,0 +1,10 @@
+{
+  "uuid": "f7e64514-ab56-4fdb-b47d-6563fc6e9f37",
+  "issue_uuid": "937e8c26-eecd-4b54-912d-b7a3ed067313",
+  "author": "y4rr",
+  "content": "Acto-critic re-audit of 8b876ad34: CLEAN. Independently re-derived live torch 2.11.0+cu130 reference values and confirmed the alpha affine byte-matches ACROSS p, not just p=0.5. nn.AlphaDropout(p).train()(ones(10)) under seed42: p=0.1 kept=1.0832555 dropped=-1.4577388; p=0.3 kept=1.3150446 dropped=-1.0595483; p=0.75 kept=2.5456619 dropped=-0.4825732 — all byte-match a=1/sqrt((alpha^2 p+1)(1-p)) with the hardcoded alpha=1.7580993408473766 (NOT recomputed SELU_LAMBDA*SELU_ALPHA), kept=a*x+alpha*a*p, dropped=-alpha*a+alpha*a*p (Dropout.cpp:76-79). Both keep/drop SET and magnitudes match. FeatureAlphaDropout per-channel flat [N,C] broadcast confirmed on [2,3,2,2] and [1,4,2,2] (multi-spatial): kept channels carry the per-element affine, dropped channels carry the constant -0.7791939 over the whole slice. AlphaDropout per-element vs FeatureAlphaDropout per-channel draw distinction is correct (at::empty_like vs make_feature_noise). Existing 9-test suite + my supplement (FAD[1,4,2,2], plain-dropout #1634 no-regression) all PASS. No affine residual. Recommend close pending orchestrator approval.",
+  "created_at": "2026-05-29T00:50:33.938486384Z",
+  "kind": "observation",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAbjc3HWAR7+u9Y5XWpbfDglk/HfA8MMB3tGEkZDNLfnLO+gczuCf2pHisDdHX0v/WKPzUusjmQ3NpTDw+6Yu+BQ=="
+}
