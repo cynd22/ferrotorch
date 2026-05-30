@@ -3,11 +3,12 @@
   "display_id": 1688,
   "title": "Backlog item 2: CPU transcendentals (sin/cos/tanh/exp/log) ~48x slower than torch — wire SIMD path",
   "description": "Current state: \n\nDesired state: \n\nReason: \n\nRESULTS.md CPU: sin/cos/tanh ~4,800us vs torch ~100-200us (48x); exp 1,071 vs 50; log 1,006 vs 1,120 (log already ~par). Root cause (scoped): ferrotorch-core/src/ops/elementwise.rs fast_sin/fast_cos fall back to scalar x.sin()/x.cos() libm in a rayon loop (no SIMD); fast_exp uses its own vexp_f32 poly; tanh = 2x fast_exp. ferray-ufunc (already a dep, currently UNUSED in compute) offers: cr_math (correctly-rounded, <0.5 ULP, but SCALAR core-math per element) for sin/cos/exp/ln/tanh; exp_fast_f32 (SIMD vectorized, <=1 ULP); sin_fast/cos_fast ONLY f64 (no f32 SIMD trig). Parity tolerance: F32_TRANSCENDENTAL_CPU=1e-5, F64=1e-10 (conformance_activation.rs). torch itself uses ~1 ULP SIMD (Sleef), so <=1 ULP fast variants pass parity. OPEN QUESTION (microbench first): does scalar cr_sin beat libm sin? If not, f32 sin/cos need a NEW SIMD f32 trig kernel (likely cross-repo in ferray-ufunc). exp/log f32 likely wireable to existing SIMD exp_fast.",
-  "status": "open",
+  "status": "closed",
   "priority": "high",
   "created_by": "y4rr",
   "created_at": "2026-05-29T23:28:03.349052535Z",
-  "updated_at": "2026-05-29T23:28:04.900712759Z",
+  "updated_at": "2026-05-30T01:18:48.229503589Z",
+  "closed_at": "2026-05-30T01:18:48.229503589Z",
   "labels": [
     "refactor"
   ]
