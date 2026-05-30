@@ -1,0 +1,10 @@
+{
+  "uuid": "bdfe67c4-5e26-4b17-9528-c8caaae639a8",
+  "issue_uuid": "ab87c9cf-d6c7-4abd-9566-eb59a382a900",
+  "author": "y4rr",
+  "content": "Critic re-audit (dcd035bfd) PASS — no divergence. Probe (4fe552cd3, non-uniform fill (i*7%13)-6 to defeat arange symmetry, element-by-element vs live torch): [outer,axis,inner] indexing correct on non-square [3,5,7]/[7,11]/[2,3,4,5] every axis incl. middle-dim; SIMD horizontal-sum tail correct for axes 1,2,3,7,8,9,15,16,17,1000,1001 (no dropped remainder, vs torch + Kahan); degenerate/single-element; non-contiguous transposed/permuted (contiguous() fires); negative dim; mean divides by axis extent. No backward regression (#1678 graph byte-unchanged), 1658 lib tests green. Speedup verified: sum dim=0 130x, mean dim=1 55x. Closing.",
+  "created_at": "2026-05-30T00:29:23.653414031Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAPd8VAxCvOtYlm7SC6Xn2IxmhkmdssyFWkryJH8ze78W/d1iipHp0UDjAiMQdO439yenRJ+m9TkDmaEa9en3XCQ=="
+}
