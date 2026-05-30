@@ -1,0 +1,10 @@
+{
+  "uuid": "fe6aaa4f-7c08-4d2e-82c7-56f8edfac1ec",
+  "issue_uuid": "c253785e-bebe-4adb-84d0-d2892a8b1d2f",
+  "author": "y4rr",
+  "content": "Shipped (e7c1c2667 + 63ea13fa8). Bumped ferray 0.3->0.4 (workspace builds clean, non-breaking) and wired fast_sin/fast_cos f32 hot loops to ferray_ufunc::fast_trig::sin_fast_batch_f32/cos_fast_batch_f32 (SIMD AVX2/FMA x rayon). Measured: sin 4,823->968us, cos 4,861->984us (~5x). Parity preserved: conformance_activation cpu_sin/cpu_cos green vs torch, 1658 core lib tests green. Residual gap to torch (~97us) is AVX2-vs-AVX512-Sleef + threading — a further ferray multiversion (avx512 clone) could narrow it; tracked separately. ferrotorch bumped 0.6.0->0.6.1.",
+  "created_at": "2026-05-30T01:18:46.805282508Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA/41BAiutZ3TI/4X57GRA1xEJ+zMggenIF+Xc34mRxF1ztqxE6TKJ6ZwVemVVwl4sDCazhXnVw1IwUat59QTIDQ=="
+}
