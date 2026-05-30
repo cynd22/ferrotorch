@@ -1,0 +1,10 @@
+{
+  "uuid": "cfc62757-0418-4f3f-bc39-af6b8f9f6480",
+  "issue_uuid": "ad1257ad-7687-4ee3-b2c2-3a9a7a87ff76",
+  "author": "y4rr",
+  "content": "Critic re-audit PASS (commit 689f85b28, artifact 6e3d46613 on main): batched input-projection is forward+backward correct vs LIVE torch across LSTM/GRU/RNN-tanh/RNN-relu, 1-layer + 2-layer, with/without state, on CPU + GPU. d_weight_ih / d_input / d_h0 / d_c0 all match torch (not off by seq_len, not timestep-swapped); negative controls proved the probes are discriminating. Honest finding: CPU-perf-neutral (no launch overhead on CPU BLAS), a GPU launch-overhead win + correct torch-matching architecture. No regression (1333 nn lib tests). The CPU GRU 3.9x gap is the recurrent loop + gate elementwise fusion, a separate optimization.",
+  "created_at": "2026-05-30T01:18:58.816063842Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAs6F1RZ8x0BCJ8TIMSNUKNrtW28J3iGOrAbfIGVW1Ux5eMGrBIvHBNx0j3LyXNQzzCnrGjC30dZWM/Bqpz320CA=="
+}
