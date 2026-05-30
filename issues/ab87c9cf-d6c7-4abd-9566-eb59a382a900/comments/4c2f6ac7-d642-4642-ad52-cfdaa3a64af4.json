@@ -1,0 +1,10 @@
+{
+  "uuid": "4c2f6ac7-d642-4642-ad52-cfdaa3a64af4",
+  "issue_uuid": "ab87c9cf-d6c7-4abd-9566-eb59a382a900",
+  "author": "y4rr",
+  "content": "Plan: replace the per-element odometer scan in CPU sum_dim/mean_dim forward with an [outer,axis,inner] decomposition. Regime inner>1 = contiguous lane-add (autovectorizes to AVX); regime inner==1 = horizontal sum via new simd_reduce::sum_f32/sum_f64 8/4-lane multi-accumulators (mirror torch Reduce.h vectorized_inner/outer_reduction). Shared helper reduce_axis_sum_contiguous; mean_dim = sum then /axis. Tests: closed-form torch reference over arange for [1000,1000] dim0/dim1 + 3D [8,16,32] each dim, f32+f64, keepdim both. GPU/backward untouched.",
+  "created_at": "2026-05-30T00:11:38.858298466Z",
+  "kind": "plan",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAp1vsJTXjcSy5TMcykZO9kGlh+pxJWMV0KN5/KWuX1f9b43pDdATerXyVqgnt73DfgK8SqouVV/bxnfAjpUMBCg=="
+}
