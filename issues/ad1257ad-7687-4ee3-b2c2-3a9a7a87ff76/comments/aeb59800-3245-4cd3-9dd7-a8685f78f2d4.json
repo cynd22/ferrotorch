@@ -1,0 +1,10 @@
+{
+  "uuid": "aeb59800-3245-4cd3-9dd7-a8685f78f2d4",
+  "issue_uuid": "ad1257ad-7687-4ee3-b2c2-3a9a7a87ff76",
+  "author": "y4rr",
+  "content": "Result: SHA 689f85b28. Batched the input-to-hidden projection into one GEMM for LSTM/GRU/RNN forward (new fn batched_input_projection in rnn.rs), mirroring upstream RNN.cpp:863-869. Autograd parity (the gate) holds: divergence_rnn_hoist_autograd_reaudit.rs 10/10 vs LIVE torch 2.11 (fwd output+h_n+c_n AND wih/whh/bih/bhh+input grads, all 3 cells, with/without state, 2-layer, seq1), and new divergence_1690 4/4 (batched==per-step fwd+bwd, all grads). lib 1333/0, fmt PASS, clippy PASS on manifest, cell parity smokes gru/lstm/rnn_relu each 48/48 grep=1. TIMING (honest): on CPU the projection batching is NEUTRAL — GRU fwd 128->256/seq32/B16 = 9232us vs 9212us baseline; isolated A/B 1.03x. ferrotorch CPU matmul has negligible per-call launch overhead so 32 medium GEMMs ~= 1 big GEMM and the input cat adds a copy. The batching is a launch-overhead win on GPU/cuBLAS (upstream's own strategy); residual CPU gap is the per-step recurrent h@W_hh GEMMs + gate ops (true time dependency, unbatchable). NOT closing — acto-critic re-audit pending.",
+  "created_at": "2026-05-30T00:27:55.260976356Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAtXlEt14lq0gYKSV0kxhhi71uR5OKqxkq053+564Xr4w9+DyeLTPPItSreqs3DsE9WZgr/m+y+JNObmkyJZfyAA=="
+}
