@@ -1,0 +1,11 @@
+{
+  "uuid": "ad1257ad-7687-4ee3-b2c2-3a9a7a87ff76",
+  "display_id": 1690,
+  "title": "Backlog item 4: fused/batched RNN input projection — GRU/LSTM/RNN 3.9x slower than torch",
+  "description": "Current state: \n\nDesired state: \n\nReason: \n\nRESULTS.md: GRU/LSTM fwd (128->256, seq=32, B=16) 9,212us vs torch 2,381us (3.9x). ferrotorch-nn/src/rnn.rs computes the input projection x_t @ W_ih^T PER TIMESTEP (LSTM forward_with_state line ~308: for x_t in &layer_outputs { let xw = mm(x_t, &wih_t)?; ... }) — seq_len separate small GEMMs of [batch,input]@[input,k*hs]. The input projection has NO time dependency, so batch it into ONE GEMM: XW_all = X_all[seq_len*batch, input] @ W_ih^T -> [seq_len*batch, k*hs], then index per timestep; only the recurrent h@W_hh^T (depends on previous h) stays in the loop. k=4 (LSTM), 3 (GRU), 1 (RNN). This is the standard cuDNN/torch RNN optimization. MUST preserve autograd correctness — prove forward AND backward byte/tolerance parity vs LIVE torch nn.LSTM/GRU/RNN, same rigor as #1680 (which re-audited the transpose-hoist clean). Apply to RNN, GRU, LSTM forward paths. #1680 already hoisted the constant recurrent-weight transpose; this is the bigger batched-input-GEMM on top.",
+  "status": "open",
+  "priority": "high",
+  "created_by": "y4rr",
+  "created_at": "2026-05-30T00:15:29.588803005Z",
+  "updated_at": "2026-05-30T00:15:29.588803005Z"
+}
