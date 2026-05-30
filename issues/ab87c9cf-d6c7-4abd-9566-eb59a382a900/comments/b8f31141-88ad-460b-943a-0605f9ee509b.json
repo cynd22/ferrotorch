@@ -1,0 +1,10 @@
+{
+  "uuid": "b8f31141-88ad-460b-943a-0605f9ee509b",
+  "issue_uuid": "ab87c9cf-d6c7-4abd-9566-eb59a382a900",
+  "author": "y4rr",
+  "content": "Result: landed dcd035bfd. [outer,axis,inner] fast path replaces odometer scan. sum dim=0 [1000,1000] 10,118us->78us (~130x); mean dim=1 10,480us->190us (~55x). simd_reduce::sum_f32/sum_f64 added (mirror torch Reduce.h). Correctness vs torch: 5/5 new fastpath cases (incl 3D middle-dim, f32+f64, keepdim both) + 3/3 existing strided reaudit. Gauntlet: lib 1658 passed/0 failed; clippy -D warnings clean; fmt clean; parity sum=1 mean=1 smoke. GPU/backward untouched. NOT closing — acto-critic re-audit pending.",
+  "created_at": "2026-05-30T00:12:11.664062539Z",
+  "kind": "result",
+  "signed_by": "SHA256:YWYNpJtV657L1tj0WNsAvmVQrz2HbQJv93mZZEx602c",
+  "signature": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/HKsBzj3mGAfTiSH5AbOUsF4b5ilHAPc85gQwD/Zjt8AAAARY3Jvc3NsaW5rLWNvbW1lbnQAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA3UHTO7JBatpYymxohkTFetXidsOKkNjGLW4HlFiZuxHOUb02hd+jwrzn3tWNUPzNk+FWL+62Xq+vH1fF3sLqBQ=="
+}
